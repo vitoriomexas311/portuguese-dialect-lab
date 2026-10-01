@@ -107,11 +107,28 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
                       training_speakers=len({r["speaker_id"] for r in labeled}),
                       feature=_feature_for(METHODS[method_id]))
         features.MAX_SECONDS = int(duration)
+        feature_events = Path(".artifacts/features/events.jsonl")
+        event_offset = feature_events.stat().st_size if feature_events.exists() else 0
         t = time.monotonic()
         matrix, ids = features.build_features(inference_records(records), result["feature"], Path(".artifacts/features"))
         if ids != [r["id"] for r in records]:
             raise DataError("Feature IDs do not align with manifest")
         result["feature_seconds"] = time.monotonic() - t
+        identities = []
+        if feature_events.exists():
+            with feature_events.open() as event_stream:
+                event_stream.seek(event_offset)
+                identities = [json.loads(line)["identity"] for line in event_stream if line.strip()]
+        feature_revisions = {i["model_id"]: i["revision"] for i in identities if "model_id" in i}
+        hypothesis_policy = {}
+        for field in ("asr_text", "phones"):
+            provenance = [r.get(field + "_provenance") for r in records if r.get(field + "_provenance")]
+            if provenance:
+                if len({digest(p) for p in provenance}) != 1:
+                    raise DataError(f"Inconsistent {field} hypothesis generation policies")
+                hypothesis_policy[field] = provenance[0]
+                feature_revisions[provenance[0]["model_id"]] = provenance[0]["revision"]
+        result["feature_identities"] = identities
         n, m = len(labeled), len(pool)
         X, U, E = matrix[:n], matrix[n:n+m], matrix[n+m:]
         y = np.asarray([index[r["label"]] for r in labeled])
@@ -135,9 +152,26 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
         import joblib
         model_path = Path(".artifacts/models") / f"{run_id}.joblib"
         model_path.parent.mkdir(parents=True, exist_ok=True)
-        joblib.dump({"estimator": estimator, "labels": eligible, "feature": result["feature"],
-                     "duration": duration, "code_commit": result["code_commit"],
-                     "training_digest": result["training_digest"]}, model_path)
+        artifact = {"estimator": estimator, "labels": eligible, "feature": result["feature"],
+                    "duration": duration, "code_commit": result["code_commit"],
+                    "training_digest": result["training_digest"], "feature_revisions": feature_revisions,
+                    "feature_identities": identities, "hypothesis_policy": hypothesis_policy}
+        if split == "test":
+            from .calibration import fit_temperature, apply_temperature, choose_abstention_threshold
+            calibration_rows = [r for r in all_records if r["split"] == "dev" and r["label"] in eligible]
+            C, cids = features.build_features(inference_records(calibration_rows), result["feature"], Path(".artifacts/features"))
+            if cids != [r["id"] for r in calibration_rows]:
+                raise DataError("Calibration features are misaligned")
+            raw_calibration = estimator.predict_proba(C)
+            calibration_truth = [index[r["label"]] for r in calibration_rows]
+            calibration_speakers = [r["speaker_id"] for r in calibration_rows]
+            temperature = fit_temperature(raw_calibration, calibration_truth, calibration_speakers)
+            scaled = apply_temperature(raw_calibration, temperature["T"])
+            threshold = choose_abstention_threshold(scaled, calibration_truth, calibration_speakers)
+            artifact.update(temperature=temperature, abstention_threshold=threshold)
+            result.update(temperature=temperature, abstention_threshold=threshold,
+                          calibration_note="Temperature and abstention threshold reuse dev speakers; acceptance accuracy is empirical, not guaranteed.")
+        joblib.dump(artifact, model_path)
         result["model_artifact"] = str(model_path)
         t = time.monotonic()
         probabilities = np.asarray(estimator.predict_proba(E), dtype=float)
@@ -146,6 +180,10 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
             aligned = np.zeros((len(E), len(eligible)))
             aligned[:, np.asarray(estimator.classes_, dtype=int)] = probabilities
             probabilities = aligned
+        if "temperature" in artifact:
+            from .calibration import apply_temperature
+            probabilities = apply_temperature(probabilities, artifact["temperature"]["T"])
+        result["confidence_status"] = "development-temperature-scaled" if "temperature" in artifact else "uncalibrated"
         result["metrics"] = detection_metrics(truth, probabilities, [r["speaker_id"] for r in evaluation], eligible)
         if bootstrap:
             result["confidence_interval"] = bootstrap_f1(truth, probabilities, [r["speaker_id"] for r in evaluation], eligible, bootstrap, seed)
