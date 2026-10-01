@@ -375,6 +375,91 @@ def acquire_common_voice(root: Path, evidence: Path, br_speakers: int = 58,
     return summary
 
 
+
+
+def prepare_common_voice_regional(root: Path, mapping_evidence: Path, evidence: Path,
+                                  clips_per_speaker: int = 20, min_duration: float = 3.0) -> dict:
+    """Re-extract five explicit, nonoverlapping regional self-report categories.
+
+    Reads cached release-17 validated tar shards only. No additional download,
+    no pseudo-labeling, and no regional inference from national variety labels.
+    """
+    root = root.resolve() / "common_voice_17_0"
+    archives = [root / "archives" / f"pt_validated_{i}.tar" for i in range(4)]
+    if not all(path.exists() for path in archives):
+        raise ValueError("all four completed cached validated shards are required")
+    mapping = json.loads(mapping_evidence.read_text(encoding="utf-8"))["classes"]
+    identities = {"br_carioca": "pt-BR-rio_janeiro", "br_minas_gerais": "pt-BR-minas_gerais",
+                  "br_paulistano": "pt-BR-sao_paulo", "br_sao_paulo_interior": "pt-BR-interior_sp",
+                  "br_northeastern": "pt-BR-nordeste"}
+    string_to_label = {}
+    for category, target in identities.items():
+        for original in mapping[category]["original_descriptions"]:
+            if original["text"] in string_to_label:
+                raise ValueError("overlapping exact-description mapping")
+            string_to_label[original["text"]] = target
+    with (root / "metadata" / "clip_durations.tsv").open(encoding="utf-8") as handle:
+        durations = {r["clip"]: float(r["duration[ms]"]) / 1000 for r in csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE)}
+    with (root / "metadata" / "validated.tsv").open(encoding="utf-8") as handle:
+        supplied = list(csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE))
+    account_labels = defaultdict(set)
+    for row in supplied:
+        if row["accents"] in string_to_label:
+            account_labels[row["client_id"]].add(string_to_label[row["accents"]])
+    grouped = defaultdict(list)
+    for row in supplied:
+        if (row["accents"] in string_to_label and row["client_id"] and
+            len(account_labels[row["client_id"]]) == 1 and
+            durations.get(row["path"], 0) >= min_duration):
+            grouped[(string_to_label[row["accents"]], row["client_id"])].append(row)
+    selected = {}
+    for group, rows in grouped.items():
+        rows.sort(key=lambda row: hashlib.sha256(("17:" + row["path"]).encode()).hexdigest())
+        for row in rows[:clips_per_speaker]:
+            selected[row["path"]] = (group[0], row)
+    extra_budget = ByteBudget(1024 ** 3)
+    for archive in archives:
+        with tarfile.open(archive, "r:") as tar:
+            for member in tar:
+                basename = Path(member.name).name
+                if member.isfile() and basename in selected:
+                    target = root / "audio" / basename
+                    if not target.exists():
+                        raw = tar.extractfile(member).read()
+                        extra_budget.reserve(len(raw))
+                        target.write_bytes(raw)
+    records, missing = [], []
+    for basename, (label, row) in sorted(selected.items()):
+        target = root / "audio" / basename
+        if not target.exists():
+            missing.append(basename)
+            continue
+        speaker = "commonvoice17:" + row["client_id"]
+        records.append({"id": "commonvoice17:" + Path(basename).stem,
+            "path": str(target.resolve()), "dataset": "common-voice-17-pt",
+            "source": "Common Voice 17 validated (historical public CC0 mirror)",
+            "recording_id": speaker, "speaker_id": speaker,
+            "label": label, "label_level": "regional_self_report",
+            "label_provenance": "self_report:CommonVoice17:accents:exact_reviewed_mapping",
+            "duration": durations[basename], "text": row["sentence"], "english": None,
+            "split": "exploratory", "country": "BR", "parent_label": "pt-BR",
+            "original_variant": row["variant"], "original_accent": row["accents"],
+            "sentence_id": row["sentence_id"], "source_revision": CV_REVISION,
+            "audio_sha256": _sha256(target),
+            "license": "CC0-1.0 (historical original release; unofficial mirror)",
+            "session_provenance": "not supplied; all contributor recordings grouped together"})
+    manifest = root / "manifest.regional.raw.jsonl"
+    manifest.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in records), encoding="utf-8")
+    summary = summarize(records)
+    summary.update({"manifest": str(manifest), "mapping_evidence": str(mapping_evidence),
+        "missing_selected_audio": missing, "extra_audio_bytes": extra_budget.used,
+        "selection": {"clips_per_speaker": clips_per_speaker, "minimum_seconds": min_duration,
+                      "seed": 17, "ambiguous_multi_region_accounts_excluded": sum(len(x) > 1 for x in account_labels.values())},
+        "status": "exploratory_only", "warning": "No regional class meets the preregistered 20-speaker primary threshold. Self-report, heterogeneous geographic scopes and sparse speakers limit generalization. No held-out scoring performed by acquisition worker."})
+    _write_json(evidence, summary)
+    return summary
+
+
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -390,6 +475,12 @@ def main(argv=None) -> None:
     acquire_cv.add_argument("--clips-per-speaker", type=int, default=30)
     acquire_cv.add_argument("--min-duration", type=float, default=3.0)
     acquire_cv.add_argument("--limit-gb", type=float, default=7.0)
+    regional = sub.add_parser("common-voice-regional")
+    regional.add_argument("--root", type=Path, required=True)
+    regional.add_argument("--mapping-evidence", type=Path, required=True)
+    regional.add_argument("--evidence", type=Path, required=True)
+    regional.add_argument("--clips-per-speaker", type=int, default=20)
+    regional.add_argument("--min-duration", type=float, default=3.0)
     cv = sub.add_parser("audit-common-voice")
     cv.add_argument("--metadata", type=Path, required=True)
     cv.add_argument("--evidence", type=Path, required=True)
@@ -399,6 +490,9 @@ def main(argv=None) -> None:
     elif args.command == "common-voice-historical":
         result = acquire_common_voice(args.root, args.evidence, args.br_speakers,
                                       args.clips_per_speaker, args.min_duration, args.limit_gb)
+    elif args.command == "common-voice-regional":
+        result = prepare_common_voice_regional(args.root, args.mapping_evidence,
+                                               args.evidence, args.clips_per_speaker, args.min_duration)
     else:
         result = audit_common_voice(args.metadata, args.evidence)
     print(json.dumps(result, ensure_ascii=False, indent=2))

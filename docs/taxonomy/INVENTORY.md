@@ -2,11 +2,11 @@
 
 `configs/taxonomy.v0.1.json` defines **30 operational research targets**, plus their Portuguese/Brazilian/European parent nodes. It is an acquisition and coverage inventory, not a claim that linguists universally recognize exactly 30 nonoverlapping dialects. City speech communities, national varieties and traditional dialect regions are different kinds of research unit; keep their type explicit rather than flattening them into a single unsupported scientific classification.
 
-The first executable task is broad **pt-BR versus pt-PT variety detection** on self-reported corpus labels. A correct parent prediction does not establish a correct regional prediction. All 30 regional/community targets initially remain unsupported by an independently validated fine-grained benchmark.
+The first executable task is broad **pt-BR versus pt-PT variety detection** on self-reported corpus labels. A correct parent prediction does not establish a correct regional prediction. No regional/community target currently has an independently validated primary benchmark. Five exact self-report categories are prepared for exploratory evaluation; their sparse support must remain visible.
 
 | Branch | Research targets |
 |---|---|
-| Brazil (12) | Belém/Pará; Fortaleza/Ceará; Recife; Salvador/Bahia; Belo Horizonte/Minas Gerais; São Paulo interior/ALIP area; São Paulo city; Rio de Janeiro city; Brasília; Curitiba/Paraná; Florianópolis; Porto Alegre/Rio Grande do Sul |
+| Brazil (12) | Belém/Pará; Fortaleza/Ceará; Recife; Salvador/Bahia; Minas Gerais; São Paulo interior/ALIP area; São Paulo city; Rio de Janeiro city; Brasília; Curitiba/Paraná; Florianópolis; Porto Alegre/Rio Grande do Sul |
 | Portugal (10) | Alto Minho; Trás-os-Montes; Baixo Minho/Douro Litoral; Beira Litoral; Beira Interior; Lisboa/Estremadura; Alentejo; Algarve; Azores aggregate; Madeira |
 | Other established community varieties (8) | Angola; Mozambique; Cape Verdean Portuguese; Guinea-Bissau Portuguese; São Tomé/Príncipe Portuguese; Timorese Portuguese; Goan Portuguese; Macanese Portuguese |
 
@@ -30,3 +30,5 @@ Portuguese-based creoles are separate language targets. In particular, [APiCS's 
 Every label mapping needs its original string, level, source and provenance type (`self_report`, `corpus_annotation`, `geographic_proxy`, `pseudo_label`, or `human_reviewed`). Preserve uncertainty and ambiguous/mixed descriptions; do not silently force them into a leaf. A self-reported national variant must never be expanded into a regional gold label from its transcript, classifier output, user name or recording location.
 
 Leaf promotion requires at least 20 independent speaker groups, five development and five test speakers, ten usable audio minutes, permission clearance, and the campaign's leakage/source audits. Account IDs are grouping proxies with documented uncertainty. Passing these minimums is eligibility, not proof of representative population coverage.
+
+The exploratory five-category benchmark uses Carioca, Mineiro, Paulistano, interior São Paulo and Nordestino self-reports. Nordestino is a macroregion parent; no Northeastern city child receives that broader label as ground truth. Mineiro identifies Minas Gerais broadly and is not automatically mapped to Belo Horizonte. These categories have different geographic scales, which limits interpretation of their comparison.
