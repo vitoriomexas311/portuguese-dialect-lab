@@ -66,11 +66,11 @@ def summary(records):
         speakers = len({r["speaker_id"] for r in rows})
         minutes = sum(min(float(r["duration"]), 10.0) for r in rows) / 60
         provenance = sorted({r.get("label_provenance", "unknown") for r in rows})
-        proxy = any("proxy" in x.lower() or x == "unknown" for x in provenance)
+        proxy = any(not x.strip() or "proxy" in x.lower() or x == "unknown" for x in provenance)
         eligible = speakers >= 20 and minutes >= 10 and all(parts[s]["speakers"] >= 5 for s in ("dev", "test")) and not proxy
         sources = sorted({str(r.get("source", r["dataset"])) for r in rows})
         result[label] = {
-            "status": "evaluated" if eligible else "exploratory", "primary_eligible": eligible,
+            "status": "eligible_unmeasured" if eligible else "exploratory", "primary_eligible": eligible,
             "level": sorted({r.get("label_level", "unspecified") for r in rows}),
             "speakers": speakers, "minutes_10s_condition": minutes, "splits": parts,
             "label_provenance": provenance, "sources": sources,

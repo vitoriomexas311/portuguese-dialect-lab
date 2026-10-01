@@ -9,6 +9,8 @@ from scipy.special import xlogy
 from sklearn.cluster import kmeans_plusplus
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import pairwise_distances_argmin_min
+from scipy.integrate import trapezoid
 
 from .benchmark import balanced_subset, summary, validate_isolation
 from .features import build_features
@@ -35,7 +37,8 @@ def _score_order(strategy, X, labeled, pool, y_revealed, probabilities, rng, see
         top = np.sort(probabilities, axis=1)[:, -2:]
         scores = -(top[:, 1] - top[:, 0])
     elif strategy == "coreset":
-        distances = ((X[pool, None, :] - X[np.asarray(labeled)[None, :], :]) ** 2).sum(axis=-1).min(axis=1)
+        _, distances = pairwise_distances_argmin_min(X[pool], X[labeled])
+        distances = distances ** 2
         # Greedy farthest-first ordering recalculates coverage after each choice.
         order, available = [], np.ones(len(pool), dtype=bool)
         for _ in pool:
@@ -69,23 +72,26 @@ def _score_order(strategy, X, labeled, pool, y_revealed, probabilities, rng, see
 
 
 def _duration_batch(order, pool, records, seconds):
+    """Acquire whole speaker groups; labels are constant per supplied speaker.
+
+    All retained audio from a queried speaker is charged once and revealed
+    together. Records passed here contain only speaker and duration metadata.
+    """
     chosen, total = [], 0.0
-    speaker_counts = {}
-    # Raise per-speaker cap only when necessary; identical rule for every strategy.
-    for cap in (1, 2, 4, 8, 100000):
-        for offset in order:
-            idx = pool[int(offset)]
-            if idx in chosen:
-                continue
-            r = records[idx]
-            if speaker_counts.get(r["speaker_id"], 0) >= cap:
-                continue
-            duration = min(float(r["duration"]), 10)
-            if total + duration <= seconds + 1e-8:
-                chosen.append(idx); total += duration
-                speaker_counts[r["speaker_id"]] = speaker_counts.get(r["speaker_id"], 0) + 1
-        if seconds - total < 3:
-            break
+    groups = {}
+    for idx in pool:
+        groups.setdefault(records[int(idx)]["speaker_id"], []).append(int(idx))
+    seen = set()
+    for offset in order:
+        idx = int(pool[int(offset)])
+        speaker = records[idx]["speaker_id"]
+        if speaker in seen:
+            continue
+        seen.add(speaker)
+        group = groups[speaker]
+        duration = sum(min(float(records[i]["duration"]), 10) for i in group)
+        if total + duration <= seconds + 1e-8:
+            chosen.extend(group); total += duration
     return chosen
 
 
@@ -97,7 +103,9 @@ def simulate(manifest, feature="xlsr_mean", train_limit=150, eval_limit=50, seed
         raise ValueError("Two primary-eligible labels required")
     train = balanced_subset([r for r in rows if r["split"] == "train" and r["label"] in labels], train_limit)
     dev = balanced_subset([r for r in rows if r["split"] == "dev" and r["label"] in labels], eval_limit)
-    matrix, _ = build_features(inference_records(train + dev), feature, Path(".artifacts/features"))
+    matrix, ids = build_features(inference_records(train + dev), feature, Path(".artifacts/features"))
+    if ids != [r["id"] for r in train + dev]:
+        raise ValueError("Feature rows are not aligned with active-learning manifest")
     X, E = matrix[:len(train)], matrix[len(train):]
     label_map = {name: i for i, name in enumerate(labels)}
     # The oracle exists only in the simulation runner, not in acquisition functions.
@@ -105,12 +113,17 @@ def simulate(manifest, feature="xlsr_mean", train_limit=150, eval_limit=50, seed
     truth = np.asarray([label_map[r["label"]] for r in dev])
     durations = np.asarray([min(float(r["duration"]), 10) for r in train])
     total_seconds = durations.sum()
+    metadata = [{"speaker_id": r["speaker_id"], "duration": r["duration"]} for r in train]
     for seed in seeds:
         rng = np.random.default_rng(seed)
         # Explicit oracle-assisted balanced initial seed; all strategies receive the same set.
-        initial = [int(rng.choice(np.where(oracle == c)[0])) for c in range(len(labels))]
+        seed_speakers = []
+        for c in range(len(labels)):
+            candidates = sorted({train[i]["speaker_id"] for i in np.where(oracle == c)[0]})
+            seed_speakers.append(str(rng.choice(candidates)))
+        initial = [i for i, r in enumerate(train) if r["speaker_id"] in seed_speakers]
         remaining = np.asarray([i for i in range(len(train)) if i not in initial])
-        initial.extend(_duration_batch(rng.permutation(len(remaining)), remaining, train, max(0, .1 * total_seconds - durations[initial].sum())))
+        initial.extend(_duration_batch(rng.permutation(len(remaining)), remaining, metadata, max(0, .1 * total_seconds - durations[initial].sum())))
         for strategy in STRATEGIES:
             started = time.monotonic()
             rng = np.random.default_rng(seed)
@@ -121,6 +134,8 @@ def simulate(manifest, feature="xlsr_mean", train_limit=150, eval_limit=50, seed
                       "evaluation_digest": digest([r["id"] for r in dev]), "pool_seconds": float(total_seconds), "rounds": [],
                       "notes": ["Existing verified corpus labels revealed only after selection.",
                                 "Initial seed deliberately contains each class; this uses an oracle-assisted research setup.",
+                                "Queries reveal whole speaker groups and charge all retained audio from that speaker once.",
+                                "Duration targets are approximate because speaker groups are indivisible; actual budgets are plotted.",
                                 "BADGE uses fixed 128-d random projection and at most 100 k-means++ centers per acquisition."]}
             destination = Path("results/active") / f"{strategy}-s{seed}.json"
             try:
@@ -139,11 +154,13 @@ def simulate(manifest, feature="xlsr_mean", train_limit=150, eval_limit=50, seed
                     probability = model.predict_proba(transformed[pool])
                     order = _score_order(strategy, transformed, selected, pool, oracle[selected], probability, rng, seed)
                     target = (.2 + .1 * round_no) * total_seconds
-                    new = _duration_batch(order, pool, train, max(0, target - durations[selected].sum()))
+                    new = _duration_batch(order, pool, metadata, max(0, target - durations[selected].sum()))
                     selected.extend(new)
                 xx = [r["labeled_seconds"] / total_seconds for r in result["rounds"]]
                 yy = [r["metrics"]["speaker_balanced_macro_f1"] for r in result["rounds"]]
-                result["area_under_learning_curve"] = float(np.trapezoid(yy, xx) / (xx[-1] - xx[0]))
+                if xx[-1] <= xx[0]:
+                    raise ValueError("No acquisition group fits the requested label budget")
+                result["area_under_learning_curve"] = float(trapezoid(yy, xx) / (xx[-1] - xx[0]))
                 result["status"] = "completed"
             except Exception as exc:
                 result.update(status="failed", error=f"{type(exc).__name__}: {exc}")
