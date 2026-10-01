@@ -79,7 +79,8 @@ def summary(records):
     return result
 
 
-def prepare_manifest(source, output, labels=None, seed=42, per_speaker=20, max_per_label=600):
+def prepare_manifest(source, output, labels=None, seed=42, per_speaker=20, max_per_label=600,
+                     evidence="results/data/benchmark.json"):
     rows = read_jsonl(source)
     rejected = collections.Counter()
     valid = []
@@ -154,7 +155,7 @@ def prepare_manifest(source, output, labels=None, seed=42, per_speaker=20, max_p
                         "Research labels are speaker self-report or corpus annotations, not independent linguistic adjudication."],
     }
     report["primary_label_count"] = sum(v["primary_eligible"] for v in report["labels"].values())
-    write_json("results/data/benchmark.json", report)
+    write_json(evidence, report)
     return report
 
 

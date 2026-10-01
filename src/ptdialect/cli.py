@@ -14,6 +14,7 @@ def main():
     prepare.add_argument("--labels", nargs="+")
     prepare.add_argument("--per-speaker", type=int, default=20)
     prepare.add_argument("--max-per-label", type=int, default=600)
+    prepare.add_argument("--evidence", default="results/data/benchmark.json")
     validate = sub.add_parser("validate")
     validate.add_argument("manifest")
     run = sub.add_parser("experiment")
