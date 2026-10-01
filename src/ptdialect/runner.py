@@ -1,0 +1,158 @@
+"""Auditable screening jobs; references never enter feature extraction."""
+from __future__ import annotations
+
+import contextlib
+import json
+import os
+import random
+import resource
+import signal
+import time
+import traceback
+from pathlib import Path
+
+import numpy as np
+
+from .benchmark import DataError, balanced_subset, summary, validate_isolation
+from .io import digest, read_jsonl, revision, utcnow, write_json
+from .metrics import bootstrap_f1, detection_metrics
+
+
+@contextlib.contextmanager
+def time_limit(seconds):
+    def alarm_handler(signum, frame):
+        raise TimeoutError(f"Training exceeded {seconds} seconds")
+    old = signal.signal(signal.SIGALRM, alarm_handler)
+    signal.alarm(int(seconds))
+    try:
+        yield
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, old)
+
+
+def inference_records(records):
+    """Remove references and descriptive geography from the extractor inputs."""
+    allowed = {"id", "path", "duration", "asr_text", "phones", "start", "end"}
+    return [{key: value for key, value in r.items() if key in allowed} for r in records]
+
+
+def labeled_pool_split(records, fraction=.8, seed=42):
+    rng = random.Random(seed)
+    labeled, pool = [], []
+    # Stratification is an oracle-assisted initial research design, not acquisition.
+    for label in sorted({r["label"] for r in records}):
+        rows = [r for r in records if r["label"] == label]
+        rng.shuffle(rows)
+        cut = max(1, round(len(rows) * fraction))
+        labeled.extend(rows[:cut])
+        pool.extend(rows[cut:])
+    return labeled, pool
+
+
+def _feature_for(spec):
+    if isinstance(spec, dict):
+        return spec["feature"]
+    return spec.feature
+
+
+def _name_for(spec):
+    return spec["name"] if isinstance(spec, dict) else spec.name
+
+
+def experiment(manifest, method_id, output_root="results/experiments", seed=42,
+               train_limit=150, eval_limit=50, split="dev", allow_exploratory=False,
+               fit_seconds=300, bootstrap=0, duration=10, labeled_fraction=.8):
+    from . import features
+    from .methods import METHODS, make_estimator
+    stamp = utcnow().replace(":", "").replace("-", "").replace(".", "")
+    run_id = f"{method_id}-{split}-s{seed}-{stamp}"
+    destination = Path(output_root) / method_id / f"{run_id}.json"
+    result = {"run_id": run_id, "method_id": method_id, "method_name": _name_for(METHODS[method_id]),
+              "code_commit": revision(), "started_at": utcnow(), "status": "running",
+              "seed": seed, "evaluation_split": split, "condition_seconds": duration,
+              "labeled_fraction": labeled_fraction, "fit_cap_seconds": fit_seconds}
+    write_json(destination, result)
+    started = time.monotonic()
+    try:
+        all_records = read_jsonl(manifest)
+        validate_isolation(all_records)
+        eligibility = summary(all_records)
+        eligible = sorted(k for k, v in eligibility.items() if v["primary_eligible"])
+        if allow_exploratory:
+            eligible = sorted(k for k, v in eligibility.items() if v["splits"]["train"]["speakers"] >= 2 and v["splits"][split]["speakers"] >= 2)
+        if len(eligible) < 2:
+            raise DataError("Fewer than two eligible labels; no primary dialect benchmark")
+        result.update(labels=eligible, benchmark_track="exploratory" if allow_exploratory else "primary",
+                      label_levels=sorted({r.get("label_level", "unspecified") for r in all_records if r["label"] in eligible}),
+                      manifest_digest=digest(all_records))
+        train = balanced_subset([r for r in all_records if r["split"] == "train" and r["label"] in eligible], train_limit, seed=42)
+        evaluation = balanced_subset([r for r in all_records if r["split"] == split and r["label"] in eligible], eval_limit, seed=42)
+        labeled, pool = labeled_pool_split(train, labeled_fraction, seed)
+        index = {label: i for i, label in enumerate(eligible)}
+        records = labeled + pool + evaluation
+        result.update(training_clips=len(labeled), unlabeled_pool_clips=len(pool), evaluation_clips=len(evaluation),
+                      training_digest=digest([r["id"] for r in labeled]), evaluation_digest=digest([r["id"] for r in evaluation]),
+                      training_speakers=len({r["speaker_id"] for r in labeled}),
+                      feature=_feature_for(METHODS[method_id]))
+        features.MAX_SECONDS = int(duration)
+        t = time.monotonic()
+        matrix, ids = features.build_features(inference_records(records), result["feature"], Path(".artifacts/features"))
+        if ids != [r["id"] for r in records]:
+            raise DataError("Feature IDs do not align with manifest")
+        result["feature_seconds"] = time.monotonic() - t
+        n, m = len(labeled), len(pool)
+        X, U, E = matrix[:n], matrix[n:n+m], matrix[n+m:]
+        y = np.asarray([index[r["label"]] for r in labeled])
+        truth = np.asarray([index[r["label"]] for r in evaluation])
+        estimator = make_estimator(method_id, len(eligible), seed)
+        if hasattr(estimator, "fit_context"):
+            estimator.fit_context(labeled)
+        if hasattr(estimator, "set_unlabeled"):
+            estimator.set_unlabeled(U)
+        if hasattr(estimator, "set_augmented_features"):
+            if X.dtype == object:
+                raise DataError("Embedding perturbation requires numeric features")
+            rng = np.random.default_rng(seed)
+            scale = np.maximum(X.std(axis=0), 1e-6)
+            estimator.set_augmented_features(X + rng.normal(0, .02, X.shape) * scale)
+            result["augmentation"] = "training-feature Gaussian jitter, 0.02 per-feature training std"
+        t = time.monotonic()
+        with time_limit(fit_seconds):
+            estimator.fit(X, y)
+        result["fit_seconds"] = time.monotonic() - t
+        t = time.monotonic()
+        probabilities = np.asarray(estimator.predict_proba(E), dtype=float)
+        result["predict_seconds"] = time.monotonic() - t
+        if hasattr(estimator, "classes_"):
+            aligned = np.zeros((len(E), len(eligible)))
+            aligned[:, np.asarray(estimator.classes_, dtype=int)] = probabilities
+            probabilities = aligned
+        result["metrics"] = detection_metrics(truth, probabilities, [r["speaker_id"] for r in evaluation], eligible)
+        if bootstrap:
+            result["confidence_interval"] = bootstrap_f1(truth, probabilities, [r["speaker_id"] for r in evaluation], eligible, bootstrap, seed)
+        # Anonymous IDs and probabilities only: no audio or reference text in Git.
+        result["predictions"] = [{"id_hash": digest(r["id"])[:20], "speaker_hash": digest(r["speaker_id"])[:20],
+                                  "reference": r["label"], "probabilities": p.tolist()}
+                                 for r, p in zip(evaluation, probabilities)]
+        result["status"] = "completed"
+        result["evaluation_audio_seconds"] = sum(min(float(r["duration"]), duration) for r in evaluation)
+        result["pipeline_wall_seconds_per_eval_audio_second"] = (
+            result["feature_seconds"] + result["predict_seconds"]) / max(result["evaluation_audio_seconds"], 1e-9)
+        result["latency_note"] = "Feature wall time includes training and evaluation extraction and may use cache; not an inference-only latency benchmark."
+    except Exception as exc:
+        name = type(exc).__name__
+        if isinstance(exc, TimeoutError):
+            status = "timed_out"
+        elif isinstance(exc, DataError) or name in {"MethodDataUnavailable", "DataUnavailable"}:
+            status = "blocked_data"
+        elif isinstance(exc, (ImportError, ModuleNotFoundError)) or name in {"FeatureUnavailable", "MethodUnavailable"}:
+            status = "blocked_dependency"
+        else:
+            status = "failed"
+        result.update(status=status, error_type=name, error=str(exc), traceback=traceback.format_exc())
+    result.update(finished_at=utcnow(), wall_seconds=time.monotonic()-started,
+                  peak_process_memory_bytes=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
+    write_json(destination, result)
+    print(json.dumps({k: v for k, v in result.items() if k in {"run_id", "status", "error", "metrics", "wall_seconds"}}, indent=2))
+    return result, destination
