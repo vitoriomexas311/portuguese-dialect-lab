@@ -43,10 +43,12 @@ def labeled_pool_split(records, fraction=.8, seed=42):
     # Stratification is an oracle-assisted initial research design, not acquisition.
     for label in sorted({r["label"] for r in records}):
         rows = [r for r in records if r["label"] == label]
-        rng.shuffle(rows)
-        cut = max(1, round(len(rows) * fraction))
-        labeled.extend(rows[:cut])
-        pool.extend(rows[cut:])
+        speakers = sorted({r["speaker_id"] for r in rows})
+        rng.shuffle(speakers)
+        cut = max(1, round(len(speakers) * fraction))
+        selected = set(speakers[:cut])
+        labeled.extend(r for r in rows if r["speaker_id"] in selected)
+        pool.extend(r for r in rows if r["speaker_id"] not in selected)
     return labeled, pool
 
 
@@ -62,7 +64,8 @@ def _name_for(spec):
 
 def experiment(manifest, method_id, output_root="results/experiments", seed=42,
                train_limit=150, eval_limit=50, split="dev", allow_exploratory=False,
-               fit_seconds=300, bootstrap=0, duration=10, labeled_fraction=.8):
+               fit_seconds=300, bootstrap=0, duration=10, labeled_fraction=.8,
+               selection_file="results/selection.json"):
     from . import features
     from .methods import METHODS, make_estimator
     stamp = utcnow().replace(":", "").replace("-", "").replace(".", "")
@@ -78,7 +81,7 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
         all_records = read_jsonl(manifest)
         validate_isolation(all_records)
         if split == "test":
-            freeze_path = Path("results/selection.json")
+            freeze_path = Path(selection_file)
             if not freeze_path.exists():
                 raise DataError("Frozen-test evaluation requires results/selection.json recorded before test access")
             freeze = json.loads(freeze_path.read_text())

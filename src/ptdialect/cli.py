@@ -28,6 +28,7 @@ def main():
     run.add_argument("--bootstrap", type=int, default=0)
     run.add_argument("--duration", type=int, default=10)
     run.add_argument("--labeled-fraction", type=float, default=.8)
+    run.add_argument("--selection-file", default="results/selection.json")
     sub.add_parser("report")
     active = sub.add_parser("active")
     active.add_argument("manifest")
