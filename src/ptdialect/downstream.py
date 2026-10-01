@@ -36,9 +36,9 @@ def normalize_transcript(text: str) -> str:
     return " ".join("".join(" " if unicodedata.category(c).startswith("P") else c for c in text).split())
 
 
-def _model_identity(model_id: str) -> dict:
+def _model_identity(model_id: str, revision: str | None = None) -> dict:
     from huggingface_hub import HfApi
-    return {"model_id": model_id, "revision": HfApi().model_info(model_id, timeout=30).sha}
+    return {"model_id": model_id, "revision": HfApi().model_info(model_id, revision=revision, timeout=30).sha}
 
 
 def _dispose() -> None:
@@ -51,7 +51,7 @@ def _dispose() -> None:
 
 
 class ASRAdapter:
-    def __init__(self, name: str, *, device: str = "cpu", task: str = "transcribe"):
+    def __init__(self, name: str, *, device: str = "cpu", task: str = "transcribe", revision: str | None = None):
         if name not in ASR_MODELS:
             raise ValueError(f"Unknown ASR: {name}")
         if task not in ("transcribe", "translate"):
@@ -61,7 +61,8 @@ class ASRAdapter:
         import torch
         from transformers import AutoProcessor, WhisperForConditionalGeneration
         self.name, self.task, self.device = name, task, device
-        self.identity = _model_identity(ASR_MODELS[name])
+        self.identity = _model_identity(ASR_MODELS[name], revision)
+        self.identity.update(asr_name=name, task=task)
         started = time.monotonic()
         model_id, revision = self.identity["model_id"], self.identity["revision"]
         self.processor = AutoProcessor.from_pretrained(model_id, revision=revision)
@@ -94,12 +95,12 @@ class ASRAdapter:
 
 
 class TranslationAdapter:
-    def __init__(self, name: str = "opusmt", *, device: str = "cpu"):
+    def __init__(self, name: str = "opusmt", *, device: str = "cpu", revision: str | None = None):
         if name not in TRANSLATION_MODELS:
             raise ValueError(f"Unknown translator: {name}")
         import torch
         from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
-        self.identity = _model_identity(TRANSLATION_MODELS[name])
+        self.identity = _model_identity(TRANSLATION_MODELS[name], revision)
         self.device, self.torch = device, torch
         started = time.monotonic()
         self.tokenizer = AutoTokenizer.from_pretrained(self.identity["model_id"], revision=self.identity["revision"])

@@ -22,10 +22,10 @@ class PhoneAdapter:
     The checkpoint is multilingual, not a validated Portuguese-dialect phone
     oracle. Decoding disables tokenizer G2P and requires no reference text.
     """
-    def __init__(self, *, device: str = "cpu"):
+    def __init__(self, *, device: str = "cpu", revision: str | None = None):
         import torch
         from transformers import AutoFeatureExtractor, AutoModelForCTC, Wav2Vec2PhonemeCTCTokenizer
-        self.identity = _model_identity(PHONE_MODEL)
+        self.identity = _model_identity(PHONE_MODEL, revision)
         self.device, self.torch = device, torch
         model_id, revision = self.identity["model_id"], self.identity["revision"]
         started = time.monotonic()
