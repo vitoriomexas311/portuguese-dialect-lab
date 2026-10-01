@@ -74,8 +74,8 @@ Methods D28–D30 use additional unlabeled train data and should be marked accor
 | Component | Primary source | Code/weights and limits to verify |
 |---|---|---|
 | XLS-R | [Meta model card](https://huggingface.co/facebook/wav2vec2-xls-r-300m), [paper](https://arxiv.org/abs/2111.09296) | Apache-2.0 weight card; pin exact revision; 16 kHz |
-| Wav2Vec2 | [Meta model card](https://huggingface.co/facebook/wav2vec2-base) | Audit exact checkpoint license; English pretraining |
-| WavLM | [Microsoft model card](https://huggingface.co/microsoft/wavlm-base-plus), [official implementation](https://github.com/microsoft/unilm/tree/master/wavlm) | Model card links its official license; do not infer weight rights from a surrounding repository's license |
+| Wav2Vec2 | [Meta model card](https://huggingface.co/facebook/wav2vec2-base) | Apache-2.0 card; pin exact revision; English pretraining |
+| WavLM | [Microsoft model card](https://huggingface.co/microsoft/wavlm-base-plus), [card-linked official license](https://github.com/microsoft/UniSpeech/blob/main/LICENSE) | Card explicitly links CC-BY-SA 3.0 Unported; track attribution/share-alike separately from Apache/MIT components; do not silently relicense weights |
 | HuBERT | [Meta model card](https://huggingface.co/facebook/hubert-base-ls960) | Apache-2.0 card; English pretraining |
 | Whisper | [Official repository and model card](https://github.com/openai/whisper) | MIT; transcription, translation and language ID, not fine Portuguese dialect ID |
 | ECAPA | [SpeechBrain weight card](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) | Apache-2.0 card; speaker recognition, not an accent-trained detector |
