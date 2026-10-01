@@ -1,8 +1,7 @@
 """Auditable local acquisition; raw speech and reference text never enter Git.
 
-Only public VoxForge original-distribution downloads are enabled. Common Voice
-metadata can be audited locally, but mirror audio acquisition is deliberately
-not implemented while distribution-route terms remain unresolved.
+Public original-distribution VoxForge and an audited historical CC0 Common Voice
+release are supported. Local use never entails redistributing raw speech data.
 """
 from __future__ import annotations
 
@@ -278,6 +277,104 @@ def audit_common_voice(metadata: Path, evidence: Path) -> dict:
     return result
 
 
+
+CV_REPO = "fsicoli/common_voice_17_0"
+CV_REVISION = "8262c16bf297c87a9cd88c51997c4758ed7a8ba2"
+
+
+def acquire_common_voice(root: Path, evidence: Path, br_speakers: int = 58,
+                         clips_per_speaker: int = 30, min_duration: float = 3.0,
+                         limit_gb: float = 7.0) -> dict:
+    """Bounded local use of the public historical CC0 release-17 mirror.
+
+    See docs/data/COMMON_VOICE_HISTORICAL_BASIS.md before enabling. Never
+    authenticate to, bypass an access gate on, or redistribute this corpus.
+    All selected speakers are chosen before downstream model evaluation.
+    """
+    root = root.resolve() / "common_voice_17_0"
+    metadata = root / "metadata"
+    metadata.mkdir(parents=True, exist_ok=True)
+    budget = ByteBudget(int(limit_gb * 1024 ** 3), sum(p.stat().st_size for p in root.rglob("*") if p.is_file()))
+    base = f"https://huggingface.co/datasets/{CV_REPO}/resolve/{CV_REVISION}/"
+    for filename in ["validated.tsv", "clip_durations.tsv"]:
+        download(base + "transcript/pt/" + filename, metadata / filename, 100 * 1024 ** 2, budget)
+    with (metadata / "clip_durations.tsv").open(encoding="utf-8") as handle:
+        durations = {r["clip"]: float(r["duration[ms]"]) / 1000 for r in csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE)}
+    with (metadata / "validated.tsv").open(encoding="utf-8") as handle:
+        supplied = list(csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE))
+    variants = {"Portuguese (Brasil)": "pt-BR", "Portuguese (Portugal)": "pt-PT"}
+    account_labels = defaultdict(set)
+    for row in supplied:
+        if row["variant"] in variants:
+            account_labels[row["client_id"]].add(variants[row["variant"]])
+    grouped = defaultdict(list)
+    for row in supplied:
+        if (row["variant"] in variants and row["client_id"] and
+            len(account_labels[row["client_id"]]) == 1 and
+            durations.get(row["path"], 0) >= min_duration):
+            grouped[(variants[row["variant"]], row["client_id"])].append(row)
+    br_ids = sorted((speaker for label, speaker in grouped if label == "pt-BR"),
+                    key=lambda value: hashlib.sha256(("17:" + value).encode()).hexdigest())[:br_speakers]
+    br_ids = set(br_ids)
+    selected = {}
+    for (label, speaker), rows in grouped.items():
+        if label == "pt-BR" and speaker not in br_ids:
+            continue
+        rows.sort(key=lambda row: hashlib.sha256(("17:" + row["path"]).encode()).hexdigest())
+        for row in rows[:clips_per_speaker]:
+            selected[row["path"]] = row
+    provenance = []
+    # Only the validated shards are used; mirror train.tsv is a nonstandard
+    # supertrain and differs from the original publisher training split.
+    for shard in range(4):
+        filename = f"pt_validated_{shard}.tar"
+        print(json.dumps({"downloading_shard": filename, "selected_clips": len(selected)}), flush=True)
+        archive = root / "archives" / filename
+        provenance.append(download(base + "audio/pt/validated/" + filename, archive, 1500 * 1024 ** 2, budget))
+        with tarfile.open(archive, "r:") as tar:
+            for member in tar:
+                basename = Path(member.name).name
+                if member.isfile() and basename in selected:
+                    target = root / "audio" / basename
+                    if not target.exists():
+                        raw = tar.extractfile(member).read()
+                        budget.reserve(len(raw))
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.write_bytes(raw)
+    records, missing = [], []
+    for basename, row in sorted(selected.items()):
+        target = root / "audio" / basename
+        if not target.exists():
+            missing.append(basename)
+            continue
+        speaker = "commonvoice17:" + row["client_id"]
+        records.append({
+            "id": "commonvoice17:" + Path(basename).stem, "path": str(target.resolve()),
+            "dataset": "common-voice-17-pt", "source": "Common Voice 17 validated (historical public CC0 mirror)",
+            "recording_id": speaker, "speaker_id": speaker,
+            "label": variants[row["variant"]], "label_level": "variety",
+            "label_provenance": "self_report:CommonVoice17:variant",
+            "duration": durations[basename], "text": row["sentence"], "english": None,
+            "split": "exploratory", "original_variant": row["variant"],
+            "original_accent": row["accents"], "sentence_id": row["sentence_id"],
+            "license": "CC0-1.0 (historical original release; unofficial mirror)",
+            "source_revision": CV_REVISION, "audio_sha256": _sha256(target),
+            "session_provenance": "not supplied; conservatively group all contributor recordings together",
+        })
+    manifest = root / "manifest.raw.jsonl"
+    manifest.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in records), encoding="utf-8")
+    summary = summarize(records)
+    summary.update({"source_repo": CV_REPO, "source_revision": CV_REVISION,
+        "manifest": str(manifest), "missing_selected_audio": missing,
+        "selection": {"br_speakers": br_speakers, "clips_per_speaker": clips_per_speaker,
+                      "minimum_seconds": min_duration, "seed": 17,
+                      "method": "all eligible pt-PT accounts; SHA256 order for bounded pt-BR accounts and clips"},
+        "download_provenance": provenance,
+        "warning": "Broad self-reported variety task only; no valid claim of 30-dialect coverage. Current MDC exclusive distribution differs from historical CC0 release. No raw data redistribution."})
+    _write_json(evidence, summary)
+    return summary
+
+
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -286,12 +383,22 @@ def main(argv=None) -> None:
     vox.add_argument("--evidence", type=Path, required=True)
     vox.add_argument("--workers", type=int, default=6)
     vox.add_argument("--limit-gb", type=float, default=2.0)
+    acquire_cv = sub.add_parser("common-voice-historical")
+    acquire_cv.add_argument("--root", type=Path, required=True)
+    acquire_cv.add_argument("--evidence", type=Path, required=True)
+    acquire_cv.add_argument("--br-speakers", type=int, default=58)
+    acquire_cv.add_argument("--clips-per-speaker", type=int, default=30)
+    acquire_cv.add_argument("--min-duration", type=float, default=3.0)
+    acquire_cv.add_argument("--limit-gb", type=float, default=7.0)
     cv = sub.add_parser("audit-common-voice")
     cv.add_argument("--metadata", type=Path, required=True)
     cv.add_argument("--evidence", type=Path, required=True)
     args = parser.parse_args(argv)
     if args.command == "voxforge":
         result = acquire_voxforge(args.root, args.evidence, args.workers, args.limit_gb)
+    elif args.command == "common-voice-historical":
+        result = acquire_common_voice(args.root, args.evidence, args.br_speakers,
+                                      args.clips_per_speaker, args.min_duration, args.limit_gb)
     else:
         result = audit_common_voice(args.metadata, args.evidence)
     print(json.dumps(result, ensure_ascii=False, indent=2))
