@@ -2,8 +2,12 @@
 
 Private, local-compute research into **Portuguese dialect detection first**, Portuguese transcription second, and English translation third.
 
-The active campaign is on [`codex/research-001`](../../tree/codex/research-001). Results are evidence, not a claim of universal dialect coverage. The goal is 30 detector configurations across distinct method families, an audited worldwide target inventory, simulated active learning, and reproducible downstream comparisons within approximately 12 hours.
+The active campaign is on [`codex/research-001`](https://github.com/vitoriomexas311/portuguese-dialect-lab/tree/codex/research-001). Results are evidence, not a claim of universal dialect coverage. The goal is 30 detector configurations across distinct method families, an audited worldwide target inventory, simulated active learning, and reproducible downstream comparisons within approximately 12 hours.
 
 No paid services or cloud GPUs. Raw audio and model downloads stay outside Git. Data, model, and code licenses are tracked separately.
 
-See the research branch for the experiment registry, literature review, metrics, figures, limitations, and reproduction commands.
+Start with the [live research report](results/REPORT.md), [methodology and literature](docs/methods/README.md), [worldwide target inventory](docs/taxonomy/INVENTORY.md), and [reproduction commands](docs/REPRODUCE.md).
+
+The first primary benchmark evaluates **Brazilian versus European Portuguese**, with 87 supplied contributor groups. A separate five-region Brazilian benchmark uses 62 contributor groups and is explicitly exploratory. Neither benchmark establishes detection of 30 regional dialects. Audio is volunteered read speech; labels are corpus self-reports, not independent expert judgments.
+
+Synthetic checks validate implementation only. Completed, failed, blocked, and unrun experiments remain separate. Validation scores select recipes; test evaluation requires a recorded selection freeze. The campaign also investigates speaker/source bias, simulated speaker-group active learning, calibrated abstention, and whether dialect conditioning actually improves ASR.
