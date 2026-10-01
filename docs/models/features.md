@@ -11,7 +11,8 @@ Every representation uses the first **10 seconds** of each supplied recording, m
 | acoustic | 174: MFCC and prosody concatenation |
 | logmel | 8,192: 64 mel bins by 128 equal-time mean-pooled frames, flattened mel-major |
 | wav2vec2 | 1,536: temporal mean/std of facebook/wav2vec2-base encoder |
-| xlsr | 2,048: temporal mean/std of facebook/wav2vec2-large-xlsr-53 encoder |
+| xlsr_mean | 1,024: temporal mean of XLS-R-300M encoder |
+| xlsr | 2,048: temporal mean/std of facebook/wav2vec2-xls-r-300m encoder |
 | xlsr_layers | 4,096: last four XLSR hidden-layer means concatenated |
 | xlsr_sequence | 32,768: last XLSR hidden states pooled to 32 temporal bins, flattened time-major |
 | wavlm / hubert | 1,536 each: temporal mean/std, microsoft/wavlm-base-plus or facebook/hubert-base-ls960 |
@@ -29,7 +30,7 @@ Cache keys include SHA-256 of the complete audio file, extractor source hash, pa
 
 ## Primary model references
 
-- [Wav2Vec2 base](https://huggingface.co/facebook/wav2vec2-base), [XLSR-53](https://huggingface.co/facebook/wav2vec2-large-xlsr-53), [HuBERT base](https://huggingface.co/facebook/hubert-base-ls960): pin exact cards and revisions in a run; related checkpoints differ in pretraining and supervised adaptation.
+- [Wav2Vec2 base](https://huggingface.co/facebook/wav2vec2-base), [XLS-R-300M](https://huggingface.co/facebook/wav2vec2-xls-r-300m), [HuBERT base](https://huggingface.co/facebook/hubert-base-ls960): pin exact cards and revisions in a run; related checkpoints differ in pretraining and supervised adaptation.
 - [WavLM base plus](https://huggingface.co/microsoft/wavlm-base-plus).
 - [Whisper](https://github.com/openai/whisper): Portuguese has a single language token; regional classification is learned by our experimental heads.
 - [SpeechBrain ECAPA](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb): speaker embedding is an experimental representation and can encode speaker identity, so speaker-group separation is essential.

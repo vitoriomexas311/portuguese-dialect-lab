@@ -22,7 +22,7 @@ SAMPLE_RATE = 16000
 MAX_SECONDS = 10
 MODELS = {
     "wav2vec2": "facebook/wav2vec2-base",
-    "xlsr": "facebook/wav2vec2-large-xlsr-53",
+    "xlsr": "facebook/wav2vec2-xls-r-300m",
     "wavlm": "microsoft/wavlm-base-plus",
     "hubert": "facebook/hubert-base-ls960",
     "whisper": "openai/whisper-small",
@@ -30,7 +30,7 @@ MODELS = {
 }
 FEATURE_BLOCKS = {
     "mfcc": (140,), "prosody": (34,), "acoustic": (140, 34),
-    "logmel": (8192,), "wav2vec2": (1536,), "xlsr": (2048,),
+    "logmel": (8192,), "wav2vec2": (1536,), "xlsr": (2048,), "xlsr_mean": (1024,),
     "wavlm": (1536,), "hubert": (1536,), "whisper": (1536,),
     "ecapa": (192,), "xlsr_layers": (4096,), "xlsr_sequence": (32768,),
     "acoustic_xlsr": (174, 2048), "multi_encoder": (2048, 1536, 1536),
@@ -193,6 +193,8 @@ class _FrozenEncoder:
                 states = output.last_hidden_state[0].cpu().numpy()
             if self.name == "xlsr_sequence":
                 return _temporal_pool(states, 32).reshape(-1)
+            if self.name == "xlsr_mean":
+                return states.mean(axis=0).astype(np.float32)
             return np.concatenate([states.mean(axis=0), states.std(axis=0)]).astype(np.float32)
 
 
