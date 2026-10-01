@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .benchmark import DataError, balanced_subset, summary, validate_isolation
+from .benchmark import DataError, balanced_subset, benchmark_identity, summary, validate_isolation
 from .io import digest, read_jsonl, revision, utcnow, write_json
 from .metrics import bootstrap_f1, detection_metrics
 
@@ -85,7 +85,7 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
             if not freeze_path.exists():
                 raise DataError("Frozen-test evaluation requires results/selection.json recorded before test access")
             freeze = json.loads(freeze_path.read_text())
-            if method_id not in freeze["finalists"] or freeze["manifest_digest"] != digest(all_records):
+            if method_id not in freeze["finalists"] or freeze["benchmark_identity"] != benchmark_identity(all_records):
                 raise DataError("Method or manifest is outside the recorded test-selection freeze")
             recipe = freeze["test_recipe"]
             if (seed not in recipe["seeds"] or duration not in recipe["duration_seconds"] or
@@ -104,6 +104,7 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
         result.update(labels=eligible, benchmark_track="exploratory" if allow_exploratory else "primary",
                       label_levels=sorted({r.get("label_level", "unspecified") for r in all_records if r["label"] in eligible}),
                       manifest_digest=digest(all_records))
+        result["benchmark_identity"] = benchmark_identity(all_records)
         train = balanced_subset([r for r in all_records if r["split"] == "train" and r["label"] in eligible], train_limit, seed=42)
         evaluation = balanced_subset([r for r in all_records if r["split"] == split and r["label"] in eligible], eval_limit, seed=42)
         labeled, pool = labeled_pool_split(train, labeled_fraction, seed)
@@ -245,6 +246,7 @@ def freeze_selection(manifest, count=3, selection_file="results/selection.json")
                                key=lambda r: r["metrics"]["speaker_balanced_macro_f1"], reverse=True)
     selected = ordered[:count]
     record = {"created_at": utcnow(), "code_commit": revision(), "manifest_digest": digest(read_jsonl(manifest)),
+              "benchmark_identity": benchmark_identity(read_jsonl(manifest)),
               "finalists": [r["method_id"] for r in selected], "validation_winner": winner["method_id"],
               "selection_run_ids": [r["run_id"] for r in selected],
               "test_recipe": {"seeds": [17, 42, 73], "duration_seconds": [3, 10, 30],

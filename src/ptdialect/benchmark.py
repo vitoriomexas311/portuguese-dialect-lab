@@ -12,6 +12,14 @@ class DataError(ValueError):
     pass
 
 
+def benchmark_identity(records):
+    """Portable task identity, independent of paths and machine hypotheses."""
+    fields = ("id", "dataset", "source_revision", "speaker_id", "recording_id", "label",
+              "label_level", "label_provenance", "duration", "audio_sha256", "split", "sentence_id")
+    canonical = [dict({key: r.get(key) for key in fields}, reference_text_digest=digest(r.get("text"))) for r in records]
+    return digest(sorted(canonical, key=lambda r: r["id"]))
+
+
 def connected_groups(records):
     parent = list(range(len(records)))
 
