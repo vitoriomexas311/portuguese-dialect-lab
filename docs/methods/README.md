@@ -50,7 +50,7 @@ Errors prefixed `blocked_data:` or `blocked_dependency:` indicate the configurat
 | D20 | Group DRO over source×label; exponential group-loss update 0.01 | Noisy small groups can receive excessive importance |
 | D21 | Machine-ASR character 2–5-gram TF-IDF, ≤30,000 features | Topic, spelling and transcription errors can dominate |
 | D22 | Machine-ASR word unigram/bigram TF-IDF, ≤30,000 features | Closely related to D21 but tests lexical rather than subword signal |
-| D23 | Audio-recognized phone 1–3-gram TF-IDF | Requires actual phone recognizer output; G2P from reference text is invalid |
+| D23 | Audio-recognized phone 1–3-gram TF-IDF; whitespace tokenization preserves stress/combining IPA diacritics | Requires actual phone recognizer output; G2P from reference text is invalid |
 | D24 | Train-fitted ≤64-cluster acoustic quantizer, unit 1–3-gram TF-IDF | Acoustic units are not verified linguistic phones |
 | D25 | Joint numeric acoustics and character TF-IDF in one linear classifier | Same acoustic/text input as D26; joint feature scaling affects fit |
 | D26 | Equal mean of independently fitted acoustic and character-text class probabilities | Fixed, uncalibrated fusion weights; report calibration separately |

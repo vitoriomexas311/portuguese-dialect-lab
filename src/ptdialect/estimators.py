@@ -179,8 +179,13 @@ class TextClassifier(Head):
         y = self._y(y)
         if self.kind == "char":
             self.vectorizer_ = TfidfVectorizer(analyzer="char", ngram_range=(2, 5), max_features=30000, sublinear_tf=True)
+        elif self.kind == "phone":
+            # IPA stress/combining diacritics are meaningful token content.
+            # Word-boundary regexes can silently erase them.
+            self.vectorizer_ = TfidfVectorizer(analyzer="word", tokenizer=str.split, token_pattern=None,
+                                             lowercase=False, ngram_range=(1, 3), max_features=30000, sublinear_tf=True)
         else:
-            self.vectorizer_ = TfidfVectorizer(analyzer="word", token_pattern=r"(?u)\b\S+\b", ngram_range=(1, 3) if self.kind == "phone" else (1, 2), max_features=30000, sublinear_tf=True)
+            self.vectorizer_ = TfidfVectorizer(analyzer="word", token_pattern=r"(?u)\b\S+\b", ngram_range=(1, 2), max_features=30000, sublinear_tf=True)
         Z = self.vectorizer_.fit_transform(np.asarray(X, dtype=str).ravel())
         self.model_ = LogisticRegression(C=2, class_weight="balanced", max_iter=400, random_state=self.seed).fit(Z, y)
         return self
