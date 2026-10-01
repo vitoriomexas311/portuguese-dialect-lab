@@ -82,7 +82,13 @@ def _audio(record: dict) -> np.ndarray:
     path = Path(record["path"])
     with sf.SoundFile(path) as stream:
         rate = stream.samplerate
-        samples = stream.read(frames=rate * MAX_SECONDS, dtype="float32", always_2d=True)
+        start = float(record.get("start", 0.0))
+        end = float(record.get("end", len(stream) / rate))
+        if not np.isfinite([start, end]).all() or start < 0 or end <= start:
+            raise ValueError(f"Invalid audio segment for {record['id']}")
+        stream.seek(min(len(stream), int(round(start * rate))))
+        frames = min(int(round((end - start) * rate)), rate * MAX_SECONDS)
+        samples = stream.read(frames=frames, dtype="float32", always_2d=True)
     y = samples.mean(axis=1)
     if not len(y) or not np.isfinite(y).all():
         raise ValueError(f"Empty/non-finite audio: {record['id']}")
@@ -211,7 +217,7 @@ def build_features(records: list[dict], name: str, cache_dir: str | Path) -> tup
     if name in ("text_char", "text_word", "phone_ngram"):
         field = "phones" if name == "phone_ngram" else "asr_text"
         if any(not isinstance(r.get(field), str) or not r[field].strip() for r in records):
-            raise FeatureUnavailable(f"{name} requires genuine inference field {field!r}; reference text is forbidden")
+            raise FeatureUnavailable(f"blocked_data: {name} requires genuine inference field {field!r}; reference text is forbidden")
         return np.asarray([r[field] for r in records], dtype=object), ids
     if name == "acoustic_text":
         acoustic, _ = build_features(records, "acoustic", cache_dir)
@@ -236,7 +242,8 @@ def build_features(records: list[dict], name: str, cache_dir: str | Path) -> tup
     identity_json = json.dumps(identity, sort_keys=True)
     paths = []
     for record in records:
-        key = hashlib.sha256((identity_json + _digest(Path(record["path"]))).encode()).hexdigest()
+        segment = json.dumps({"start": record.get("start", 0), "end": record.get("end")}, sort_keys=True)
+        key = hashlib.sha256((identity_json + _digest(Path(record["path"])) + segment).encode()).hexdigest()
         paths.append(cache / f"{key}.npz")
     rows: list[np.ndarray | None] = [None] * len(records)
     missing = []
