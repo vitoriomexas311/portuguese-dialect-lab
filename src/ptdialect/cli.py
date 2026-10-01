@@ -38,6 +38,7 @@ def main():
     active.add_argument("--eval-limit", type=int, default=50)
     freeze = sub.add_parser("freeze")
     freeze.add_argument("manifest")
+    freeze.add_argument("--selection-file", default="results/selection.json")
     args = vars(p.parse_args())
     command = args.pop("command")
     if command == "prepare":

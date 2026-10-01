@@ -87,6 +87,13 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
             freeze = json.loads(freeze_path.read_text())
             if method_id not in freeze["finalists"] or freeze["manifest_digest"] != digest(all_records):
                 raise DataError("Method or manifest is outside the recorded test-selection freeze")
+            recipe = freeze["test_recipe"]
+            if (seed not in recipe["seeds"] or duration not in recipe["duration_seconds"] or
+                    labeled_fraction != recipe["labeled_fraction"] or
+                    train_limit != recipe["maximum_per_label_train"] or
+                    eval_limit != recipe["maximum_per_label_test"] or
+                    bootstrap != recipe["bootstrap_speaker_resamples"]):
+                raise DataError("Test arguments differ from the frozen seed, duration, training, or uncertainty recipe")
             result["selection_freeze"] = freeze
         eligibility = summary(all_records)
         eligible = sorted(k for k, v in eligibility.items() if v["primary_eligible"])
@@ -214,11 +221,11 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
     return result, destination
 
 
-def freeze_selection(manifest, count=3):
+def freeze_selection(manifest, count=3, selection_file="results/selection.json"):
     """Select from the largest matched validation cohort and prohibit overwrites."""
     from .reporting import report
     report()
-    destination = Path("results/selection.json")
+    destination = Path(selection_file)
     if destination.exists():
         raise FileExistsError("Selection is already frozen; start a new versioned campaign to change it")
     board = json.loads(Path("results/leaderboard.json").read_text())
