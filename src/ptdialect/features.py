@@ -63,6 +63,7 @@ def _versions() -> dict:
 def _identity(name: str) -> dict:
     base = {"schema": SCHEMA, "feature": name, "sample_rate": SAMPLE_RATE,
             "max_seconds": MAX_SECONDS, "versions": _versions(),
+            "device": os.environ.get("PTDIALECT_DEVICE", "cpu"), "dtype": "float32",
             "implementation_sha256": _digest(Path(__file__))}
     model_name = "xlsr" if name.startswith("xlsr_") else name
     if model_name in MODELS:
@@ -250,13 +251,21 @@ def build_features(records: list[dict], name: str, cache_dir: str | Path) -> tup
             missing.append(i)
     encoder = None
     started = time.monotonic()
+    load_seconds = 0.0
+    inference_seconds = 0.0
+    processed_audio_seconds = 0.0
     with _model_lock(cache):
         try:
             if missing and "model_id" in identity:
+                load_started = time.monotonic()
                 encoder = _FrozenEncoder(name, identity, cache)
+                load_seconds = time.monotonic() - load_started
             for i in missing:
                 y = _audio(records[i])
+                processed_audio_seconds += len(y) / SAMPLE_RATE
+                inference_started = time.monotonic()
                 row = encoder(y) if encoder is not None else _acoustic(y, name)
+                inference_seconds += time.monotonic() - inference_started
                 row = np.asarray(row, dtype=np.float32).reshape(-1)
                 if row.shape != (width,) or not np.isfinite(row).all():
                     raise ValueError(f"Bad feature shape/non-finite values for {ids[i]}: {row.shape}, expected {(width,)}")
@@ -275,7 +284,11 @@ def build_features(records: list[dict], name: str, cache_dir: str | Path) -> tup
                 if torch.cuda.is_available():
                     torch.cuda.empty_cache()
     event = {"identity": identity, "rows": len(records), "computed": len(missing),
-             "cache_hits": len(records)-len(missing), "elapsed_seconds": time.monotonic()-started}
+             "cache_hits": len(records)-len(missing), "elapsed_seconds": time.monotonic()-started,
+             "model_load_seconds": load_seconds, "inference_seconds": inference_seconds,
+             "processed_audio_seconds": processed_audio_seconds,
+             "real_time_factor": inference_seconds / processed_audio_seconds if processed_audio_seconds else None,
+             "timing_condition": "cold first inference included; cache hits excluded"}
     with (cache / "events.jsonl").open("a") as stream:
         stream.write(json.dumps(event, sort_keys=True) + "\n")
     return np.stack(rows).astype(np.float32), ids
