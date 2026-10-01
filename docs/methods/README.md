@@ -1,6 +1,6 @@
 # Detector configurations D01–D30
 
-These are thirty preregistered **configurations across methodological families**, not thirty unrelated foundation models. Repeated seeds, regularization sweeps, failed jobs, and unrun configurations do not increase the completed-method count. The executable registry is `ptdialect.methods.METHODS`; a machine-readable snapshot is in `configs/methods.json`.
+The primary campaign has thirty preregistered **configurations across methodological families**, not thirty unrelated foundation models. Repeated seeds, regularization sweeps, failed jobs, and unrun configurations do not increase the completed-method count. The executable registry is `ptdialect.methods.METHODS`; a machine-readable snapshot is in `configs/methods.json`. `PRIMARY_METHOD_IDS` fixes D01–D30, while `SUPPLEMENTAL_METHOD_IDS` identifies subsequent additions. An unavailable primary method does not become completed because a supplemental method ran.
 
 ## Shared estimator contract
 
@@ -60,6 +60,12 @@ Errors prefixed `blocked_data:` or `blocked_dependency:` indicate the configurat
 | D30 | Confidence-filtered iterative pseudo-label self-training | Confidence is not ground truth; errors can reinforce themselves |
 
 Logistic heads use C=1 (text-only C=2), balanced class weights, and at most 400 optimizer iterations. Non-convergence warnings must be retained in logs. D17 is a training-domain whitening baseline, not a claim to implement target-adapted CORAL exactly. D18 and D20 only claim the explicit implemented objectives. No published Portuguese accuracy is implied by borrowing these methods.
+
+## Supplemental configurations
+
+**D31 — ECAPA speaker-representation probe.** A standard balanced logistic classifier over 192-dimensional embeddings from `speechbrain/spkrec-ecapa-voxceleb`. This tests a representation trained for speaker discrimination against content-oriented encoders. It was added after the primary D01–D30 implementation, before its own scored run, and has a separate supplemental ID. It does not replace or renumber D06 or any blocked primary method. Missing SpeechBrain or compatible weight-loading dependencies must produce an explicit blocked-dependency result.
+
+The exact [weight card](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) identifies Apache-2.0 and VoxCeleb speaker training. Speaker embeddings can encode individual identity and recording channel; strict unseen-speaker evaluation is essential. A speaker-verification EER from that card is not Portuguese dialect accuracy. Because source recordings can correlate with geography, a strong in-corpus result requires source-held-out corroboration before broad geographic claims.
 
 ## Evidence, source bias and selection
 

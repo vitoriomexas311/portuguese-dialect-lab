@@ -7,6 +7,9 @@ from .estimators import (
     TextClassifier, UnitClassifier,
 )
 
+PRIMARY_METHOD_IDS = tuple(f"D{i:02d}" for i in range(1, 31))
+SUPPLEMENTAL_METHOD_IDS = ("D31",)
+
 
 def _method(name, family, feature, description):
     return dict(name=name, family=family, feature=feature, description=description)
@@ -43,6 +46,7 @@ METHODS = {
     "D28": _method("Train-pool graph propagation", "semi_supervised", "xlsr", "RBF label spreading using labeled train data and explicitly supplied unlabeled train pool."),
     "D29": _method("Paired feature-perturbation consistency", "semi_supervised", "xlsr", "Small head with supervised and paired-embedding-perturbation prediction consistency losses; not audio augmentation."),
     "D30": _method("Confidence-filtered self-training", "semi_supervised", "xlsr", "Iterative high-confidence pseudo-label additions from explicitly supplied train pool."),
+    "D31": _method("ECAPA speaker-representation probe", "supplemental_speaker", "ecapa", "Supplemental linear probe on 192-dimensional frozen ECAPA speaker embeddings; not a pretrained dialect detector."),
 }
 
 
