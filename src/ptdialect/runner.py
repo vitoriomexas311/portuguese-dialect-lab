@@ -108,9 +108,9 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
         estimator = make_estimator(method_id, len(eligible), seed)
         if hasattr(estimator, "fit_context"):
             estimator.fit_context(labeled)
-        if hasattr(estimator, "set_unlabeled"):
+        if method_id in {"D28", "D30"}:
             estimator.set_unlabeled(U)
-        if hasattr(estimator, "set_augmented_features"):
+        if method_id == "D29":
             if X.dtype == object:
                 raise DataError("Embedding perturbation requires numeric features")
             rng = np.random.default_rng(seed)
@@ -144,9 +144,9 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
         name = type(exc).__name__
         if isinstance(exc, TimeoutError):
             status = "timed_out"
-        elif isinstance(exc, DataError) or name in {"MethodDataUnavailable", "DataUnavailable"}:
+        elif isinstance(exc, DataError) or name in {"MethodDataUnavailable", "DataUnavailable"} or str(exc).startswith("blocked_data:"):
             status = "blocked_data"
-        elif isinstance(exc, (ImportError, ModuleNotFoundError)) or name in {"FeatureUnavailable", "MethodUnavailable"}:
+        elif isinstance(exc, (ImportError, ModuleNotFoundError)) or name in {"FeatureUnavailable", "MethodUnavailable"} or str(exc).startswith("blocked_dependency:"):
             status = "blocked_dependency"
         else:
             status = "failed"
