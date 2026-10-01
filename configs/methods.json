@@ -1,0 +1,182 @@
+{
+  "D01": {
+    "name": "MFCC Gaussian mixtures",
+    "family": "classical",
+    "feature": "mfcc",
+    "description": "One diagonal-covariance generative Gaussian mixture per class."
+  },
+  "D02": {
+    "name": "MFCC RBF SVM",
+    "family": "classical",
+    "feature": "mfcc",
+    "description": "Standardized MFCC statistics with nonlinear margin classification."
+  },
+  "D03": {
+    "name": "Prosodic gradient boosting",
+    "family": "classical",
+    "feature": "prosody",
+    "description": "Histogram gradient boosting over rhythm, pitch and voice features."
+  },
+  "D04": {
+    "name": "Combined acoustic random forest",
+    "family": "classical",
+    "feature": "acoustic",
+    "description": "Balanced random forest over concatenated acoustic descriptors."
+  },
+  "D05": {
+    "name": "Log-mel CNN",
+    "family": "supervised_audio",
+    "feature": "logmel",
+    "description": "Small two-dimensional convolutional network over 64 by 128 mel spectra."
+  },
+  "D06": {
+    "name": "Log-mel TDNN",
+    "family": "supervised_audio",
+    "feature": "logmel",
+    "description": "Dilated temporal convolution network with statistical pooling."
+  },
+  "D07": {
+    "name": "Wav2Vec2 linear probe",
+    "family": "frozen_ssl",
+    "feature": "wav2vec2",
+    "description": "Regularized multinomial linear probe on frozen pooled Wav2Vec2 representations."
+  },
+  "D08": {
+    "name": "XLS-R linear probe",
+    "family": "frozen_ssl",
+    "feature": "xlsr_mean",
+    "description": "Regularized multinomial linear probe on multilingual frozen XLS-R means."
+  },
+  "D09": {
+    "name": "WavLM linear probe",
+    "family": "frozen_ssl",
+    "feature": "wavlm",
+    "description": "Linear probe on frozen pooled WavLM representations; Portuguese transfer is unproven."
+  },
+  "D10": {
+    "name": "HuBERT linear probe",
+    "family": "frozen_ssl",
+    "feature": "hubert",
+    "description": "Linear probe on frozen pooled HuBERT representations."
+  },
+  "D11": {
+    "name": "Whisper encoder linear probe",
+    "family": "frozen_ssl",
+    "feature": "whisper",
+    "description": "Linear probe on encoder representations, not language-token dialect guesses."
+  },
+  "D12": {
+    "name": "XLS-R statistical pooling",
+    "family": "temporal",
+    "feature": "xlsr",
+    "description": "Frozen XLS-R frame means and standard deviations expose within-clip variability."
+  },
+  "D13": {
+    "name": "Learned XLS-R layer weighting",
+    "family": "temporal",
+    "feature": "xlsr_layers",
+    "description": "Trainable softmax mixture of last-four layer means plus linear head."
+  },
+  "D14": {
+    "name": "XLS-R temporal attention",
+    "family": "temporal",
+    "feature": "xlsr_sequence",
+    "description": "Trainable attention over 32 temporal bins of frozen XLS-R features."
+  },
+  "D15": {
+    "name": "XLS-R nearest prototypes",
+    "family": "metric",
+    "feature": "xlsr",
+    "description": "Cosine distance to standardized normalized class centroids."
+  },
+  "D16": {
+    "name": "Supervised contrastive projection",
+    "family": "metric",
+    "feature": "xlsr",
+    "description": "Small supervised-contrastive projection jointly trained with a class head."
+  },
+  "D17": {
+    "name": "Train-source covariance alignment",
+    "family": "domain",
+    "feature": "xlsr",
+    "description": "Whiten each training source toward common coordinates; pooled whitening for unseen input."
+  },
+  "D18": {
+    "name": "Domain-adversarial bottleneck",
+    "family": "domain",
+    "feature": "xlsr",
+    "description": "Gradient-reversed source classifier discourages source-identifying representations."
+  },
+  "D19": {
+    "name": "Country to region hierarchy",
+    "family": "hierarchical",
+    "feature": "xlsr",
+    "description": "Factorized parent probability times region-given-parent probability."
+  },
+  "D20": {
+    "name": "Source-label group DRO",
+    "family": "domain",
+    "feature": "xlsr",
+    "description": "Adaptive worst-group weighting over training source and label groups."
+  },
+  "D21": {
+    "name": "ASR character n-grams",
+    "family": "lexical",
+    "feature": "text_char",
+    "description": "Train-only character TF-IDF from machine ASR hypotheses."
+  },
+  "D22": {
+    "name": "ASR word n-grams",
+    "family": "lexical",
+    "feature": "text_word",
+    "description": "Train-only unigram/bigram TF-IDF from machine ASR hypotheses."
+  },
+  "D23": {
+    "name": "Recognized phone n-grams",
+    "family": "phonotactic",
+    "feature": "phone_ngram",
+    "description": "Recognized audio phone sequences; no transcript-to-phone surrogate."
+  },
+  "D24": {
+    "name": "Acoustic-unit n-grams",
+    "family": "phonotactic",
+    "feature": "xlsr_sequence",
+    "description": "Train-only MiniBatchKMeans on XLS-R bins followed by unit n-gram TF-IDF."
+  },
+  "D25": {
+    "name": "Early acoustic-text fusion",
+    "family": "fusion",
+    "feature": "acoustic_text",
+    "description": "Joint standardized acoustic and train-fitted ASR text feature classifier."
+  },
+  "D26": {
+    "name": "Late acoustic-text fusion",
+    "family": "fusion",
+    "feature": "acoustic_text",
+    "description": "Equal-weight mean of independently trained acoustic and ASR character-text probabilities."
+  },
+  "D27": {
+    "name": "Late multi-encoder fusion",
+    "family": "fusion",
+    "feature": "multi_encoder",
+    "description": "Equal-weight mean of independent XLS-R, WavLM and Whisper heads."
+  },
+  "D28": {
+    "name": "Train-pool graph propagation",
+    "family": "semi_supervised",
+    "feature": "xlsr",
+    "description": "RBF label spreading using labeled train data and explicitly supplied unlabeled train pool."
+  },
+  "D29": {
+    "name": "Paired feature-perturbation consistency",
+    "family": "semi_supervised",
+    "feature": "xlsr",
+    "description": "Small head with supervised and paired-embedding-perturbation prediction consistency losses; not audio augmentation."
+  },
+  "D30": {
+    "name": "Confidence-filtered self-training",
+    "family": "semi_supervised",
+    "feature": "xlsr",
+    "description": "Iterative high-confidence pseudo-label additions from explicitly supplied train pool."
+  }
+}
