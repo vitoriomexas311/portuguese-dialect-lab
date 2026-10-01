@@ -16,6 +16,7 @@ import json
 from pathlib import Path
 import re
 import tarfile
+import threading
 import urllib.parse
 import urllib.request
 import wave
@@ -66,7 +67,26 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def download(url: str, destination: Path, max_bytes: int) -> dict:
+class ByteBudget:
+    """Thread-safe hard bound on aggregate local acquisition bytes."""
+    def __init__(self, limit: int, used: int = 0):
+        self.limit, self.used = limit, used
+        self.lock = threading.Lock()
+        if used > limit:
+            raise ValueError("existing local corpus already exceeds byte budget")
+
+    def reserve(self, count: int) -> None:
+        with self.lock:
+            if self.used + count > self.limit:
+                raise ValueError("aggregate acquisition byte budget exhausted")
+            self.used += count
+
+    def release(self, count: int) -> None:
+        with self.lock:
+            self.used -= count
+
+
+def download(url: str, destination: Path, max_bytes: int, budget: ByteBudget | None = None) -> dict:
     """Resume a public unauthenticated transfer and verify its declared length.
 
     Interrupted transfers retain .part files. A server ignoring Range causes a
@@ -82,9 +102,12 @@ def download(url: str, destination: Path, max_bytes: int) -> dict:
         headers["Range"] = f"bytes={offset}-"
     with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as response:
         if offset and response.status != 206:
+            if budget:
+                budget.release(offset)
             offset = 0
         length = response.headers.get("Content-Length")
-        if length and offset + int(length) > max_bytes:
+        expected_final = offset + int(length) if length else None
+        if length and expected_final > max_bytes:
             raise ValueError("download exceeds byte limit")
         mode = "ab" if offset else "wb"
         with part.open(mode) as handle:
@@ -92,7 +115,11 @@ def download(url: str, destination: Path, max_bytes: int) -> dict:
                 offset += len(block)
                 if offset > max_bytes:
                     raise ValueError("download exceeds byte limit")
+                if budget:
+                    budget.reserve(len(block))
                 handle.write(block)
+        if expected_final is not None and offset != expected_final:
+            raise ValueError("incomplete download")
         expected = response.headers.get("Content-Range")
         if expected and offset != int(expected.rsplit("/", 1)[1]):
             raise ValueError("incomplete ranged download")
@@ -110,16 +137,16 @@ def _vox_label(dialect: str) -> str | None:
     return {
         "portugês do brasil": "pt-BR", "português do brasil": "pt-BR",
         "portugês de portugal": "pt-PT", "português de portugal": "pt-PT",
-        "brazilian portuguese": "pt-BR", "european portuguese": "pt-PT",
+        "brazilian portuguese": "pt-BR", "português brasileiro": "pt-BR", "european portuguese": "pt-PT",
     }.get(normalized)
 
 
-def _read_vox_archive(archive: Path, audio_root: Path) -> tuple[list[dict], dict]:
+def _read_vox_archive(archive: Path, audio_root: Path, budget: ByteBudget | None = None) -> tuple[list[dict], dict]:
     session = archive.name.removesuffix(".tgz")
     with tarfile.open(archive, "r:gz") as tar:
         members = {member.name: member for member in tar.getmembers() if member.isfile()}
         def read_suffix(suffix: str) -> str:
-            candidates = [name for name in members if name.endswith(suffix)]
+            candidates = [name for name in members if (name.endswith(suffix) or name == suffix.lstrip("/"))]
             if len(candidates) != 1:
                 raise ValueError(f"expected one {suffix}; found {len(candidates)}")
             raw = tar.extractfile(members[candidates[0]]).read()
@@ -134,7 +161,9 @@ def _read_vox_archive(archive: Path, audio_root: Path) -> tuple[list[dict], dict
         username = metadata.get("User Name", "").casefold().strip()
         dialect = metadata.get("Pronunciation dialect", "")
         label = _vox_label(dialect)
-        audit = {"archive": archive.name, "dialect": dialect, "label": label, "speaker_present": bool(username), "license": "GNU GPL; see original archive LICENSE", "records": 0}
+        version = re.search(r"either version (\d+) of the License", license_text)
+        license_id = f"GPL-{version.group(1)}.0-or-later" if version else "GNU GPL; exact version unresolved; original archive LICENSE retained"
+        audit = {"archive": archive.name, "dialect": dialect, "label": label, "speaker_present": bool(username), "license": license_id, "records": 0}
         if not username or username in {"anonymous", "anon", "unknown", "n/a"} or not label:
             audit["excluded"] = "missing/unreliable speaker account or unrecognized explicit dialect"
             return [], audit
@@ -159,6 +188,8 @@ def _read_vox_archive(archive: Path, audio_root: Path) -> tuple[list[dict], dict
             target = audio_root / session / (stem + ".wav")
             target.parent.mkdir(parents=True, exist_ok=True)
             if not target.exists():
+                if budget:
+                    budget.reserve(len(raw))
                 target.write_bytes(raw)
             records.append({
                 "id": f"voxforge:{session}:{stem}", "path": str(target.resolve()),
@@ -195,14 +226,13 @@ def acquire_voxforge(root: Path, evidence: Path, workers: int = 6, limit_gb: flo
     filenames = sorted(set(re.findall(r'href="([^"/]+\.tgz)"', listing)))
     if not filenames:
         raise ValueError("no archives in original distribution listing")
-    # Conservative aggregate bound before transfer: actual corpus is far smaller.
     byte_limit = int(limit_gb * 1024 ** 3)
-    counters = {"downloaded": sum(p.stat().st_size for p in (root / "archives").glob("*.tgz"))}
+    budget = ByteBudget(byte_limit, sum(p.stat().st_size for p in root.rglob("*") if p.is_file()))
     records, audits, errors = [], [], []
     def acquire(filename: str):
         path = root / "archives" / filename
-        provenance = download(VOXFORGE_URL + urllib.parse.quote(filename), path, min(byte_limit, 100 * 1024 ** 2))
-        rows, audit = _read_vox_archive(path, root / "audio")
+        provenance = download(VOXFORGE_URL + urllib.parse.quote(filename), path, min(byte_limit, 100 * 1024 ** 2), budget)
+        rows, audit = _read_vox_archive(path, root / "audio", budget)
         audit.update(provenance)
         return rows, audit
     with ThreadPoolExecutor(max_workers=workers) as executor:
