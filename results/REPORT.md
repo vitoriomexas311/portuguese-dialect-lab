@@ -1,23 +1,23 @@
 # Campaign 001: current evidence
 
-Generated 2026-12-01T17:11:57.618338+00:00.
+Generated 2026-12-01T17:24:10.290828+00:00.
 
 Dialect detection is primary; transcription and English translation are subsequent tasks.
 
-Completed detector configurations: **0 / 30**. Attempted runs: 0.
+Completed detector configurations: **9 / 31**. Attempted runs: 10.
 
 | ID | Method | Status | Comparable validation macro-F1 |
 |---|---|---|---:|
-| [D01](methods/D01.md) | MFCC Gaussian mixtures | not_run | unmeasured |
-| [D02](methods/D02.md) | MFCC RBF SVM | not_run | unmeasured |
-| [D03](methods/D03.md) | Prosodic gradient boosting | not_run | unmeasured |
-| [D04](methods/D04.md) | Combined acoustic random forest | not_run | unmeasured |
-| [D05](methods/D05.md) | Log-mel CNN | not_run | unmeasured |
-| [D06](methods/D06.md) | Log-mel TDNN | not_run | unmeasured |
-| [D07](methods/D07.md) | Wav2Vec2 linear probe | not_run | unmeasured |
-| [D08](methods/D08.md) | XLS-R linear probe | not_run | unmeasured |
-| [D09](methods/D09.md) | WavLM linear probe | not_run | unmeasured |
-| [D10](methods/D10.md) | HuBERT linear probe | not_run | unmeasured |
+| [D01](methods/D01.md) | MFCC Gaussian mixtures | completed | 0.5544 |
+| [D02](methods/D02.md) | MFCC RBF SVM | completed | 0.6433 |
+| [D03](methods/D03.md) | Prosodic gradient boosting | completed | 0.4262 |
+| [D04](methods/D04.md) | Combined acoustic random forest | completed | 0.5162 |
+| [D05](methods/D05.md) | Log-mel CNN | completed | 0.3611 |
+| [D06](methods/D06.md) | Log-mel TDNN | completed | 0.6270 |
+| [D07](methods/D07.md) | Wav2Vec2 linear probe | completed | 0.5092 |
+| [D08](methods/D08.md) | XLS-R linear probe | completed | 0.6453 |
+| [D09](methods/D09.md) | WavLM linear probe | completed | 0.8578 |
+| [D10](methods/D10.md) | HuBERT linear probe | running | unmeasured |
 | [D11](methods/D11.md) | Whisper encoder linear probe | not_run | unmeasured |
 | [D12](methods/D12.md) | XLS-R statistical pooling | not_run | unmeasured |
 | [D13](methods/D13.md) | Learned XLS-R layer weighting | not_run | unmeasured |
@@ -38,6 +38,7 @@ Completed detector configurations: **0 / 30**. Attempted runs: 0.
 | [D28](methods/D28.md) | Train-pool graph propagation | not_run | unmeasured |
 | [D29](methods/D29.md) | Paired feature-perturbation consistency | not_run | unmeasured |
 | [D30](methods/D30.md) | Confidence-filtered self-training | not_run | unmeasured |
+| [D31](methods/D31.md) | ECAPA speaker-representation probe | not_run | unmeasured |
 
 ## Interpretation limits
 
