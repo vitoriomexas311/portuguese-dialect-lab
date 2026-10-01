@@ -29,6 +29,13 @@ def main():
     run.add_argument("--duration", type=int, default=10)
     run.add_argument("--labeled-fraction", type=float, default=.8)
     sub.add_parser("report")
+    active = sub.add_parser("active")
+    active.add_argument("manifest")
+    active.add_argument("--feature", default="xlsr_mean")
+    active.add_argument("--train-limit", type=int, default=150)
+    active.add_argument("--eval-limit", type=int, default=50)
+    freeze = sub.add_parser("freeze")
+    freeze.add_argument("manifest")
     args = vars(p.parse_args())
     command = args.pop("command")
     if command == "prepare":
@@ -48,6 +55,12 @@ def main():
     elif command == "report":
         from .reporting import report
         report()
+    elif command == "active":
+        from .active import simulate
+        simulate(**args)
+    elif command == "freeze":
+        from .runner import freeze_selection
+        print(json.dumps(freeze_selection(**args), indent=2))
 
 
 if __name__ == "__main__":

@@ -77,6 +77,14 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
     try:
         all_records = read_jsonl(manifest)
         validate_isolation(all_records)
+        if split == "test":
+            freeze_path = Path("results/selection.json")
+            if not freeze_path.exists():
+                raise DataError("Frozen-test evaluation requires results/selection.json recorded before test access")
+            freeze = json.loads(freeze_path.read_text())
+            if method_id not in freeze["finalists"] or freeze["manifest_digest"] != digest(all_records):
+                raise DataError("Method or manifest is outside the recorded test-selection freeze")
+            result["selection_freeze"] = freeze
         eligibility = summary(all_records)
         eligible = sorted(k for k, v in eligibility.items() if v["primary_eligible"])
         if allow_exploratory:
@@ -121,6 +129,13 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
         with time_limit(fit_seconds):
             estimator.fit(X, y)
         result["fit_seconds"] = time.monotonic() - t
+        import joblib
+        model_path = Path(".artifacts/models") / f"{run_id}.joblib"
+        model_path.parent.mkdir(parents=True, exist_ok=True)
+        joblib.dump({"estimator": estimator, "labels": eligible, "feature": result["feature"],
+                     "duration": duration, "code_commit": result["code_commit"],
+                     "training_digest": result["training_digest"]}, model_path)
+        result["model_artifact"] = str(model_path)
         t = time.monotonic()
         probabilities = np.asarray(estimator.predict_proba(E), dtype=float)
         result["predict_seconds"] = time.monotonic() - t
@@ -156,3 +171,38 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
     write_json(destination, result)
     print(json.dumps({k: v for k, v in result.items() if k in {"run_id", "status", "error", "metrics", "wall_seconds"}}, indent=2))
     return result, destination
+
+
+def freeze_selection(manifest, count=3):
+    """Select from the largest matched validation cohort and prohibit overwrites."""
+    from .reporting import report
+    report()
+    destination = Path("results/selection.json")
+    if destination.exists():
+        raise FileExistsError("Selection is already frozen; start a new versioned campaign to change it")
+    board = json.loads(Path("results/leaderboard.json").read_text())
+    run_ids = set(board["comparable_cohort_run_ids"])
+    runs = []
+    for path in Path("results/experiments").glob("D*/*.json"):
+        r = json.loads(path.read_text())
+        if r["run_id"] in run_ids:
+            runs.append(r)
+    if not runs:
+        raise DataError("No completed matched validation cohort")
+    best_score = max(r["metrics"]["speaker_balanced_macro_f1"] for r in runs)
+    # Predeclared near-tie rule applies to validation winner, not to held-out test.
+    near = [r for r in runs if best_score-r["metrics"]["speaker_balanced_macro_f1"] < .005]
+    winner = min(near, key=lambda r: r["predict_seconds"])
+    ordered = [winner] + sorted([r for r in runs if r["method_id"] != winner["method_id"]],
+                               key=lambda r: r["metrics"]["speaker_balanced_macro_f1"], reverse=True)
+    selected = ordered[:count]
+    record = {"created_at": utcnow(), "code_commit": revision(), "manifest_digest": digest(read_jsonl(manifest)),
+              "finalists": [r["method_id"] for r in selected], "validation_winner": winner["method_id"],
+              "selection_run_ids": [r["run_id"] for r in selected],
+              "test_recipe": {"seeds": [17, 42, 73], "duration_seconds": [3, 10, 30],
+                              "labeled_fraction": .8, "maximum_per_label_train": 10000,
+                              "maximum_per_label_test": 10000, "bootstrap_speaker_resamples": 1000},
+              "notes": ["Test performance cannot change this campaign's selected recipe.",
+                        "Near ties within 0.005 validation macro-F1 favor classifier prediction time; full inference latency reported separately."]}
+    write_json(destination, record)
+    return record
