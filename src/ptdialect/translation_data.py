@@ -20,6 +20,8 @@ from pathlib import Path
 SOURCE = "https://dl.fbaipublicfiles.com/covost/covost_v2.pt_en.tsv.tar.gz"
 PAPER = "https://arxiv.org/html/2007.10310"
 REPOSITORY = "https://github.com/facebookresearch/covost"
+HISTORICAL_REPO = "fixie-ai/covost2"
+HISTORICAL_REVISION = "17c8c81e331e7a6929118121771a58c7ef7331d8"
 
 
 def sha(path: Path) -> str:
@@ -37,7 +39,7 @@ def _text(value: str) -> str:
 
 def _read_tsv(path: Path) -> list[dict]:
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        return list(csv.DictReader(stream, delimiter="\t"))
+        return list(csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE))
 
 
 def _download_metadata(destination: Path) -> None:
@@ -66,10 +68,64 @@ def _translation_rows(archive: Path) -> tuple[list[dict], str]:
         if len(members) != 1 or members[0].size > 64 * 1024 * 1024:
             raise ValueError("Unexpected CoVoST metadata archive layout")
         data = stream.extractfile(members[0]).read()
-    rows = list(csv.DictReader(io.StringIO(data.decode("utf-8-sig")), delimiter="\t"))
-    if not rows or not {"path", "sentence", "translation", "client_id", "split"}.issubset(rows[0]):
+    rows = list(csv.DictReader(io.StringIO(data.decode("utf-8-sig")), delimiter="\t", quoting=csv.QUOTE_NONE))
+    if not rows or not {"path", "translation", "split"}.issubset(rows[0]):
         raise ValueError("CoVoST translation TSV schema differs from audited contract")
     return rows, hashlib.sha256(data).hexdigest()
+
+
+def _historical_metadata(output: Path) -> tuple[dict, dict]:
+    """Fetch text/contributor metadata only, with publisher-reference crosschecks later."""
+    import requests
+    from concurrent.futures import ThreadPoolExecutor
+    from huggingface_hub import HfApi
+    api = HfApi()
+    if api.dataset_info(HISTORICAL_REPO, timeout=30).sha != HISTORICAL_REVISION:
+        raise ValueError("Processed historical metadata revision changed; re-audit before acquisition")
+    cached = output / "historical-test-metadata.local.json"
+    if cached.exists():
+        rows = json.loads(cached.read_text())
+    else:
+        endpoint = "https://datasets-server.huggingface.co/rows"
+        def page(offset):
+            response = requests.get(endpoint, params={"dataset": HISTORICAL_REPO, "config": "pt_en",
+                                                      "split": "test", "offset": offset, "length": 100}, timeout=30)
+            response.raise_for_status()
+            data = response.json()
+            stripped = []
+            for item in data["rows"]:
+                row = item["row"]
+                audio = row.get("audio") or []
+                if audio and any(HISTORICAL_REVISION not in a.get("src", "") for a in audio):
+                    raise ValueError("Dataset viewer returned a different historical source revision")
+                if item.get("truncated_cells"):
+                    raise ValueError("Dataset viewer truncated a historical reference cell")
+                stripped.append({k: row[k] for k in ("client_id", "file", "sentence", "translation", "id")})
+            return int(data["num_rows_total"]), stripped
+        total, rows = page(0)
+        if not 0 < total <= 20000:
+            raise ValueError("Unexpected Portuguese historical test metadata size")
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            for count, subset in pool.map(page, range(100, total, 100)):
+                if count != total:
+                    raise ValueError("Historical dataset pagination changed during acquisition")
+                rows.extend(subset)
+        if len(rows) != total:
+            raise ValueError("Historical metadata pagination omitted rows")
+        if api.dataset_info(HISTORICAL_REPO, timeout=30).sha != HISTORICAL_REVISION:
+            raise ValueError("Historical dataset changed during acquisition")
+        cached.write_text(json.dumps(rows, ensure_ascii=False) + "\n")
+    index = {}
+    for row in rows:
+        name = Path(row["file"]).name
+        if name in index:
+            raise ValueError("Duplicate filename in historical processed metadata")
+        index[name] = row
+    return index, {"repository": HISTORICAL_REPO, "revision": HISTORICAL_REVISION,
+                   "url": f"https://huggingface.co/datasets/{HISTORICAL_REPO}/tree/{HISTORICAL_REVISION}/pt_en",
+                   "metadata_sha256": sha(cached), "rows": len(rows),
+                   "provenance_tier": "public processed CoVoST2 copy; original publisher English TSV independently checked",
+                   "audio_downloaded": False}
 
 
 def _exclusions(paths: list[Path]) -> tuple[set[str], set[str], list[dict]]:
@@ -111,8 +167,9 @@ def acquire(cv_root: str | Path, output_root: str | Path, exclude_manifests: lis
         archive = output / "covost_v2.pt_en.tsv.tar.gz"
         _download_metadata(archive)
         translations, metadata_sha = _translation_rows(archive)
+        historical, historical_audit = _historical_metadata(output)
         report.update(metadata_archive_sha256=sha(archive), translation_tsv_sha256=metadata_sha,
-                      translation_rows=len(translations))
+                      translation_rows=len(translations), historical_metadata=historical_audit)
         validated = {Path(r["path"]).name: r for r in _read_tsv(cv / "metadata/validated.tsv")}
         durations = {Path(r["clip"]).name: float(r["duration[ms]"]) / 1000
                      for r in _read_tsv(cv / "metadata/clip_durations.tsv")}
@@ -122,24 +179,30 @@ def acquire(cv_root: str | Path, output_root: str | Path, exclude_manifests: lis
         for row in translations:
             filename = Path(row["path"]).name
             current = validated.get(filename)
+            old = historical.get(filename)
             if row["split"] != "test":
                 rejected["not_original_test_split"] += 1
             elif filename in seen_paths:
                 rejected["duplicate_translation_path"] += 1
             elif current is None:
                 rejected["filename_not_in_cv17_validated"] += 1
-            elif _text(current["sentence"]) != _text(row["sentence"]):
+            elif old is None:
+                rejected["missing_historical_reference_metadata"] += 1
+            elif _text(old["translation"]) != _text(row["translation"]):
+                rejected["historical_english_differs_from_original_publisher"] += 1
+            elif _text(current["sentence"]) != _text(old["sentence"]):
                 rejected["transcript_mismatch"] += 1
-            elif not row["client_id"] or row["client_id"] != current["client_id"]:
+            elif not old["client_id"] or old["client_id"] != current["client_id"]:
                 rejected["contributor_mismatch_or_missing"] += 1
-            elif row["client_id"] in excluded:
+            elif old["client_id"] in excluded:
                 rejected["detector_contributor_overlap"] += 1
             elif not 3 <= durations.get(filename, 0) <= 10:
                 rejected["duration_out_of_bounds_or_unknown"] += 1
             elif not _text(row["translation"]) or _text(row["translation"]).lower() in {"[untranslatable]", "untranslatable", "nan"}:
                 rejected["missing_or_untranslatable_reference"] += 1
             else:
-                candidates.append(dict(row, filename=filename, duration=durations[filename]))
+                candidates.append(dict(row, sentence=old["sentence"], client_id=old["client_id"],
+                                       filename=filename, duration=durations[filename]))
                 seen_paths.add(filename)
         report.update(join_eligible_rows=len(candidates), join_eligible_contributors=len({r["client_id"] for r in candidates}), rejected=dict(rejected))
         wanted = {r["filename"] for r in candidates}
@@ -206,6 +269,7 @@ def acquire(cv_root: str | Path, output_root: str | Path, exclude_manifests: lis
                             "split": "test", "original_covost_split": row["split"],
                             "audio_sha256": hashlib.sha256(data).hexdigest(), "license": "CC0-1.0",
                             "reference_metadata_sha256": metadata_sha,
+                            "historical_metadata_revision": HISTORICAL_REVISION,
                             "join_verification": "filename + NFC/outer-whitespace exact source transcript + exact contributor ID",
                             "audio_archive_member": member_name})
         manifest = output / "manifest.translation-test.jsonl"
