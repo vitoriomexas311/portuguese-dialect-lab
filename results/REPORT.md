@@ -1,10 +1,10 @@
 # Campaign 001: current evidence
 
-Generated 2026-12-01T17:24:10.290828+00:00.
+Generated 2026-12-01T17:27:41.132379+00:00.
 
 Dialect detection is primary; transcription and English translation are subsequent tasks.
 
-Completed detector configurations: **9 / 31**. Attempted runs: 10.
+Completed detector configurations: **10 / 31**. Attempted runs: 11.
 
 | ID | Method | Status | Comparable validation macro-F1 |
 |---|---|---|---:|
@@ -17,8 +17,8 @@ Completed detector configurations: **9 / 31**. Attempted runs: 10.
 | [D07](methods/D07.md) | Wav2Vec2 linear probe | completed | 0.5092 |
 | [D08](methods/D08.md) | XLS-R linear probe | completed | 0.6453 |
 | [D09](methods/D09.md) | WavLM linear probe | completed | 0.8578 |
-| [D10](methods/D10.md) | HuBERT linear probe | running | unmeasured |
-| [D11](methods/D11.md) | Whisper encoder linear probe | not_run | unmeasured |
+| [D10](methods/D10.md) | HuBERT linear probe | completed | 0.6381 |
+| [D11](methods/D11.md) | Whisper encoder linear probe | running | unmeasured |
 | [D12](methods/D12.md) | XLS-R statistical pooling | not_run | unmeasured |
 | [D13](methods/D13.md) | Learned XLS-R layer weighting | not_run | unmeasured |
 | [D14](methods/D14.md) | XLS-R temporal attention | not_run | unmeasured |
