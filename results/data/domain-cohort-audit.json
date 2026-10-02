@@ -1,0 +1,109 @@
+{
+  "protocol": "domain-cohort-v1",
+  "prepared_utc": "2026-12-01T17:34:59.943944+00:00",
+  "selection": {
+    "seed": 42,
+    "training_accounts_per_label": {
+      "pt-BR": 12,
+      "pt-PT": 3
+    },
+    "minimum_seconds": 3.0,
+    "clips_per_account_cap": 10,
+    "ordering": "ascending SHA256('42:' + supplied account key), then SHA256('42:' + record ID)",
+    "scope": "Only source labels and input metadata used. No model fitting, predictions or challenge scoring."
+  },
+  "baseline": {
+    "path": "/Users/backupmac/Documents/Codex/portuguese-dialect-lab/.artifacts/data/benchmark.jsonl",
+    "sha256_before": "84ad87366680233a0a6aae1f228171875013270aa88ee6411672a12d0cbf1200",
+    "sha256_after": "84ad87366680233a0a6aae1f228171875013270aa88ee6411672a12d0cbf1200",
+    "records": 843,
+    "split_counts": {
+      "train": 534,
+      "test": 195,
+      "dev": 114
+    },
+    "preserved_records_and_splits": true,
+    "preserved_original_bytes": true
+  },
+  "domain_manifest": {
+    "path": "/Users/backupmac/Documents/Codex/portuguese-dialect-lab/.artifacts/data/benchmark-domain.jsonl",
+    "sha256": "9d81e39bf1e219e56d06e667d552a654a9b93787a9b30e5d526b79fb1f1bf17d",
+    "records": 977,
+    "vox_training_counts": {
+      "records": 134,
+      "speakers": 15,
+      "by_label": {
+        "pt-BR": {
+          "clips": 104,
+          "speakers": 12
+        },
+        "pt-PT": {
+          "clips": 30,
+          "speakers": 3
+        }
+      }
+    },
+    "train_source_label_counts": [
+      {
+        "dataset": "common-voice-17-pt",
+        "label": "pt-BR",
+        "clips": 377,
+        "speakers": 34
+      },
+      {
+        "dataset": "common-voice-17-pt",
+        "label": "pt-PT",
+        "clips": 157,
+        "speakers": 17
+      },
+      {
+        "dataset": "voxforge-pt",
+        "label": "pt-BR",
+        "clips": 104,
+        "speakers": 12
+      },
+      {
+        "dataset": "voxforge-pt",
+        "label": "pt-PT",
+        "clips": 30,
+        "speakers": 3
+      }
+    ]
+  },
+  "challenge_manifest": {
+    "path": "/Users/backupmac/Documents/Codex/portuguese-dialect-lab/.artifacts/data/challenge-domain-voxforge.jsonl",
+    "sha256": "0ee7b60d8f34f4cbea7d1f30e71607056cdfdeca4daf565b5e93270375d5f692",
+    "counts_only": {
+      "records": 830,
+      "speakers": 92,
+      "by_label": {
+        "pt-BR": {
+          "clips": 814,
+          "speakers": 90
+        },
+        "pt-PT": {
+          "clips": 16,
+          "speakers": 2
+        }
+      }
+    },
+    "never_in_domain_training_manifest": true,
+    "used_for_fit_or_selection": false
+  },
+  "overlap_exclusions": {},
+  "verified": {
+    "vox_train_and_challenge_account_disjoint": true,
+    "all_original_cv_dev_test_unchanged": true,
+    "all_selected_audio_exists": true,
+    "output_preserves_cv_original_byte_prefix": true,
+    "challenge_excludes_every_combined_audio_hash": true,
+    "all_vox_clips_at_least_three_seconds": true,
+    "vox_account_cap_at_most_ten": true,
+    "identical_preparation_output_reuse_accepted": true,
+    "different_existing_output_replacement_rejected": true,
+    "challenge_duplicate_hash_groups": 0
+  },
+  "license_track": "Mixed CC0 historical Common Voice and GPL original VoxForge research data; no MIT claim for corpus-derived weights.",
+  "identity_limit": "VoxForge and Common Voice account namespaces do not verify that different accounts correspond to different real people. No cross-corpus identity linking was attempted.",
+  "sampling_requirement": "The experiment runner must confirm both training domains still occur in each label after any balanced subset selection. This cohort does not establish that every downstream sample retains source coverage."
+}

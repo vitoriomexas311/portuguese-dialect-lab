@@ -38,3 +38,13 @@ python -m ptdialect.domain_data \
 ```
 
 The evidence commit follows preparation and records source hashes, preserved CV split counts, training source-by-label counts, challenge aggregates and overlap exclusions. It is acquisition/QC evidence, not a measured dialect or transcription result.
+
+## Prepared cohort and validation
+
+Preparation produced **977 records**: all **843** frozen CV17 records plus **134** VoxForge training clips. VoxForge training has 12 Brazilian accounts/104 clips and three Portuguese-European accounts/30 clips. Some Brazilian accounts have fewer than ten eligible clips, so the cap is not interpreted as a quota.
+
+The separate reserved challenge contains **830 clips from 92 accounts**: 90 Brazilian accounts/814 clips and two Portuguese-European accounts/16 clips. No challenge account or exact audio hash occurs in the combined domain manifest. Challenge contents are not used for training or model selection; the committed audit exposes aggregate counts only.
+
+Checks confirm the original CV file hash, original byte prefix, every original record and every original partition remain unchanged. All selected audio exists, all selected VoxForge clips meet the three-second minimum, and no account exceeds ten clips. An identical output is reusable; attempting to replace an existing output with different bytes is rejected. These are data-integrity checks, not detector-quality measurements.
+
+Every unchanged CV row already supplies `dataset`; the added VoxForge rows supply it too. Use that field to construct complete training-domain IDs. The optional `domain=voxforge` field on new VoxForge rows is not added to existing CV records, so it must not be treated as universally present.
