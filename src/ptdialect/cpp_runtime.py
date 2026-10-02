@@ -7,6 +7,7 @@ import json
 import os
 import platform
 import re
+import signal
 import subprocess
 import time
 from pathlib import Path
@@ -103,6 +104,20 @@ def _prepare_audio(source: Path, destination: Path) -> float:
     return duration
 
 
+def _run_native(command: list[str], stdout, stderr, timeout: int) -> int:
+    """Keep timeout cleanup scoped to this native process group, including time(1)."""
+    process = subprocess.Popen(command, stdout=stdout, stderr=stderr, start_new_session=True)
+    try:
+        return process.wait(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        process.wait()
+        raise
+
+
 def transcribe_batch(audio_paths: list[str | Path], output_dir: str | Path, *, model_name: str = "small",
                      model_dir: str | Path = ".artifacts/models/whisper.cpp",
                      binary: str | Path = ".artifacts/tools/whisper.cpp/build/bin/whisper-cli",
@@ -157,8 +172,8 @@ def transcribe_batch(audio_paths: list[str | Path], output_dir: str | Path, *, m
     started = time.monotonic()
     try:
         with (output / "native.stdout.log").open("w") as stdout, (output / "native.stderr.log").open("w") as stderr:
-            result = subprocess.run(command, stdout=stdout, stderr=stderr, timeout=timeout_seconds, check=False)
-        report["process_exit_code"] = result.returncode
+            exit_code = _run_native(command, stdout, stderr, timeout_seconds)
+        report["process_exit_code"] = exit_code
         stderr_text = (output / "native.stderr.log").read_text(errors="replace")
         peak = re.search(r"(\d+)\s+maximum resident set size", stderr_text) if measure_rss else None
         report["native_peak_rss_bytes"] = int(peak.group(1)) if peak else None
@@ -178,7 +193,7 @@ def transcribe_batch(audio_paths: list[str | Path], output_dir: str | Path, *, m
                 completed.append(dict(entry, text="".join(s["text"] for s in segments).strip(),
                                       segments=segments, native_model=native.get("model")))
         report["predictions"] = completed
-        report["status"] = "completed" if result.returncode == 0 and len(completed) == len(files) else "failed"
+        report["status"] = "completed" if exit_code == 0 and len(completed) == len(files) else "failed"
         if report["status"] != "completed":
             report["error"] = "Native process failed or omitted requested prediction files; see local stderr"
     except subprocess.TimeoutExpired:
