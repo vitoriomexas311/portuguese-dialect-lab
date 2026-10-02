@@ -61,7 +61,7 @@ Errors prefixed `blocked_data:` or `blocked_dependency:` indicate the configurat
 | D29 | Supervised MLP plus paired embedding-perturbation consistency | Does not demonstrate audio-noise invariance |
 | D30 | Confidence-filtered iterative pseudo-label self-training | Confidence is not ground truth; errors can reinforce themselves |
 
-Logistic heads use C=1 (text-only C=2), balanced class weights, and at most 400 optimizer iterations. Non-convergence warnings must be retained in logs. D17 is a training-domain whitening baseline, not a claim to implement target-adapted CORAL exactly. D18 and D20 only claim the explicit implemented objectives. No published Portuguese accuracy is implied by borrowing these methods.
+Logistic heads default to C=1 (text-only C=2), balanced class weights, and at most 400 optimizer iterations. The generic logistic/SVM adapter supports explicit recorded C overrides; [training-only grouped tuning](tuning.md) remains parameter selection within a method, not extra method count. Non-convergence warnings must be retained in logs. D17 is a training-domain whitening baseline, not a claim to implement target-adapted CORAL exactly. D18 and D20 only claim the explicit implemented objectives. No published Portuguese accuracy is implied by borrowing these methods.
 
 ## Supplemental configurations
 
