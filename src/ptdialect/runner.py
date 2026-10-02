@@ -222,22 +222,40 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
     return result, destination
 
 
-def freeze_selection(manifest, count=3, selection_file="results/selection.json"):
+def freeze_selection(manifest, count=3, selection_file="results/selection.json", allow_exploratory=False):
     """Select from the largest matched validation cohort and prohibit overwrites."""
     from .reporting import report
     report()
     destination = Path(selection_file)
     if destination.exists():
         raise FileExistsError("Selection is already frozen; start a new versioned campaign to change it")
-    board = json.loads(Path("results/leaderboard.json").read_text())
-    run_ids = set(board["comparable_cohort_run_ids"])
+    all_rows = read_jsonl(manifest)
+    info = summary(all_rows)
+    labels = sorted(k for k, v in info.items() if v["primary_eligible"])
+    if allow_exploratory:
+        labels = sorted(k for k, v in info.items() if v["splits"]["train"]["speakers"] >= 2 and v["splits"]["dev"]["speakers"] >= 2)
+    expected_train = balanced_subset([r for r in all_rows if r["split"] == "train" and r["label"] in labels], 150, seed=42)
+    expected_train, _ = labeled_pool_split(expected_train, .8, 42)
+    expected_dev = balanced_subset([r for r in all_rows if r["split"] == "dev" and r["label"] in labels], 50, seed=42)
+    train_digest = digest([r["id"] for r in expected_train])
+    eval_digest = digest([r["id"] for r in expected_dev])
     runs = []
     for path in Path("results/experiments").glob("D*/*.json"):
         r = json.loads(path.read_text())
-        if r["run_id"] in run_ids:
+        if (r.get("status") == "completed" and r.get("evaluation_split") == "dev" and
+                r.get("labels") == labels and r.get("training_digest") == train_digest and
+                r.get("evaluation_digest") == eval_digest and r.get("seed") == 42 and
+                r.get("condition_seconds") == 10 and r.get("labeled_fraction") == .8):
             runs.append(r)
     if not runs:
         raise DataError("No completed matched validation cohort")
+    # Repeated identical jobs do not give a method multiple finalist slots.
+    best_by_method = {}
+    for r in sorted(runs, key=lambda x: x["started_at"]):
+        mid = r["method_id"]
+        if mid not in best_by_method or r["metrics"]["speaker_balanced_macro_f1"] > best_by_method[mid]["metrics"]["speaker_balanced_macro_f1"]:
+            best_by_method[mid] = r
+    runs = list(best_by_method.values())
     best_score = max(r["metrics"]["speaker_balanced_macro_f1"] for r in runs)
     # Predeclared near-tie rule applies to validation winner, not to held-out test.
     near = [r for r in runs if best_score-r["metrics"]["speaker_balanced_macro_f1"] < .005]
@@ -247,6 +265,7 @@ def freeze_selection(manifest, count=3, selection_file="results/selection.json")
     selected = ordered[:count]
     record = {"created_at": utcnow(), "code_commit": revision(), "manifest_digest": digest(read_jsonl(manifest)),
               "benchmark_identity": benchmark_identity(read_jsonl(manifest)),
+              "benchmark_track": "exploratory" if allow_exploratory else "primary",
               "finalists": [r["method_id"] for r in selected], "validation_winner": winner["method_id"],
               "selection_run_ids": [r["run_id"] for r in selected],
               "test_recipe": {"seeds": [17, 42, 73], "duration_seconds": [3, 10, 30],

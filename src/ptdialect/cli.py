@@ -40,6 +40,7 @@ def main():
     freeze = sub.add_parser("freeze")
     freeze.add_argument("manifest")
     freeze.add_argument("--selection-file", default="results/selection.json")
+    freeze.add_argument("--allow-exploratory", action="store_true")
     args = vars(p.parse_args())
     command = args.pop("command")
     if command == "prepare":
