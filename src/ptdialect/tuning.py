@@ -156,7 +156,8 @@ def run_tuning(manifest, method, feature=None, output="results/tuning"):
             result.update(tune_C(matrix, y, [{"id": r["id"], "speaker_id": r["speaker_id"]} for r in labeled], method))
         result["status"] = "completed"
     except Exception as exc:
-        status = "blocked_dependency" if isinstance(exc, CacheUnavailable) else "blocked_data" if isinstance(exc, DataError) else "timed_out" if isinstance(exc, TimeoutError) else "failed"
+        dependency = isinstance(exc, (CacheUnavailable, ImportError, ModuleNotFoundError)) or type(exc).__name__ == "FeatureUnavailable"
+        status = "blocked_dependency" if dependency else "blocked_data" if isinstance(exc, DataError) else "timed_out" if isinstance(exc, TimeoutError) else "failed"
         result.update(status=status, error=f"{type(exc).__name__}: {exc}", traceback=traceback.format_exc())
     result.update(finished_at=utcnow(), wall_seconds=time.monotonic() - started)
     write_json(destination, result)
