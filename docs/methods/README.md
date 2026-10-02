@@ -67,6 +67,8 @@ Logistic heads use C=1 (text-only C=2), balanced class weights, and at most 400 
 
 The exact [weight card](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) identifies Apache-2.0 and VoxCeleb speaker training. Speaker embeddings can encode individual identity and recording channel; strict unseen-speaker evaluation is essential. A speaker-verification EER from that card is not Portuguese dialect accuracy. Because source recordings can correlate with geography, a strong in-corpus result requires source-held-out corroboration before broad geographic claims.
 
+**D32–D34 — adaptive follow-ups.** After observing D09's strong development result, declare a WavLM shrinkage-LDA head, a WavLM nonlinear RBF-SVM head, and learned multi-encoder stacking with speaker-grouped out-of-fold meta training. These are separate supplemental configurations, not retrospectively added to the original preregistration. See [full recipes, references and validation controls](adaptive-followups.md). Encoder caches and primary IDs remain unchanged.
+
 ## Evidence, source bias and selection
 
 All models see identical eligible labels, speaker/session splits and duration conditions within a leaderboard. Report classifier-only latency separately from encoder/ASR-inclusive latency. The primary score is speaker-balanced macro-F1; acoustic mixtures and nearest prototypes can be poorly calibrated despite plausible accuracy. Source-label correlations, utterance duration and recording quality must accompany results. Train-group performance is not a replacement for held-out speakers.
