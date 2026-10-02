@@ -23,6 +23,7 @@ PAPER = "https://arxiv.org/html/2007.10310"
 REPOSITORY = "https://github.com/facebookresearch/covost"
 HISTORICAL_REPO = "fixie-ai/covost2"
 HISTORICAL_REVISION = "17c8c81e331e7a6929118121771a58c7ef7331d8"
+FROZEN_CHALLENGE_SHA256 = "212b52125b5e42f7019d21bbe21bbcd78ed888c82309a8e3f39f022a8bb27cdc"
 
 
 def sha(path: Path) -> str:
@@ -296,15 +297,75 @@ def acquire(cv_root: str | Path, output_root: str | Path, exclude_manifests: lis
     return report
 
 
+def prepare_study(source: str | Path, destination: str | Path, *,
+                  report_path: str | Path = "results/data/covost-study-protocol.json") -> dict:
+    """Freeze internal 50-dev/100-test groups before any downstream quality run."""
+    source, destination = Path(source), Path(destination)
+    source_hash = sha(source)
+    if source_hash != FROZEN_CHALLENGE_SHA256:
+        raise ValueError("Original CoVoST challenge differs from the frozen v1 hash")
+    if destination.resolve() == source.resolve() or destination.exists():
+        raise FileExistsError("Study destination must be fresh and distinct from the original challenge")
+    rows = [json.loads(line) for line in source.read_text().splitlines() if line.strip()]
+    contributors = sorted({r["speaker_id"] for r in rows})
+    if len(rows) != 150 or len(contributors) != 150 or any(r["split"] != "test" for r in rows):
+        raise ValueError("Study v1 requires the 150-record/150-contributor original official test challenge")
+    random.Random(42).shuffle(contributors)
+    dev = set(contributors[:50])
+    study = []
+    for record in rows:
+        row = dict(record)
+        row["original_official_split"] = record["split"]
+        row["split"] = "dev" if record["speaker_id"] in dev else "test"
+        row["study_protocol"] = "covost-internal-study-v1-seed42-50dev100test"
+        study.append(row)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in study))
+    if sha(source) != source_hash:
+        raise ValueError("Original challenge changed during study partitioning")
+    counts = collections.Counter(r["split"] for r in study)
+    protocol = {"protocol_id": "covost-internal-study-v1-seed42-50dev100test",
+                "created_at": datetime.now(timezone.utc).isoformat(), "status": "frozen_before_quality_inspection",
+                "code_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                "implementation_sha256": sha(Path(__file__)), "source_manifest_sha256": source_hash,
+                "original_manifest_preserved": True, "study_manifest_sha256": sha(destination),
+                "study_manifest_path": str(destination.resolve()), "seed": 42,
+                "split_rule": "sort supplied contributor IDs; Random(42).shuffle; first 50 dev, remaining 100 sealed test",
+                "original_official_split": "test", "internal_split_counts": dict(counts),
+                "split_kind": "internal study partition; not the official CoVoST benchmark split",
+                "cross_split_contributor_overlap": 0,
+                "dev_group_digest": hashlib.sha256(json.dumps(sorted(dev)).encode()).hexdigest(),
+                "test_group_digest": hashlib.sha256(json.dumps(sorted(set(contributors)-dev)).encode()).hexdigest(),
+                "selection": {"upstream_asr_conditioning": "CV17/regional development Portuguese WER only",
+                              "translation": "50-group study dev; maximize chrF++, then SacreBLEU, then lower measured runtime on exact metric ties",
+                              "claim": "best observed development metrics; no proof of universal or statistically significant superiority"},
+                "test_gate": "Record frozen chosen pipeline/checkpoint/runtime/prompt policy before evaluating the 100 sealed-test contributors. Never select or tune from sealed-test scores.",
+                "boundary": "Procedural evaluation policy; local files remain technically readable. No technical security seal is claimed.",
+                "references": "Published professional-human English; original publisher test membership retained in each local row."}
+    report = Path(report_path)
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(json.dumps(protocol, indent=2) + "\n")
+    return protocol
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cv-root", type=Path, required=True)
+    parser.add_argument("--cv-root", type=Path)
+    parser.add_argument("--prepare-study", type=Path, help="Partition frozen 150-record challenge into internal 50-dev/100-test study")
     parser.add_argument("--output", type=Path, default=Path(".artifacts/data/covost2"))
-    parser.add_argument("--exclude", action="append", type=Path, required=True)
+    parser.add_argument("--exclude", action="append", type=Path, default=[])
     parser.add_argument("--limit", type=int, default=150)
-    parser.add_argument("--report", type=Path, default=Path("results/data/covost-audit.json"))
+    parser.add_argument("--report", type=Path)
     args = parser.parse_args()
-    print(json.dumps(acquire(args.cv_root, args.output, args.exclude, limit=args.limit, report_path=args.report), indent=2))
+    if args.prepare_study:
+        result = prepare_study(args.prepare_study, args.output / "manifest.translation-study.jsonl",
+                               report_path=args.report or "results/data/covost-study-protocol.json")
+    else:
+        if args.cv_root is None or not args.exclude:
+            parser.error("Acquisition requires --cv-root and at least one --exclude manifest")
+        result = acquire(args.cv_root, args.output, args.exclude, limit=args.limit,
+                         report_path=args.report or "results/data/covost-audit.json")
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
