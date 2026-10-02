@@ -122,6 +122,7 @@ def audit_cohorts(root: Path, evidence: Path, private_details: Path) -> dict:
             print(json.dumps({"audio_headers_checked": index, "unique_paths": len(paths)}), flush=True)
 
     sets, counts, hash_groups, clip_groups = {}, {}, defaultdict(list), defaultdict(list)
+    cohort_split_sets = {}
     private_record_issues = []
     for name, rows in cohorts.items():
         identity = {"record_ids": set(), "clip_ids": set(), "audio_hashes": set(), "cv_clients": set()}
@@ -180,12 +181,20 @@ def audit_cohorts(root: Path, evidence: Path, private_details: Path) -> dict:
                         "split_counts": dict(Counter(r["split"] for r in rows)),
                         "quality_issue_counts": dict(issues), "within_cohort_split_overlap": split_overlap}
         sets[name] = identity
+        cohort_split_sets[name] = per_split
 
     pairwise = []
     for left, right in combinations(cohorts, 2):
         overlaps = {key: len(sets[left][key] & sets[right][key]) for key in sets[left]}
         if any(overlaps.values()):
-            pairwise.append({"left": left, "right": right, **overlaps})
+            cells = []
+            for left_split, left_sets in cohort_split_sets[left].items():
+                for right_split, right_sets in cohort_split_sets[right].items():
+                    cell = {key: len(left_sets[key] & right_sets[key]) for key in overlaps}
+                    if any(cell.values()):
+                        cells.append({"left_split": left_split, "right_split": right_split, **cell})
+            pairwise.append({"left": left, "right": right, **overlaps,
+                             "nonzero_split_overlap_cells": cells})
 
     # Strong exclusion target includes frozen detection manifests AND their raw
     # candidate pools, including the newly acquired CV22 PT hierarchy cohort.
