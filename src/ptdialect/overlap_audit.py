@@ -82,9 +82,14 @@ def audit_cohorts(root: Path, evidence: Path, private_details: Path) -> dict:
     Original benchmark/cohort files and all speech bytes remain unchanged.
     Header checks use soundfile.info, not waveform recognition or biometrics.
     """
+    root = root.resolve()
+    outputs = {evidence.resolve(), private_details.resolve()}
+    if len(outputs) != 2:
+        raise ValueError("Aggregate evidence and private detail paths must differ")
+    if outputs & {(root / relative).resolve() for relative in COHORTS.values()}:
+        raise ValueError("Audit output may not overwrite an input cohort manifest")
     import soundfile as sf
 
-    root = root.resolve()
     cohorts, absent = {}, []
     snapshots = {}
     for name, relative in COHORTS.items():
@@ -100,6 +105,8 @@ def audit_cohorts(root: Path, evidence: Path, private_details: Path) -> dict:
 
     path_info, private_errors = {}, []
     paths = sorted({Path(row["path"]).resolve() for rows in cohorts.values() for row in rows})
+    if outputs & set(paths):
+        raise ValueError("Audit output may not overwrite input audio")
     for index, path in enumerate(paths, 1):
         info = {"exists": path.is_file()}
         if path.is_file():
@@ -236,6 +243,7 @@ def audit_cohorts(root: Path, evidence: Path, private_details: Path) -> dict:
         "protocol": "cohort-overlap-audit-v1", "cohorts": counts,
         "optional_cohorts_not_present": absent,
         "audio_header_summary": {"unique_paths": len(paths),
+                                 "unique_actual_audio_hashes": len(hash_groups),
                                  "readable_headers": sum("duration" in info for info in path_info.values()),
                                  "sample_rates": dict(Counter(str(info.get("sample_rate", "unavailable")) for info in path_info.values())),
                                  "channels": dict(Counter(str(info.get("channels", "unavailable")) for info in path_info.values())),
