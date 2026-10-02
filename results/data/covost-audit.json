@@ -1,0 +1,85 @@
+{
+  "created_at": "2026-12-01T17:34:09.207591+00:00",
+  "status": "ready",
+  "code_commit": "963e0aeebb1da9d903490f9a3f88a678a51b9063",
+  "implementation_sha256": "cbd67af5ce44e0f471ad2eb43bf9eac7fd4aac0eeafcb862d23ce5de4b9c6a77",
+  "source_url": "https://dl.fbaipublicfiles.com/covost/covost_v2.pt_en.tsv.tar.gz",
+  "paper_url": "https://arxiv.org/html/2007.10310",
+  "repository_url": "https://github.com/facebookresearch/covost",
+  "reference_provenance": "professional human translators; publisher model-based quality checks and manual retranslation",
+  "license": "CC0-1.0 per CoVoST2 publication/repository",
+  "target_clips": 150,
+  "per_contributor_cap": 5,
+  "duration_bounds_seconds": [
+    3,
+    10
+  ],
+  "selection": "original CoVoST test split, exact NFC/outer-whitespace transcript match, same contributor ID, detector-speaker exclusions, unique source text, deterministic speaker round-robin",
+  "exclusion_manifests": [
+    {
+      "name": "benchmark-hierarchy22.jsonl",
+      "sha256": "fe4b447c986bf00c2bb868dbce95b5b8f24dbb927a6a0b163135e1c22f8a4647",
+      "rows": 628
+    },
+    {
+      "name": "benchmark-regional.jsonl",
+      "sha256": "61b661a57b4c936e0a162859b0f3c29cf9114cf45ea27442e39b12aa8afd00d8",
+      "rows": 657
+    },
+    {
+      "name": "benchmark-regional22.jsonl",
+      "sha256": "1b577ac5272a48102caa6afc0da887d0d7c1682a89b72928fa6531d8ed051400",
+      "rows": 443
+    },
+    {
+      "name": "benchmark.jsonl",
+      "sha256": "84ad87366680233a0a6aae1f228171875013270aa88ee6411672a12d0cbf1200",
+      "rows": 843
+    },
+    {
+      "name": "manifest.regional_broad.raw.jsonl",
+      "sha256": "788e32ea076a6a43a9ff0482c08ff7b8d024e232bbb99d6d143b7d66c6224e3e",
+      "rows": 443
+    },
+    {
+      "name": "manifest.regional_fine.raw.jsonl",
+      "sha256": "ac4ec1cb99bca2f6869cc8401f7f43ce10f41103b122b2cb9030174d97349506",
+      "rows": 669
+    }
+  ],
+  "excluded_contributors": 204,
+  "metadata_archive_sha256": "944cf077d47a0ee360fcde34ff42a77f4e898a6446c26ca9402ff543ef91e63b",
+  "translation_tsv_sha256": "b4c9a2e7553d25af33e44492c200dee0d430b8b878f3ae1cb843064571865b7d",
+  "translation_rows": 22131,
+  "historical_metadata": {
+    "repository": "fixie-ai/covost2",
+    "revision": "17c8c81e331e7a6929118121771a58c7ef7331d8",
+    "url": "https://huggingface.co/datasets/fixie-ai/covost2/tree/17c8c81e331e7a6929118121771a58c7ef7331d8/pt_en",
+    "metadata_sha256": "016b1065100ff0f026bbc12dd2d63cc30e7a925f8726ea6612194682c66fea4c",
+    "rows": 4023,
+    "provenance_tier": "public processed CoVoST2 copy; original publisher English TSV independently checked",
+    "audio_downloaded": false
+  },
+  "join_eligible_rows": 3617,
+  "join_eligible_contributors": 297,
+  "rejected": {
+    "duration_out_of_bounds_or_unknown": 346,
+    "transcript_mismatch": 60,
+    "not_original_test_split": 18108
+  },
+  "audio_candidates_found": 3617,
+  "selected_clips": 150,
+  "selected_contributors": 150,
+  "minutes": 12.72008333333334,
+  "max_clips_per_contributor": 1,
+  "benchmark_source_text_overlap": 0,
+  "detector_contributor_overlap": 0,
+  "manifest_sha256": "212b52125b5e42f7019d21bbe21bbcd78ed888c82309a8e3f39f022a8bb27cdc",
+  "manifest_path": "/Users/backupmac/Documents/Codex/portuguese-dialect-lab/.artifacts/data/covost2/manifest.translation-test.jsonl",
+  "limitations": [
+    "National/regional dialect labels are not supplied by this translation challenge.",
+    "Contributor disjointness compares supplied IDs, not voice identity across accounts.",
+    "Single human translations are imperfect references; publisher QA is not our bilingual reannotation.",
+    "Pretrained-model exposure to public Common Voice/CoVoST cannot be ruled out."
+  ]
+}
