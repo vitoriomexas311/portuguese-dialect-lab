@@ -1,0 +1,156 @@
+"""Orchestration controls use real audio I/O and mocked ML adapters; no quality claims."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import joblib
+import numpy as np
+import soundfile as sf
+
+from ptdialect import inference as module
+
+
+class ConstantDetector:
+    classes_ = np.array([0, 1])
+
+    def predict_proba(self, X):
+        return np.array([[.9, .1]])
+
+
+class InferenceControls(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.root = Path(self.temporary.name)
+        self.audio = self.root / 'sixty-five-seconds.wav'
+        sf.write(self.audio, np.zeros((65 * 8000, 2), dtype=np.float32), 8000)
+        self.artifact = dict(estimator=ConstantDetector(), labels=['A', 'B'], feature='mfcc',
+                             duration=5, code_commit='mock-training', training_digest='mock-digest',
+                             feature_revisions={})
+        self.model = self.root / 'detector.joblib'
+        self.events = []
+        self.active = None
+        self.seen_features = []
+
+    def tearDown(self):
+        self.temporary.cleanup()
+
+    def speech(self, name, *, device='cpu', revision=None):
+        owner = self
+        self.assertIsNone(self.active, 'overlapping substantial model lifetimes')
+        self.active = 'speech'
+        self.events.append(('speech_open', name, revision))
+
+        class Adapter:
+            identity = {'model_id': 'MOCK:' + name, 'revision': revision or 'mock'}
+            load_seconds = 0
+
+            def transcribe(self, y, prompt=None):
+                owner.events.append(('decode', len(y), prompt))
+                return 'mock Portuguese hypothesis'
+
+            def close(self):
+                owner.events.append(('speech_close',))
+                owner.active = None
+        return Adapter()
+
+    def translator(self, name, *, device='cpu', revision=None):
+        owner = self
+        self.assertIsNone(self.active, 'translator loaded before speech released')
+        self.active = 'translation'
+        self.events.append(('translation_open',))
+
+        class Adapter:
+            identity = {'model_id': 'MOCK:translation', 'revision': 'mock'}
+            load_seconds = 0
+
+            def translate(self, text):
+                return 'mock English hypothesis'
+
+            def close(self):
+                owner.events.append(('translation_close',))
+                owner.active = None
+        return Adapter()
+
+    def features(self, records, name, cache):
+        self.assertIsNone(self.active, 'provisional decoder not released before encoder')
+        self.assertFalse({'label', 'text', 'english'} & records[0].keys())
+        self.seen_features.append((name, records[0], dict(module.features.MODEL_REVISIONS)))
+        return np.zeros((1, 140)), [records[0]['id']]
+
+    def infer(self, name, **kwargs):
+        joblib.dump(self.artifact, self.model)
+        with patch.object(module, 'ASRAdapter', side_effect=self.speech), \
+             patch.object(module, 'TranslationAdapter', side_effect=self.translator), \
+             patch.object(module, 'build_features', side_effect=self.features):
+            return module.run(self.audio, self.model, self.root / name, **kwargs)
+
+    def test_full_file_coverage_resampling_and_serial_models(self):
+        chunks = list(module.iter_audio_chunks(self.audio))
+        self.assertEqual([(s, e, len(y)) for s, e, y in chunks],
+                         [(0, 30, 480000), (30, 60, 480000), (60, 65, 80000)])
+        result = self.infer('full.json', translator='opusmt')
+        self.assertEqual(result['status'], 'completed')
+        self.assertEqual(result['audio_duration'], 65)
+        self.assertEqual([(r['start'], r['end']) for r in result['chunks']], [(0, 30), (30, 60), (60, 65)])
+        self.assertFalse(result['conditioning']['conditioning_validated'])
+        self.assertEqual(result['detection']['calibration']['status'], 'uncalibrated')
+        self.assertLess(self.events.index(('speech_close',)), self.events.index(('translation_open',)))
+        self.assertIsNone(self.active)
+
+    def test_temperature_abstention_keeps_generic_asr(self):
+        self.artifact.update(temperature={'T': 2}, abstention_threshold={'threshold': .8})
+        result = self.infer('abstain.json')
+        self.assertEqual(result['status'], 'completed')
+        self.assertIsNone(result['detection']['label'])
+        self.assertEqual(result['conditioning']['status'], 'generic_after_abstention')
+        self.assertEqual(result['detection']['calibration']['status'], 'stored_temperature_applied')
+
+    def test_training_hypothesis_checkpoint_ignores_final_asr_override(self):
+        revision = 'a' * 40
+        model_id = module.ASR_MODELS['whisper-turbo']
+        self.artifact.update(feature='text_char', feature_revisions={model_id: revision},
+                             hypothesis_policy={'asr_text': dict(model_id=model_id, revision=revision,
+                                                                 asr_name='whisper-turbo')})
+        result = self.infer('text.json', asr_name='whisper-medium')
+        self.assertEqual(result['status'], 'completed')
+        self.assertEqual(self.events[:3], [('speech_open', 'whisper-turbo', revision),
+                                          ('decode', 80000, None), ('speech_close',)])
+        self.assertEqual(self.events[3], ('speech_open', 'whisper-medium', None))
+        self.assertIn('asr_text', self.seen_features[0][1])
+
+    def test_pin_guards_and_restoration(self):
+        self.artifact.pop('feature_revisions')
+        rejected = self.infer('reject.json')
+        self.assertEqual(rejected['status'], 'failed')
+        self.assertIn('Unversioned', rejected['error'])
+        allowed = self.infer('allow.json', allow_unpinned=True)
+        self.assertEqual(allowed['status'], 'completed')
+        self.assertTrue(allowed['warnings'])
+        revision = 'a' * 40
+        model_id = module.features.MODELS['xlsr']
+        self.artifact.update(feature='xlsr', feature_revisions={model_id: revision})
+        old = {'another/model': 'b' * 40}
+        with patch.object(module.features, 'MODEL_REVISIONS', old, create=True):
+            result = self.infer('pinned.json')
+            self.assertEqual(result['status'], 'completed')
+            self.assertIs(module.features.MODEL_REVISIONS, old)
+        self.assertEqual(self.seen_features[-1][2], {model_id: revision})
+        self.artifact['feature_revisions'] = {model_id: 'main'}
+        rejected = self.infer('mutable.json')
+        self.assertEqual(rejected['status'], 'failed')
+        self.assertIn('immutable', rejected['error'])
+
+    def test_failed_checkpoint_and_overwrite_guard(self):
+        self.artifact['temperature'] = {'T': -1}
+        failed = self.infer('failed.json')
+        self.assertEqual(failed['status'], 'failed')
+        stored = json.loads((self.root / 'failed.json').read_text())
+        self.assertEqual(stored['status'], 'failed')
+        with self.assertRaises(FileExistsError):
+            self.infer('failed.json')
+
+
+if __name__ == '__main__':
+    unittest.main()
