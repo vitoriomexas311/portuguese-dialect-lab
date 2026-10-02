@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import os
+import platform
 import re
 import subprocess
 import time
@@ -150,13 +151,18 @@ def transcribe_batch(audio_paths: list[str | Path], output_dir: str | Path, *, m
               "files": files, "native_log": str(output / "native.stderr.log"),
               "timing_scope": "single subprocess including model loading and all batch inference; preprocessing/hash checks excluded",
               "implementation_sha256": _sha(Path(__file__))}
+    measure_rss = platform.system() == "Darwin" and Path("/usr/bin/time").is_file()
+    command = ["/usr/bin/time", "-l", *arguments] if measure_rss else arguments
     (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     started = time.monotonic()
     try:
         with (output / "native.stdout.log").open("w") as stdout, (output / "native.stderr.log").open("w") as stderr:
-            result = subprocess.run(arguments, stdout=stdout, stderr=stderr, timeout=timeout_seconds, check=False)
+            result = subprocess.run(command, stdout=stdout, stderr=stderr, timeout=timeout_seconds, check=False)
         report["process_exit_code"] = result.returncode
         stderr_text = (output / "native.stderr.log").read_text(errors="replace")
+        peak = re.search(r"(\d+)\s+maximum resident set size", stderr_text) if measure_rss else None
+        report["native_peak_rss_bytes"] = int(peak.group(1)) if peak else None
+        report["native_peak_rss_scope"] = "macOS time -l CLI subprocess; not Python host or isolated GPU memory" if measure_rss else "unmeasured"
         report["metal_backend_log_evidence"] = [line.strip() for line in stderr_text.splitlines()
                                                   if (("metal" in line.lower() and any(x in line.lower() for x in ("gpu", "device", "buffer", "using", "backend")))
                                                       or "whisper_backend_init_gpu: using MTL" in line)][:20]
