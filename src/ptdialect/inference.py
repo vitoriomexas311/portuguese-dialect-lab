@@ -24,6 +24,23 @@ from . import features
 from .features import SAMPLE_RATE, build_features
 from .phones import PhoneAdapter, PHONE_MODEL
 
+SILENCE_RMS_THRESHOLD = 1e-6  # -120 dBFS: conservative numerical-silence gate, not a speech VAD.
+
+
+def waveform_rms(samples):
+    return float(np.sqrt(np.mean(np.asarray(samples, dtype=np.float64) ** 2)))
+
+
+def detection_window(path, seconds):
+    """Choose first non-negligible-energy window; no language/speaker inference."""
+    first = None
+    for start, end, samples in iter_audio_chunks(path, seconds):
+        if first is None:
+            first = (start, end, samples)
+        if waveform_rms(samples) > SILENCE_RMS_THRESHOLD:
+            return start, end, samples
+    return first
+
 
 def _sha(path: Path) -> str:
     h = hashlib.sha256()
@@ -259,12 +276,14 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
         if artifact.get("feature_implementation_sha256") and artifact["feature_implementation_sha256"] != report["feature_runtime"]["implementation_sha256"]:
             warnings.append("Feature implementation differs from training metadata; compatibility unvalidated")
         duration = float(artifact["duration"])
-        _, prefix_end, prefix = next(iter_audio_chunks(audio_path, duration))
+        prefix_start, prefix_end, prefix = detection_window(audio_path, duration)
+        prefix_rms = waveform_rms(prefix)
         record = {"id": "inference:" + report["input_audio_sha256"], "path": str(audio_path),
-                  "duration": prefix_end, "start": 0, "end": prefix_end}
+                  "duration": prefix_end-prefix_start, "start": prefix_start, "end": prefix_end}
         report["detector"] = {"artifact_sha256": artifact_sha, "training_code_commit": artifact["code_commit"],
                               "training_digest": artifact["training_digest"], "feature": feature,
-                              "training_condition_seconds": duration, "detection_window": [0, prefix_end]}
+                              "training_condition_seconds": duration, "detection_window": [prefix_start, prefix_end],
+                              "window_selection": "first window above numerical-silence energy threshold; not speech VAD"}
         report["stage"] = "detecting"
         if feature in {"text_char", "text_word", "acoustic_text"}:
             provisional = ASRAdapter(hypothesis["asr_name"], device=device, revision=hypothesis["revision"])
@@ -295,11 +314,13 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
         selected_threshold, threshold_status = _threshold(artifact, threshold)
         order = np.argsort(-probabilities)
         best = int(order[0])
-        accepted = artifact["labels"][best] if probabilities[best] >= selected_threshold else None
+        accepted = artifact["labels"][best] if probabilities[best] >= selected_threshold and prefix_rms > SILENCE_RMS_THRESHOLD else None
         report["detection"] = {"label": accepted, "decision": "accepted_closed_set_label" if accepted else "unknown_or_unsupported",
                                "ranked": [{"label": artifact["labels"][int(i)], "probability": float(probabilities[i])} for i in order],
                                "calibration": calibration, "threshold": selected_threshold, "threshold_status": threshold_status,
                                "coverage_labels": artifact["labels"], "open_set_guarantee": False,
+                               "signal_quality": {"prefix_rms": prefix_rms, "silence_rms_threshold": SILENCE_RMS_THRESHOLD,
+                                                  "numerical_silence": prefix_rms <= SILENCE_RMS_THRESHOLD},
                                "interpretation": "Only supplied artifact labels are modeled; confidence does not prove geographic origin or reject every unsupported dialect."}
         chosen_asr, prompt, policy = _asr_policy(artifact, accepted, asr_name)
         report["conditioning"] = policy
@@ -309,18 +330,29 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
         gc.collect()
         report["stage"] = "transcribing_full_audio"
         _save(output, report)
-        speech = ASRAdapter(chosen_asr, device=device, revision=policy.get("model_revision"))
+        speech = None
         try:
-            report["asr"] = {"name": chosen_asr, **speech.identity, "load_seconds": speech.load_seconds,
-                             "chunk_seconds": 30, "condition": "full audio in consecutive nonoverlapping chunks"}
             for start, end, samples in iter_audio_chunks(audio_path, 30):
                 t = time.monotonic()
-                text = speech.transcribe(samples, prompt=prompt)
+                silent = waveform_rms(samples) <= SILENCE_RMS_THRESHOLD
+                if silent:
+                    text = ""
+                else:
+                    if speech is None:
+                        speech = ASRAdapter(chosen_asr, device=device, revision=policy.get("model_revision"))
+                        report["asr"] = {"name": chosen_asr, **speech.identity, "load_seconds": speech.load_seconds,
+                                         "chunk_seconds": 30, "condition": "full audio in consecutive nonoverlapping chunks"}
+                        t = time.monotonic()
+                    text = speech.transcribe(samples, prompt=prompt)
                 report["chunks"].append({"start": start, "end": end, "portuguese": text,
+                                         "asr_skipped_numerical_silence": silent,
                                          "asr_seconds": time.monotonic() - t})
                 _save(output, report)
+            if speech is None:
+                report["asr"] = {"name": chosen_asr, "status": "not_loaded_all_chunks_numerically_silent"}
         finally:
-            speech.close()
+            if speech is not None:
+                speech.close()
         if translator:
             report["stage"] = "translating"
             mt = TranslationAdapter(translator, device=device)

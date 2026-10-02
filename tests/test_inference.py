@@ -24,7 +24,8 @@ class InferenceControls(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.root = Path(self.temporary.name)
         self.audio = self.root / 'sixty-five-seconds.wav'
-        sf.write(self.audio, np.zeros((65 * 8000, 2), dtype=np.float32), 8000)
+        tone = .1 * np.sin(2 * np.pi * 440 * np.arange(65 * 8000) / 8000)
+        sf.write(self.audio, np.column_stack([tone, tone]).astype(np.float32), 8000)
         self.artifact = dict(estimator=ConstantDetector(), labels=['A', 'B'], feature='mfcc',
                              duration=5, code_commit='mock-training', training_digest='mock-digest',
                              feature_revisions={})
@@ -98,6 +99,24 @@ class InferenceControls(unittest.TestCase):
         self.assertEqual(result['detection']['calibration']['status'], 'uncalibrated')
         self.assertLess(self.events.index(('speech_close',)), self.events.index(('translation_open',)))
         self.assertIsNone(self.active)
+
+    def test_silence_abstains_and_never_calls_a_speech_decoder(self):
+        sf.write(self.audio, np.zeros((65 * 8000, 2), dtype=np.float32), 8000)
+        result = self.infer('silence.json')
+        self.assertEqual(result['status'], 'completed')
+        self.assertIsNone(result['detection']['label'])
+        self.assertTrue(result['detection']['signal_quality']['numerical_silence'])
+        self.assertFalse(any(e[0] == 'decode' for e in self.events))
+        self.assertTrue(all(c['portuguese'] == '' for c in result['chunks']))
+
+    def test_detection_skips_silent_intro_and_retains_exact_source_bounds(self):
+        y, sr = sf.read(self.audio, always_2d=True)
+        y[:10 * sr] = 0
+        sf.write(self.audio, y, sr)
+        result = self.infer('intro.json')
+        self.assertEqual(result['detector']['detection_window'], [10, 15])
+        self.assertEqual(self.seen_features[0][1]['start'], 10)
+        self.assertEqual(self.seen_features[0][1]['end'], 15)
 
     def test_temperature_abstention_keeps_generic_asr(self):
         self.artifact.update(temperature={'T': 2}, abstention_threshold={'threshold': .8})
