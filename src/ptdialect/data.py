@@ -536,7 +536,7 @@ def acquire_common_voice22_regional(root: Path, mapping_file: Path, evidence: Pa
             if not target.exists():
                 missing.append(basename)
                 continue
-            # Same contributor grouping namespace across historical releases.
+            # Stable raw contributor suffix; older frozen CV17 manifests need namespace normalization for cross-release joins.
             speaker = "commonvoice:" + row["client_id"]
             records.append({"id": "commonvoice22:" + Path(basename).stem,
                 "path": str(target.resolve()), "dataset": "common-voice-22-pt",
@@ -563,6 +563,101 @@ def acquire_common_voice22_regional(root: Path, mapping_file: Path, evidence: Pa
               "warning": "Two separate regional tracks. No universal dialect ontology; no scored accuracy. CV22 overlaps older CV17 recordings/accounts, so it is not an independent external validation source. Root must freeze fresh grouped protocols without tuning older tests."}
     _write_json(evidence, result)
     return result
+
+
+
+
+def prepare_common_voice22_hierarchical(root: Path, evidence: Path,
+                                        pt_speakers: int = 30,
+                                        clips_per_speaker: int = 30) -> dict:
+    """Add a separately selected explicit pt-PT cohort from cached CV22 audio.
+
+    The resulting three outputs have mixed resolution: two BR regions and an
+    unspecified PT variety. It is explicitly exploratory as a hierarchy, not a
+    uniform three-dialect benchmark or a new independent external source.
+    """
+    root = root.resolve() / "common_voice_22_0"
+    broad = load_manifest(root / "manifest.regional_broad.raw.jsonl")
+    br_accounts = {row["speaker_id"].split(":", 1)[1] for row in broad}
+    supplied = {}
+    for split in ["train", "dev", "test"]:
+        with (root / "metadata" / f"{split}.tsv").open(encoding="utf-8") as handle:
+            for row in csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE):
+                supplied.setdefault(row["path"], row)
+    with (root / "metadata" / "clip_durations.tsv").open(encoding="utf-8") as handle:
+        durations = {r["clip"]: float(r["duration[ms]"]) / 1000 for r in csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE)}
+    variants = defaultdict(set)
+    for row in supplied.values():
+        if row["variant"] in {"Portuguese (Brasil)", "Portuguese (Portugal)"}:
+            variants[row["client_id"]].add(row["variant"])
+    grouped = defaultdict(list)
+    for row in supplied.values():
+        if (row["variant"] == "Portuguese (Portugal)" and row["client_id"] and
+            row["client_id"] not in br_accounts and len(variants[row["client_id"]]) == 1 and
+            durations.get(row["path"], 0) >= 3.0):
+            grouped[row["client_id"]].append(row)
+    chosen = sorted(grouped, key=lambda value: hashlib.sha256(("17:" + value).encode()).hexdigest())[:pt_speakers]
+    selected = {}
+    for account in chosen:
+        rows = sorted(grouped[account], key=lambda row: hashlib.sha256(("17:" + row["path"]).encode()).hexdigest())
+        for row in rows[:clips_per_speaker]:
+            selected[row["path"]] = row
+    extra_budget = ByteBudget(1024 ** 3)
+    for split in ["train", "dev", "test"]:
+        archive = root / "archives" / f"pt_{split}_0.tar"
+        if not archive.exists():
+            raise ValueError("completed cached CV22 original-subset archives required")
+        with tarfile.open(archive, "r:") as tar:
+            for member in tar:
+                basename = Path(member.name).name
+                if member.isfile() and basename in selected:
+                    target = root / "audio" / basename
+                    if not target.exists():
+                        raw = tar.extractfile(member).read()
+                        extra_budget.reserve(len(raw)); target.write_bytes(raw)
+    pt_rows, missing = [], []
+    revision = "ae911de250fe9375d08e2daa2105b671d659d446"
+    for basename, row in sorted(selected.items()):
+        target = root / "audio" / basename
+        if not target.exists():
+            missing.append(basename); continue
+        speaker = "commonvoice:" + row["client_id"]
+        pt_rows.append({"id": "commonvoice22:" + Path(basename).stem,
+            "path": str(target.resolve()), "dataset": "common-voice-22-pt",
+            "source": "Common Voice22 original published subset union (historical CC0 mirror)",
+            "recording_id": speaker, "speaker_id": speaker,
+            "label": "pt-PT-unspecified", "label_level": "hierarchical_mixed_resolution",
+            "label_provenance": "self_report:CommonVoice22:variant:Portuguese(Portugal);regional_unspecified",
+            "duration": durations[basename], "text": row["sentence"], "english": None,
+            "split": "exploratory", "country": "PT", "parent_label": "pt-PT",
+            "original_variant": row["variant"], "original_accent": row["accents"],
+            "sentence_id": row["sentence_id"], "source_revision": revision,
+            "audio_sha256": _sha256(target), "license": "CC0-1.0 (historical original release; unofficial mirror)",
+            "session_provenance": "not supplied; all contributor recordings grouped together"})
+    combined = []
+    for original in broad:
+        row = dict(original)
+        row["original_label_level"] = row["label_level"]
+        row["label_level"] = "hierarchical_mixed_resolution"
+        combined.append(row)
+    combined.extend(pt_rows)
+    combined.sort(key=lambda row: row["id"])
+    if len({row["id"] for row in combined}) != len(combined):
+        raise ValueError("duplicate audio records across hierarchy cohorts")
+    if {row["speaker_id"] for row in broad} & {row["speaker_id"] for row in pt_rows}:
+        raise ValueError("overlapping broad BR and PT contributor cohorts")
+    manifest = root / "manifest.hierarchical_mixed.raw.jsonl"
+    manifest.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in combined), encoding="utf-8")
+    report = summarize(combined)
+    report.update({"manifest": str(manifest), "status": "mixed_resolution_hierarchical_exploratory",
+        "parent_mapping": {"pt-BR-sao_paulo_state_self_report": "pt-BR",
+                           "pt-BR-south_self_report": "pt-BR", "pt-PT-unspecified": "pt-PT"},
+        "pt_eligible_contributors": len(grouped), "pt_selected_contributors": len(chosen),
+        "pt_clips_per_contributor_cap": clips_per_speaker, "minimum_seconds": 3.0, "seed": 17,
+        "extra_audio_bytes": extra_budget.used, "missing_selected_audio": missing,
+        "warning": "Three mixed-resolution outputs: two broad BR regional self-reports and one unspecified PT variety. No second PT region is invented. Parent-country/variety scores and within-BR regional scores must be reported separately. Related-source overlap with CV17 remains."})
+    _write_json(evidence, report)
+    return report
 
 
 def main(argv=None) -> None:
@@ -592,6 +687,11 @@ def main(argv=None) -> None:
     cv22.add_argument("--evidence", type=Path, required=True)
     cv22.add_argument("--clips-per-speaker", type=int, default=20)
     cv22.add_argument("--min-duration", type=float, default=3.0)
+    hierarchy = sub.add_parser("common-voice22-hierarchical")
+    hierarchy.add_argument("--root", type=Path, required=True)
+    hierarchy.add_argument("--evidence", type=Path, required=True)
+    hierarchy.add_argument("--pt-speakers", type=int, default=30)
+    hierarchy.add_argument("--clips-per-speaker", type=int, default=30)
     cv = sub.add_parser("audit-common-voice")
     cv.add_argument("--metadata", type=Path, required=True)
     cv.add_argument("--evidence", type=Path, required=True)
@@ -607,6 +707,9 @@ def main(argv=None) -> None:
     elif args.command == "common-voice22-regional":
         result = acquire_common_voice22_regional(args.root, args.mapping_file,
                                                 args.evidence, args.clips_per_speaker, args.min_duration)
+    elif args.command == "common-voice22-hierarchical":
+        result = prepare_common_voice22_hierarchical(args.root, args.evidence,
+                                                    args.pt_speakers, args.clips_per_speaker)
     else:
         result = audit_common_voice(args.metadata, args.evidence)
     print(json.dumps(result, ensure_ascii=False, indent=2))
