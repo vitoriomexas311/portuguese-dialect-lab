@@ -12,6 +12,7 @@ import hashlib
 import io
 import json
 import random
+import subprocess
 import tarfile
 import unicodedata
 from datetime import datetime, timezone
@@ -154,6 +155,8 @@ def acquire(cv_root: str | Path, output_root: str | Path, exclude_manifests: lis
     output.mkdir(parents=True, exist_ok=True)
     (output / "audio").mkdir(exist_ok=True)
     report = {"created_at": datetime.now(timezone.utc).isoformat(), "status": "running",
+              "code_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "implementation_sha256": sha(Path(__file__)),
               "source_url": SOURCE, "paper_url": PAPER, "repository_url": REPOSITORY,
               "reference_provenance": "professional human translators; publisher model-based quality checks and manual retranslation",
               "license": "CC0-1.0 per CoVoST2 publication/repository", "target_clips": limit,
