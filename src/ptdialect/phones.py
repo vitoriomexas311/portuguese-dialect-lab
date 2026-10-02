@@ -46,7 +46,7 @@ class PhoneAdapter:
 
 
 def annotate_audio_hypotheses(records: list[dict], out_dir: str | Path, *, kind: str = "phones",
-                              asr_name: str = "whisper-small", device: str = "cpu") -> dict:
+                              asr_name: str = "whisper-small", device: str = "cpu", resume: bool = False) -> dict:
     """Create a local augmented manifest containing genuine machine hypotheses.
 
     The output intentionally preserves references for later evaluation; keep it
@@ -59,8 +59,8 @@ def annotate_audio_hypotheses(records: list[dict], out_dir: str | Path, *, kind:
     output = Path(out_dir)
     output.mkdir(parents=True, exist_ok=True)
     destination = output / "manifest.hypotheses.jsonl"
-    if destination.exists():
-        raise FileExistsError("Use a fresh hypothesis run directory")
+    if destination.exists() and not resume:
+        raise FileExistsError("Use a fresh hypothesis run directory or explicitly --resume from matching content-addressed caches")
     adapter = PhoneAdapter(device=device) if kind == "phones" else ASRAdapter(asr_name, device=device)
     identity = dict(adapter.identity, kind=kind, sample_rate=SAMPLE_RATE, max_seconds=MAX_SECONDS,
                     device=device, dtype="float32", decoding="greedy_ctc" if kind == "phones" else "greedy_whisper",
@@ -71,7 +71,8 @@ def annotate_audio_hypotheses(records: list[dict], out_dir: str | Path, *, kind:
     hits = 0
     elapsed_inference = 0.0
     try:
-        with destination.open("x") as stream:
+        temporary = destination.with_suffix(".jsonl.partial")
+        with temporary.open("w") as stream:
             for record in records:
                 digest = hashlib.sha256(Path(record["path"]).read_bytes()).hexdigest()
                 config = dict(identity, audio_sha256=digest, start=record.get("start", 0), end=record.get("end"))
@@ -92,13 +93,41 @@ def annotate_audio_hypotheses(records: list[dict], out_dir: str | Path, *, kind:
                 stream.write(json.dumps(enriched, ensure_ascii=False) + "\n")
                 stream.flush()
                 completed += 1
+                if completed % 10 == 0:
+                    from .io import write_json
+                    write_json(output / "hypotheses-checkpoint.json", {"status": "running", "kind": kind,
+                               "completed": completed, "total": len(records), "cache_hits": hits,
+                               "inference_seconds": elapsed_inference})
+                    print(json.dumps({"kind": kind, "completed": completed, "total": len(records), "cache_hits": hits}), flush=True)
+        temporary.replace(destination)
     finally:
         adapter.close()
     report = {"status": "completed", "kind": kind, "n": completed, "cache_hits": hits,
               "model": identity, "inference_seconds": elapsed_inference,
               "interpretation": "machine predictions, not human phonetic/transcript ground truth",
               "output": str(destination)}
+    from .io import revision, write_json
+    report["code_commit"] = revision()
+    write_json(output / "hypotheses-checkpoint.json", report)
     (output / "hypotheses-report.json").write_text(json.dumps(report, indent=2) + "\n")
     return report
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest")
+    parser.add_argument("out_dir")
+    parser.add_argument("--kind", choices=("phones", "asr_text"), default="phones")
+    parser.add_argument("--asr", default="whisper-small")
+    parser.add_argument("--resume", action="store_true")
+    args = parser.parse_args()
+    records = [json.loads(line) for line in Path(args.manifest).read_text().splitlines() if line.strip()]
+    result = annotate_audio_hypotheses(records, args.out_dir, kind=args.kind, asr_name=args.asr, resume=args.resume)
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()
 
 
