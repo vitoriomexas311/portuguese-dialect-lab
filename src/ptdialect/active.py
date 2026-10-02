@@ -12,7 +12,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import pairwise_distances_argmin_min
 from scipy.integrate import trapezoid
 
-from .benchmark import balanced_subset, summary, validate_isolation
+from .benchmark import balanced_subset, benchmark_identity, summary, validate_isolation
 from .features import build_features
 from .io import digest, read_jsonl, revision, utcnow, write_json
 from .metrics import detection_metrics
@@ -95,12 +95,14 @@ def _duration_batch(order, pool, records, seconds):
     return chosen
 
 
-def simulate(manifest, feature="xlsr_mean", train_limit=150, eval_limit=50, seeds=(17, 42, 73)):
+def simulate(manifest, feature="xlsr_mean", train_limit=150, eval_limit=50, seeds=(17, 42, 73), allow_exploratory=False):
     rows = read_jsonl(manifest)
     validate_isolation(rows)
     labels = sorted(k for k, v in summary(rows).items() if v["primary_eligible"])
+    if allow_exploratory:
+        labels = sorted(k for k, v in summary(rows).items() if v["splits"]["train"]["speakers"] >= 2 and v["splits"]["dev"]["speakers"] >= 2)
     if len(labels) < 2:
-        raise ValueError("Two primary-eligible labels required")
+        raise ValueError("Two eligible labels required for the explicitly selected benchmark track")
     train = balanced_subset([r for r in rows if r["split"] == "train" and r["label"] in labels], train_limit)
     dev = balanced_subset([r for r in rows if r["split"] == "dev" and r["label"] in labels], eval_limit)
     matrix, ids = build_features(inference_records(train + dev), feature, Path(".artifacts/features"))
@@ -113,6 +115,9 @@ def simulate(manifest, feature="xlsr_mean", train_limit=150, eval_limit=50, seed
     truth = np.asarray([label_map[r["label"]] for r in dev])
     durations = np.asarray([min(float(r["duration"]), 10) for r in train])
     total_seconds = durations.sum()
+    identity = benchmark_identity(rows)
+    output_root = Path("results/active") / f"{identity[:12]}-{feature}"
+    run_stamp = utcnow().replace(":", "").replace("-", "").replace(".", "")
     metadata = [{"speaker_id": r["speaker_id"], "duration": r["duration"]} for r in train]
     for seed in seeds:
         rng = np.random.default_rng(seed)
@@ -130,6 +135,7 @@ def simulate(manifest, feature="xlsr_mean", train_limit=150, eval_limit=50, seed
             selected = list(initial)
             result = {"strategy": strategy, "seed": seed, "code_commit": revision(), "feature": feature,
                       "created_at": utcnow(), "simulation": True, "status": "running", "labels": labels,
+                      "benchmark_identity": identity, "benchmark_track": "exploratory" if allow_exploratory else "primary",
                       "initial_seed_digest": digest(sorted(train[i]["id"] for i in initial)),
                       "evaluation_digest": digest([r["id"] for r in dev]), "pool_seconds": float(total_seconds), "rounds": [],
                       "notes": ["Existing verified corpus labels revealed only after selection.",
@@ -137,7 +143,7 @@ def simulate(manifest, feature="xlsr_mean", train_limit=150, eval_limit=50, seed
                                 "Queries reveal whole speaker groups and charge all retained audio from that speaker once.",
                                 "Duration targets are approximate because speaker groups are indivisible; actual budgets are plotted.",
                                 "BADGE uses fixed 128-d random projection and at most 100 k-means++ centers per acquisition."]}
-            destination = Path("results/active") / f"{strategy}-s{seed}.json"
+            destination = output_root / f"{strategy}-s{seed}-{run_stamp}.json"
             try:
                 for round_no in range(5):
                     scaler, model = _fit(X[selected], oracle[selected], seed)

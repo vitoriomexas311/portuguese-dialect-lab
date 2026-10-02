@@ -26,16 +26,16 @@ def _save(fig, name):
 
 
 def report():
-    from .methods import METHODS
+    from .methods import METHODS, PRIMARY_METHOD_IDS
     runs = _load("results/experiments/D*/*.json")
-    active = _load("results/active/*.json")
+    active = _load("results/active/**/*.json")
     complete = [r for r in runs if r.get("status") == "completed"]
     # A screening cohort must have identical evaluation IDs, labels, task, duration,
     # labeled fraction and training seed design. Do not mix scores across benchmarks.
     cohorts = collections.defaultdict(list)
     for r in complete:
         key = (r["evaluation_split"], tuple(r["labels"]), r["evaluation_digest"],
-               r["condition_seconds"], r["training_clips"], r["labeled_fraction"], r["seed"])
+               r["condition_seconds"], r["training_digest"], r["labeled_fraction"], r["seed"])
         cohorts[key].append(r)
     primary = max((v for k, v in cohorts.items() if k[0] == "dev"), key=lambda v: len({r["method_id"] for r in v}), default=[])
     latest = {}
@@ -114,7 +114,7 @@ def report():
             axes[0].bar(labels, [ll[x]["speakers"] for x in labels]); axes[0].set(title="Available grouped speakers", ylabel="Speakers")
             axes[1].bar(labels, [ll[x]["minutes_10s_condition"] for x in labels]); axes[1].set(title="Usable capped audio", ylabel="Minutes (first 10 seconds per clip)")
             _save(fig, "benchmark-coverage")
-    aa = [r for r in active if r["status"] == "completed"]
+    aa = [r for r in active if r["status"] == "completed" and (not ordered or r["labels"] == ordered[0]["labels"])]
     if aa:
         fig, ax = plt.subplots(figsize=(8, 5))
         for strategy in sorted({r["strategy"] for r in aa}):
@@ -127,7 +127,8 @@ def report():
         ax.legend(); _save(fig, "active-learning")
     lines = ["# Campaign 001: current evidence", "", f"Generated {utcnow()}.", "",
              "Dialect detection is primary; transcription and English translation are subsequent tasks.", "",
-             f"Completed detector configurations: **{counts.get('completed', 0)} / {len(METHODS)}**. Attempted runs: {len(runs)}.", "",
+             f"Completed primary configurations: **{sum(r['status'] == 'completed' for r in table if r['method_id'] in PRIMARY_METHOD_IDS)} / {len(PRIMARY_METHOD_IDS)}**. "
+             f"Completed supplemental configurations: **{sum(r['status'] == 'completed' for r in table if r['method_id'] not in PRIMARY_METHOD_IDS)} / {len(METHODS)-len(PRIMARY_METHOD_IDS)}**. Attempted runs: {len(runs)}.", "",
              "| ID | Method | Status | Comparable validation macro-F1 |", "|---|---|---|---:|"]
     for row in table:
         score = row["comparable_dev_macro_f1"]

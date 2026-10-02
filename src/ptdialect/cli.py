@@ -36,6 +36,7 @@ def main():
     active.add_argument("--feature", default="xlsr_mean")
     active.add_argument("--train-limit", type=int, default=150)
     active.add_argument("--eval-limit", type=int, default=50)
+    active.add_argument("--allow-exploratory", action="store_true")
     freeze = sub.add_parser("freeze")
     freeze.add_argument("manifest")
     freeze.add_argument("--selection-file", default="results/selection.json")
