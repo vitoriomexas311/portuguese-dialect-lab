@@ -184,5 +184,23 @@
     "family": "supplemental_speaker",
     "feature": "ecapa",
     "description": "Supplemental linear probe on 192-dimensional frozen ECAPA speaker embeddings; not a pretrained dialect detector."
+  },
+  "D32": {
+    "name": "WavLM shrinkage LDA",
+    "family": "supplemental_generative",
+    "feature": "wavlm",
+    "description": "Adaptive generative shared-covariance discriminant with automatic covariance shrinkage on frozen WavLM features."
+  },
+  "D33": {
+    "name": "WavLM RBF SVM",
+    "family": "supplemental_nonlinear",
+    "feature": "wavlm",
+    "description": "Adaptive nonlinear kernel classification on frozen WavLM features; distinct from a regularization sweep of its linear probe."
+  },
+  "D34": {
+    "name": "Speaker-grouped learned encoder stacking",
+    "family": "supplemental_fusion",
+    "feature": "multi_encoder",
+    "description": "Meta-logistic fusion trained on three-fold speaker-grouped out-of-fold XLS-R/WavLM/Whisper training probabilities; no development weighting."
   }
 }

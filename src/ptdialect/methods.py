@@ -3,12 +3,12 @@ from __future__ import annotations
 
 from .estimators import (
     AlignedLogistic, AcousticMixture, EstimatorAdapter, FeatureFusion,
-    HierarchicalClassifier, NeuralHead, PrototypeClassifier, SemiSupervised,
+    GroupedStacking, HierarchicalClassifier, NeuralHead, PrototypeClassifier, SemiSupervised,
     TextClassifier, UnitClassifier,
 )
 
 PRIMARY_METHOD_IDS = tuple(f"D{i:02d}" for i in range(1, 31))
-SUPPLEMENTAL_METHOD_IDS = ("D31",)
+SUPPLEMENTAL_METHOD_IDS = ("D31", "D32", "D33", "D34")
 
 
 def _method(name, family, feature, description):
@@ -47,6 +47,9 @@ METHODS = {
     "D29": _method("Paired feature-perturbation consistency", "semi_supervised", "xlsr", "Small head with supervised and paired-embedding-perturbation prediction consistency losses; not audio augmentation."),
     "D30": _method("Confidence-filtered self-training", "semi_supervised", "xlsr", "Iterative high-confidence pseudo-label additions from explicitly supplied train pool."),
     "D31": _method("ECAPA speaker-representation probe", "supplemental_speaker", "ecapa", "Supplemental linear probe on 192-dimensional frozen ECAPA speaker embeddings; not a pretrained dialect detector."),
+    "D32": _method("WavLM shrinkage LDA", "supplemental_generative", "wavlm", "Adaptive generative shared-covariance discriminant with automatic covariance shrinkage on frozen WavLM features."),
+    "D33": _method("WavLM RBF SVM", "supplemental_nonlinear", "wavlm", "Adaptive nonlinear kernel classification on frozen WavLM features; distinct from a regularization sweep of its linear probe."),
+    "D34": _method("Speaker-grouped learned encoder stacking", "supplemental_fusion", "multi_encoder", "Meta-logistic fusion trained on three-fold speaker-grouped out-of-fold XLS-R/WavLM/Whisper training probabilities; no development weighting."),
 }
 
 
@@ -80,4 +83,10 @@ def make_estimator(method_id: str, n_classes: int, seed: int = 17):
         return FeatureFusion(n_classes, seed, method_id)
     if method_id in {"D28", "D30"}:
         return SemiSupervised(n_classes, seed, method_id)
+    if method_id == "D32":
+        return EstimatorAdapter(n_classes, seed, "lda")
+    if method_id == "D33":
+        return EstimatorAdapter(n_classes, seed, "svm")
+    if method_id == "D34":
+        return GroupedStacking(n_classes, seed)
     return EstimatorAdapter(n_classes, seed, "logistic")

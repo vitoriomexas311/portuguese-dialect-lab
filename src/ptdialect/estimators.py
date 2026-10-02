@@ -13,6 +13,8 @@ from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassif
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.cluster import MiniBatchKMeans
 from sklearn.semi_supervised import LabelSpreading
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+from sklearn.model_selection import StratifiedGroupKFold
 import torch
 from torch import nn
 
@@ -137,6 +139,7 @@ class EstimatorAdapter(Head):
             "svm": lambda: SVC(C=3, kernel="rbf", probability=True, class_weight="balanced", random_state=self.seed),
             "boost": lambda: HistGradientBoostingClassifier(max_iter=100, max_leaf_nodes=15, l2_regularization=1, random_state=self.seed),
             "forest": lambda: RandomForestClassifier(n_estimators=160, max_features="sqrt", min_samples_leaf=2, class_weight="balanced_subsample", n_jobs=1, random_state=self.seed),
+            "lda": lambda: LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto"),
         }
         self.model_ = models[self.kind]().fit(Z, y)
         return self
@@ -370,6 +373,66 @@ class FeatureFusion(Head):
             X = np.asarray(X, dtype=object)
             return .5 * (self.models_[0].predict_proba(np.asarray(X[:, :-1], dtype=float)) + self.models_[1].predict_proba(X[:, -1]))
         return np.mean([model.predict_proba(block) for model, block in zip(self.models_, self._blocks(X))], axis=0)
+
+
+class GroupedStacking(Head):
+    """Learn encoder fusion from speaker-disjoint out-of-fold train predictions."""
+    def _blocks(self, X):
+        from .features import FEATURE_BLOCKS
+        X = np.asarray(X, dtype=np.float32)
+        widths = FEATURE_BLOCKS["multi_encoder"]
+        if X.ndim != 2 or X.shape[1] != sum(widths):
+            raise MethodBlocked("blocked_dependency: stacking requires declared multi_encoder block widths")
+        return np.split(X, np.cumsum(widths)[:-1], axis=1)
+
+    def fit(self, X, y):
+        import hashlib
+        import json
+        y = self._y(y)
+        records = getattr(self, "records_", [])
+        if len(records) != len(y) or any(not r.get("speaker_id") for r in records):
+            raise MethodBlocked("blocked_data: stacking requires matching training speaker IDs via fit_context")
+        groups = np.asarray([str(r["speaker_id"]) for r in records])
+        for speaker in np.unique(groups):
+            if len(np.unique(y[groups == speaker])) != 1:
+                raise MethodBlocked("blocked_data: a training speaker has inconsistent class labels")
+        counts = {int(k): len(set(groups[y == k])) for k in self.classes_}
+        if min(counts.values()) < 3:
+            raise MethodBlocked("blocked_data: stacking needs at least three independent training speakers per class")
+        blocks = self._blocks(X)
+        oof = np.full((len(y), len(blocks) * self.n_classes), np.nan)
+        assigned = np.zeros(len(y), dtype=int)
+        splitter = StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=self.seed)
+        self.fold_metadata_ = []
+        for fold, (train_idx, holdout_idx) in enumerate(splitter.split(np.zeros(len(y)), y, groups)):
+            train_groups, holdout_groups = set(groups[train_idx]), set(groups[holdout_idx])
+            if train_groups & holdout_groups:
+                raise MethodBlocked("blocked_data: stacking group isolation failed")
+            if set(y[train_idx]) != set(self.classes_):
+                raise MethodBlocked("blocked_data: a grouped stacking training fold is missing a class")
+            for encoder, block in enumerate(blocks):
+                base = EstimatorAdapter(self.n_classes, self.seed, "logistic").fit(block[train_idx], y[train_idx])
+                oof[holdout_idx, encoder * self.n_classes:(encoder + 1) * self.n_classes] = base.predict_proba(block[holdout_idx])
+            assigned[holdout_idx] += 1
+            def group_digest(values):
+                return hashlib.sha256(json.dumps(sorted(values)).encode()).hexdigest()
+            self.fold_metadata_.append({"fold": fold, "training_clips": len(train_idx), "holdout_clips": len(holdout_idx),
+                                        "training_speakers": len(train_groups), "holdout_speakers": len(holdout_groups),
+                                        "training_speaker_digest": group_digest(train_groups),
+                                        "holdout_speaker_digest": group_digest(holdout_groups),
+                                        "speaker_overlap": False})
+        if not np.isfinite(oof).all() or not np.all(assigned == 1):
+            raise MethodBlocked("blocked_data: stacking out-of-fold rows are incomplete or duplicated")
+        self.meta_model_ = LogisticRegression(C=1, class_weight="balanced", max_iter=400, random_state=self.seed).fit(oof, y)
+        self.models_ = [EstimatorAdapter(self.n_classes, self.seed, "logistic").fit(block, y) for block in blocks]
+        self.stacking_policy_ = "three speaker-grouped training folds; meta classifier sees out-of-fold probabilities only; bases refit full train"
+        self.training_speakers_per_class_ = counts
+        self.oof_assignments_per_row_ = assigned
+        return self
+
+    def predict_proba(self, X):
+        probabilities = np.concatenate([model.predict_proba(block) for model, block in zip(self.models_, self._blocks(X))], axis=1)
+        return self.meta_model_.predict_proba(probabilities)
 
 
 class NeuralHead(Head):
