@@ -2,6 +2,8 @@
 
 The primary campaign has thirty preregistered **configurations across methodological families**, not thirty unrelated foundation models. Repeated seeds, regularization sweeps, failed jobs, and unrun configurations do not increase the completed-method count. The executable registry is `ptdialect.methods.METHODS`; a machine-readable snapshot is in `configs/methods.json`. `PRIMARY_METHOD_IDS` fixes D01–D30, while `SUPPLEMENTAL_METHOD_IDS` identifies subsequent additions. An unavailable primary method does not become completed because a supplemental method ran.
 
+The [per-method implementation reference](registry/README.md) gives individual D01–D34 recipes, inputs, fitted parameters, hypotheses, limitations, primary sources, rights and reproduction commands.
+
 ## Shared estimator contract
 
 `make_estimator(method_id, n_classes, seed)` returns an estimator supporting `fit(X, y)`, `predict_proba(X)`, and `predict(X)`. Targets must be integers `0..n_classes-1`, each represented in training. Probability column `k` corresponds to target `k`. Features and predictions preserve input row order. Train-only standardization and text vocabulary fitting occur inside estimators. Encoders remain frozen in this campaign. Neural heads run on CPU, use 30 epochs, Adam at 0.001, batch size 64, weight decay 0.001, and gradient clipping at 5; these are bounded screening recipes, not claims of converged optimum. External runner timeouts remain authoritative.
