@@ -65,7 +65,7 @@ def _name_for(spec):
 def experiment(manifest, method_id, output_root="results/experiments", seed=42,
                train_limit=150, eval_limit=50, split="dev", allow_exploratory=False,
                fit_seconds=300, bootstrap=0, duration=10, labeled_fraction=.8,
-               selection_file="results/selection.json"):
+               selection_file="results/selection.json", regularization=None):
     from . import features
     from .methods import METHODS, make_estimator
     stamp = utcnow().replace(":", "").replace("-", "").replace(".", "")
@@ -74,7 +74,8 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
     result = {"run_id": run_id, "method_id": method_id, "method_name": _name_for(METHODS[method_id]),
               "code_commit": revision(), "started_at": utcnow(), "status": "running",
               "seed": seed, "evaluation_split": split, "condition_seconds": duration,
-              "labeled_fraction": labeled_fraction, "fit_cap_seconds": fit_seconds}
+              "labeled_fraction": labeled_fraction, "fit_cap_seconds": fit_seconds,
+              "estimator_parameters": {} if regularization is None else {"C": regularization}}
     write_json(destination, result)
     started = time.monotonic()
     try:
@@ -94,6 +95,8 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
                     eval_limit != recipe["maximum_per_label_test"] or
                     bootstrap != recipe["bootstrap_speaker_resamples"]):
                 raise DataError("Test arguments differ from the frozen seed, duration, training, or uncertainty recipe")
+            if result["estimator_parameters"] != freeze.get("selected_estimator_parameters", {}).get(method_id, {}):
+                raise DataError("Test estimator parameters differ from the selected validation recipe")
             result["selection_freeze"] = freeze
         eligibility = summary(all_records)
         eligible = sorted(k for k, v in eligibility.items() if v["primary_eligible"])
@@ -142,6 +145,10 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
         y = np.asarray([index[r["label"]] for r in labeled])
         truth = np.asarray([index[r["label"]] for r in evaluation])
         estimator = make_estimator(method_id, len(eligible), seed)
+        if regularization is not None:
+            if not np.isfinite(regularization) or regularization <= 0:
+                raise ValueError("Regularization C must be finite and positive")
+            estimator.set_params(C=float(regularization))
         if hasattr(estimator, "fit_context"):
             estimator.fit_context(labeled)
         if method_id in {"D28", "D30"}:
@@ -157,13 +164,17 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
         with time_limit(fit_seconds):
             estimator.fit(X, y)
         result["fit_seconds"] = time.monotonic() - t
+        result["training_audit"] = {name: getattr(estimator, name) for name in
+                                    ("fold_metadata_", "training_speakers_per_class_", "stacking_policy_", "pseudo_count_")
+                                    if hasattr(estimator, name)}
         import joblib
         model_path = Path(".artifacts/models") / f"{run_id}.joblib"
         model_path.parent.mkdir(parents=True, exist_ok=True)
         artifact = {"estimator": estimator, "labels": eligible, "feature": result["feature"],
                     "duration": duration, "code_commit": result["code_commit"],
                     "training_digest": result["training_digest"], "feature_revisions": feature_revisions,
-                    "feature_identities": identities, "hypothesis_policy": hypothesis_policy}
+                    "feature_identities": identities, "hypothesis_policy": hypothesis_policy,
+                    "estimator_parameters": result["estimator_parameters"]}
         if split == "test":
             from .calibration import fit_temperature, apply_temperature, choose_abstention_threshold
             calibration_rows = [r for r in all_records if r["split"] == "dev" and r["label"] in eligible]
@@ -267,6 +278,7 @@ def freeze_selection(manifest, count=3, selection_file="results/selection.json",
               "benchmark_identity": benchmark_identity(read_jsonl(manifest)),
               "benchmark_track": "exploratory" if allow_exploratory else "primary",
               "finalists": [r["method_id"] for r in selected], "validation_winner": winner["method_id"],
+              "selected_estimator_parameters": {r["method_id"]: r.get("estimator_parameters", {}) for r in selected},
               "selection_run_ids": [r["run_id"] for r in selected],
               "test_recipe": {"seeds": [17, 42, 73], "duration_seconds": [3, 10, 30],
                               "labeled_fraction": .8, "maximum_per_label_train": 10000,

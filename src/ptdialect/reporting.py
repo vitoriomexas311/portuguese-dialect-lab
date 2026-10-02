@@ -40,7 +40,9 @@ def report():
     primary = max((v for k, v in cohorts.items() if k[0] == "dev"), key=lambda v: len({r["method_id"] for r in v}), default=[])
     latest = {}
     for r in sorted(primary, key=lambda r: r["started_at"]):
-        latest[r["method_id"]] = r
+        mid = r["method_id"]
+        if mid not in latest or r["metrics"]["speaker_balanced_macro_f1"] > latest[mid]["metrics"]["speaker_balanced_macro_f1"]:
+            latest[mid] = r
     ordered = sorted(latest.values(), key=lambda r: r["metrics"]["speaker_balanced_macro_f1"], reverse=True)
     table = []
     for mid, spec in METHODS.items():
