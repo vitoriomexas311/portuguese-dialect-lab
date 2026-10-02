@@ -25,6 +25,20 @@
       "parent": "pt-BR",
       "status": "exploratory",
       "note": "Macroregion; does not imply one homogeneous dialect."
+    },
+    {
+      "id": "pt-BR-sao_paulo_state_self_report",
+      "name": "São Paulo state regional self-report category",
+      "parent": "pt-BR",
+      "status": "candidate_primary_broad_regional",
+      "note": "Explicit Paulista descriptions, heterogeneous speech area; separate from fine city/interior label track."
+    },
+    {
+      "id": "pt-BR-south_self_report",
+      "name": "Southern Brazil regional self-report category",
+      "parent": "pt-BR",
+      "status": "candidate_primary_broad_regional",
+      "note": "Explicit Sulista/South descriptions, heterogeneous macroregion; does not establish one homogeneous dialect."
     }
   ],
   "targets": [
@@ -86,18 +100,19 @@
     },
     {
       "id": "pt-BR-interior_sp",
-      "name": "São Paulo interior speech (ALIP sampling area)",
-      "parent": "pt-BR",
+      "name": "Interior São Paulo speech (heterogeneous regional research target)",
+      "parent": "pt-BR-sao_paulo_state_self_report",
       "level": "regional_research_target",
       "status": "exploratory",
       "sources": [
         "coraa"
-      ]
+      ],
+      "note": "ALIP supplies one sampled interior community; Common Voice interior self-reports are broader and are not automatically that community."
     },
     {
       "id": "pt-BR-sao_paulo",
       "name": "São Paulo city speech",
-      "parent": "pt-BR",
+      "parent": "pt-BR-sao_paulo_state_self_report",
       "level": "regional_research_target",
       "status": "exploratory",
       "sources": [
@@ -129,7 +144,7 @@
     {
       "id": "pt-BR-curitiba",
       "name": "Curitiba/Paraná speech",
-      "parent": "pt-BR",
+      "parent": "pt-BR-south_self_report",
       "level": "regional_research_target",
       "status": "unsupported",
       "sources": [
@@ -140,7 +155,7 @@
     {
       "id": "pt-BR-florianopolis",
       "name": "Florianópolis speech",
-      "parent": "pt-BR",
+      "parent": "pt-BR-south_self_report",
       "level": "regional_research_target",
       "status": "unsupported",
       "sources": [
@@ -151,7 +166,7 @@
     {
       "id": "pt-BR-porto_alegre",
       "name": "Porto Alegre/Rio Grande do Sul speech",
-      "parent": "pt-BR",
+      "parent": "pt-BR-south_self_report",
       "level": "regional_research_target",
       "status": "unsupported",
       "sources": [

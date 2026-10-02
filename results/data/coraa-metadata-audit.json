@@ -1,0 +1,68 @@
+{
+  "source_repository": "https://github.com/nilc-nlp/CORAA",
+  "linked_distribution": "gabrielrstan/CORAA-v1.1",
+  "revision": "719c91226a79f5f9a8984145f15f29626eabc29a",
+  "license": "CC-BY-NC-ND-4.0 per original authors; linked mirror metadata license=unknown does not override original",
+  "acquisition": "metadata only; no audio acquired",
+  "records": 402456,
+  "columns": [
+    "file_path",
+    "task",
+    "variety",
+    "dataset",
+    "accent",
+    "speech_genre",
+    "speech_style",
+    "up_votes",
+    "down_votes",
+    "votes_for_hesitation",
+    "votes_for_filled_pause",
+    "votes_for_noise_or_low_voice",
+    "votes_for_second_voice",
+    "votes_for_no_identified_problem",
+    "text"
+  ],
+  "corpus_accent_crosstab": [
+    {
+      "corpus": "ALIP",
+      "accent": "São Paulo (int.)",
+      "clips": 45005
+    },
+    {
+      "corpus": "C-ORAL-BRASIL I",
+      "accent": "Minas Gerais",
+      "clips": 13668
+    },
+    {
+      "corpus": "NURC-Recife",
+      "accent": "Recife",
+      "clips": 261906
+    },
+    {
+      "corpus": "SP2010",
+      "accent": "São Paulo (cap.)",
+      "clips": 46482
+    },
+    {
+      "corpus": "TEDx Talks",
+      "accent": "Misc.",
+      "clips": 35395
+    }
+  ],
+  "stable_global_speaker_id_field": false,
+  "grouping_findings": {
+    "SP2010": "Path identifies sequential segment counter, not original speaker/session.",
+    "ALIP": "Path identifies sequential segment counter, not original speaker/session.",
+    "C-ORAL-BRASIL I": "Path retains candidate original source-file suffix; source participants must be joined from original corpus.",
+    "NURC-Recife": "Many paths preserve interview directory; session groups potentially recoverable, global speaker/interviewer groups still require original metadata.",
+    "TEDx Talks": "Video ID retained in filename, but accent is Misc. and multiple appearances require grouping audit."
+  },
+  "primary_blockers": [
+    "Every explicit regional accent maps to exactly one constituent corpus: perfect corpus-label confounding.",
+    "No global speaker ID in acquired official-linked CSVs; segment IDs cannot be counted as independent speakers.",
+    "Original metadata joins and speaker/interviewer isolation required before supervised speaker-disjoint regional claims."
+  ],
+  "private_research_license_basis": "CC-BY-NC-ND4 section2(a)(1)(B) allows noncommercial production/reproduction of adapted material but not sharing it. Local research track only; no conclusion about commercial model distribution.",
+  "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en",
+  "status": "blocked_primary_grouping_and_source_confound"
+}
