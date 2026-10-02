@@ -460,6 +460,111 @@ def prepare_common_voice_regional(root: Path, mapping_evidence: Path, evidence: 
     return summary
 
 
+
+
+def acquire_common_voice22_regional(root: Path, mapping_file: Path, evidence: Path,
+                                    clips_per_speaker: int = 20,
+                                    min_duration: float = 3.0) -> dict:
+    """Acquire two separate regional tracks from published CV22 subsets.
+
+    Source metadata and public historical CC0 basis must be audited first.
+    No original CV17 manifest, split, or scored result is changed.
+    """
+    data_root = root.resolve()
+    root = data_root / "common_voice_22_0"
+    metadata = root / "metadata"
+    config = json.loads(mapping_file.read_text(encoding="utf-8"))
+    repo, revision = config["source_repo"], config["revision"]
+    base = f"https://huggingface.co/datasets/{repo}/resolve/{revision}/"
+    budget = ByteBudget(15 * 1024 ** 3, sum(p.stat().st_size for p in data_root.rglob("*") if p.is_file()))
+    for filename in ["train.tsv", "dev.tsv", "test.tsv", "clip_durations.tsv"]:
+        download(base + "transcript/pt/" + filename, metadata / filename, 100 * 1024 ** 2, budget)
+    with (metadata / "clip_durations.tsv").open(encoding="utf-8") as handle:
+        durations = {r["clip"]: float(r["duration[ms]"]) / 1000 for r in csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE)}
+    supplied = {}
+    for filename in ["train.tsv", "dev.tsv", "test.tsv"]:
+        with (metadata / filename).open(encoding="utf-8") as handle:
+            for row in csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE):
+                supplied.setdefault(row["path"], row)
+    identities = {"br_carioca": "pt-BR-rio_janeiro", "br_minas_gerais": "pt-BR-minas_gerais",
+                  "br_paulistano": "pt-BR-sao_paulo", "br_sao_paulo_interior": "pt-BR-interior_sp",
+                  "br_northeastern": "pt-BR-nordeste",
+                  "br_sao_paulo_state": "pt-BR-sao_paulo_state_self_report",
+                  "br_southern": "pt-BR-south_self_report"}
+    tracks = {}
+    for track, categories in config["tracks"].items():
+        exact = {original: identities[category] for category in categories
+                 for original in config["classes"][category]["descriptions"]}
+        account_labels = defaultdict(set)
+        for row in supplied.values():
+            if row["accents"] in exact:
+                account_labels[row["client_id"]].add(exact[row["accents"]])
+        grouped = defaultdict(list)
+        for row in supplied.values():
+            if (row["accents"] in exact and row["client_id"] and
+                len(account_labels[row["client_id"]]) == 1 and
+                durations.get(row["path"], 0) >= min_duration):
+                grouped[(exact[row["accents"]], row["client_id"])].append(row)
+        selected = {}
+        for (label, speaker), rows in grouped.items():
+            rows.sort(key=lambda row: hashlib.sha256(("17:" + row["path"]).encode()).hexdigest())
+            for row in rows[:clips_per_speaker]:
+                selected[row["path"]] = (label, row)
+        tracks[track] = {"selected": selected, "ambiguous_accounts": sum(len(x) > 1 for x in account_labels.values())}
+    all_selected = set().union(*(set(track["selected"]) for track in tracks.values()))
+    provenance = []
+    for split in ["train", "dev", "test"]:
+        filename = f"pt_{split}_0.tar"
+        print(json.dumps({"downloading_cv22_shard": filename, "selected_audio": len(all_selected)}), flush=True)
+        archive = root / "archives" / filename
+        provenance.append(download(base + f"audio/pt/{split}/" + filename, archive, 1024 ** 3, budget))
+        with tarfile.open(archive, "r:") as tar:
+            for member in tar:
+                basename = Path(member.name).name
+                if member.isfile() and basename in all_selected:
+                    target = root / "audio" / basename
+                    if not target.exists():
+                        raw = tar.extractfile(member).read()
+                        budget.reserve(len(raw))
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.write_bytes(raw)
+    reports = {}
+    for track, info in tracks.items():
+        records, missing = [], []
+        for basename, (label, row) in sorted(info["selected"].items()):
+            target = root / "audio" / basename
+            if not target.exists():
+                missing.append(basename)
+                continue
+            # Same contributor grouping namespace across historical releases.
+            speaker = "commonvoice:" + row["client_id"]
+            records.append({"id": "commonvoice22:" + Path(basename).stem,
+                "path": str(target.resolve()), "dataset": "common-voice-22-pt",
+                "source": "Common Voice22 original published subset union (historical CC0 mirror)",
+                "recording_id": speaker, "speaker_id": speaker, "label": label,
+                "label_level": "regional_self_report" if track == "fine" else "broad_regional_self_report",
+                "label_provenance": "self_report:CommonVoice22:accents:exact_reviewed_mapping",
+                "duration": durations[basename], "text": row["sentence"], "english": None,
+                "split": "exploratory", "country": "BR", "parent_label": "pt-BR",
+                "original_variant": row["variant"], "original_accent": row["accents"],
+                "sentence_id": row["sentence_id"], "source_revision": revision,
+                "audio_sha256": _sha256(target), "license": "CC0-1.0 (historical original release; unofficial mirror)",
+                "session_provenance": "not supplied; all contributor recordings grouped together"})
+        manifest = root / f"manifest.regional_{track}.raw.jsonl"
+        manifest.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in records), encoding="utf-8")
+        report = summarize(records)
+        report.update({"manifest": str(manifest), "missing_selected_audio": missing,
+                       "ambiguous_accounts_excluded": info["ambiguous_accounts"]})
+        reports[track] = report
+    result = {"source_repo": repo, "source_revision": revision, "mapping_file": str(mapping_file),
+              "published_metadata_rows": len(supplied), "tracks": reports,
+              "download_provenance": provenance, "aggregate_data_bytes_budget": budget.limit,
+              "selection": {"minimum_seconds": min_duration, "clips_per_speaker": clips_per_speaker, "seed": 17},
+              "warning": "Two separate regional tracks. No universal dialect ontology; no scored accuracy. CV22 overlaps older CV17 recordings/accounts, so it is not an independent external validation source. Root must freeze fresh grouped protocols without tuning older tests."}
+    _write_json(evidence, result)
+    return result
+
+
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -481,6 +586,12 @@ def main(argv=None) -> None:
     regional.add_argument("--evidence", type=Path, required=True)
     regional.add_argument("--clips-per-speaker", type=int, default=20)
     regional.add_argument("--min-duration", type=float, default=3.0)
+    cv22 = sub.add_parser("common-voice22-regional")
+    cv22.add_argument("--root", type=Path, required=True)
+    cv22.add_argument("--mapping-file", type=Path, required=True)
+    cv22.add_argument("--evidence", type=Path, required=True)
+    cv22.add_argument("--clips-per-speaker", type=int, default=20)
+    cv22.add_argument("--min-duration", type=float, default=3.0)
     cv = sub.add_parser("audit-common-voice")
     cv.add_argument("--metadata", type=Path, required=True)
     cv.add_argument("--evidence", type=Path, required=True)
@@ -493,6 +604,9 @@ def main(argv=None) -> None:
     elif args.command == "common-voice-regional":
         result = prepare_common_voice_regional(args.root, args.mapping_evidence,
                                                args.evidence, args.clips_per_speaker, args.min_duration)
+    elif args.command == "common-voice22-regional":
+        result = acquire_common_voice22_regional(args.root, args.mapping_file,
+                                                args.evidence, args.clips_per_speaker, args.min_duration)
     else:
         result = audit_common_voice(args.metadata, args.evidence)
     print(json.dumps(result, ensure_ascii=False, indent=2))
