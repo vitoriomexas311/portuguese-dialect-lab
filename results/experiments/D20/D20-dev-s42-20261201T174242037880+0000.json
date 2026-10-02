@@ -1,0 +1,57 @@
+{
+  "benchmark_identity": "ea2045fc66ba4107faaaff6a95a124950a110031d62fde17cc8b3bce37156f98",
+  "benchmark_track": "primary",
+  "code_commit": "0d2c03474985d05c38c2e5b13084a322c7c0c253",
+  "condition_seconds": 10,
+  "error": "blocked_data: source-aware objective requires multiple sources",
+  "error_type": "MethodBlocked",
+  "evaluation_clips": 79,
+  "evaluation_digest": "b3fbaa6d7e91742be5f47d5ec271e957375c30637f766cb3a52014bbdc1bb2fa",
+  "evaluation_split": "dev",
+  "feature": "xlsr",
+  "feature_identities": [
+    {
+      "device": "cpu",
+      "dtype": "float32",
+      "feature": "xlsr",
+      "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+      "max_seconds": 10,
+      "model_id": "facebook/wav2vec2-xls-r-300m",
+      "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+      "sample_rate": 16000,
+      "schema": "features-v1",
+      "versions": {
+        "librosa": "0.11.0",
+        "numpy": "2.4.6",
+        "soundfile": "0.14.0",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      }
+    }
+  ],
+  "feature_seconds": 0.2493872083723545,
+  "finished_at": "2026-12-01T17:42:42.327077+00:00",
+  "fit_cap_seconds": 300,
+  "label_levels": [
+    "variety"
+  ],
+  "labeled_fraction": 0.8,
+  "labels": [
+    "pt-BR",
+    "pt-PT"
+  ],
+  "manifest_digest": "b4cccae2f43e453c7baa341d591d2ef8691b31e6debcd3af54fd76d1a66aad0b",
+  "method_id": "D20",
+  "method_name": "Source-label group DRO",
+  "peak_process_memory_bytes": 386416640,
+  "run_id": "D20-dev-s42-20261201T174242037880+0000",
+  "seed": 42,
+  "started_at": "2026-12-01T17:42:42.056568+00:00",
+  "status": "blocked_data",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/backupmac/Documents/Codex/portuguese-dialect-lab/src/ptdialect/runner.py\", line 158, in experiment\n    estimator.fit(X, y)\n  File \"/Users/backupmac/Documents/Codex/portuguese-dialect-lab/src/ptdialect/estimators.py\", line 457, in fit\n    raise MethodBlocked(\"blocked_data: source-aware objective requires multiple sources\")\nptdialect.estimators.MethodBlocked: blocked_data: source-aware objective requires multiple sources\n",
+  "training_clips": 236,
+  "training_digest": "b934b36c4bee6deb5f65c861c2cf949e14d0386c685084984268b0f140a3d564",
+  "training_speakers": 41,
+  "unlabeled_pool_clips": 64,
+  "wall_seconds": 0.2698520002886653
+}
