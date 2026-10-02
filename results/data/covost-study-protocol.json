@@ -1,0 +1,30 @@
+{
+  "protocol_id": "covost-internal-study-v1-seed42-50dev100test",
+  "created_at": "2026-12-01T17:45:39.193438+00:00",
+  "status": "frozen_before_quality_inspection",
+  "code_commit": "54015fb092e1e777550615e02450e98b75e5524e",
+  "implementation_sha256": "28a2ac4c61e9e370a7053b8c0bbde0b785885f74f413234d8d63d68174a823e0",
+  "source_manifest_sha256": "212b52125b5e42f7019d21bbe21bbcd78ed888c82309a8e3f39f022a8bb27cdc",
+  "original_manifest_preserved": true,
+  "study_manifest_sha256": "c09669e3ae8e68059058d89d86b2ad8a81266f7def761fd4e1b8c26ceecdaf0c",
+  "study_manifest_path": "/Users/backupmac/Documents/Codex/portuguese-dialect-lab/.artifacts/data/covost2/manifest.translation-study.jsonl",
+  "seed": 42,
+  "split_rule": "sort supplied contributor IDs; Random(42).shuffle; first 50 dev, remaining 100 sealed test",
+  "original_official_split": "test",
+  "internal_split_counts": {
+    "dev": 50,
+    "test": 100
+  },
+  "split_kind": "internal study partition; not the official CoVoST benchmark split",
+  "cross_split_contributor_overlap": 0,
+  "dev_group_digest": "d75867218a3152072ea133a17c887699c6c14b65debf732222ff7b466d0dcac6",
+  "test_group_digest": "faa671f9ed335878a7789783f3d2aaf9a408df89a633e8bd38c8cd8e4bb689e0",
+  "selection": {
+    "upstream_asr_conditioning": "CV17/regional development Portuguese WER only",
+    "translation": "50-group study dev; maximize chrF++, then SacreBLEU, then lower measured runtime on exact metric ties",
+    "claim": "best observed development metrics; no proof of universal or statistically significant superiority"
+  },
+  "test_gate": "Record frozen chosen pipeline/checkpoint/runtime/prompt policy before evaluating the 100 sealed-test contributors. Never select or tune from sealed-test scores.",
+  "boundary": "Procedural evaluation policy; local files remain technically readable. No technical security seal is claimed.",
+  "references": "Published professional-human English; original publisher test membership retained in each local row."
+}
