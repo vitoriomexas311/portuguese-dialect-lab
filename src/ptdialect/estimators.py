@@ -126,17 +126,23 @@ class Head(ClassifierMixin, BaseEstimator):
 
 
 class EstimatorAdapter(Head):
-    def __init__(self, n_classes, seed=17, kind="logistic"):
+    def __init__(self, n_classes, seed=17, kind="logistic", C=None):
         super().__init__(n_classes, seed)
         self.kind = kind
+        self.C = C
 
     def fit(self, X, y):
         y = self._y(y)
+        if self.C is not None and (self.kind not in {"logistic", "svm"} or
+                                   isinstance(self.C, (bool, np.bool_)) or
+                                   not isinstance(self.C, (int, float, np.integer, np.floating)) or
+                                   not np.isfinite(self.C) or self.C <= 0):
+            raise ValueError("C override requires a finite positive scalar and logistic/SVM adapter")
         self.scaler_ = StandardScaler()
         Z = self.scaler_.fit_transform(np.asarray(X, dtype=np.float32))
         models = {
-            "logistic": lambda: LogisticRegression(C=1, class_weight="balanced", max_iter=400, random_state=self.seed),
-            "svm": lambda: SVC(C=3, kernel="rbf", probability=True, class_weight="balanced", random_state=self.seed),
+            "logistic": lambda: LogisticRegression(C=1 if self.C is None else self.C, class_weight="balanced", max_iter=400, random_state=self.seed),
+            "svm": lambda: SVC(C=3 if self.C is None else self.C, kernel="rbf", probability=True, class_weight="balanced", random_state=self.seed),
             "boost": lambda: HistGradientBoostingClassifier(max_iter=100, max_leaf_nodes=15, l2_regularization=1, random_state=self.seed),
             "forest": lambda: RandomForestClassifier(n_estimators=160, max_features="sqrt", min_samples_leaf=2, class_weight="balanced_subsample", n_jobs=1, random_state=self.seed),
             "lda": lambda: LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto"),
