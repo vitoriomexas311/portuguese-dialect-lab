@@ -37,3 +37,23 @@ python -m ptdialect.overlap_audit \
 ```
 
 Findings are appended after the code/protocol commit and actual audit. Zero-overlap or successful-header claims are reserved for observed results, never inferred merely from different filenames or dataset prefixes.
+
+## Observed audit findings
+
+All 12 present cohorts were inspected, including CoVoST and 11 detection/candidate cohorts. The audit verified **3,972 local audio paths**, representing **3,377 distinct actual audio-byte hashes**. Every header was readable; all files were mono. Observed sample rates were 16, 32 and 48 kHz. There were zero missing paths, supplied-hash mismatches, duration discrepancies beyond the declared tolerance or invalid headers. Every input manifest remained unchanged.
+
+The **150-record CoVoST challenge has zero overlap** with the union of all other audited cohorts by original Common Voice account key, original clip ID, exact audio hash and exact record ID. This includes both the new CV22 Portuguese-European hierarchy raw pool and its frozen benchmark. All CoVoST account keys were recognized under the confirmed prefix convention. No challenge rebuild is indicated by this audit.
+
+| Frozen cohort pair | Shared exact clips/audio hashes | Shared source account keys |
+|---|---:|---:|
+| CV17 national / CV17 regional | 137 | 14 |
+| CV17 national / CV22 broad regional | 53 | 5 |
+| CV17 national / CV22 hierarchy | 132 | 22 |
+| CV17 national / mixed-source domain | 843 | 87 |
+| CV22 broad regional / CV22 hierarchy | 443 | 47 |
+
+The domain comparison deliberately retains the complete original CV benchmark. The hierarchy deliberately retains its Brazilian regional branch. These observations quantify paired reuse rather than additional independent evidence.
+
+Cross-cohort partition cells also show two CV17 national-training clips in the separately partitioned regional test, and four national-training clips in the hierarchy test. Report the regional and hierarchical results as related task diagnostics; do not treat them as independent confirmations of an earlier model-selection result. Within **each individual frozen benchmark**, all train/development/test intersections are zero for account keys, exact audio hashes, original clip IDs and exact row IDs.
+
+Across label schemes, 330 actual audio hashes occur with multiple label strings, as expected when national, regional and mixed-resolution targets reuse a recording. No exact audio hash is assigned to multiple normalized Common Voice account keys, and no original Common Voice clip ID resolves to multiple actual audio hashes in the audited cohorts. The aggregate cross-partition cells and all pairwise counts are recorded in `results/data/cohort-overlap.json`; detailed source identifiers and snapshot hashes remain local.
