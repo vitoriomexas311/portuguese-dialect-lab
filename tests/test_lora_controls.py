@@ -1,10 +1,17 @@
 """Tiny mocked encoder only; no pretrained weights or downloads."""
 from types import SimpleNamespace
+import copy
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
+import weakref
+import numpy as np
 import torch
 from torch import nn
 
 from ptdialect.lora_study import AudioLoRADetector, LoRALinear, adapter_state, frozen_fingerprint, prepare_cohort
+from ptdialect import lora_study
 from ptdialect.methods import make_estimator
 
 
@@ -56,6 +63,65 @@ class LoRAControlTests(unittest.TestCase):
     def test_factory_cannot_silently_use_frozen_linear_probe(self):
         with self.assertRaisesRegex(ValueError, "lora_study"):
             make_estimator("D35", 2)
+
+    def test_adapter_roundtrip_inference_is_exact_and_disposes_model(self):
+        torch.manual_seed(17)
+        base = TinyEncoder(); frozen = copy.deepcopy(base.state_dict())
+        model = AudioLoRADetector(base, 2, hidden_size=4)
+        values = torch.randn(1, 4, 6)
+        optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=.01)
+        model.set_training(True)
+        for _ in range(2):
+            optimizer.zero_grad()
+            nn.functional.cross_entropy(model(values, [3]), torch.tensor([1])).backward(); optimizer.step()
+        model.set_training(False)
+        with torch.inference_mode(): expected = model(values, [3]).softmax(-1).numpy()
+        def loader():
+            encoder = TinyEncoder(); encoder.load_state_dict(frozen)
+            return encoder, object()
+        with tempfile.TemporaryDirectory() as directory, patch.dict(lora_study.CONFIG, {"hidden_size": 4}), patch.object(lora_study, "_load_base_cached", side_effect=loader):
+            path = Path(directory) / "adapter.pt"
+            torch.save(lora_study.make_artifact_payload(model, ["a", "b"], "a" * 40, "b" * 64), path)
+            loaded, _, labels = lora_study.load_trained_adapter(path)
+            self.assertEqual(labels, ["a", "b"])
+            self.assertFalse(loaded.encoder.training)
+            with torch.inference_mode(): actual = loaded(values, [3]).softmax(-1).numpy()
+            np.testing.assert_array_equal(expected, actual)
+            refs = []; original = lora_study._model_from_payload
+            def tracked(payload):
+                output = original(payload); refs.append(weakref.ref(output[0])); return output
+            class NoReferences(dict):
+                def __getitem__(self, key):
+                    if key not in {"id", "path"}: raise AssertionError("reference/label access")
+                    return super().__getitem__(key)
+            def input_stub(record, processor, return_seconds=False):
+                self.assertEqual(set(record), {"id", "path"})
+                self.assertTrue(torch.is_inference_mode_enabled())
+                return values, [3], .06
+            with patch.object(lora_study, "_model_from_payload", side_effect=tracked), patch.object(lora_study, "_input", side_effect=input_stub):
+                probability, identity = lora_study.predict_audio_artifact(path, [NoReferences(id="one", path="unused")])
+            np.testing.assert_array_equal(probability, expected)
+            self.assertTrue(identity["inference_mode"])
+            self.assertIsNone(refs[0]())
+
+    def test_reload_refuses_missing_mismatched_keys_shapes_and_checksum(self):
+        model = AudioLoRADetector(TinyEncoder(), 2, hidden_size=4)
+        with tempfile.TemporaryDirectory() as directory, patch.dict(lora_study.CONFIG, {"hidden_size": 4}):
+            path = Path(directory) / "bad.pt"
+            clean = lora_study.make_artifact_payload(model, ["a", "b"], "a" * 40, "b" * 64)
+            with patch.object(lora_study, "_load_base_cached", side_effect=AssertionError("must reject before loading")):
+                for defect in ("missing", "shape", "checksum", "pin", "config"):
+                    payload = copy.deepcopy(clean)
+                    if defect == "missing": payload["trainable_state"].pop("head.bias")
+                    if defect == "shape":
+                        payload["trainable_state"]["head.weight"] = payload["trainable_state"]["head.weight"][:, :-1]
+                        payload["state_sha256"] = lora_study._state_checksum(payload["trainable_state"])
+                    if defect == "checksum": payload["state_sha256"] = "0" * 64
+                    if defect == "pin": payload["base_revision"] = "wrong"
+                    if defect == "config": payload["config"]["rank"] = 4
+                    torch.save(payload, path)
+                    with self.subTest(defect=defect), self.assertRaises(ValueError):
+                        lora_study.load_trained_adapter(path)
 
 
 if __name__ == "__main__": unittest.main()

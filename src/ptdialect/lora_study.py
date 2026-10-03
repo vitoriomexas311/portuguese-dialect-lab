@@ -1,6 +1,7 @@
 """D35: gated CPU Whisper encoder LoRA detection, never ASR fine-tuning."""
 from __future__ import annotations
 import argparse
+import gc
 import hashlib
 import json
 import math
@@ -55,6 +56,7 @@ class AudioLoRADetector(nn.Module):
         self.set_training(False)
 
     def set_training(self, enabled):
+        self.training = bool(enabled)
         self.encoder.eval()
         self.head.train(enabled)
         for module in self.encoder.modules():
@@ -81,6 +83,124 @@ def frozen_fingerprint(model):
 
 def adapter_state(model):
     return {name: p.detach().cpu().clone() for name, p in model.named_parameters() if p.requires_grad}
+
+
+def _source_hash():
+    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+
+
+def _state_checksum(state):
+    h = hashlib.sha256()
+    for name, tensor in sorted(state.items()):
+        if not isinstance(name, str) or not isinstance(tensor, torch.Tensor) or tensor.dtype != torch.float32 or not torch.isfinite(tensor).all():
+            raise DataError("Adapter state requires finite float32 named tensors")
+        tensor = tensor.detach().cpu().contiguous()
+        h.update(name.encode()); h.update(str(tensor.dtype).encode())
+        h.update(json.dumps(list(tensor.shape)).encode()); h.update(tensor.numpy().tobytes())
+    return h.hexdigest()
+
+
+def make_artifact_payload(model, labels, code_commit, training_digest):
+    state = adapter_state(model)
+    return dict(format_version=1, trainable_state=state, base_model=BASE_ID, base_revision=BASE_REVISION,
+                config=dict(CONFIG), labels=list(labels), source_sha256=_source_hash(), code_commit=code_commit,
+                training_digest=training_digest, feature_duration_seconds=10, state_sha256=_state_checksum(state))
+
+
+def _read_artifact(path):
+    path = Path(path)
+    if path.suffix != ".pt" or not path.is_file():
+        raise DataError("A local existing .pt adapter artifact is required")
+    payload = torch.load(path, weights_only=True, map_location="cpu")
+    required = {"format_version", "trainable_state", "base_model", "base_revision", "config", "labels", "source_sha256",
+                "code_commit", "training_digest", "feature_duration_seconds", "state_sha256"}
+    if not isinstance(payload, dict) or set(payload) != required or payload["format_version"] != 1:
+        raise DataError("Unsupported adapter payload schema")
+    if payload["base_model"] != BASE_ID or payload["base_revision"] != BASE_REVISION:
+        raise DataError("Adapter base checkpoint pin mismatch")
+    if payload["config"] != CONFIG or payload["feature_duration_seconds"] != 10:
+        raise DataError("Adapter configuration/duration mismatch")
+    if payload["source_sha256"] != _source_hash():
+        raise DataError("Adapter wrapper source hash mismatch; review compatible code before loading")
+    labels = payload["labels"]
+    if not isinstance(labels, list) or len(labels) < 2 or any(not isinstance(x, str) or not x for x in labels) or len(set(labels)) != len(labels):
+        raise DataError("Invalid adapter label order")
+    for field, lengths in (("training_digest", {64}), ("code_commit", {40, 64})):
+        value = payload[field]
+        if not isinstance(value, str) or len(value) not in lengths or any(c not in "0123456789abcdef" for c in value):
+            raise DataError(f"Invalid adapter provenance {field}")
+    state = payload["trainable_state"]
+    if not isinstance(state, dict) or len(state) != 10 or any(not isinstance(key, str) or not (key.startswith("encoder.layers.") and key.endswith((".q_proj.A", ".q_proj.B", ".v_proj.A", ".v_proj.B")) or key in {"head.weight", "head.bias"}) for key in state):
+        raise DataError("Unexpected adapter/head state keys")
+    hidden, rank = CONFIG["hidden_size"], CONFIG["rank"]
+    for key, tensor in state.items():
+        shape = (len(labels), 2 * hidden) if key == "head.weight" else (len(labels),) if key == "head.bias" else (rank, hidden) if key.endswith(".A") else (hidden, rank)
+        if not isinstance(tensor, torch.Tensor) or tuple(tensor.shape) != shape:
+            raise DataError("Adapter/head parameter shape mismatch")
+    if _state_checksum(state) != payload["state_sha256"]:
+        raise DataError("Adapter state checksum mismatch")
+    return payload
+
+
+def _load_base_cached():
+    from transformers import AutoFeatureExtractor, WhisperModel
+    processor = AutoFeatureExtractor.from_pretrained(BASE_ID, revision=BASE_REVISION, local_files_only=True)
+    pretrained = WhisperModel.from_pretrained(BASE_ID, revision=BASE_REVISION, local_files_only=True).cpu().eval()
+    encoder = pretrained.get_encoder(); del pretrained
+    return encoder, processor
+
+
+def _model_from_payload(payload):
+    encoder, processor = _load_base_cached()
+    model = AudioLoRADetector(encoder, len(payload["labels"]), hidden_size=CONFIG["hidden_size"])
+    expected = adapter_state(model); supplied = payload["trainable_state"]
+    if set(expected) != set(supplied) or any(expected[k].shape != supplied[k].shape for k in expected):
+        raise DataError("Adapter/head parameter keys or shapes mismatch")
+    with torch.no_grad():
+        for name, parameter in model.named_parameters():
+            if parameter.requires_grad: parameter.copy_(supplied[name])
+    return model.set_training(False), processor, list(payload["labels"])
+
+
+def load_trained_adapter(path):
+    """Load only a reviewed local adapter payload and its immutable cached base."""
+    return _model_from_payload(_read_artifact(path))
+
+
+def predict_audio_artifact(path, records_withoutlabels):
+    """Return probabilities/runtime identity without labels or reference input.
+
+    Only id/path are copied from each record. The model is disposed before return.
+    """
+    payload = _read_artifact(path)
+    records = [{"id": row["id"], "path": row["path"]} for row in records_withoutlabels]
+    if not records or len({r["id"] for r in records}) != len(records):
+        raise DataError("Nonempty unique prediction record IDs are required")
+    loaded_at = time.monotonic()
+    model, processor, labels = _model_from_payload(payload)
+    load_seconds = time.monotonic() - loaded_at
+    started = time.monotonic(); values = []; audio_seconds = 0.
+    try:
+        model.set_training(False)
+        with torch.inference_mode():
+            for record in records:
+                features, frames, duration = _input(record, processor, return_seconds=True)
+                audio_seconds += duration
+                values.append(model(features, frames).softmax(-1)[0].cpu().numpy())
+        elapsed = time.monotonic() - started
+        probabilities = np.asarray(values)
+        identity = dict(labels=labels, base_model=BASE_ID, base_revision=BASE_REVISION, config=payload["config"],
+                        source_sha256=payload["source_sha256"], training_code_commit=payload["code_commit"],
+                        training_digest=payload["training_digest"], state_sha256=payload["state_sha256"],
+                        artifact_sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(), device="cpu",
+                        inference_mode=True, model_load_seconds=load_seconds, pipeline_seconds=elapsed,
+                        processed_audio_seconds=audio_seconds, pipeline_rtf=elapsed / audio_seconds if audio_seconds else None,
+                        record_id_digest=digest([r["id"] for r in records]),
+                        timing_scope="audio read/resample, processor, encoder, pooling and head; excludes model loading")
+        return probabilities, identity
+    finally:
+        del model, processor
+        gc.collect()
 
 
 def prepare_cohort(rows, seed=42, allow_exploratory=False):
@@ -111,12 +231,13 @@ def _guard(deadline):
     if _peak_memory() >= MEMORY_LIMIT: raise MemoryError("D35 peak process memory reached 10 GiB gate")
 
 
-def _input(record, processor):
+def _input(record, processor, return_seconds=False):
     from . import features
     features.MAX_SECONDS = 10
     audio = features._audio({"id": record["id"], "path": record["path"]})
     values = processor(audio, sampling_rate=16000, return_tensors="pt")["input_features"]
-    return values, [max(1, int(math.ceil(len(audio) / 16000 * 50)))]
+    frames = [max(1, int(math.ceil(len(audio) / 16000 * 50)))]
+    return (values, frames, len(audio) / 16000) if return_seconds else (values, frames)
 
 
 def _evaluate(model, records, labels, processor, deadline):
@@ -142,7 +263,7 @@ def run(mode, manifest, seed=42, allow_exploratory=False, smoke_record=None, out
     result = dict(run_id=run_id, method_id="D35", method_name="Whisper encoder LoRA detector", mode=mode,
                   status="running", code_commit=revision(), started_at=utcnow(), seed=seed, config=CONFIG,
                   base_model=BASE_ID, base_revision=BASE_REVISION,
-                  source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                  source_sha256=_source_hash(),
                   encoder_policy="end-to-end trained encoder adapters; frozen base; not ASR tuning",
                   feature="whisper_audio_lora",
                   evaluation_split="dev" if mode == "train" else "throughput_smoke")
@@ -161,11 +282,8 @@ def run(mode, manifest, seed=42, allow_exploratory=False, smoke_record=None, out
                 raise DataError("Throughput smoke gate absent, failed or incompatible")
             result["smoke_record"] = str(smoke_record)
         torch.manual_seed(seed); torch.set_num_threads(2)
-        from transformers import AutoFeatureExtractor, WhisperModel
-        # Cached-only: missing assets block, never trigger model downloads.
-        processor = AutoFeatureExtractor.from_pretrained(BASE_ID, revision=BASE_REVISION, local_files_only=True)
-        pretrained = WhisperModel.from_pretrained(BASE_ID, revision=BASE_REVISION, local_files_only=True).cpu().eval()
-        model = AudioLoRADetector(pretrained.get_encoder(), len(labels)); del pretrained
+        encoder, processor = _load_base_cached()
+        model = AudioLoRADetector(encoder, len(labels))
         before = frozen_fingerprint(model)
         adapters = [p for name, p in model.named_parameters() if p.requires_grad and not name.startswith("head.")]
         optimizer = torch.optim.AdamW([{"params": adapters, "lr": .0003}, {"params": model.head.parameters(), "lr": .001}], weight_decay=.01)
@@ -226,9 +344,12 @@ def run(mode, manifest, seed=42, allow_exploratory=False, smoke_record=None, out
             result["predictions"] = [{"id_hash": digest(r["id"])[:20], "speaker_hash": digest(r["speaker_id"])[:20],
                                       "reference": r["label"], "probabilities": p.tolist()} for r, p in zip(dev, probability)]
             artifact = Path(".artifacts/models") / f"{run_id}.pt"; artifact.parent.mkdir(parents=True, exist_ok=True)
-            torch.save({"trainable_state": adapter_state(model), "base_model": BASE_ID, "base_revision": BASE_REVISION,
-                        "config": CONFIG, "labels": labels, "source_sha256": result["source_sha256"]}, artifact)
-            result.update(model_artifact=str(artifact), status="completed")
+            if _source_hash() != result["source_sha256"]:
+                raise RuntimeError("D35 source changed during training; refuse mislabeled artifact")
+            payload = make_artifact_payload(model, labels, result["code_commit"], result["training_digest"])
+            torch.save(payload, artifact)
+            result.update(model_artifact=str(artifact), adapter_state_sha256=payload["state_sha256"],
+                          artifact_sha256=hashlib.sha256(artifact.read_bytes()).hexdigest(), status="completed")
     except Exception as exc:
         status = "timed_out" if isinstance(exc, TimeoutError) else "deferred_memory" if isinstance(exc, MemoryError) else "blocked_data" if isinstance(exc, DataError) else "blocked_dependency" if isinstance(exc, (ImportError, OSError)) else "failed"
         result.update(status=status, error=f"{type(exc).__name__}: {exc}", gate_passed=False, peak_process_memory_bytes=_peak_memory())
