@@ -18,6 +18,11 @@ from .io import digest, read_jsonl, revision, utcnow, write_json, write_jsonl
 PROMPTS = {"pt-BR": "Português brasileiro.", "pt-PT": "Português europeu."}
 
 
+def study_identity(records):
+    return digest({"benchmark": benchmark_identity(records),
+                   "english_references": sorted((r["id"], digest(r.get("english")), r.get("english_provenance")) for r in records)})
+
+
 def asr_metrics(rows):
     scored = [r for r in rows if r.get("task") == "transcribe" and r.get("reference_pt")]
     if not scored:
@@ -78,7 +83,7 @@ def _prompt_groups(records, condition, predictions, prompts):
 def run(manifest, *, model="small", split="dev", condition="generic", task="transcribe",
         translator=None, prompt_file=None, prediction_file=None, limit_per_label=50,
         output_root=".artifacts/asr-studies", evidence_root="results/asr",
-        selection_file="results/pipeline-selection.json", beam_size=5):
+        selection_file="results/pipeline-selection.json", beam_size=5, backend="whisper.cpp"):
     records = read_jsonl(manifest)
     validate_isolation(records)
     if split == "test":
@@ -86,16 +91,22 @@ def run(manifest, *, model="small", split="dev", condition="generic", task="tran
         if not selection_path.exists():
             raise ValueError("Sealed study evaluation requires a committed frozen pipeline selection")
         selection = json.loads(selection_path.read_text())
-        recipe = {"model": model, "task": task, "condition": condition, "translator": translator}
+        recipe = {"model": model, "task": task, "condition": condition, "translator": translator, "backend": backend}
         if selection.get("frozen") is not True or recipe not in selection.get("allowed_native_runs", []):
             raise ValueError("Requested sealed-test recipe is outside the frozen selection")
         if selection.get("benchmark_identity") != benchmark_identity(records):
             raise ValueError("Sealed study manifest differs from the recorded selection")
+        if selection.get("study_identity") != study_identity(records):
+            raise ValueError("Sealed study English references or provenance differ from the selection")
     chosen = balanced_subset([r for r in records if r["split"] == split and 3 <= r["duration"] <= 10], limit_per_label)
     if not chosen:
         raise ValueError("No aligned 3–10 second clips in selected partition")
     if translator and task != "transcribe":
         raise ValueError("Do not translate already-English direct speech translation output")
+    if backend not in {"whisper.cpp", "nemo"}:
+        raise ValueError("Unsupported native ASR backend")
+    if backend == "nemo" and (task != "transcribe" or condition != "generic" or model != "parakeet"):
+        raise ValueError("Parakeet native baseline requires model=parakeet, generic transcription; no direct translation or prompt API")
     prompts = json.loads(Path(prompt_file).read_text()) if prompt_file else PROMPTS
     predictions = json.loads(Path(prediction_file).read_text()) if prediction_file else {}
     groups = _prompt_groups(chosen, condition, predictions, prompts)
@@ -106,8 +117,9 @@ def run(manifest, *, model="small", split="dev", condition="generic", task="tran
     rows, native_reports = [], []
     started = time.monotonic()
     result = {"run_id": run_id, "status": "running", "code_commit": revision(), "created_at": utcnow(),
-              "model": model, "backend": "whisper.cpp/metal", "task": task, "translator": translator,
+              "model": model, "backend": backend + "/metal", "task": task, "translator": translator,
               "condition": condition, "split": split, "benchmark_identity": benchmark_identity(records),
+              "study_identity": study_identity(records),
               "evaluation_digest": digest([r["id"] for r in chosen]), "clips": len(chosen),
               "beam_size": beam_size, "private_output": str(directory),
               "label_levels": sorted({r.get("label_level", "unspecified") for r in chosen})}
@@ -115,9 +127,14 @@ def run(manifest, *, model="small", split="dev", condition="generic", task="tran
     write_json(public_path, result)
     try:
         for number, (prompt, group) in enumerate(groups.items()):
-            native = transcribe_batch([r["path"] for r in group], directory / f"batch-{number}",
-                                      model_name=model, device="metal", task=task, prompt=prompt,
-                                      beam_size=beam_size, timeout_seconds=3600)
+            if backend == "nemo":
+                from .nemo_runtime import transcribe_batch as nemo_transcribe
+                native = nemo_transcribe([r["path"] for r in group], directory / f"batch-{number}",
+                                         device="metal", timeout_seconds=3600)
+            else:
+                native = transcribe_batch([r["path"] for r in group], directory / f"batch-{number}",
+                                          model_name=model, device="metal", task=task, prompt=prompt,
+                                          beam_size=beam_size, timeout_seconds=3600)
             if native["status"] != "completed":
                 raise RuntimeError(f"Native ASR batch failed: {native.get('error')}")
             native_reports.append({k: v for k, v in native.items() if k not in {"predictions", "files"}})
@@ -160,6 +177,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest")
     parser.add_argument("--model", default="small")
+    parser.add_argument("--backend", choices=("whisper.cpp", "nemo"), default="whisper.cpp")
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
     parser.add_argument("--condition", choices=("generic", "oracle", "predicted", "wrong"), default="generic")
     parser.add_argument("--task", choices=("transcribe", "translate"), default="transcribe")
