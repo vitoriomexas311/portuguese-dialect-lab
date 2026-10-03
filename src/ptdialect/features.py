@@ -28,6 +28,7 @@ MODELS = {
     "whisper": "openai/whisper-small",
     "ecapa": "speechbrain/spkrec-ecapa-voxceleb",
 }
+MODEL_REVISIONS: dict[str, str] = {}
 FEATURE_BLOCKS = {
     "mfcc": (140,), "prosody": (34,), "acoustic": (140, 34),
     "logmel": (8192,), "wav2vec2": (1536,), "xlsr": (2048,), "xlsr_mean": (1024,),
@@ -68,10 +69,15 @@ def _identity(name: str) -> dict:
     model_name = "xlsr" if name.startswith("xlsr_") else name
     if model_name in MODELS:
         from huggingface_hub import HfApi
-        try:
-            revision = HfApi().model_info(MODELS[model_name], timeout=30).sha
-        except Exception as exc:
-            raise FeatureUnavailable(f"Cannot resolve pinned model identity {MODELS[model_name]}: {exc}") from exc
+        revision = MODEL_REVISIONS.get(MODELS[model_name])
+        if revision is not None:
+            if not isinstance(revision, str) or len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
+                raise ValueError("Pinned feature revisions must be immutable 40-character commit SHAs")
+        else:
+            try:
+                revision = HfApi().model_info(MODELS[model_name], timeout=30).sha
+            except Exception as exc:
+                raise FeatureUnavailable(f"Cannot resolve pinned model identity {MODELS[model_name]}: {exc}") from exc
         base.update(model_id=MODELS[model_name], revision=revision)
     return base
 

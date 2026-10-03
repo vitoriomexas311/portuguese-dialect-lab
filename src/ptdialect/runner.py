@@ -175,6 +175,9 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
                     "training_digest": result["training_digest"], "feature_revisions": feature_revisions,
                     "feature_identities": identities, "hypothesis_policy": hypothesis_policy,
                     "estimator_parameters": result["estimator_parameters"]}
+        if identities:
+            artifact["feature_versions"] = identities[0].get("versions", {})
+            artifact["feature_implementation_sha256"] = identities[0].get("implementation_sha256")
         if split == "test":
             from .calibration import fit_temperature, apply_temperature, choose_abstention_threshold
             calibration_rows = [r for r in all_records if r["split"] == "dev" and r["label"] in eligible]
