@@ -37,4 +37,49 @@ Both commands are acquisition/staging only. Original XML/audio and existing dete
 
 CORDIAL's CC BY-NC-ND 4.0 license permits noncommercial private creation/reproduction of adapted material under section 2(a)(1)(B), while restricting sharing. This allocation remains private research: no source audio, full transcripts, aligned crops or corpus-derived weights are committed or redistributed. Primary-data status remains **blocked pending alignment plus human boundary/role QC**. An automatic span can be a feasibility artifact even when it is unsuitable for training.
 
-Observed acquisition/staging results are added only after the code/protocol commit and actual operations. No successful alignment, native-speaker purity or detector coverage is inferred from a download or API return.
+## Observed preparation results
+
+Acquisition followed protocol commit `6e8893a`; deterministic component keys were corrected in `21af2a6` before the completed preparation. The initial audio guard incorrectly required mono originals and stopped on the first valid stereo MP3. Commit `c0d5504` corrected that guard to preserve and record original channels. Preparation then completed with the same metadata-selected excerpts; no audio was rewritten or converted.
+
+| Observation | Actual result |
+|---|---:|
+| Original excerpts | 4, two per conservative group |
+| Distinct participant/track components and localities | 4 of each |
+| Source-interval estimate | 185.00 seconds |
+| Measured original header duration | 196.07 seconds |
+| Original MP3 bytes | 2,201,650 |
+| Original channel count | All four stereo |
+| Ordered reference turns | 14 informant, 12 interviewer |
+| Reference lexical words | 401 informant, 99 interviewer |
+| Eligible clean informant target turns | 9 |
+| Unsupported literal CTC characters | 0 |
+| Pinned checkpoint files staged | 1,262,130,314 bytes |
+| Model loading or inference | **Not run** |
+| Human boundary/role QC | **Not performed** |
+
+All original audio headers were readable, and the original XML archive checksum remained unchanged. The strict whole-excerpt metadata filter produced 38 eligible excerpts before selection: five northern and 33 central-southern. This large imbalance and the duration-minimizing selection make the pilot unsuitable as a representative dialect sample.
+
+Pinned weights match the public checkpoint's Git LFS object hash. Model metadata and original audio checksums are recorded locally, together with full ordered references and provenance. The literal-vocabulary check imported no speech model and found no unsupported symbols. A separate negative check confirmed that an unallocated alignment call rejects **before ML imports or input file access**.
+
+The [checkpoint](https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-portuguese/tree/634ac655299bcdc46c83bc01da9bab52d2987e4f) and [official corpus download page](https://corpora.ugr.es/synapse/index.php?action=downloads) remain the source references. These are acquisition/provenance observations, not measured alignment quality.
+
+## Guarded adapter and next allocation
+
+The implemented adapter requires both `--allocated-run` and a nonempty `--allocation-tag`. These flags record a coordinator allocation; they do not grant one automatically. It requires exactly `ctc-segmentation` 1.7.5, verifies all staged checkpoint files and each original audio checksum, and uses CPU float32 with four threads. Original stereo audio remains unchanged; only the future inference array is downmixed and resampled to 16 kHz.
+
+CTC windows are at most 30 seconds with one second of overlap. The adapter checks that center-window ownership covers the expected global emission frame grid exactly once. It keeps every nonempty supplied reference turn, including interviewers, and never generates a replacement ASR hypothesis. Candidate gates reject nonfinite/out-of-range times, source uncertainty, overlapping or unresolved neighboring turn boundaries and intervals shorter than three seconds after a 0.25-second inward margin. Retained intervals are capped at ten seconds. The default log-confidence threshold of −2.0 is **unvalidated**.
+
+Only private interval metadata is emitted. Cropped candidates have `text: null`: their separately retained whole-turn reference may contain words outside the crop and must not become an ASR scoring reference. A completed API call or accepted candidate gate would still leave primary-data status blocked pending human role and boundary QC.
+
+After a separately recorded allocation and isolated dependency preparation:
+
+```sh
+python -m ptdialect.cordial_pilot align \
+  --pilot /absolute/path/.artifacts/data/cordial_pilot/pilot.local.json \
+  --model-dir /absolute/path/.artifacts/models/cordial-ctc-portuguese \
+  --output-dir /absolute/path/.artifacts/data/cordial_pilot_alignment \
+  --allocation-tag COORDINATOR_ALLOCATION_IDENTIFIER \
+  --allocated-run
+```
+
+This four-excerpt preparation supersedes the broader eight-excerpt proposal in the research plan for the initial bounded prototype only. No successful alignment, native-speaker purity, new detector coverage or new primary benchmark is inferred from the operations completed so far.
