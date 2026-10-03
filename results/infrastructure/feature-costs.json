@@ -1,0 +1,856 @@
+{
+  "code_commit": "4253a65355e18664fab485dab4a011f989ef4472",
+  "derived_features": {
+    "acoustic_text": {
+      "components": [
+        "acoustic",
+        "ASR recognition"
+      ],
+      "estimated_rtf": null,
+      "known": false,
+      "provenance": [],
+      "reason": "actual ASR recognition/decoding cost was not measured"
+    },
+    "acoustic_xlsr": {
+      "components": [
+        "acoustic",
+        "xlsr"
+      ],
+      "estimated_rtf": 0.10928229975595323,
+      "known": true,
+      "provenance": [
+        {
+          "computed_rows": 558,
+          "event_digest": "5d29484df455a1f5015dec481543e46dd10c10ca8cb67f83c178066f2b9caea8",
+          "event_line": 41,
+          "identity": {
+            "device": "cpu",
+            "dtype": "float32",
+            "feature": "acoustic",
+            "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+            "max_seconds": 10,
+            "sample_rate": 16000,
+            "schema": "features-v1",
+            "versions": {
+              "librosa": "0.11.0",
+              "numpy": "2.4.6",
+              "soundfile": "0.14.0",
+              "torch": "2.15.0",
+              "transformers": "4.57.6"
+            }
+          }
+        },
+        {
+          "computed_rows": 379,
+          "event_digest": "ece24c1e4a2836bed4990eae441e43bb00e0d1f376e1a61274a84e577ce99da6",
+          "event_line": 14,
+          "identity": {
+            "device": "cpu",
+            "dtype": "float32",
+            "feature": "xlsr",
+            "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+            "max_seconds": 10,
+            "model_id": "facebook/wav2vec2-xls-r-300m",
+            "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+            "sample_rate": 16000,
+            "schema": "features-v1",
+            "versions": {
+              "librosa": "0.11.0",
+              "numpy": "2.4.6",
+              "soundfile": "0.14.0",
+              "torch": "2.15.0",
+              "transformers": "4.57.6"
+            }
+          }
+        }
+      ],
+      "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"
+    },
+    "multi_encoder": {
+      "components": [
+        "xlsr",
+        "wavlm",
+        "whisper"
+      ],
+      "estimated_rtf": 0.33693692612776044,
+      "known": true,
+      "provenance": [
+        {
+          "computed_rows": 379,
+          "event_digest": "ece24c1e4a2836bed4990eae441e43bb00e0d1f376e1a61274a84e577ce99da6",
+          "event_line": 14,
+          "identity": {
+            "device": "cpu",
+            "dtype": "float32",
+            "feature": "xlsr",
+            "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+            "max_seconds": 10,
+            "model_id": "facebook/wav2vec2-xls-r-300m",
+            "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+            "sample_rate": 16000,
+            "schema": "features-v1",
+            "versions": {
+              "librosa": "0.11.0",
+              "numpy": "2.4.6",
+              "soundfile": "0.14.0",
+              "torch": "2.15.0",
+              "transformers": "4.57.6"
+            }
+          }
+        },
+        {
+          "computed_rows": 379,
+          "event_digest": "e2554a0c508c96b8ec81934e613b61aeeba0b7dd94d8620e3aba3c7977dfa1da",
+          "event_line": 11,
+          "identity": {
+            "device": "cpu",
+            "dtype": "float32",
+            "feature": "wavlm",
+            "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+            "max_seconds": 10,
+            "model_id": "microsoft/wavlm-base-plus",
+            "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+            "sample_rate": 16000,
+            "schema": "features-v1",
+            "versions": {
+              "librosa": "0.11.0",
+              "numpy": "2.4.6",
+              "soundfile": "0.14.0",
+              "torch": "2.15.0",
+              "transformers": "4.57.6"
+            }
+          }
+        },
+        {
+          "computed_rows": 379,
+          "event_digest": "2156e58d6b76d2a36afbd90e82569028fb46bccd9804691d67932426f3f95a17",
+          "event_line": 13,
+          "identity": {
+            "device": "cpu",
+            "dtype": "float32",
+            "feature": "whisper",
+            "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+            "max_seconds": 10,
+            "model_id": "openai/whisper-small",
+            "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+            "sample_rate": 16000,
+            "schema": "features-v1",
+            "versions": {
+              "librosa": "0.11.0",
+              "numpy": "2.4.6",
+              "soundfile": "0.14.0",
+              "torch": "2.15.0",
+              "transformers": "4.57.6"
+            }
+          }
+        }
+      ],
+      "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"
+    },
+    "phone_ngram": {
+      "components": [
+        "phone recognition"
+      ],
+      "estimated_rtf": null,
+      "known": false,
+      "provenance": [],
+      "reason": "actual phone recognition cost was not measured"
+    },
+    "text_char": {
+      "components": [
+        "ASR recognition"
+      ],
+      "estimated_rtf": null,
+      "known": false,
+      "provenance": [],
+      "reason": "actual ASR recognition/decoding cost was not measured"
+    },
+    "text_word": {
+      "components": [
+        "ASR recognition"
+      ],
+      "estimated_rtf": null,
+      "known": false,
+      "provenance": [],
+      "reason": "actual ASR recognition/decoding cost was not measured"
+    }
+  },
+  "device_condition": "cpu",
+  "excluded_event_counts": {
+    "cache_hits_only_or_fewer_than_100_computed_rows": 26
+  },
+  "features": {
+    "acoustic": {
+      "computed_rows": 558,
+      "estimated_rtf": 0.003316839427365731,
+      "event": {
+        "cache_hits": 0,
+        "computed": 558,
+        "elapsed_seconds": 10.555876375176013,
+        "identity": {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "acoustic",
+          "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+          "max_seconds": 10,
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        },
+        "inference_seconds": 8.643524339422584,
+        "model_load_seconds": 0.0,
+        "processed_audio_seconds": 2605.9520000000007,
+        "real_time_factor": 0.003316839427365731,
+        "rows": 558,
+        "timing_condition": "cold first inference included; cache hits excluded"
+      },
+      "event_digest": "5d29484df455a1f5015dec481543e46dd10c10ca8cb67f83c178066f2b9caea8",
+      "event_line": 41,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "acoustic",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 10,
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 8.643524339422584,
+      "observed_model_load_seconds_excluded": 0.0,
+      "processed_audio_seconds": 2605.9520000000007
+    },
+    "hubert": {
+      "computed_rows": 379,
+      "estimated_rtf": 0.03985309998154932,
+      "event": {
+        "cache_hits": 0,
+        "computed": 379,
+        "elapsed_seconds": 89.0967682916671,
+        "identity": {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "hubert",
+          "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+          "max_seconds": 10,
+          "model_id": "facebook/hubert-base-ls960",
+          "revision": "dba3bb02fda4248b6e082697eee756de8fe8aa8a",
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        },
+        "inference_seconds": 73.66989002749324,
+        "model_load_seconds": 13.544429499655962,
+        "processed_audio_seconds": 1848.5359999999998,
+        "real_time_factor": 0.03985309998154932,
+        "rows": 379,
+        "timing_condition": "cold first inference included; cache hits excluded"
+      },
+      "event_digest": "7b15e890631651f861f743e808440fc12782bcf39203fb0554e2ab02b256ce04",
+      "event_line": 12,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "hubert",
+        "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+        "max_seconds": 10,
+        "model_id": "facebook/hubert-base-ls960",
+        "revision": "dba3bb02fda4248b6e082697eee756de8fe8aa8a",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 73.66989002749324,
+      "observed_model_load_seconds_excluded": 13.544429499655962,
+      "processed_audio_seconds": 1848.5359999999998
+    },
+    "logmel": {
+      "computed_rows": 558,
+      "estimated_rtf": 0.0005018627445487599,
+      "event": {
+        "cache_hits": 0,
+        "computed": 558,
+        "elapsed_seconds": 3.478496666997671,
+        "identity": {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "logmel",
+          "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+          "max_seconds": 10,
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        },
+        "inference_seconds": 1.3078302228823304,
+        "model_load_seconds": 0.0,
+        "processed_audio_seconds": 2605.9520000000007,
+        "real_time_factor": 0.0005018627445487599,
+        "rows": 558,
+        "timing_condition": "cold first inference included; cache hits excluded"
+      },
+      "event_digest": "096aaeaac94500139d309f62e941dc0e9b6e460d5e6b5c022759881bc2e4fd1e",
+      "event_line": 42,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "logmel",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 10,
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 1.3078302228823304,
+      "observed_model_load_seconds_excluded": 0.0,
+      "processed_audio_seconds": 2605.9520000000007
+    },
+    "mfcc": {
+      "computed_rows": 558,
+      "estimated_rtf": 0.0007144041925907869,
+      "event": {
+        "cache_hits": 0,
+        "computed": 558,
+        "elapsed_seconds": 3.6609284169971943,
+        "identity": {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "mfcc",
+          "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+          "max_seconds": 10,
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        },
+        "inference_seconds": 1.861703034490347,
+        "model_load_seconds": 0.0,
+        "processed_audio_seconds": 2605.9520000000007,
+        "real_time_factor": 0.0007144041925907869,
+        "rows": 558,
+        "timing_condition": "cold first inference included; cache hits excluded"
+      },
+      "event_digest": "e6fba364d41298399c2f58140f1bfdbab0b0fdc3aa955c59885096ee6b984a08",
+      "event_line": 38,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "mfcc",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 10,
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 1.861703034490347,
+      "observed_model_load_seconds_excluded": 0.0,
+      "processed_audio_seconds": 2605.9520000000007
+    },
+    "prosody": {
+      "computed_rows": 558,
+      "estimated_rtf": 0.0026100845967210705,
+      "event": {
+        "cache_hits": 0,
+        "computed": 558,
+        "elapsed_seconds": 8.656140292063355,
+        "identity": {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "prosody",
+          "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+          "max_seconds": 10,
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        },
+        "inference_seconds": 6.801755174994469,
+        "model_load_seconds": 0.0,
+        "processed_audio_seconds": 2605.9520000000007,
+        "real_time_factor": 0.0026100845967210705,
+        "rows": 558,
+        "timing_condition": "cold first inference included; cache hits excluded"
+      },
+      "event_digest": "06e015da21bd99438b2e9c900c4de05b7ecec8d6eed97d17caa1ada90e0b4302",
+      "event_line": 40,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "prosody",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 10,
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 6.801755174994469,
+      "observed_model_load_seconds_excluded": 0.0,
+      "processed_audio_seconds": 2605.9520000000007
+    },
+    "wav2vec2": {
+      "computed_rows": 379,
+      "estimated_rtf": 0.03661335604721226,
+      "event": {
+        "cache_hits": 0,
+        "computed": 379,
+        "elapsed_seconds": 71.0646745832637,
+        "identity": {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "wav2vec2",
+          "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+          "max_seconds": 10,
+          "model_id": "facebook/wav2vec2-base",
+          "revision": "0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8",
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        },
+        "inference_seconds": 67.68110673408955,
+        "model_load_seconds": 1.6542831249535084,
+        "processed_audio_seconds": 1848.5359999999998,
+        "real_time_factor": 0.03661335604721226,
+        "rows": 379,
+        "timing_condition": "cold first inference included; cache hits excluded"
+      },
+      "event_digest": "66502c656bc93e921689f1d7a8a6681e29bf1fe4781fd551cab9470252a7b666",
+      "event_line": 9,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "wav2vec2",
+        "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+        "max_seconds": 10,
+        "model_id": "facebook/wav2vec2-base",
+        "revision": "0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 67.68110673408955,
+      "observed_model_load_seconds_excluded": 1.6542831249535084,
+      "processed_audio_seconds": 1848.5359999999998
+    },
+    "wavlm": {
+      "computed_rows": 379,
+      "estimated_rtf": 0.04097893080465343,
+      "event": {
+        "cache_hits": 0,
+        "computed": 379,
+        "elapsed_seconds": 93.23678024951369,
+        "identity": {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "wavlm",
+          "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+          "max_seconds": 10,
+          "model_id": "microsoft/wavlm-base-plus",
+          "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        },
+        "inference_seconds": 75.75102883391082,
+        "model_load_seconds": 15.576572916470468,
+        "processed_audio_seconds": 1848.5359999999998,
+        "real_time_factor": 0.04097893080465343,
+        "rows": 379,
+        "timing_condition": "cold first inference included; cache hits excluded"
+      },
+      "event_digest": "e2554a0c508c96b8ec81934e613b61aeeba0b7dd94d8620e3aba3c7977dfa1da",
+      "event_line": 11,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "wavlm",
+        "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+        "max_seconds": 10,
+        "model_id": "microsoft/wavlm-base-plus",
+        "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 75.75102883391082,
+      "observed_model_load_seconds_excluded": 15.576572916470468,
+      "processed_audio_seconds": 1848.5359999999998
+    },
+    "whisper": {
+      "computed_rows": 379,
+      "estimated_rtf": 0.1899925349945195,
+      "event": {
+        "cache_hits": 0,
+        "computed": 379,
+        "elapsed_seconds": 388.1930400002748,
+        "identity": {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "whisper",
+          "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+          "max_seconds": 10,
+          "model_id": "openai/whisper-small",
+          "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        },
+        "inference_seconds": 351.2080406686291,
+        "model_load_seconds": 34.6138629168272,
+        "processed_audio_seconds": 1848.5359999999998,
+        "real_time_factor": 0.1899925349945195,
+        "rows": 379,
+        "timing_condition": "cold first inference included; cache hits excluded"
+      },
+      "event_digest": "2156e58d6b76d2a36afbd90e82569028fb46bccd9804691d67932426f3f95a17",
+      "event_line": 13,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "whisper",
+        "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+        "max_seconds": 10,
+        "model_id": "openai/whisper-small",
+        "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 351.2080406686291,
+      "observed_model_load_seconds_excluded": 34.6138629168272,
+      "processed_audio_seconds": 1848.5359999999998
+    },
+    "xlsr": {
+      "computed_rows": 379,
+      "estimated_rtf": 0.1059654603285875,
+      "event": {
+        "cache_hits": 0,
+        "computed": 379,
+        "elapsed_seconds": 199.84753037523478,
+        "identity": {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "xlsr",
+          "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+          "max_seconds": 10,
+          "model_id": "facebook/wav2vec2-xls-r-300m",
+          "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        },
+        "inference_seconds": 195.8809681739658,
+        "model_load_seconds": 1.8132703751325607,
+        "processed_audio_seconds": 1848.5359999999998,
+        "real_time_factor": 0.1059654603285875,
+        "rows": 379,
+        "timing_condition": "cold first inference included; cache hits excluded"
+      },
+      "event_digest": "ece24c1e4a2836bed4990eae441e43bb00e0d1f376e1a61274a84e577ce99da6",
+      "event_line": 14,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "xlsr",
+        "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+        "max_seconds": 10,
+        "model_id": "facebook/wav2vec2-xls-r-300m",
+        "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 195.8809681739658,
+      "observed_model_load_seconds_excluded": 1.8132703751325607,
+      "processed_audio_seconds": 1848.5359999999998
+    },
+    "xlsr_layers": {
+      "computed_rows": 379,
+      "estimated_rtf": 0.11269543677559457,
+      "event": {
+        "cache_hits": 0,
+        "computed": 379,
+        "elapsed_seconds": 213.02094625029713,
+        "identity": {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "xlsr_layers",
+          "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+          "max_seconds": 10,
+          "model_id": "facebook/wav2vec2-xls-r-300m",
+          "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        },
+        "inference_seconds": 208.32157191541046,
+        "model_load_seconds": 2.044439791701734,
+        "processed_audio_seconds": 1848.5359999999998,
+        "real_time_factor": 0.11269543677559457,
+        "rows": 379,
+        "timing_condition": "cold first inference included; cache hits excluded"
+      },
+      "event_digest": "3faac43c939853a0f12ee0edac2a384a43f5ab3050dc24d90ee9c64ce6bec92f",
+      "event_line": 15,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "xlsr_layers",
+        "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+        "max_seconds": 10,
+        "model_id": "facebook/wav2vec2-xls-r-300m",
+        "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 208.32157191541046,
+      "observed_model_load_seconds_excluded": 2.044439791701734,
+      "processed_audio_seconds": 1848.5359999999998
+    },
+    "xlsr_mean": {
+      "computed_rows": 379,
+      "estimated_rtf": 0.10520405825690689,
+      "event": {
+        "cache_hits": 0,
+        "computed": 379,
+        "elapsed_seconds": 198.40308166574687,
+        "identity": {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "xlsr_mean",
+          "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+          "max_seconds": 10,
+          "model_id": "facebook/wav2vec2-xls-r-300m",
+          "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        },
+        "inference_seconds": 194.4734890339896,
+        "model_load_seconds": 1.8101558331400156,
+        "processed_audio_seconds": 1848.5359999999998,
+        "real_time_factor": 0.10520405825690689,
+        "rows": 379,
+        "timing_condition": "cold first inference included; cache hits excluded"
+      },
+      "event_digest": "15a5163f283eba9ce88a34cb1dcf52d2af39679aadd8a0a18b075663df62736f",
+      "event_line": 10,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "xlsr_mean",
+        "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+        "max_seconds": 10,
+        "model_id": "facebook/wav2vec2-xls-r-300m",
+        "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 194.4734890339896,
+      "observed_model_load_seconds_excluded": 1.8101558331400156,
+      "processed_audio_seconds": 1848.5359999999998
+    },
+    "xlsr_sequence": {
+      "computed_rows": 379,
+      "estimated_rtf": 0.10549277524951943,
+      "event": {
+        "cache_hits": 0,
+        "computed": 379,
+        "elapsed_seconds": 200.72343495767564,
+        "identity": {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "xlsr_sequence",
+          "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+          "max_seconds": 10,
+          "model_id": "facebook/wav2vec2-xls-r-300m",
+          "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        },
+        "inference_seconds": 195.00719278864563,
+        "model_load_seconds": 1.8046207502484322,
+        "processed_audio_seconds": 1848.5359999999998,
+        "real_time_factor": 0.10549277524951943,
+        "rows": 379,
+        "timing_condition": "cold first inference included; cache hits excluded"
+      },
+      "event_digest": "993914d95180f04a9b15341101697e9c5c0a097d07bd83c6a1eb2d23c172ed15",
+      "event_line": 17,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "xlsr_sequence",
+        "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+        "max_seconds": 10,
+        "model_id": "facebook/wav2vec2-xls-r-300m",
+        "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 195.00719278864563,
+      "observed_model_load_seconds_excluded": 1.8046207502484322,
+      "processed_audio_seconds": 1848.5359999999998
+    }
+  },
+  "generated_at": "2026-12-01T17:54:19.345314+00:00",
+  "limitations": [
+    "Audio file read/decoding/resampling, model loading, cache serialization and classifier time are excluded.",
+    "Timed encoder call includes preprocessing/pooling performed inside that call and its first inference.",
+    "No controlled warmup, CPU isolation, thread-count or latency-distribution benchmark was recorded.",
+    "Composite sums assume serial constituent inference on comparable audio; shared decoding optimizations are unmeasured.",
+    "Unknown ASR/phone recognition costs stay unknown; cached strings have no justified zero-cost audio frontend."
+  ],
+  "maximum_audio_seconds_condition": 10,
+  "raw_event_count": 42,
+  "scope": "frontend inference/computation seconds per processed audio second; estimate, not full deployment latency",
+  "selection_policy": "largest computed row count >=100, then audio duration, then latest event line",
+  "source": {
+    "path": ".artifacts/features/events.jsonl",
+    "sha256": "a13d7590f70704684503a5453ce43efc68a535eb4f4520c0ddf2c348ddeb1747"
+  }
+}
