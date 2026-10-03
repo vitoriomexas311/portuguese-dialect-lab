@@ -1,0 +1,179 @@
+"""Reference-backed native ASR/ST studies with private predictions and public metrics."""
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+from pathlib import Path
+import time
+
+import jiwer
+import numpy as np
+
+from .benchmark import balanced_subset, benchmark_identity, validate_isolation
+from .cpp_runtime import transcribe_batch
+from .downstream import TranslationAdapter, normalize_transcript, score_predictions
+from .io import digest, read_jsonl, revision, utcnow, write_json, write_jsonl
+
+PROMPTS = {"pt-BR": "Português brasileiro.", "pt-PT": "Português europeu."}
+
+
+def asr_metrics(rows):
+    scored = [r for r in rows if r.get("task") == "transcribe" and r.get("reference_pt")]
+    if not scored:
+        return {"status": "unmeasured", "reason": "No aligned Portuguese reference transcripts"}
+    by_speaker, by_label = collections.defaultdict(lambda: [0, 0]), collections.defaultdict(dict)
+    edits = []
+    for r in scored:
+        ref, hyp = normalize_transcript(r["reference_pt"]), normalize_transcript(r["prediction"])
+        out = jiwer.process_words(ref, hyp)
+        errors = out.substitutions + out.deletions + out.insertions
+        words = out.hits + out.substitutions + out.deletions
+        if not words:
+            continue
+        by_speaker[(r["label"], r["speaker_id"])][0] += errors
+        by_speaker[(r["label"], r["speaker_id"])][1] += words
+        edits.append({"id_hash": digest(r["id"])[:20], "speaker_hash": digest(r["speaker_id"])[:20],
+                      "label": r["label"], "substitutions": out.substitutions, "deletions": out.deletions,
+                      "insertions": out.insertions, "reference_words": words,
+                      "normalized_wer": errors / words})
+    for (label, speaker), (errors, words) in by_speaker.items():
+        by_label[label][speaker] = errors / words
+    per_label = {label: {"speaker_macro_normalized_wer": float(np.mean(list(values.values()))),
+                         "speakers": len(values)} for label, values in by_label.items()}
+    return {"status": "measured", "clips": len(scored), "speakers": len(by_speaker),
+            "speaker_then_label_macro_normalized_wer": float(np.mean([v["speaker_macro_normalized_wer"] for v in per_label.values()])),
+            "per_label": per_label, "edits": edits,
+            "corpus": score_predictions(scored)["asr"],
+            "interpretation": "Existing corpus transcripts; self-reported regional labels. WER can exceed 1 due to insertions."}
+
+
+def _prompt_groups(records, condition, predictions, prompts):
+    groups = collections.defaultdict(list)
+    labels = sorted({r["label"] for r in records})
+    if condition != "generic" and not prompts:
+        raise ValueError("Conditioning requires an explicit documented prompt map")
+    for r in records:
+        label = None
+        if condition == "oracle":
+            label = r["label"]
+        elif condition == "wrong":
+            if len(labels) < 2:
+                raise ValueError("Wrong-label control requires multiple labels")
+            label = labels[(labels.index(r["label"]) + 1) % len(labels)]
+        elif condition == "predicted":
+            if r["id"] not in predictions:
+                raise ValueError("Predicted condition is missing a detector prediction; oracle fallback is forbidden")
+            label = predictions[r["id"]]
+        elif condition != "generic":
+            raise ValueError(condition)
+        if label is not None and label not in prompts:
+            if condition in {"oracle", "wrong"}:
+                raise ValueError(f"No documented prompt for reference/control label {label}")
+            label = None  # Unsupported prediction explicitly falls back to generic ASR.
+        groups[prompts.get(label)].append(r)
+    return groups
+
+
+def run(manifest, *, model="small", split="dev", condition="generic", task="transcribe",
+        translator=None, prompt_file=None, prediction_file=None, limit_per_label=50,
+        output_root=".artifacts/asr-studies", evidence_root="results/asr",
+        selection_file="results/pipeline-selection.json", beam_size=5):
+    records = read_jsonl(manifest)
+    validate_isolation(records)
+    if split == "test":
+        selection_path = Path(selection_file)
+        if not selection_path.exists():
+            raise ValueError("Sealed study evaluation requires a committed frozen pipeline selection")
+        selection = json.loads(selection_path.read_text())
+        recipe = {"model": model, "task": task, "condition": condition, "translator": translator}
+        if selection.get("frozen") is not True or recipe not in selection.get("allowed_native_runs", []):
+            raise ValueError("Requested sealed-test recipe is outside the frozen selection")
+        if selection.get("benchmark_identity") != benchmark_identity(records):
+            raise ValueError("Sealed study manifest differs from the recorded selection")
+    chosen = balanced_subset([r for r in records if r["split"] == split and 3 <= r["duration"] <= 10], limit_per_label)
+    if not chosen:
+        raise ValueError("No aligned 3–10 second clips in selected partition")
+    if translator and task != "transcribe":
+        raise ValueError("Do not translate already-English direct speech translation output")
+    prompts = json.loads(Path(prompt_file).read_text()) if prompt_file else PROMPTS
+    predictions = json.loads(Path(prediction_file).read_text()) if prediction_file else {}
+    groups = _prompt_groups(chosen, condition, predictions, prompts)
+    stamp = utcnow().replace(":", "").replace("-", "").replace(".", "")
+    run_id = f"native-{model}-{task}-{translator or 'none'}-{condition}-{split}-{stamp}"
+    directory = Path(output_root) / run_id
+    directory.mkdir(parents=True)
+    rows, native_reports = [], []
+    started = time.monotonic()
+    result = {"run_id": run_id, "status": "running", "code_commit": revision(), "created_at": utcnow(),
+              "model": model, "backend": "whisper.cpp/metal", "task": task, "translator": translator,
+              "condition": condition, "split": split, "benchmark_identity": benchmark_identity(records),
+              "evaluation_digest": digest([r["id"] for r in chosen]), "clips": len(chosen),
+              "beam_size": beam_size, "private_output": str(directory),
+              "label_levels": sorted({r.get("label_level", "unspecified") for r in chosen})}
+    public_path = Path(evidence_root) / f"{run_id}.json"
+    write_json(public_path, result)
+    try:
+        for number, (prompt, group) in enumerate(groups.items()):
+            native = transcribe_batch([r["path"] for r in group], directory / f"batch-{number}",
+                                      model_name=model, device="metal", task=task, prompt=prompt,
+                                      beam_size=beam_size, timeout_seconds=3600)
+            if native["status"] != "completed":
+                raise RuntimeError(f"Native ASR batch failed: {native.get('error')}")
+            native_reports.append({k: v for k, v in native.items() if k not in {"predictions", "files"}})
+            if len(native["predictions"]) != len(group):
+                raise ValueError("Native prediction count mismatch")
+            for r, prediction in zip(group, native["predictions"]):
+                row = {"id": r["id"], "speaker_id": r["speaker_id"], "label": r["label"],
+                       "task": task, "prediction": prediction["text"], "reference_pt": r.get("text"),
+                       "reference_en": r.get("english"), "english_provenance": r.get("english_provenance"),
+                       "audio_seconds": r["duration"], "prompt": prompt}
+                if task == "translate":
+                    row["translation"] = row["prediction"]
+                rows.append(row)
+        mt_identity = None
+        if translator:
+            mt = TranslationAdapter(translator, device="cpu")
+            mt_identity = mt.identity
+            try:
+                for row in rows:
+                    row["translation"] = mt.translate(row["prediction"])
+            finally:
+                mt.close()
+        write_jsonl(directory / "predictions.jsonl", rows)
+        human_english = all(r.get("english_provenance") and r.get("reference_en") for r in rows)
+        result.update(status="completed", native=native_reports, translation_identity=mt_identity,
+                      asr_metrics=asr_metrics(rows),
+                      translation_metrics=score_predictions(rows, english_references_human=human_english)["translation"],
+                      human_english_provenance_enabled=human_english,
+                      inference_audio_seconds=sum(r["duration"] for r in chosen),
+                      native_subprocess_seconds=sum(r["subprocess_wall_seconds"] for r in native_reports))
+    except Exception as exc:
+        result.update(status="failed", error_type=type(exc).__name__, error=str(exc))
+    result["wall_seconds"] = time.monotonic() - started
+    write_json(public_path, result)
+    print(json.dumps({k: result[k] for k in ("run_id", "status", "asr_metrics", "translation_metrics", "error") if k in result}, indent=2))
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest")
+    parser.add_argument("--model", default="small")
+    parser.add_argument("--split", choices=("dev", "test"), default="dev")
+    parser.add_argument("--condition", choices=("generic", "oracle", "predicted", "wrong"), default="generic")
+    parser.add_argument("--task", choices=("transcribe", "translate"), default="transcribe")
+    parser.add_argument("--translator", choices=("opusmt",))
+    parser.add_argument("--prompt-file")
+    parser.add_argument("--prediction-file")
+    parser.add_argument("--limit-per-label", type=int, default=50)
+    parser.add_argument("--selection-file", default="results/pipeline-selection.json")
+    parser.add_argument("--beam-size", type=int, default=5)
+    args = vars(parser.parse_args())
+    result = run(**args)
+    if result["status"] != "completed":
+        raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()
