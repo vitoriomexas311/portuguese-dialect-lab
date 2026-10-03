@@ -229,8 +229,8 @@ def prepare(xml_zip: Path, output_dir: Path) -> dict:
         destination = audio_dir / (record["source_excerpt_id"] + ".mp3")
         provenance = download(record["audio_url"], destination, 50_000_000, budget)
         header = sf.info(str(destination))
-        if header.duration <= 0 or header.channels != 1:
-            raise ValueError("Original pilot audio has an invalid/non-mono header; preserve and review")
+        if header.duration <= 0 or header.channels < 1:
+            raise ValueError("Original pilot audio has an invalid header; preserve and review")
         item = dict(record)
         item.update({"audio_path": str(destination), "audio_sha256": provenance["sha256"],
                      "audio_bytes": provenance["bytes"], "actual_duration": header.duration,
@@ -251,6 +251,7 @@ def prepare(xml_zip: Path, output_dir: Path) -> dict:
         "source_interval_estimated_seconds": sum(r["source_interval_estimate_seconds"] for r in prepared),
         "actual_audio_seconds": sum(r["actual_duration"] for r in prepared),
         "audio_bytes": sum(r["audio_bytes"] for r in prepared),
+        "original_channel_counts": dict(Counter(str(r["channels"]) for r in prepared)),
         "eligible_informant_turns": sum(t["eligible_informant_target"] for r in prepared for t in r["turns"]),
         "alignment_reference_turn_counts": dict(Counter(t["role"] for r in prepared for t in r["turns"])),
         "selection_metadata_counts": selection, "xml_unchanged": True,
