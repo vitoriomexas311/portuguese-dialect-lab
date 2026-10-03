@@ -4,11 +4,11 @@ from __future__ import annotations
 from .estimators import (
     AlignedLogistic, AcousticMixture, EstimatorAdapter, FeatureFusion,
     GroupedStacking, HierarchicalClassifier, NeuralHead, PrototypeClassifier, SemiSupervised,
-    TextClassifier, UnitClassifier,
+    TextClassifier, UnitClassifier, MethodBlocked,
 )
 
 PRIMARY_METHOD_IDS = tuple(f"D{i:02d}" for i in range(1, 31))
-SUPPLEMENTAL_METHOD_IDS = ("D31", "D32", "D33", "D34")
+SUPPLEMENTAL_METHOD_IDS = ("D31", "D32", "D33", "D34", "D35")
 
 
 def _method(name, family, feature, description):
@@ -50,6 +50,7 @@ METHODS = {
     "D32": _method("WavLM shrinkage LDA", "supplemental_generative", "wavlm", "Adaptive generative shared-covariance discriminant with automatic covariance shrinkage on frozen WavLM features."),
     "D33": _method("WavLM RBF SVM", "supplemental_nonlinear", "wavlm", "Adaptive nonlinear kernel classification on frozen WavLM features; distinct from a regularization sweep of its linear probe."),
     "D34": _method("Speaker-grouped learned encoder stacking", "supplemental_fusion", "multi_encoder", "Meta-logistic fusion trained on three-fold speaker-grouped out-of-fold XLS-R/WavLM/Whisper training probabilities; no development weighting."),
+    "D35": _method("Whisper encoder LoRA detector", "supplemental_encoder_adaptation", "whisper_audio_lora", "Throughput-gated end-to-end detection: rank-8 q/v LoRA in last two Whisper encoder layers, frozen base and trainable mean/std class head; use lora_study CLI."),
 }
 
 
@@ -89,4 +90,6 @@ def make_estimator(method_id: str, n_classes: int, seed: int = 17):
         return EstimatorAdapter(n_classes, seed, "svm")
     if method_id == "D34":
         return GroupedStacking(n_classes, seed)
+    if method_id == "D35":
+        raise MethodBlocked("blocked_dependency: D35 requires allocated lora_study smoke/train CLI; no cached-head substitution")
     return EstimatorAdapter(n_classes, seed, "logistic")
