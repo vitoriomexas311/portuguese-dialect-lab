@@ -273,7 +273,16 @@ def freeze_selection(manifest, count=3, selection_file="results/selection.json",
     best_score = max(r["metrics"]["speaker_balanced_macro_f1"] for r in runs)
     # Predeclared near-tie rule applies to validation winner, not to held-out test.
     near = [r for r in runs if best_score-r["metrics"]["speaker_balanced_macro_f1"] < .005]
-    winner = min(near, key=lambda r: r["predict_seconds"])
+    from .costs import feature_cost
+    cost_path = Path("results/infrastructure/feature-costs.json")
+    cost_table = json.loads(cost_path.read_text()) if cost_path.exists() else {}
+    costs = {}
+    for r in near:
+        estimate = feature_cost(r["feature"], cost_table)
+        if estimate["known"]:
+            costs[r["method_id"]] = estimate["estimated_rtf"] + r["predict_seconds"] / max(r.get("evaluation_audio_seconds", 0), 1e-9)
+    known_near = [r for r in near if r["method_id"] in costs]
+    winner = min(known_near, key=lambda r: costs[r["method_id"]]) if known_near else max(near, key=lambda r: r["metrics"]["speaker_balanced_macro_f1"])
     ordered = [winner] + sorted([r for r in runs if r["method_id"] != winner["method_id"]],
                                key=lambda r: r["metrics"]["speaker_balanced_macro_f1"], reverse=True)
     selected = ordered[:count]
@@ -283,10 +292,12 @@ def freeze_selection(manifest, count=3, selection_file="results/selection.json",
               "finalists": [r["method_id"] for r in selected], "validation_winner": winner["method_id"],
               "selected_estimator_parameters": {r["method_id"]: r.get("estimator_parameters", {}) for r in selected},
               "selection_run_ids": [r["run_id"] for r in selected],
+              "near_tie_estimated_frontend_plus_classifier_rtf": costs,
               "test_recipe": {"seeds": [17, 42, 73], "duration_seconds": [3, 10, 30],
                               "labeled_fraction": .8, "maximum_per_label_train": 10000,
                               "maximum_per_label_test": 10000, "bootstrap_speaker_resamples": 1000},
               "notes": ["Test performance cannot change this campaign's selected recipe.",
-                        "Near ties within 0.005 validation macro-F1 favor classifier prediction time; full inference latency reported separately."]}
+                        "Near ties within 0.005 validation macro-F1 favor uncached frontend cost plus classifier inference estimate; cached extraction time is excluded.",
+                        "Unknown frontend cost cannot win a speed tie. Estimates exclude model loading and shared audio I/O; see feature-cost evidence."]}
     write_json(destination, record)
     return record
