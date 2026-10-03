@@ -21,7 +21,9 @@ BASE_ID = "openai/whisper-small"
 BASE_REVISION = "973afd24965f72e36ca33b3055d56a652f456b4d"
 MEMORY_LIMIT = 10 * 1024**3
 CONFIG = dict(rank=8, alpha=16, dropout=.1, adapter_lr=.0003, head_lr=.001,
-              weight_decay=.01, epochs=3, batch_size=1, accumulation=8, device="cpu", max_seconds=10)
+              weight_decay=.01, epochs=3, batch_size=1, accumulation=8, device="cpu", max_seconds=10,
+              target_layers="last_two_encoder_layers", target_projections=["q_proj", "v_proj"],
+              pooling="valid_50fps_prefix_mean_population_std", hidden_size=768)
 
 
 class LoRALinear(nn.Module):
@@ -201,7 +203,8 @@ def run(mode, manifest, seed=42, allow_exploratory=False, smoke_record=None, out
         elapsed = time.monotonic() - training_started
         if frozen_fingerprint(model) != before: raise RuntimeError("Frozen base weights changed")
         result.update(optimizer_steps=steps, microbatches=microbatches, peak_process_memory_bytes=_peak_memory(), history=history,
-                      base_weights_unchanged=True, base_frozen_sha256=before, training_wall_seconds=elapsed)
+                      base_weights_unchanged=True, base_frozen_sha256=before, training_wall_seconds=elapsed, fit_seconds=elapsed,
+                      fit_time_scope="end-to-end adapter/head training and epoch development-loss selection")
         if mode == "smoke":
             # Conservative evaluation allowance equals two forward-sized passes
             # per epoch, estimated using the slower measured training rate.
