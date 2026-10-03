@@ -15,6 +15,9 @@ import re
 from pathlib import Path
 import unicodedata
 import urllib.request
+import time
+import sys
+import resource
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -288,6 +291,212 @@ def stage_model(model_dir: Path) -> dict:
     return result
 
 
+
+
+def validate_reference(pilot: Path, model_dir: Path) -> dict:
+    """Literal vocabulary check only; no model import, load, or inference."""
+    local = json.loads(pilot.read_text())
+    vocabulary = json.loads((model_dir / "vocab.json").read_text())
+    unknown = Counter()
+    turn_count = Counter()
+    word_count = Counter()
+    for excerpt in local["excerpts"]:
+        for turn in excerpt["turns"]:
+            turn_count[turn["role"]] += 1
+            word_count[turn["role"]] += turn["lexical_word_count"]
+            for character in turn["alignment_text"]:
+                if character != " " and character not in vocabulary:
+                    unknown[character] += 1
+    report = {"status": "literal_ctc_reference_checked_no_inference",
+              "reference_turn_counts": dict(turn_count), "lexical_word_counts": dict(word_count),
+              "unknown_character_occurrences": sum(unknown.values()),
+              "unknown_character_types": len(unknown),
+              "interviewer_reference_preserved": turn_count["interviewer"] > 0,
+              "model_loaded": False, "model_inference": False}
+    _write(pilot.parent / "reference-check.local.json", {**report, "unknown_characters": dict(unknown)})
+    return report
+
+
+def _literal_ctc_tokens(text: str, vocabulary: dict) -> list[int]:
+    if "|" not in vocabulary:
+        raise ValueError("Pinned expected word-boundary symbol missing")
+    unknown = {character for character in text if character != " " and character not in vocabulary}
+    if unknown:
+        raise ValueError("Reference has unsupported characters; do not invent text or delete an interviewer turn")
+    return [vocabulary["|"] if character == " " else vocabulary[character] for character in text]
+
+
+def _bounded_emissions(audio, model, feature_extractor, torch, np):
+    """CTC logits with an explicitly checked, contiguous global frame grid."""
+    sr = 16000
+    receptive_field, stride = 1, 1
+    for kernel, step in zip(model.config.conv_kernel, model.config.conv_stride):
+        receptive_field += (kernel - 1) * stride
+        stride *= step
+    window, overlap = 30 * sr, sr
+    step_samples = window - overlap
+    if any(value % stride for value in [window, overlap, step_samples]):
+        raise ValueError("Window settings do not match the CTC frame grid")
+    expected_frames = (len(audio) - receptive_field) // stride + 1
+    if expected_frames < 1:
+        raise ValueError("Audio shorter than acoustic receptive field")
+    starts = list(range(0, len(audio), step_samples))
+    rows, global_indices = [], []
+    half_overlap_frames = overlap // stride // 2
+    for position, start in enumerate(starts):
+        window_audio = audio[start:start + window]
+        if len(window_audio) < receptive_field:
+            continue
+        left = 0 if position == 0 else start // stride + half_overlap_frames
+        right = expected_frames if position == len(starts) - 1 else starts[position + 1] // stride + half_overlap_frames
+        if left >= expected_frames:
+            continue
+        inputs = feature_extractor(window_audio, sampling_rate=sr, return_tensors="pt", return_attention_mask=True)
+        with torch.inference_mode():
+            output = model(**inputs).logits[0].log_softmax(-1).cpu().numpy()
+        indices = np.arange(len(output), dtype=np.int64) + start // stride
+        keep = (indices >= left) & (indices < right) & (indices < expected_frames)
+        rows.append(output[keep]); global_indices.append(indices[keep])
+        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        rss_bytes = rss if sys.platform == "darwin" else rss * 1024
+        if rss_bytes > 8 * 1024 ** 3:
+            raise MemoryError("Pilot exceeded its 8GiB observed-process RSS ceiling")
+    indices = np.concatenate(global_indices)
+    if not np.array_equal(indices, np.arange(expected_frames)):
+        raise ValueError("Chunk stitching has missing/duplicate global CTC frames")
+    return np.concatenate(rows), stride / sr, receptive_field / (2 * sr)
+
+
+def align_allocated(pilot: Path, model_dir: Path, output_dir: Path,
+                    allocation_tag: str, allocated_run: bool = False,
+                    min_log_confidence: float = -2.0, inward_margin: float = 0.25,
+                    maximum_wall_seconds: float = 1200.0) -> dict:
+    """Emit PRIVATE candidate intervals only after separate root allocation.
+
+    This uses supplied text for forced alignment. It never scores a recognizer,
+    trains a dialect model, exports a primary manifest, or claims human QC.
+    """
+    if not allocated_run or not allocation_tag.strip():
+        raise ValueError("Separate coordinator model allocation and --allocated-run are required")
+    from importlib.metadata import version
+    if version("ctc-segmentation") != "1.7.5":
+        raise ValueError("Prototype requires the separately staged ctc-segmentation==1.7.5")
+    import numpy as np
+    import scipy.signal
+    import soundfile as sf
+    import torch
+    from transformers import Wav2Vec2FeatureExtractor, Wav2Vec2ForCTC
+    import ctc_segmentation as ctc
+    import math
+
+    pilot = pilot.resolve(); model_dir = model_dir.resolve(); output_dir = output_dir.resolve()
+    if output_dir == pilot.parent or output_dir == model_dir:
+        raise ValueError("Alignment output must be separate from source/model directories")
+    local = json.loads(pilot.read_text())
+    staging = json.loads((model_dir / "staging.local.json").read_text())
+    if staging["model"] != MODEL or staging["revision"] != MODEL_REVISION:
+        raise ValueError("Staged model does not match the pinned checkpoint")
+    reference_check = validate_reference(pilot, model_dir)
+    if reference_check["unknown_character_occurrences"]:
+        raise ValueError("Unsupported literal reference symbols require explicit source review")
+    vocabulary = json.loads((model_dir / "vocab.json").read_text())
+    expected_weights = next(row for row in staging["files"] if row["file"] == "pytorch_model.bin")
+    digest = hashlib.sha256()
+    with (model_dir / "pytorch_model.bin").open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    if digest.hexdigest() != expected_weights["sha256"]:
+        raise ValueError("Staged weights changed before model load")
+    start_time = time.monotonic()
+    torch.set_num_threads(4)
+    feature_extractor = Wav2Vec2FeatureExtractor.from_pretrained(model_dir, local_files_only=True)
+    model = Wav2Vec2ForCTC.from_pretrained(model_dir, local_files_only=True,
+                                         torch_dtype=torch.float32, trust_remote_code=False).to("cpu").eval()
+    if model.config.pad_token_id is None:
+        raise ValueError("Pinned CTC blank token is unspecified")
+    all_intervals, accepted, rejected = [], [], Counter()
+    processed_seconds = 0.0
+    for excerpt in local["excerpts"]:
+        if time.monotonic() - start_time > maximum_wall_seconds:
+            raise TimeoutError("Allocated pilot wall-time budget exhausted between excerpts")
+        audio, rate = sf.read(excerpt["audio_path"], dtype="float32", always_2d=True)
+        audio = audio.mean(axis=1)
+        if rate != 16000:
+            divisor = math.gcd(rate, 16000)
+            audio = scipy.signal.resample_poly(audio, 16000 // divisor, rate // divisor).astype(np.float32)
+        duration = len(audio) / 16000
+        reference_turns = [turn for turn in excerpt["turns"] if turn["alignment_text"]]
+        sequences = [np.array(_literal_ctc_tokens(turn["alignment_text"], vocabulary), dtype=np.int64) for turn in reference_turns]
+        emissions, index_duration, time_offset = _bounded_emissions(audio, model, feature_extractor, torch, np)
+        settings = ctc.CtcSegmentationParameters()
+        settings.char_list = [next(key for key, value in vocabulary.items() if value == index) for index in range(len(vocabulary))]
+        settings.blank = model.config.pad_token_id
+        settings.index_duration = index_duration
+        targets, begins = ctc.prepare_token_list(settings, sequences)
+        timings, char_probs, states = ctc.ctc_segmentation(settings, emissions, targets)
+        segments = ctc.determine_utterance_segments(settings, begins, char_probs, timings,
+                                                   [turn["alignment_text"] for turn in reference_turns])
+        indexed = {}
+        for turn, (begin, end, score) in zip(reference_turns, segments):
+            row = {"source_excerpt_id": excerpt["source_excerpt_id"], "source_utterance_id": turn["source_utterance_id"],
+                   "position": turn["position"], "role": turn["role"], "begin": float(begin + time_offset),
+                   "end": float(end + time_offset), "log_confidence": float(score),
+                   "reference_text": turn["original_text"], "source_tokens": turn["source_tokens"]}
+            indexed[turn["position"]] = row; all_intervals.append(row)
+        for turn in excerpt["turns"]:
+            if not turn["eligible_informant_target"]:
+                continue
+            aligned = indexed.get(turn["position"])
+            reason = None
+            if aligned is None:
+                reason = "missing_alignment"
+            elif not all(math.isfinite(aligned[key]) for key in ["begin", "end", "log_confidence"]):
+                reason = "nonfinite_alignment"
+            elif aligned["begin"] < 0 or aligned["end"] > duration or aligned["end"] <= aligned["begin"]:
+                reason = "invalid_or_outside_audio_boundary"
+            elif aligned["log_confidence"] < min_log_confidence:
+                reason = "below_unvalidated_log_confidence_threshold"
+            elif turn["flags"]:
+                reason = "uncertain_or_overlap_source_turn"
+            else:
+                for neighbor in [turn["position"] - 1, turn["position"] + 1]:
+                    if 0 <= neighbor < len(excerpt["turns"]) and (neighbor not in indexed or excerpt["turns"][neighbor]["flags"]):
+                        reason = "uncertain_neighbor_boundary"
+            if reason:
+                rejected[reason] += 1; continue
+            begin, end = aligned["begin"] + inward_margin, aligned["end"] - inward_margin
+            end = min(end, begin + 10.0)
+            if end - begin < 3.0:
+                rejected["short_after_inward_margin"] += 1; continue
+            accepted.append({"source_audio": excerpt["audio_path"], "source_audio_sha256": excerpt["audio_sha256"],
+                "source_excerpt_id": excerpt["source_excerpt_id"], "source_utterance_id": turn["source_utterance_id"],
+                "source_track_key": excerpt["source_track_key"], "informant_key": turn["informant_key"],
+                "participant_track_component": excerpt["participant_track_component"],
+                "group": excerpt["group"], "role": "informant", "begin": begin, "end": end,
+                "log_confidence": aligned["log_confidence"], "inward_margin": inward_margin,
+                "text": None, "whole_turn_reference_text": turn["original_text"],
+                "reference_scope": "Whole source turn; inward/max10s crop can omit boundary words. Not an ASR scoring reference.",
+                "status": "machine_candidate_unvalidated", "human_boundary_role_qc": "not_performed",
+                "primary_data": "blocked_pending_human_QC", "license": excerpt["license"]})
+        processed_seconds += duration
+    output_dir.mkdir(parents=True, exist_ok=True)
+    _write(output_dir / "alignment.local.json", {"protocol": PROTOCOL, "allocation_tag": allocation_tag,
+        "model": MODEL, "revision": MODEL_REVISION, "turns": all_intervals,
+        "candidate_informant_spans": accepted, "rejections": dict(rejected),
+        "human_boundary_role_qc": "not_performed", "primary_data": "blocked_pending_human_QC"})
+    elapsed = time.monotonic() - start_time
+    report = {"status": "forced_alignment_feasibility_only_unvalidated", "excerpts": len(local["excerpts"]),
+              "aligned_reference_turns": len(all_intervals), "candidate_informant_spans": len(accepted),
+              "rejected_target_turns": dict(rejected), "processed_audio_seconds": processed_seconds,
+              "wall_seconds": elapsed, "real_time_factor": elapsed / processed_seconds,
+              "min_log_confidence": min_log_confidence, "inward_margin": inward_margin,
+              "confidence_threshold_validated": False, "human_boundary_role_qc": "not_performed",
+              "primary_data": "blocked_pending_human_QC", "dialect_detector_training": False,
+              "ASR_accuracy_evaluation": False, "versions": {key: version(key) for key in ["torch", "transformers", "ctc-segmentation"]}}
+    _write(output_dir / "alignment-summary.local.json", report)
+    return report
+
+
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -296,12 +505,30 @@ def main(argv=None) -> None:
     p.add_argument("--output-dir", type=Path, required=True)
     m = commands.add_parser("stage-model")
     m.add_argument("--model-dir", type=Path, required=True)
+    v = commands.add_parser("validate-reference")
+    v.add_argument("--pilot", type=Path, required=True)
+    v.add_argument("--model-dir", type=Path, required=True)
+    a = commands.add_parser("align")
+    a.add_argument("--pilot", type=Path, required=True)
+    a.add_argument("--model-dir", type=Path, required=True)
+    a.add_argument("--output-dir", type=Path, required=True)
+    a.add_argument("--allocation-tag", required=True)
+    a.add_argument("--allocated-run", action="store_true")
+    a.add_argument("--min-log-confidence", type=float, default=-2.0)
+    a.add_argument("--inward-margin", type=float, default=0.25)
+    a.add_argument("--maximum-wall-seconds", type=float, default=1200.0)
     args = parser.parse_args(argv)
     if args.command == "prepare":
         report = prepare(args.xml_zip, args.output_dir)
-    else:
+    elif args.command == "stage-model":
         staged = stage_model(args.model_dir)
         report = {k: staged[k] for k in ["model", "revision", "status", "bytes", "inference_run"]}
+    elif args.command == "validate-reference":
+        report = validate_reference(args.pilot, args.model_dir)
+    else:
+        report = align_allocated(args.pilot, args.model_dir, args.output_dir,
+                                 args.allocation_tag, args.allocated_run,
+                                 args.min_log_confidence, args.inward_margin, args.maximum_wall_seconds)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
