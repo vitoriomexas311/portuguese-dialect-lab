@@ -1,0 +1,117 @@
+"""Provenance-backed frontend cost estimates from actual uncached events."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import hashlib
+import json
+import math
+from pathlib import Path
+
+from .io import digest, revision, utcnow, write_json
+
+MIN_COMPUTED = 100
+COMPOSITES = {"multi_encoder": ("xlsr", "wavlm", "whisper"), "acoustic_xlsr": ("acoustic", "xlsr")}
+UNKNOWN_STAGES = {"text_char": "actual ASR recognition/decoding cost was not measured",
+                  "text_word": "actual ASR recognition/decoding cost was not measured",
+                  "phone_ngram": "actual phone recognition cost was not measured",
+                  "acoustic_text": "actual ASR recognition/decoding cost was not measured"}
+
+
+def _positive(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value > 0
+
+
+def build_cost_table(events, source=None):
+    """Select largest qualifying CPU/10s uncached sample per feature.
+
+    A small smoke or cache-hit event cannot silently become a deployment cost.
+    Source events are embedded so the ignored local JSONL need not be published.
+    """
+    selected, rejected = {}, Counter()
+    for line, event in enumerate(events, start=1):
+        identity = event.get("identity", {})
+        name = identity.get("feature")
+        reason = None
+        if event.get("synthetic") or event.get("smoke"):
+            reason = "explicit_synthetic_or_smoke"
+        elif identity.get("device") != "cpu" or identity.get("max_seconds") != 10:
+            reason = "different_device_or_duration_condition"
+        elif not _positive(event.get("computed")) or event["computed"] < MIN_COMPUTED:
+            reason = "cache_hits_only_or_fewer_than_100_computed_rows"
+        elif not _positive(event.get("processed_audio_seconds")) or not _positive(event.get("inference_seconds")):
+            reason = "missing_positive_audio_or_inference_measurement"
+        elif not name:
+            reason = "missing_feature_identity"
+        if reason:
+            rejected[reason] += 1
+            continue
+        candidate = {"event": event, "event_line": line, "event_digest": digest(event)}
+        key = (event["computed"], event["processed_audio_seconds"], line)
+        previous = selected.get(name)
+        if previous is None or key > previous[0]:
+            selected[name] = (key, candidate)
+    features = {}
+    for name, (_, candidate) in sorted(selected.items()):
+        event = candidate["event"]
+        features[name] = {"estimated_rtf": event["inference_seconds"] / event["processed_audio_seconds"],
+                          "computed_rows": event["computed"], "processed_audio_seconds": event["processed_audio_seconds"],
+                          "inference_seconds": event["inference_seconds"],
+                          "observed_model_load_seconds_excluded": event.get("model_load_seconds"),
+                          "identity": event["identity"], **candidate}
+    table = {"generated_at": utcnow(), "code_commit": revision(), "source": source,
+             "device_condition": "cpu", "maximum_audio_seconds_condition": 10,
+             "selection_policy": "largest computed row count >=100, then audio duration, then latest event line",
+             "raw_event_count": len(events), "excluded_event_counts": dict(rejected), "features": features,
+             "scope": "frontend inference/computation seconds per processed audio second; estimate, not full deployment latency",
+             "limitations": ["Audio file read/decoding/resampling, model loading, cache serialization and classifier time are excluded.",
+                             "Timed encoder call includes preprocessing/pooling performed inside that call and its first inference.",
+                             "No controlled warmup, CPU isolation, thread-count or latency-distribution benchmark was recorded.",
+                             "Composite sums assume serial constituent inference on comparable audio; shared decoding optimizations are unmeasured.",
+                             "Unknown ASR/phone recognition costs stay unknown; cached strings have no justified zero-cost audio frontend."]}
+    table["derived_features"] = {name: feature_cost(name, table) for name in (*COMPOSITES, *UNKNOWN_STAGES)}
+    return table
+
+
+def feature_cost(name, table):
+    """Return {known, estimated_rtf, components, provenance, reason}.
+
+    Unknown frontend cost must not win a near-tie on tiny cached head timings.
+    """
+    if name in UNKNOWN_STAGES:
+        components = ["acoustic", "ASR recognition"] if name == "acoustic_text" else ["phone recognition" if name == "phone_ngram" else "ASR recognition"]
+        return {"known": False, "estimated_rtf": None, "components": components,
+                "provenance": [], "reason": UNKNOWN_STAGES[name]}
+    if name in COMPOSITES:
+        parts = [feature_cost(part, table) for part in COMPOSITES[name]]
+        if not all(part["known"] for part in parts):
+            return {"known": False, "estimated_rtf": None, "components": list(COMPOSITES[name]),
+                    "provenance": [p for part in parts for p in part["provenance"]],
+                    "reason": "one or more constituent frontend measurements unavailable"}
+        return {"known": True, "estimated_rtf": sum(part["estimated_rtf"] for part in parts),
+                "components": list(COMPOSITES[name]), "provenance": [p for part in parts for p in part["provenance"]],
+                "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"}
+    measured = table.get("features", {}).get(name)
+    if measured is None:
+        return {"known": False, "estimated_rtf": None, "components": [name], "provenance": [],
+                "reason": "no qualifying uncached CPU/10-second measurement"}
+    return {"known": True, "estimated_rtf": measured["estimated_rtf"], "components": [name],
+            "provenance": [{"event_line": measured["event_line"], "event_digest": measured["event_digest"],
+                            "computed_rows": measured["computed_rows"], "identity": measured["identity"]}],
+            "reason": "measured inference seconds divided by processed audio seconds"}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--events", default=".artifacts/features/events.jsonl")
+    parser.add_argument("--output", default="results/infrastructure/feature-costs.json")
+    args = parser.parse_args()
+    data = Path(args.events).read_bytes()
+    events = [json.loads(line) for line in data.decode().splitlines() if line.strip()]
+    table = build_cost_table(events, {"path": args.events, "sha256": hashlib.sha256(data).hexdigest()})
+    write_json(args.output, table)
+    print(json.dumps({name: item["estimated_rtf"] for name, item in table["features"].items()}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
