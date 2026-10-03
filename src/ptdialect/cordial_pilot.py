@@ -167,8 +167,13 @@ def parse_source(xml_zip: Path) -> tuple[list[dict], dict]:
         keys = record["informant_keys"] + [record["source_track_key"]]
         for key in keys[1:]:
             parent[find(key)] = find(keys[0])
+    members = defaultdict(list)
+    for key in parent:
+        members[find(key)].append(key)
+    component_ids = {representative: "cordial-component:" + _sha("|".join(sorted(keys)))
+                     for representative, keys in members.items()}
     for record in records:
-        record["participant_track_component"] = "cordial-component:" + _sha(find(record["source_track_key"]))
+        record["participant_track_component"] = component_ids[find(record["source_track_key"])]
     totals["mainland_ALEPG_records"] = len(records)
     return records, dict(totals)
 
