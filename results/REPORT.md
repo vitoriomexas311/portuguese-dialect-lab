@@ -1,15 +1,15 @@
 # Campaign 001: current evidence
 
-Generated 2026-12-01T17:47:26.555539+00:00.
+Generated 2026-12-01T18:15:05.341773+00:00.
 
 Dialect detection is primary; transcription and English translation are subsequent tasks.
 
-Completed primary configurations: **21 / 30**. Completed supplemental configurations: **0 / 4**. Attempted runs: 25.
+Completed primary configurations: **21 / 30**. Completed supplemental configurations: **3 / 4**. Attempted runs: 42.
 
 | ID | Method | Status | Comparable validation macro-F1 |
 |---|---|---|---:|
 | [D01](methods/D01.md) | MFCC Gaussian mixtures | completed | 0.5544 |
-| [D02](methods/D02.md) | MFCC RBF SVM | completed | 0.6433 |
+| [D02](methods/D02.md) | MFCC RBF SVM | completed | 0.7453 |
 | [D03](methods/D03.md) | Prosodic gradient boosting | completed | 0.4262 |
 | [D04](methods/D04.md) | Combined acoustic random forest | completed | 0.5162 |
 | [D05](methods/D05.md) | Log-mel CNN | completed | 0.3611 |
@@ -39,9 +39,9 @@ Completed primary configurations: **21 / 30**. Completed supplemental configurat
 | [D29](methods/D29.md) | Paired feature-perturbation consistency | completed | 0.6335 |
 | [D30](methods/D30.md) | Confidence-filtered self-training | completed | 0.6039 |
 | [D31](methods/D31.md) | ECAPA speaker-representation probe | not_run | unmeasured |
-| [D32](methods/D32.md) | WavLM shrinkage LDA | not_run | unmeasured |
-| [D33](methods/D33.md) | WavLM RBF SVM | not_run | unmeasured |
-| [D34](methods/D34.md) | Speaker-grouped learned encoder stacking | not_run | unmeasured |
+| [D32](methods/D32.md) | WavLM shrinkage LDA | completed | 0.8184 |
+| [D33](methods/D33.md) | WavLM RBF SVM | completed | 0.6556 |
+| [D34](methods/D34.md) | Speaker-grouped learned encoder stacking | completed | 0.9465 |
 
 ## Interpretation limits
 
