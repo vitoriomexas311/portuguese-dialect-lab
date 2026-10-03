@@ -326,7 +326,7 @@ def _literal_ctc_tokens(text: str, vocabulary: dict) -> list[int]:
     return [vocabulary["|"] if character == " " else vocabulary[character] for character in text]
 
 
-def _bounded_emissions(audio, model, feature_extractor, torch, np):
+def _bounded_emissions(audio, model, feature_extractor, torch, np, deadline=None):
     """CTC logits with an explicitly checked, contiguous global frame grid."""
     sr = 16000
     receptive_field, stride = 1, 1
@@ -344,6 +344,8 @@ def _bounded_emissions(audio, model, feature_extractor, torch, np):
     rows, global_indices = [], []
     half_overlap_frames = overlap // stride // 2
     for position, start in enumerate(starts):
+        if deadline is not None and time.monotonic() > deadline:
+            raise TimeoutError("Allocated pilot wall-time budget exhausted between CTC windows")
         window_audio = audio[start:start + window]
         if len(window_audio) < receptive_field:
             continue
@@ -396,17 +398,19 @@ def align_allocated(pilot: Path, model_dir: Path, output_dir: Path,
     staging = json.loads((model_dir / "staging.local.json").read_text())
     if staging["model"] != MODEL or staging["revision"] != MODEL_REVISION:
         raise ValueError("Staged model does not match the pinned checkpoint")
+    # Verify metadata as well as weights: changed vocabulary/configuration must
+    # not silently redefine the pinned model or supplied reference encoding.
+    for item in staging["files"]:
+        digest = hashlib.sha256()
+        with (model_dir / item["file"]).open("rb") as handle:
+            for block in iter(lambda: handle.read(1024 * 1024), b""):
+                digest.update(block)
+        if digest.hexdigest() != item["sha256"]:
+            raise ValueError("A staged checkpoint file changed before model load")
     reference_check = validate_reference(pilot, model_dir)
     if reference_check["unknown_character_occurrences"]:
         raise ValueError("Unsupported literal reference symbols require explicit source review")
     vocabulary = json.loads((model_dir / "vocab.json").read_text())
-    expected_weights = next(row for row in staging["files"] if row["file"] == "pytorch_model.bin")
-    digest = hashlib.sha256()
-    with (model_dir / "pytorch_model.bin").open("rb") as handle:
-        for block in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(block)
-    if digest.hexdigest() != expected_weights["sha256"]:
-        raise ValueError("Staged weights changed before model load")
     start_time = time.monotonic()
     torch.set_num_threads(4)
     feature_extractor = Wav2Vec2FeatureExtractor.from_pretrained(model_dir, local_files_only=True)
@@ -419,6 +423,8 @@ def align_allocated(pilot: Path, model_dir: Path, output_dir: Path,
     for excerpt in local["excerpts"]:
         if time.monotonic() - start_time > maximum_wall_seconds:
             raise TimeoutError("Allocated pilot wall-time budget exhausted between excerpts")
+        if _sha(Path(excerpt["audio_path"]).read_bytes()) != excerpt["audio_sha256"]:
+            raise ValueError("Original source audio changed before alignment")
         audio, rate = sf.read(excerpt["audio_path"], dtype="float32", always_2d=True)
         audio = audio.mean(axis=1)
         if rate != 16000:
@@ -427,7 +433,9 @@ def align_allocated(pilot: Path, model_dir: Path, output_dir: Path,
         duration = len(audio) / 16000
         reference_turns = [turn for turn in excerpt["turns"] if turn["alignment_text"]]
         sequences = [np.array(_literal_ctc_tokens(turn["alignment_text"], vocabulary), dtype=np.int64) for turn in reference_turns]
-        emissions, index_duration, time_offset = _bounded_emissions(audio, model, feature_extractor, torch, np)
+        emissions, index_duration, time_offset = _bounded_emissions(
+            audio, model, feature_extractor, torch, np,
+            deadline=start_time + maximum_wall_seconds)
         settings = ctc.CtcSegmentationParameters()
         settings.char_list = [next(key for key, value in vocabulary.items() if value == index) for index in range(len(vocabulary))]
         settings.blank = model.config.pad_token_id
@@ -462,6 +470,13 @@ def align_allocated(pilot: Path, model_dir: Path, output_dir: Path,
                 for neighbor in [turn["position"] - 1, turn["position"] + 1]:
                     if 0 <= neighbor < len(excerpt["turns"]) and (neighbor not in indexed or excerpt["turns"][neighbor]["flags"]):
                         reason = "uncertain_neighbor_boundary"
+                    elif neighbor in indexed:
+                        other = indexed[neighbor]
+                        if not all(math.isfinite(other[key]) for key in ["begin", "end", "log_confidence"]):
+                            reason = "nonfinite_neighbor_alignment"
+                        elif ((neighbor < turn["position"] and other["end"] > aligned["begin"])
+                              or (neighbor > turn["position"] and other["begin"] < aligned["end"])):
+                            reason = "overlapping_aligned_neighbor_boundary"
             if reason:
                 rejected[reason] += 1; continue
             begin, end = aligned["begin"] + inward_margin, aligned["end"] - inward_margin
