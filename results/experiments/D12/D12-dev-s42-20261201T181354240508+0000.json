@@ -1,0 +1,1862 @@
+{
+  "benchmark_identity": "70f80f1e17e5e25b31f23c13de17b8663cb1e7d1b0c30e112730767e551f9a57",
+  "benchmark_track": "exploratory",
+  "code_commit": "0e93c8f09cfdc2ec63d0bd662993bbe7ba6208f4",
+  "condition_seconds": 10,
+  "confidence_status": "uncalibrated",
+  "estimator_parameters": {},
+  "evaluation_audio_seconds": 651.0600000000004,
+  "evaluation_clips": 142,
+  "evaluation_digest": "72556a174eafc14759a24edf417a24465f55d1a3d52b2e46fedf8dfd2e97be1e",
+  "evaluation_split": "dev",
+  "feature": "xlsr",
+  "feature_identities": [
+    {
+      "device": "cpu",
+      "dtype": "float32",
+      "feature": "xlsr",
+      "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+      "max_seconds": 10,
+      "model_id": "facebook/wav2vec2-xls-r-300m",
+      "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+      "sample_rate": 16000,
+      "schema": "features-v1",
+      "versions": {
+        "librosa": "0.11.0",
+        "numpy": "2.4.6",
+        "soundfile": "0.14.0",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      }
+    }
+  ],
+  "feature_seconds": 280.40494699962437,
+  "finished_at": "2026-12-01T18:18:34.771940+00:00",
+  "fit_cap_seconds": 300,
+  "fit_seconds": 0.07406958378851414,
+  "label_levels": [
+    "regional_self_report"
+  ],
+  "labeled_fraction": 0.8,
+  "labels": [
+    "pt-BR-interior_sp",
+    "pt-BR-minas_gerais",
+    "pt-BR-nordeste",
+    "pt-BR-rio_janeiro",
+    "pt-BR-sao_paulo"
+  ],
+  "latency_note": "Feature wall time includes training and evaluation extraction and may use cache; not an inference-only latency benchmark.",
+  "manifest_digest": "a5a1e2dd0ea6ff010cc1e3e598bd545ca36552c3de98a1232008365a14933c15",
+  "method_id": "D12",
+  "method_name": "XLS-R statistical pooling",
+  "metrics": {
+    "accuracy": 0.3203778677462888,
+    "accuracy_coverage": [
+      {
+        "accuracy": 0.3203778677462888,
+        "coverage": 1.0,
+        "threshold": 0
+      },
+      {
+        "accuracy": 0.35434643656120146,
+        "coverage": 0.844534412955466,
+        "threshold": 0.5
+      },
+      {
+        "accuracy": 0.3284231076404293,
+        "coverage": 0.7603913630229424,
+        "threshold": 0.6
+      },
+      {
+        "accuracy": 0.37505232314776016,
+        "coverage": 0.6448043184885296,
+        "threshold": 0.7
+      },
+      {
+        "accuracy": 0.292013982253294,
+        "coverage": 0.5018893387314439,
+        "threshold": 0.8
+      },
+      {
+        "accuracy": 0.3618019709056782,
+        "coverage": 0.2875843454790823,
+        "threshold": 0.9
+      },
+      {
+        "accuracy": 0.3698296836982967,
+        "coverage": 0.1386639676113361,
+        "threshold": 0.95
+      }
+    ],
+    "balanced_accuracy": 0.3193274853801169,
+    "brier": 0.9962957796991087,
+    "clips": 142,
+    "confusion_matrix": [
+      [
+        0.1,
+        0.25,
+        0.39999999999999997,
+        1.2000000000000002,
+        0.05
+      ],
+      [
+        0.7026315789473686,
+        1.1815789473684204,
+        0.05263157894736842,
+        0.8000000000000003,
+        0.2631578947368421
+      ],
+      [
+        0.0,
+        0.4,
+        1.0,
+        1.1,
+        0.5
+      ],
+      [
+        0.06666666666666667,
+        1.8500000000000005,
+        0.25,
+        0.7333333333333334,
+        0.1
+      ],
+      [
+        0.35,
+        0.1,
+        0.39999999999999997,
+        0.0,
+        1.1500000000000004
+      ]
+    ],
+    "ece_10_bins": 0.43381560934901087,
+    "per_class_recall": {
+      "pt-BR-interior_sp": 0.04999999999999998,
+      "pt-BR-minas_gerais": 0.39385964912280685,
+      "pt-BR-nordeste": 0.33333333333333326,
+      "pt-BR-rio_janeiro": 0.2444444444444445,
+      "pt-BR-sao_paulo": 0.575
+    },
+    "speaker_balanced_macro_f1": 0.3166486977644168,
+    "speakers": 13
+  },
+  "model_artifact": ".artifacts/models/D12-dev-s42-20261201T181354240508+0000.joblib",
+  "peak_process_memory_bytes": 2571632640,
+  "pipeline_wall_seconds_per_eval_audio_second": 0.43069086348932534,
+  "predict_seconds": 0.0006465837359428406,
+  "predictions": [
+    {
+      "id_hash": "acf0b9f9b87f05782a6e",
+      "probabilities": [
+        0.0003036351699847728,
+        0.982807993888855,
+        0.013265066780149937,
+        0.0009527535876259208,
+        0.002670523477718234
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "2f6f793d98bdbb35a332",
+      "probabilities": [
+        0.1962636560201645,
+        1.4872306337565533e-06,
+        3.0615494324592873e-05,
+        0.8036609292030334,
+        4.3331514461897314e-05
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "4495a3bb49386f129747"
+    },
+    {
+      "id_hash": "001436f304ff1f618c15",
+      "probabilities": [
+        0.5786716938018799,
+        0.014629562385380268,
+        0.28884628415107727,
+        0.07881859689950943,
+        0.03903382644057274
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "43d93bdc02aa83aa423d",
+      "probabilities": [
+        0.023080626502633095,
+        0.8906784057617188,
+        0.015804583206772804,
+        0.043362852185964584,
+        0.027073539793491364
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "22bc926ef3516fe390a7",
+      "probabilities": [
+        0.04134683683514595,
+        0.16516739130020142,
+        0.7226191163063049,
+        0.058309540152549744,
+        0.012557153590023518
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "905f783e6fbed0bb2ecf",
+      "probabilities": [
+        0.012057214044034481,
+        0.03635336458683014,
+        0.9362470507621765,
+        0.008411269634962082,
+        0.006931122858077288
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "3f71ab37136f7708519c",
+      "probabilities": [
+        0.0010532047599554062,
+        0.7642964720726013,
+        0.04998836666345596,
+        0.18050087988376617,
+        0.004161030985414982
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "1ecb4b93714039c19776",
+      "probabilities": [
+        0.03181490674614906,
+        0.2460230439901352,
+        0.0012893413659185171,
+        0.7146690487861633,
+        0.006203662138432264
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "940685b8bb8d95cf7894",
+      "probabilities": [
+        0.03480518236756325,
+        0.049570128321647644,
+        0.8347911834716797,
+        0.0511208102107048,
+        0.029712799936532974
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "32b74acc80eb8c69a51d",
+      "probabilities": [
+        0.047508399933576584,
+        0.07891061156988144,
+        0.8719469308853149,
+        0.0011838627979159355,
+        0.0004503269155975431
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "e8c3cbba7b779c3f4d27",
+      "probabilities": [
+        0.09590703248977661,
+        0.04216676950454712,
+        0.14432582259178162,
+        0.693596363067627,
+        0.024004103615880013
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "9fad8ca0a0ba689f2418",
+      "probabilities": [
+        0.05037824809551239,
+        9.731396130518988e-05,
+        0.9483921527862549,
+        0.0006598746404051781,
+        0.00047236596583388746
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "2f66c52e728e98e48ae1",
+      "probabilities": [
+        3.5608736652648076e-05,
+        0.970308244228363,
+        0.0030273906886577606,
+        0.025189388543367386,
+        0.001439317362383008
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "c88fd42e19a385a42f57",
+      "probabilities": [
+        0.7809476852416992,
+        0.015537613071501255,
+        0.11937640607357025,
+        0.07240458577871323,
+        0.011733714491128922
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "fa3c04c24ddbd1a2e6c2",
+      "probabilities": [
+        0.3873988091945648,
+        0.04325489327311516,
+        0.49810343980789185,
+        0.04038581624627113,
+        0.030857060104608536
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "5a784da1acbe0d3dc5b9",
+      "probabilities": [
+        0.012171878479421139,
+        0.0013055094750598073,
+        0.9259030222892761,
+        0.029863527044653893,
+        0.030756104737520218
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "7e480c981c2af262e9af",
+      "probabilities": [
+        0.005357920192182064,
+        0.025610052049160004,
+        0.44436413049697876,
+        0.5196669101715088,
+        0.00500095821917057
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "ed8947b6ebfe57eb7c58",
+      "probabilities": [
+        0.16355980932712555,
+        0.00017440042574889958,
+        0.8313354849815369,
+        0.0020238938741385937,
+        0.0029064686968922615
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "8201db61e01063754f17",
+      "probabilities": [
+        0.005138513632118702,
+        0.4724971652030945,
+        0.024173691868782043,
+        0.3979766070842743,
+        0.10021398216485977
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "a0cb0262b79c8e60f041",
+      "probabilities": [
+        0.00014666935021523386,
+        0.002724855439737439,
+        0.4407515823841095,
+        0.5553594827651978,
+        0.001017397502437234
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "3f65d9919f2f14dc2f75",
+      "probabilities": [
+        0.0010707937180995941,
+        0.2809382677078247,
+        0.13328994810581207,
+        0.14844974875450134,
+        0.4362511932849884
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "ff4bc06d289bcd0bfa41"
+    },
+    {
+      "id_hash": "ddda4ea6334406fdbfd9",
+      "probabilities": [
+        0.01548885740339756,
+        0.3566979169845581,
+        0.005941153038293123,
+        0.6173734664916992,
+        0.0044985366985201836
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "a29f0ee712f2d08fa562"
+    },
+    {
+      "id_hash": "53c6d57ee617bedc8670",
+      "probabilities": [
+        0.016604842618107796,
+        0.86238032579422,
+        0.019132481887936592,
+        0.01887078769505024,
+        0.08301153033971786
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "4282dd3171594712f7be",
+      "probabilities": [
+        0.9072147011756897,
+        0.0008438161457888782,
+        0.00010559865040704608,
+        0.09006564319133759,
+        0.001770326867699623
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "9e19b382b2b0145feed5",
+      "probabilities": [
+        8.934459765441716e-05,
+        0.9900190830230713,
+        0.0037299697287380695,
+        0.004835133440792561,
+        0.0013264687731862068
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "a29f0ee712f2d08fa562"
+    },
+    {
+      "id_hash": "548767982b4a974728c7",
+      "probabilities": [
+        0.09075140208005905,
+        0.12399278581142426,
+        0.025148428976535797,
+        0.2657020688056946,
+        0.49440526962280273
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "1ee2458086a96a6ac4b9",
+      "probabilities": [
+        0.15550924837589264,
+        3.13876080326736e-05,
+        1.3492228390532546e-05,
+        0.8267152905464172,
+        0.017730575054883957
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "9a2b73d8ca45375e8728",
+      "probabilities": [
+        0.11798916012048721,
+        0.09131738543510437,
+        0.06038026511669159,
+        0.012693365104496479,
+        0.7176198363304138
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "de016f502cb9495eeaf1",
+      "probabilities": [
+        0.9770037531852722,
+        0.004566634073853493,
+        1.9308536991502478e-07,
+        0.008314928039908409,
+        0.010114544071257114
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "4486c71c8c521e5e029e",
+      "probabilities": [
+        0.38348329067230225,
+        0.32309508323669434,
+        0.014350928366184235,
+        0.14593496918678284,
+        0.13313579559326172
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "20054fff6a22e27175a7",
+      "probabilities": [
+        0.042183972895145416,
+        0.8553922772407532,
+        7.6218102549319156e-06,
+        0.06255719065666199,
+        0.039858970791101456
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "925bac7b6e85e09b2a11",
+      "probabilities": [
+        0.14756138622760773,
+        0.5395626425743103,
+        0.0043634274043142796,
+        0.18464641273021698,
+        0.12386620789766312
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "2998986f265d3f26d1ed",
+      "probabilities": [
+        0.4296589493751526,
+        0.00047010229900479317,
+        8.448847074760124e-05,
+        0.3841249644756317,
+        0.18566147983074188
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "ec50e6623aa6f3cd2b44",
+      "probabilities": [
+        0.01228836178779602,
+        0.9194364547729492,
+        0.0010522441007196903,
+        0.028818784281611443,
+        0.03840413689613342
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "d7b64f68fbb23f1d49bc",
+      "probabilities": [
+        0.5471928715705872,
+        0.002411498688161373,
+        2.5970706701627932e-05,
+        0.4411967694759369,
+        0.00917284470051527
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "d01ff3396d93d888c910",
+      "probabilities": [
+        0.11783818900585175,
+        0.3667314946651459,
+        0.01429768931120634,
+        0.06026868894696236,
+        0.44086387753486633
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "c4aa2a85fbe669c4b170",
+      "probabilities": [
+        0.9899371862411499,
+        1.9720724594662897e-05,
+        1.9548996021967469e-07,
+        0.00783934909850359,
+        0.0022034726571291685
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "18ba327ba4466980e3eb",
+      "probabilities": [
+        0.1731378138065338,
+        0.33719801902770996,
+        0.0019495823653414845,
+        0.30685150623321533,
+        0.18086308240890503
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "a44952a39f1ce87a6244",
+      "probabilities": [
+        0.8415426015853882,
+        0.06978566199541092,
+        6.5611220634309575e-06,
+        0.08526778966188431,
+        0.003397278720512986
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "730ed1a825e6e0d17fc6",
+      "probabilities": [
+        0.29078325629234314,
+        0.2515917122364044,
+        0.07362819463014603,
+        0.02328314445912838,
+        0.3607136905193329
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "43b42d6725da31d63e13",
+      "probabilities": [
+        0.8356984257698059,
+        0.10782407224178314,
+        2.707790190470405e-05,
+        0.0466318316757679,
+        0.009818497113883495
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "2379ec01fc415e736542",
+      "probabilities": [
+        0.06630054861307144,
+        0.7202299237251282,
+        0.0013672449858859181,
+        0.022362247109413147,
+        0.18974001705646515
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "1ca89cd70a5ea611626b",
+      "probabilities": [
+        0.39761292934417725,
+        0.0011150598293170333,
+        4.519891444942914e-05,
+        0.45509737730026245,
+        0.14612948894500732
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "799fa2ba82bd108cd98c",
+      "probabilities": [
+        0.08047471940517426,
+        0.5539337992668152,
+        0.0004907143302261829,
+        0.006135927513241768,
+        0.3589648902416229
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "fc70ff9d191ff064ad61",
+      "probabilities": [
+        0.22599318623542786,
+        0.0011178203858435154,
+        1.1746455129468814e-05,
+        0.3955467641353607,
+        0.3773305118083954
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "4126abd5207186a39e16",
+      "probabilities": [
+        0.24165937304496765,
+        0.425890177488327,
+        0.021003659814596176,
+        0.007325679529458284,
+        0.30412110686302185
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "78a9f32c54f37cdd941e",
+      "probabilities": [
+        0.009978472255170345,
+        0.009695986285805702,
+        4.99280986332451e-06,
+        0.9729536771774292,
+        0.0073669529519975185
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "2d486193dc0a9d672549",
+      "probabilities": [
+        0.21941819787025452,
+        0.2645763158798218,
+        0.015541832894086838,
+        0.055513057857751846,
+        0.44495055079460144
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "1645c0a75a18de175817",
+      "probabilities": [
+        0.5078945159912109,
+        0.0003990773402620107,
+        2.2021013137418777e-05,
+        0.4914848804473877,
+        0.00019952820730395615
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "790b745b5c60aea0c20b",
+      "probabilities": [
+        0.19688716530799866,
+        0.36730143427848816,
+        0.28762900829315186,
+        0.045727893710136414,
+        0.10245451331138611
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "c4be22ba435a5be4c388",
+      "probabilities": [
+        0.8688085675239563,
+        0.030230682343244553,
+        1.0406802175566554e-05,
+        0.07750125229358673,
+        0.023449230939149857
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "da53b9507d3bba4379ae",
+      "probabilities": [
+        0.04528167471289635,
+        0.6437917351722717,
+        0.0006218747003003955,
+        0.012379566207528114,
+        0.2979251742362976
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "a960295dd54ecbd937d1",
+      "probabilities": [
+        0.9331904053688049,
+        0.0006457972922362387,
+        5.793147010990651e-06,
+        0.05021673068404198,
+        0.015941239893436432
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "d3d2029e5a907739ae15",
+      "probabilities": [
+        0.012330102734267712,
+        3.615953755797818e-05,
+        0.9835165143013,
+        0.0006930730305612087,
+        0.0034242512192577124
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "b65ae21b0acf5dc66136",
+      "probabilities": [
+        0.07022839039564133,
+        0.022184379398822784,
+        3.806773747783154e-05,
+        0.902458667755127,
+        0.005090425256639719
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "43ee0409b46e6a8df6c7",
+      "probabilities": [
+        0.17404568195343018,
+        0.7770196795463562,
+        0.0006106614018790424,
+        0.008929609321057796,
+        0.0393943153321743
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "c555ff674f2217265be1",
+      "probabilities": [
+        0.4427596628665924,
+        6.21013023192063e-05,
+        1.291008902626345e-05,
+        0.5434319376945496,
+        0.013733371160924435
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "6e9bab97c4bd6eff1093",
+      "probabilities": [
+        0.16717350482940674,
+        0.557343602180481,
+        0.0059173209592700005,
+        0.23565955460071564,
+        0.03390602022409439
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "323415aefc83de293b7e",
+      "probabilities": [
+        0.9167087078094482,
+        8.11107674962841e-05,
+        1.0089440820593154e-06,
+        0.05547425150871277,
+        0.027735000476241112
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "583709d132ff50087b2a",
+      "probabilities": [
+        0.2323392927646637,
+        0.5222371220588684,
+        0.003945888951420784,
+        0.035014718770980835,
+        0.20646296441555023
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "264ae2a1cb318e5fb9de"
+    },
+    {
+      "id_hash": "34e55b1d6b0606ceec17",
+      "probabilities": [
+        0.9171479940414429,
+        0.0007996066124178469,
+        3.485894239929621e-07,
+        0.03632966801524162,
+        0.04572227597236633
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "6091e8eff0242e6625b2",
+      "probabilities": [
+        0.7386687397956848,
+        0.024697693064808846,
+        1.110614448407432e-05,
+        0.21499478816986084,
+        0.021627625450491905
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "248cb66763765fab3c38"
+    },
+    {
+      "id_hash": "6532c33a172debb3c8de",
+      "probabilities": [
+        0.09007222205400467,
+        0.0041272323578596115,
+        0.3423095941543579,
+        0.47900715470314026,
+        0.08448377251625061
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "32e01b4258e234a8e380"
+    },
+    {
+      "id_hash": "6e8cee2d497b7b1365cc",
+      "probabilities": [
+        0.029297441244125366,
+        0.007789308670908213,
+        0.931596577167511,
+        0.01630910113453865,
+        0.015007485635578632
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "2184f9df3d3100d6af32"
+    },
+    {
+      "id_hash": "311a2929b6afeeecabe5",
+      "probabilities": [
+        0.00040848468779586256,
+        0.38698410987854004,
+        0.3746175765991211,
+        0.026574861258268356,
+        0.21141494810581207
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "099e7d10f817f62e13f8"
+    },
+    {
+      "id_hash": "90707f21a69eb9398f91",
+      "probabilities": [
+        0.0005989129422232509,
+        0.019444480538368225,
+        0.0075718252919614315,
+        0.8609461188316345,
+        0.11143872141838074
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "32e01b4258e234a8e380"
+    },
+    {
+      "id_hash": "3a41bb754ac9ed898999",
+      "probabilities": [
+        0.004238281399011612,
+        0.16145651042461395,
+        0.5010407567024231,
+        0.32131561636924744,
+        0.011948831379413605
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "2184f9df3d3100d6af32"
+    },
+    {
+      "id_hash": "58ef00864aaf6123f8c4",
+      "probabilities": [
+        4.740004806080833e-05,
+        0.6564949154853821,
+        0.009756669402122498,
+        0.04738213121891022,
+        0.28631889820098877
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "099e7d10f817f62e13f8"
+    },
+    {
+      "id_hash": "f76fe217869e35fd69cb",
+      "probabilities": [
+        0.00862046331167221,
+        6.327798473648727e-05,
+        0.012105983681976795,
+        0.9276413917541504,
+        0.05156891420483589
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "32e01b4258e234a8e380"
+    },
+    {
+      "id_hash": "8436a08e0ca4edbcf631",
+      "probabilities": [
+        0.004767183214426041,
+        0.025431500747799873,
+        0.7706742882728577,
+        0.14041027426719666,
+        0.05871662124991417
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "2184f9df3d3100d6af32"
+    },
+    {
+      "id_hash": "49ef3bf939cebeb7c1d5",
+      "probabilities": [
+        0.0010781423188745975,
+        0.45076513290405273,
+        0.033312078565359116,
+        0.001960126915946603,
+        0.5128844380378723
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "099e7d10f817f62e13f8"
+    },
+    {
+      "id_hash": "1576a0892d2e8b480d12",
+      "probabilities": [
+        0.0007282703300006688,
+        0.2516840994358063,
+        0.06744818389415741,
+        0.001330756233073771,
+        0.6788086891174316
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "099e7d10f817f62e13f8"
+    },
+    {
+      "id_hash": "eae9fac8664ba568c70e",
+      "probabilities": [
+        0.0007488071569241583,
+        0.39622366428375244,
+        0.05287157744169235,
+        0.2907502055168152,
+        0.25940579175949097
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "099e7d10f817f62e13f8"
+    },
+    {
+      "id_hash": "e7e82117749fd92e29c8",
+      "probabilities": [
+        0.009795928373932838,
+        0.17234507203102112,
+        0.07966870814561844,
+        0.02902105450630188,
+        0.7091692090034485
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "099e7d10f817f62e13f8"
+    },
+    {
+      "id_hash": "994393aba6819e547ad2",
+      "probabilities": [
+        0.0056553795002400875,
+        0.49190911650657654,
+        0.387057900428772,
+        0.08527079969644547,
+        0.030106788501143456
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "099e7d10f817f62e13f8"
+    },
+    {
+      "id_hash": "c32d6f2a158a91af57aa",
+      "probabilities": [
+        0.0014978281687945127,
+        0.051489271223545074,
+        0.10962789505720139,
+        0.02822246588766575,
+        0.8091624975204468
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "099e7d10f817f62e13f8"
+    },
+    {
+      "id_hash": "44bb0f8eb87407b4a0a3",
+      "probabilities": [
+        0.0395456999540329,
+        3.302573077235138e-06,
+        0.04652592912316322,
+        0.9135066270828247,
+        0.00041850708657875657
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "099e7d10f817f62e13f8"
+    },
+    {
+      "id_hash": "1e8ac930a95ac081d26c",
+      "probabilities": [
+        0.00014607960474677384,
+        0.01829500123858452,
+        0.023315388709306717,
+        0.0011605203617364168,
+        0.9570830464363098
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "099e7d10f817f62e13f8"
+    },
+    {
+      "id_hash": "685f689e542aab4b56ee",
+      "probabilities": [
+        0.0058201272040605545,
+        0.7867230772972107,
+        0.07261417806148529,
+        0.045065004378557205,
+        0.08977760374546051
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "5305ee8b8a6947399811"
+    },
+    {
+      "id_hash": "c6c4668fab22e5604153",
+      "probabilities": [
+        0.0079259742051363,
+        0.9460490942001343,
+        0.018279917538166046,
+        0.0042310780845582485,
+        0.023513801395893097
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "3399c531e2cdf597fe34",
+      "probabilities": [
+        0.042589642107486725,
+        0.6829931139945984,
+        0.03960752859711647,
+        0.2310824692249298,
+        0.0037272663321346045
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "159fba559bdced6d1137"
+    },
+    {
+      "id_hash": "02a54791667867251649",
+      "probabilities": [
+        0.0015543232439085841,
+        0.14581085741519928,
+        0.023393571376800537,
+        0.827540397644043,
+        0.0017008257564157248
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "5305ee8b8a6947399811"
+    },
+    {
+      "id_hash": "37d8fe15367395371c0f",
+      "probabilities": [
+        0.10466329008340836,
+        0.8320343494415283,
+        0.022302644327282906,
+        0.005741072352975607,
+        0.03525865077972412
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "ab72d7ec27aab03eabf2",
+      "probabilities": [
+        0.03999810293316841,
+        0.6921219825744629,
+        0.10961643606424332,
+        0.15505097806453705,
+        0.003212506650015712
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "159fba559bdced6d1137"
+    },
+    {
+      "id_hash": "0e0dce94572200387779",
+      "probabilities": [
+        0.00014663620095234364,
+        0.02799275703728199,
+        0.004117474425584078,
+        0.9188099503517151,
+        0.04893311858177185
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "5305ee8b8a6947399811"
+    },
+    {
+      "id_hash": "dadd5b697cc52a82576d",
+      "probabilities": [
+        0.00022237043594941497,
+        0.9845051169395447,
+        6.89611624693498e-05,
+        0.007226437330245972,
+        0.007976989261806011
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "b88e3e8af38d2fb8a1b6",
+      "probabilities": [
+        0.0001346609933534637,
+        0.8920604586601257,
+        0.0153380511328578,
+        0.09070400893688202,
+        0.0017629701178520918
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "159fba559bdced6d1137"
+    },
+    {
+      "id_hash": "42ce7edc72e8695fcbf3",
+      "probabilities": [
+        0.0014313803985714912,
+        0.9377053380012512,
+        0.002623499371111393,
+        0.03397709131240845,
+        0.024262690916657448
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "5305ee8b8a6947399811"
+    },
+    {
+      "id_hash": "b50cc6f5a2c6951b9b3c",
+      "probabilities": [
+        0.0393330454826355,
+        0.8033998608589172,
+        0.0057961163111031055,
+        0.0015822460409253836,
+        0.14988872408866882
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "b6fa48e48c41e2a1ba4c",
+      "probabilities": [
+        0.018158914521336555,
+        0.23947584629058838,
+        0.29255062341690063,
+        0.44128015637397766,
+        0.008534476161003113
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "159fba559bdced6d1137"
+    },
+    {
+      "id_hash": "14dd3395e505334ffb8d",
+      "probabilities": [
+        0.006775669287890196,
+        0.2666628658771515,
+        0.009354062378406525,
+        0.7098302245140076,
+        0.0073771849274635315
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "5305ee8b8a6947399811"
+    },
+    {
+      "id_hash": "f2e43ade46cd8b1cf10b",
+      "probabilities": [
+        0.0007828231900930405,
+        0.9952471852302551,
+        0.00035658269189298153,
+        0.0010902672074735165,
+        0.0025230783503502607
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "d8e3a87f447ba770bf4a",
+      "probabilities": [
+        0.014012929052114487,
+        0.008304055780172348,
+        0.012452052906155586,
+        0.9637496471405029,
+        0.0014813374727964401
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "159fba559bdced6d1137"
+    },
+    {
+      "id_hash": "8e17660a8f7c68a416ae",
+      "probabilities": [
+        0.016807541251182556,
+        0.9684574604034424,
+        0.00022388232173398137,
+        0.001689415075816214,
+        0.012821768410503864
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "7e0508d6105abdb633de",
+      "probabilities": [
+        0.3887755274772644,
+        0.17414738237857819,
+        0.3129381537437439,
+        0.1018311008810997,
+        0.022307755425572395
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "159fba559bdced6d1137"
+    },
+    {
+      "id_hash": "07d510571d7d4771bdb8",
+      "probabilities": [
+        0.21581153571605682,
+        0.6490496397018433,
+        0.05045982077717781,
+        0.031004980206489563,
+        0.05367405340075493
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "4c685983c3ca09aa570d",
+      "probabilities": [
+        0.03153247386217117,
+        0.05943044275045395,
+        0.8387876749038696,
+        0.03427876904606819,
+        0.03597068041563034
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "159fba559bdced6d1137"
+    },
+    {
+      "id_hash": "07d4dbcc38dbe485e751",
+      "probabilities": [
+        0.03117833286523819,
+        0.6783760786056519,
+        0.0014553728979080915,
+        0.05073237791657448,
+        0.23825789988040924
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "f6c79634f74105916a2e",
+      "probabilities": [
+        0.03384273871779442,
+        0.7187334895133972,
+        0.14432945847511292,
+        0.09304746985435486,
+        0.010046861134469509
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "159fba559bdced6d1137"
+    },
+    {
+      "id_hash": "15eeca7d0cdb02eeb62d",
+      "probabilities": [
+        0.0007897753384895623,
+        0.9857887625694275,
+        0.00023886263079475611,
+        0.007406622637063265,
+        0.005775855388492346
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "6388ec21e415c753b9e8",
+      "probabilities": [
+        0.027201024815440178,
+        0.46703630685806274,
+        0.45716679096221924,
+        0.04284674674272537,
+        0.005749264266341925
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "159fba559bdced6d1137"
+    },
+    {
+      "id_hash": "db20b3cd4dd591efd2cb",
+      "probabilities": [
+        0.0029406400863081217,
+        0.16004882752895355,
+        0.0015605040825903416,
+        0.0012911298545077443,
+        0.8341588973999023
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "ad5a03db94df4948044e",
+      "probabilities": [
+        0.12441596388816833,
+        0.2987760901451111,
+        0.21539534628391266,
+        0.1179322898387909,
+        0.24348029494285583
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "159fba559bdced6d1137"
+    },
+    {
+      "id_hash": "eb2312238d18beb9717b",
+      "probabilities": [
+        0.000523779250215739,
+        0.9698894619941711,
+        0.00035144106368534267,
+        0.00031061924528330564,
+        0.028924638405442238
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "a476087988ffbfae92d5",
+      "probabilities": [
+        0.008979182690382004,
+        0.6146067380905151,
+        0.37413841485977173,
+        0.002192121697589755,
+        8.347147377207875e-05
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "159fba559bdced6d1137"
+    },
+    {
+      "id_hash": "23475b3c40da4f8ecf11",
+      "probabilities": [
+        0.004014010541141033,
+        0.9923612475395203,
+        0.0013638571836054325,
+        0.0010651168413460255,
+        0.0011957957176491618
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "fa0924d9d8630b8f2541",
+      "probabilities": [
+        0.004807043354958296,
+        0.9007802605628967,
+        0.0038836125750094652,
+        0.08776337653398514,
+        0.0027656781021505594
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "159fba559bdced6d1137"
+    },
+    {
+      "id_hash": "4c07d7f4c9c30bba3a7e",
+      "probabilities": [
+        0.07454466074705124,
+        0.9165558815002441,
+        0.00019684100698214024,
+        0.0036382197868078947,
+        0.005064449738711119
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "596853f253ea564fc98e",
+      "probabilities": [
+        0.0008376608020626009,
+        0.002651963848620653,
+        0.9590160250663757,
+        0.035925570875406265,
+        0.001568760839290917
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "159fba559bdced6d1137"
+    },
+    {
+      "id_hash": "f68f5370d9d3d5b98be0",
+      "probabilities": [
+        0.05343957990407944,
+        0.8627415895462036,
+        0.004507456906139851,
+        0.007855605334043503,
+        0.07145572453737259
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "a426cd46ddb8877136b6",
+      "probabilities": [
+        0.013934721238911152,
+        0.001252669608220458,
+        0.8711527585983276,
+        0.08569767326116562,
+        0.027962196618318558
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "159fba559bdced6d1137"
+    },
+    {
+      "id_hash": "afba208141def26228a5",
+      "probabilities": [
+        0.0005562840960919857,
+        0.9903817772865295,
+        7.498040940845385e-05,
+        7.837246812414378e-05,
+        0.008908511139452457
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "23a793247b107883ebd0",
+      "probabilities": [
+        0.00018640853522811085,
+        0.998514711856842,
+        0.0007371535757556558,
+        0.0005532156792469323,
+        8.417879143962637e-06
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "159fba559bdced6d1137"
+    },
+    {
+      "id_hash": "91a59d5cbc02811a724a",
+      "probabilities": [
+        0.0007928643608465791,
+        0.9960232973098755,
+        0.00024664532975293696,
+        0.00035314244451001287,
+        0.0025839940644800663
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "73fea297c6f5a7010a87",
+      "probabilities": [
+        0.22775065898895264,
+        0.06030248478055,
+        0.5102219581604004,
+        0.20023879408836365,
+        0.001486077788285911
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "80bf3ef0255c3bb71602",
+      "probabilities": [
+        0.4052313566207886,
+        0.005843282211571932,
+        0.004844509530812502,
+        4.45310324721504e-05,
+        0.5840362906455994
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "c5612f49eb504d9ababf",
+      "probabilities": [
+        0.0010017410386353731,
+        0.9804081916809082,
+        0.0029805200174450874,
+        0.00014975380327086896,
+        0.015459778718650341
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "ae3601b9c912cab0f7ab",
+      "probabilities": [
+        0.0019299463601782918,
+        0.9779723882675171,
+        0.0005305533995851874,
+        0.011651677079498768,
+        0.007915463298559189
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "37a49be5422ed09b1096"
+    },
+    {
+      "id_hash": "bf62e6015c5b3f3cc977",
+      "probabilities": [
+        0.08725187927484512,
+        0.008357408456504345,
+        0.01496924739331007,
+        0.00038340111495926976,
+        0.8890380859375
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "cf5e9617d02635249661",
+      "probabilities": [
+        0.01259115245193243,
+        0.21227644383907318,
+        0.6295327544212341,
+        0.028341801837086678,
+        0.11725788563489914
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "954e0865fa67e651eccf"
+    },
+    {
+      "id_hash": "b474e04f410d4eecdb45",
+      "probabilities": [
+        0.02314610406756401,
+        0.00252986466512084,
+        0.008389225229620934,
+        0.002458742121234536,
+        0.9634760022163391
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "920aca9282cb25af4195",
+      "probabilities": [
+        0.46696195006370544,
+        0.08862839639186859,
+        0.021613452583551407,
+        0.10902128368616104,
+        0.3137749135494232
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "954e0865fa67e651eccf"
+    },
+    {
+      "id_hash": "c797d6b19a2c6dcb5717",
+      "probabilities": [
+        0.0098866056650877,
+        0.11044787615537643,
+        0.41975441575050354,
+        0.06466260552406311,
+        0.39524850249290466
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "89b00ec301db6789fe56",
+      "probabilities": [
+        0.12205807864665985,
+        0.008427171036601067,
+        0.03683770075440407,
+        0.06721397489309311,
+        0.7654630541801453
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "954e0865fa67e651eccf"
+    },
+    {
+      "id_hash": "13b22afc2112822050fa",
+      "probabilities": [
+        0.10400181263685226,
+        0.001731619006022811,
+        0.07487637549638748,
+        0.009734293445944786,
+        0.8096558451652527
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "37f3e3c474d3444511c7",
+      "probabilities": [
+        0.21744899451732635,
+        0.026972368359565735,
+        0.008660372346639633,
+        0.04119131341576576,
+        0.7057269811630249
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "954e0865fa67e651eccf"
+    },
+    {
+      "id_hash": "55daab9f13052bfbfc38",
+      "probabilities": [
+        1.6639680325170048e-05,
+        0.6474804878234863,
+        0.00229906989261508,
+        0.0002437690709484741,
+        0.3499600291252136
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "baea610437fa0acbba1b",
+      "probabilities": [
+        0.9130545854568481,
+        0.000378176016965881,
+        0.005335759371519089,
+        2.4683042283868417e-05,
+        0.0812067985534668
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "952c110b3b0d4b61724f",
+      "probabilities": [
+        0.130271777510643,
+        0.02166457660496235,
+        0.014277170412242413,
+        0.01581450179219246,
+        0.81797194480896
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "b8c763fae49fa08e3863",
+      "probabilities": [
+        0.9965178966522217,
+        1.678678745520301e-05,
+        0.00014276390720624477,
+        8.82568201632239e-06,
+        0.003313773311674595
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "e0143b541a5761c64bb9",
+      "probabilities": [
+        0.24759985506534576,
+        0.1790345311164856,
+        0.005328548140823841,
+        0.0010866755619645119,
+        0.5669503808021545
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "eaed318cb7da3a18f09b",
+      "probabilities": [
+        0.3546135723590851,
+        0.0006384940352290869,
+        0.010632665827870369,
+        0.00966939702630043,
+        0.6244458556175232
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "465d088e24be8605fd7d",
+      "probabilities": [
+        0.059732645750045776,
+        0.23342223465442657,
+        0.37288063764572144,
+        0.05338147282600403,
+        0.2805830240249634
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "e57f25f47bd10628c5d5",
+      "probabilities": [
+        0.021165063604712486,
+        0.01032482460141182,
+        0.0007402767078019679,
+        7.855457806726918e-05,
+        0.9676913022994995
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "c8cde63bb17c266186cc",
+      "probabilities": [
+        0.0006455680704675615,
+        0.3346143066883087,
+        0.08541692048311234,
+        0.21373842656612396,
+        0.36558476090431213
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "b7164e6f2f0b283a3939",
+      "probabilities": [
+        0.04845845699310303,
+        0.001534780254587531,
+        0.0012198915937915444,
+        0.002621821127831936,
+        0.9461650848388672
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "67274e2970a63cc281ef",
+      "probabilities": [
+        0.04722103849053383,
+        1.0758696589618921e-05,
+        0.01954815723001957,
+        0.0007838323363102973,
+        0.9324361681938171
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "92db6d38d2fc26e4049e",
+      "probabilities": [
+        0.0010239992989227176,
+        8.912335943023209e-06,
+        0.9787377119064331,
+        0.004257502034306526,
+        0.015971899032592773
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "c65beb275d21732de3d7",
+      "probabilities": [
+        0.19236479699611664,
+        0.09780866652727127,
+        0.004237023182213306,
+        0.00183920341078192,
+        0.7037503123283386
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "c7872916eae681eda079",
+      "probabilities": [
+        0.002858967985957861,
+        0.00011472705227788538,
+        0.18612191081047058,
+        9.408361802343279e-05,
+        0.8108103275299072
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "b446c90827cb81ce1a67",
+      "probabilities": [
+        0.0005291980924084783,
+        0.031327906996011734,
+        0.09589492529630661,
+        0.0011533021461218596,
+        0.8710947036743164
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    },
+    {
+      "id_hash": "5a2491661db2fa901367",
+      "probabilities": [
+        0.013259916566312313,
+        0.6466758847236633,
+        0.01729818806052208,
+        0.0012235459871590137,
+        0.3215424418449402
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "b6f444b043f00332285b"
+    }
+  ],
+  "run_id": "D12-dev-s42-20261201T181354240508+0000",
+  "seed": 42,
+  "started_at": "2026-12-01T18:13:54.259965+00:00",
+  "status": "completed",
+  "training_audit": {},
+  "training_clips": 327,
+  "training_digest": "ed67d8b6c5d9f5c112c98cd1f43ddc133476a13131e88782e15014f04bc79655",
+  "training_speakers": 29,
+  "unlabeled_pool_clips": 89,
+  "wall_seconds": 280.51465112529695
+}
