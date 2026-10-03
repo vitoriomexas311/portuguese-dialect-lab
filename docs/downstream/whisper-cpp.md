@@ -48,3 +48,16 @@ A nonzero native exit, missing prediction files or timeout leaves a failed/timed
 Validation before actual inference: native build/help completed; six file hashes matched maintainer LFS metadata; mocked subprocess controls exercised single-batch invocation, full PCM conversion, timeout status, turbo rejection and prevention of false GPU claims. These checks establish infrastructure behavior only. No actual dialect, ASR, translation accuracy or Metal throughput is claimed by adding this candidate.
 
 Small and unquantized medium weights were subsequently staged under `.artifacts/models/whisper.cpp/`; both complete file hashes matched the pinned maintainer values. `whisper-cpp-staged.json` records the staging action. No inference was performed during staging. Later wrapper controls also verified native-process RSS parsing and killed a dedicated non-model subprocess group on timeout, preventing the timing wrapper from leaving an orphan model process. Actual Metal/model feasibility remains pending its allocated one-clip run.
+
+## Allocated real-clip Metal infrastructure probes
+
+Both probes used the same predeclared 5.125-second VoxForge infrastructure recording, Portuguese transcription, beam one and four threads. They did not use a sealed CoVoST recording, and no WER or translation metric was computed.
+
+| Model | Native process | Wall including initialization | Native peak RSS | Explicit backend |
+|---|---|---:|---:|---|
+| Small, unquantized conversion | exit 0 | 23.307 s | 805,978,112 bytes | MTL0, Apple M1 |
+| Medium, unquantized conversion | exit 0 | 3.055 s | 1,200,259,072 bytes | MTL0, Apple M1 |
+
+Small's first native reported inference total was 1.324 seconds while whole-process wall time was 23.307 seconds, indicating substantial initialization outside the internal total. Medium ran afterward and reused the system's warmed environment; this is not a controlled small-versus-medium speed comparison. Its whole-process RTF was 0.596 on this single short clip. Neither number establishes steady-state batch throughput or general model accuracy.
+
+The explicit native `using MTL0 backend` logs and successful processing establish that this native Metal path works on the current Apple M1/macOS environment despite the separately observed PyTorch MPS failure. RSS is macOS `time -l` process memory and does not isolate GPU allocation. Metadata-only evidence, exact executable/library/model hashes, log digests and wrapper integration identity are in `results/infrastructure/whisper-cpp-small-metal-probe.json` and `whisper-cpp-medium-metal-probe.json`. Raw text and logs remain local. Both processes exited and released their compute allocation.
