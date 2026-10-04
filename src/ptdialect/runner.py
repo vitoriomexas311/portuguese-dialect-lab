@@ -15,7 +15,7 @@ import numpy as np
 
 from .benchmark import DataError, balanced_subset, benchmark_identity, summary, validate_isolation
 from .io import digest, read_jsonl, revision, utcnow, write_json
-from .metrics import bootstrap_f1, detection_metrics
+from .metrics import bootstrap_f1, detection_metrics, deployed_detection_metrics
 
 
 @contextlib.contextmanager
@@ -207,11 +207,25 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
             probabilities = apply_temperature(probabilities, artifact["temperature"]["T"])
         result["confidence_status"] = "development-temperature-scaled" if "temperature" in artifact else "uncalibrated"
         result["metrics"] = detection_metrics(truth, probabilities, [r["speaker_id"] for r in evaluation], eligible)
+        result["closed_set_metrics"] = result["metrics"]
+        result["metric_definitions"] = {
+            "metrics": "legacy closed-set argmax scores; identical to closed_set_metrics; validation ranking remains unchanged",
+            "deployed_metrics": "separate fixed development-selected threshold; every abstention is an error, with accepted-only accuracy separate",
+        }
+        cutoff = artifact.get("abstention_threshold", {}).get("threshold")
+        if cutoff is not None:
+            result["deployed_metrics"] = deployed_detection_metrics(truth, probabilities, [r["speaker_id"] for r in evaluation], eligible, cutoff)
+            result["deployed_metrics"]["threshold_source"] = "stored policy selected on development data; not fitted on evaluation labels"
+        else:
+            result["deployed_metrics"] = None
         if bootstrap:
             result["confidence_interval"] = bootstrap_f1(truth, probabilities, [r["speaker_id"] for r in evaluation], eligible, bootstrap, seed)
+            if cutoff is not None:
+                result["deployed_confidence_interval"] = bootstrap_f1(truth, probabilities, [r["speaker_id"] for r in evaluation], eligible, bootstrap, seed, threshold=cutoff)
         # Anonymous IDs and probabilities only: no audio or reference text in Git.
         result["predictions"] = [{"id_hash": digest(r["id"])[:20], "speaker_hash": digest(r["speaker_id"])[:20],
-                                  "reference": r["label"], "probabilities": p.tolist()}
+                                  "reference": r["label"], "probabilities": p.tolist(),
+                                  **({"accepted": bool(p.max() >= cutoff), "deployed_prediction": eligible[int(p.argmax())] if p.max() >= cutoff else None} if cutoff is not None else {})}
                                  for r, p in zip(evaluation, probabilities)]
         result["status"] = "completed"
         result["evaluation_audio_seconds"] = sum(min(float(r["duration"]), duration) for r in evaluation)
