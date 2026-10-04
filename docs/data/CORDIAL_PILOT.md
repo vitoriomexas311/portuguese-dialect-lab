@@ -107,7 +107,7 @@ The `synthetic-control` command then ran the three alignment API functions on a 
 | High signal | −0.015 / −0.015 / −0.015 | 2 / 0 |
 | Uniform low signal | −2.738 / −2.426 / −2.114 | 0 / 2 |
 
-This confirms the installed API's return format and the mechanical confidence-rejection path. Two synthetic sequences cannot calibrate a speech threshold, measure timing accuracy or establish speaker-role purity. Actual speech-model loading/inference remains **not run**, and the CORDIAL source remains outside every detector/ASR quality score.
+This confirms the installed API's return format and the mechanical confidence-rejection path. Two synthetic sequences cannot calibrate a speech threshold, measure timing accuracy or establish speaker-role purity. At completion of this synthetic control, actual speech-model loading/inference had **not run**. The CORDIAL source remains outside every detector/ASR quality score after the separately allocated experiment below as well.
 
 ## Allocated speech-alignment result
 
