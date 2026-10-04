@@ -2,7 +2,7 @@
 
 Measured on 2026-12-01 from integrated commit `b86e5fd00754028e2be39904113934671f27c780`; its controls module is identical to approved `f3f1e5d`. [Recorded results](confound-controls-s42-20261201T190419071060+0000.json) and [cohort matching evidence](cohort-match.json) retain portable benchmark identity `70f80f1e17e5…`, configuration, provenance and digests. No neural model ran and no sealed-test audio or quality result was accessed.
 
-This is the frozen Common Voice 17 **exploratory** benchmark: interior São Paulo, Mineiro, Nordestino, Carioca and Paulistano exact reviewed self-reports. These are unequal geographic scales, not five uniformly adjudicated city dialects. Up to 150 train and 50 dev clips **per label** were sampled with seed 42; the same 0.8 contributor-group mask retained 327 training clips from 29 accounts and excluded an 89-clip/eight-account pool. Development contains 142 clips from 13 accounts. All 24 completed detector runs with this benchmark identity had identical train/dev digests at audit time.
+This is the frozen Common Voice 17 **exploratory** benchmark: interior São Paulo, Mineiro, Nordestino, Carioca and Paulistano exact reviewed self-reports. These are unequal geographic scales, not five uniformly adjudicated city dialects. Up to 150 train and 50 dev clips **per label** were sampled with seed 42; the same 0.8 contributor-group mask retained 327 training clips from 29 accounts and excluded an 89-clip/seven-account pool. Development contains 142 clips from 13 accounts. All 24 completed detector runs with this benchmark identity had identical train/dev digests at audit time.
 
 | Category | Labeled training clips/accounts | Excluded pool clips/accounts | Development clips/accounts |
 |---|---:|---:|---:|
