@@ -110,7 +110,8 @@ def run_queue(manifest, method_ids, *, train_limit=150, eval_limit=50, seed=42,
         write_json("results/checkpoints/queue.json", state)
         print(f"{mid}: {status}; {state['jobs'][-1]['wall_seconds']:.1f}s", flush=True)
         if commit:
-            subprocess.run(["git", "add", "results/experiments", "results/checkpoints/queue.json"], check=True)
+            owned = sorted(str(p) for p in set(folder.glob("*.json")) - before)
+            subprocess.run(["git", "add", *owned, "results/checkpoints/queue.json"], check=True)
             subprocess.run(["git", "commit", "-m", f"research({mid}): record {status} screening evidence"], check=True)
     state["finished_at"] = utcnow()
     write_json("results/checkpoints/queue.json", state)
