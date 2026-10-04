@@ -22,3 +22,42 @@ None of these uncertain access findings means the underlying research corpus doe
 The newer PST/PP research explicitly distinguishes **Portuguese spoken on São Tomé and on Príncipe**, rather than equating either with Forro/Santome or Lung'Ie creoles. A [2025 original study's data-availability statement](https://www.scielo.br/j/delta/a/tjgtr6pcgD5Kw9RWqYRKvtm/?format=pdf&lang=pt),p.23, says its WAV data are available on request while the online corpus is still under construction. This is an access lead, not a public downloadable license. The [2020 coda study](https://revista.abralin.org/index.php/abralin/article/download/1690/1872) uses20 interviews **across** the two varieties; that total cannot prove20 speakers in each. No outreach or acquisition was performed.
 
 No primary release under the exact name **C-ORAL-MOZ** was verified. In particular, *Corpus Oral de Porto de Moz/COFAMOZ* concerns a Brazilian locality and must not be relabeled Mozambique by name similarity. Mozambique has genuine independently named resources above; an unsuccessful project-name search is not evidence of a global corpus absence.
+
+## Asia and the shared worldwide collection
+
+The [official CLUL Português Falado page](https://www.clul.ulisboa.pt/recurso/portugues-falado-variedades-geograficas-e-sociais) lists86 recordings,94 speakers and8 h44 min across ten varieties: five recordings each for Angola,Cape Verde,Guinea-Bissau,Mozambique,São Tomé/Príncipe andMacau; three each forGoa andTimor-Leste; plusPortugal andBrazil. The collection deliberately includes Portuguese L1 andL2 users. These are explicit curated variety samples, not labels inferred from a file's place of recording.
+
+Official archives are directly linked. A HEAD request for the Goa ZIP returned200 and31,509,121 bytes; only the9,670-byte [official instructions](https://www.clul.ulisboa.pt/sectores/linguistica_de_corpus/Portugues_Falado/Instrucoes%20de%20utilizacao.txt) were downloaded. They specify paired WAV/TXT/DAT files, an informant-turn marker and profile headers. Their conventional European-Portuguese spelling expands some spoken reductions; the text is therefore not automatically a verbatim acoustic ASR reference. Incomplete broadcast-speaker metadata is acknowledged.
+
+The newer [ELRA-S0345 record](https://catalog.elra.info/en-us/repository/browse/ELRA-S0345/) describes WAV plus EXMARaLDA XML and153,588 tokens; CLUL's older edition reports91,966 graphic words. Preserve edition/tokenization differences rather than silently equating them. The [official PORTULAN entry](https://portulanclarin.net/repository/browse/spoken-portuguese-geographical-and-social-varieties/12fdc090a35e11e1a404080027e73ea2c200dc17aff642fe980ba7a2da7f5ca1/) simultaneously lists **MIT** and **Academic–Non Commercial Use**, with hidden download location. The CLUL page says free download; neither “free” nor a contradictory catalogue shorthand settles the operative audio license. **No archive acquired:** obtain the applicable source/distributor terms first. The94-speaker global total cannot establish20 speakers for any overseas leaf, and three/five sessions are not20 independent speakers.
+
+### Macau tourism speech commands: a real licensed source with a narrower scope
+
+The creators' [European-Portuguese-Speech-Dataset](https://github.com/Rayjrz/European-Portuguese-Speech-Dataset) supplies Portuguese smartphone recordings and speaker folders under [CC BY-NC4.0](https://github.com/Rayjrz/European-Portuguese-Speech-Dataset/blob/e7f8d4e0cb638b16e4234b14927a00b4350f58f9/LICENSE.md). A metadata-only Git-tree audit at revision`e7f8d4e0cb638b16e4234b14927a00b4350f58f9` found37 speaker folders and2,041 audio objects; no audio was downloaded.
+
+| Creator's cohort description | Folder-derived count | Interpretation |
+|---|---:|---|
+| Native Portuguese speakers fromPortugal | 7 | Broad origin cohort; no regional Portuguese label supplied |
+| Moderate-level Portuguese speakers fromMacau | 14 | **Learner/proficiency cohort**, not validated habitual/native Macanese Portuguese |
+| Native Portuguese speakers fromCapeVerde | 16 | Explicit creator characterization, retain as supplied; below20 |
+
+This is a viable noncommercial exploratory ASR/command-speech source, with stable supplied folder keys and explicit attribution obligations. None of its three cohorts satisfies the20-speaker gate. Do not relabel the whole resource “European accent” because of its title, or use the Macau learner group as the inventory's established Macau-community variety. Total hours/session linkage remain unverified.
+
+[Diáspora TL-PT's maintainer description](https://www.linguateca.pt/acesso/contabilizacao.php) reports12 semi-guided interviews/six hours from the East-Timorese community inPortugal. It is a distinct migration-context sample, below20 interviews; public audio payload and audio reuse license were not verified. Searchable/downloadable text does not supply those missing properties.
+
+## PROFALA: country-tagged Portuguese with incomplete media linkage
+
+The [official project](https://profala.ufc.br/pt/o-portugues-falado-nos-paises-africanos-de-lingua-oficial-portuguesa-palop-e-no-timor-leste/) provides an [audio index](https://profala.ufc.br/pt/corpus-do-projeto-audio/), a separate [transcript index](https://profala.ufc.br/pt/o-portugues-falado-nos-paises-africanos-de-lingua-oficial-portuguesa-palop-e-no-timor-leste/corpus-do-projeto/), [coding specification](https://profala.ufc.br/pt/o-portugues-falado-nos-paises-africanos-de-lingua-oficial-portuguesa-palop-e-no-timor-leste/codificacao-dos-arquivos-audio-e-transcricoes/) and [citation instructions](https://profala.ufc.br/pt/o-portugues-falado-nos-paises-africanos-de-lingua-oficial-portuguesa-palop-e-no-timor-leste/forma-de-citacao-do-corpus/). Country, gender and time inBrazil are explicit; interview numbers are internal grouping keys. The [authors'2021 report](https://www.periodicos.ufc.br/eu/article/view/63643) describes120 audio interviews and83 transcriptions then available. Current pages do not establish120 independent, licensed, linked downloadable speech files:
+
+| Audio-index country section | Linked slots observed | Distinct media targets observed |
+|---|---:|---:|
+| Angola | 20 | 19 |
+| CapeVerde | 19 | 19 |
+| Guinea-Bissau | 20 | 20 |
+| Mozambique | 15 | 15 |
+| SãoTomé/Príncipe | 20 | 20 |
+| Timor-Leste | 17 | 17 |
+
+Counts come from public HTML metadata only, canonicalizing YouTube video IDs and Drive paths; they are **not verified playable-file or unique-speaker counts**. Angola has a duplicate target under different displayed initials. Mozambique repeats some displayed initials across residence-time rows; do not infer whether this is a repeated person, a collision or a copy error. Transcript codes and media initials need an explicit source crosswalk, not identity inference.
+
+This is a curated study of overseas Portuguese in a Brazilian student/migration setting, so accommodation, education and time-inBrazil are important confounds. Country-of-origin coding is not independent phonetic accent adjudication or a complete L1 profile. No dataset reuse license was found in the audio/coding/citation pages; public YouTube/Drive links and a suggested citation do not grant an open training license. **Decision:** retain as a promising six-community lead; no downloading or primary promotion. Guinea-Bissau andSãoTomé have20 distinct indexed media targets, but independent labeled speakers, rights and usable minutes remain unverified. No owner outreach or login occurred.
