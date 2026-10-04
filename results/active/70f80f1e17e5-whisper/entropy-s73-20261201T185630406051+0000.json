@@ -1,0 +1,517 @@
+{
+  "area_under_learning_curve": 0.14470994162126113,
+  "benchmark_identity": "70f80f1e17e5e25b31f23c13de17b8663cb1e7d1b0c30e112730767e551f9a57",
+  "benchmark_track": "exploratory",
+  "code_commit": "d998a7ae60c22bedbf0709d2289b08b3de22a9bf",
+  "created_at": "2026-12-01T18:56:34.804028+00:00",
+  "evaluation_digest": "72556a174eafc14759a24edf417a24465f55d1a3d52b2e46fedf8dfd2e97be1e",
+  "feature": "whisper",
+  "initial_seed_digest": "a32150329344f16896155cda49c9708141e0d22520427f29b507ef045ba3c66f",
+  "labels": [
+    "pt-BR-interior_sp",
+    "pt-BR-minas_gerais",
+    "pt-BR-nordeste",
+    "pt-BR-rio_janeiro",
+    "pt-BR-sao_paulo"
+  ],
+  "notes": [
+    "Existing verified corpus labels revealed only after selection.",
+    "Initial seed deliberately contains each class; this uses an oracle-assisted research setup.",
+    "Queries reveal whole speaker groups and charge all retained audio from that speaker once.",
+    "Duration targets are approximate because speaker groups are indivisible; actual budgets are plotted.",
+    "BADGE uses fixed 128-d random projection and at most 100 k-means++ centers per acquisition."
+  ],
+  "pool_seconds": 1954.8919999999998,
+  "rounds": [
+    {
+      "elapsed_seconds": 0.05636258330196142,
+      "labeled_clips": 39,
+      "labeled_seconds": 190.764,
+      "labeled_speakers": 6,
+      "metrics": {
+        "accuracy": 0.23846153846153847,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.23846153846153847,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.24238227146814395,
+            "coverage": 0.9256410256410259,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.2560125342734038,
+            "coverage": 0.861336032388664,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.2492907801418439,
+            "coverage": 0.7611336032388668,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 0.24773922187171388,
+            "coverage": 0.6417004048582999,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": 0.42075553625705614,
+            "coverage": 0.3107962213225371,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": 0.45400238948626054,
+            "coverage": 0.11295546558704456,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.21000000000000002,
+        "brier": 1.2319625467575686,
+        "clips": 142,
+        "confusion_matrix": [
+          [
+            0.1,
+            0.05,
+            0.0,
+            1.8500000000000008,
+            0.0
+          ],
+          [
+            0.2,
+            0.0,
+            0.0,
+            2.8,
+            0.0
+          ],
+          [
+            0.3333333333333333,
+            0.1,
+            0.0,
+            2.566666666666667,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            2.9999999999999996,
+            0.0
+          ],
+          [
+            0.35,
+            0.05,
+            0.0,
+            1.6000000000000005,
+            0.0
+          ]
+        ],
+        "ece_10_bins": 0.5638976339989829,
+        "per_class_recall": {
+          "pt-BR-interior_sp": 0.04999999999999998,
+          "pt-BR-minas_gerais": 0.0,
+          "pt-BR-nordeste": 0.0,
+          "pt-BR-rio_janeiro": 1.0,
+          "pt-BR-sao_paulo": 0.0
+        },
+        "speaker_balanced_macro_f1": 0.09439769749451703,
+        "speakers": 13
+      },
+      "round": 0
+    },
+    {
+      "elapsed_seconds": 0.08846658281981945,
+      "labeled_clips": 83,
+      "labeled_seconds": 389.37600000000003,
+      "labeled_speakers": 9,
+      "metrics": {
+        "accuracy": 0.17051282051282055,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.17051282051282055,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.17619546810741069,
+            "coverage": 0.8367746288798923,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.19208873184138195,
+            "coverage": 0.6874493927125509,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.2072904633551534,
+            "coverage": 0.5257085020242915,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 0.20570544767142127,
+            "coverage": 0.39264507422402156,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": 0.13111668757841907,
+            "coverage": 0.215114709851552,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": 0.14214463840399003,
+            "coverage": 0.08117408906882592,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.16611111111111113,
+        "brier": 1.2024733416795703,
+        "clips": 142,
+        "confusion_matrix": [
+          [
+            0.5499999999999999,
+            0.0,
+            0.2,
+            1.2500000000000002,
+            0.0
+          ],
+          [
+            0.855263157894737,
+            0.0,
+            0.6052631578947367,
+            1.5394736842105257,
+            0.0
+          ],
+          [
+            0.8666666666666666,
+            0.0,
+            0.43333333333333335,
+            1.7000000000000004,
+            0.0
+          ],
+          [
+            0.6,
+            0.0,
+            1.1666666666666667,
+            1.2333333333333338,
+            0.0
+          ],
+          [
+            0.7000000000000001,
+            0.0,
+            0.5,
+            0.8000000000000002,
+            0.0
+          ]
+        ],
+        "ece_10_bins": 0.5415813306987528,
+        "per_class_recall": {
+          "pt-BR-interior_sp": 0.27499999999999986,
+          "pt-BR-minas_gerais": 0.0,
+          "pt-BR-nordeste": 0.1444444444444444,
+          "pt-BR-rio_janeiro": 0.4111111111111113,
+          "pt-BR-sao_paulo": 0.0
+        },
+        "speaker_balanced_macro_f1": 0.12064142740903668,
+        "speakers": 13
+      },
+      "round": 1
+    },
+    {
+      "elapsed_seconds": 0.11958987545222044,
+      "labeled_clips": 114,
+      "labeled_seconds": 581.5000000000001,
+      "labeled_speakers": 13,
+      "metrics": {
+        "accuracy": 0.17820512820512824,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.17820512820512824,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.18129472731759474,
+            "coverage": 0.8203103913630233,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.1476242653650761,
+            "coverage": 0.6773954116059384,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.14973730297723292,
+            "coverage": 0.5394062078272606,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 0.1295847226432252,
+            "coverage": 0.4452091767881242,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": 0.10534097209388286,
+            "coverage": 0.3651147098515519,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": 0.11646914589293013,
+            "coverage": 0.16511470985155197,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.17944444444444443,
+        "brier": 1.2728752146023086,
+        "clips": 142,
+        "confusion_matrix": [
+          [
+            0.7500000000000001,
+            0.0,
+            0.1,
+            1.1,
+            0.05
+          ],
+          [
+            1.3763157894736842,
+            0.0,
+            0.5526315789473684,
+            0.5710526315789473,
+            0.5
+          ],
+          [
+            1.2000000000000002,
+            0.2,
+            0.7666666666666666,
+            0.6333333333333333,
+            0.2
+          ],
+          [
+            0.9666666666666667,
+            0.0,
+            1.1666666666666667,
+            0.8000000000000002,
+            0.06666666666666667
+          ],
+          [
+            1.2500000000000004,
+            0.05,
+            0.3,
+            0.39999999999999997,
+            0.0
+          ]
+        ],
+        "ece_10_bins": 0.5492276662958138,
+        "per_class_recall": {
+          "pt-BR-interior_sp": 0.3749999999999999,
+          "pt-BR-minas_gerais": 0.0,
+          "pt-BR-nordeste": 0.2555555555555555,
+          "pt-BR-rio_janeiro": 0.2666666666666668,
+          "pt-BR-sao_paulo": 0.0
+        },
+        "speaker_balanced_macro_f1": 0.1410709802892315,
+        "speakers": 13
+      },
+      "round": 2
+    },
+    {
+      "elapsed_seconds": 0.15650925040245056,
+      "labeled_clips": 153,
+      "labeled_seconds": 774.604,
+      "labeled_speakers": 17,
+      "metrics": {
+        "accuracy": 0.22435897435897442,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.22435897435897442,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.2412876550502066,
+            "coverage": 0.9139001349527671,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.2454738631534211,
+            "coverage": 0.7938596491228073,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.23909702209414008,
+            "coverage": 0.7024291497975713,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 0.22691261676717508,
+            "coverage": 0.5706477732793523,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": 0.11986161986161989,
+            "coverage": 0.33157894736842103,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": 0.04558176729308278,
+            "coverage": 0.1687584345479082,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.20611111111111108,
+        "brier": 1.2345765014143208,
+        "clips": 142,
+        "confusion_matrix": [
+          [
+            0.35,
+            0.0,
+            0.39999999999999997,
+            1.2500000000000002,
+            0.0
+          ],
+          [
+            1.1157894736842107,
+            0.0,
+            1.3657894736842102,
+            0.5184210526315789,
+            0.0
+          ],
+          [
+            1.1,
+            0.0,
+            1.5000000000000002,
+            0.4,
+            0.0
+          ],
+          [
+            0.3333333333333333,
+            0.0,
+            1.6000000000000003,
+            1.0666666666666667,
+            0.0
+          ],
+          [
+            0.39999999999999997,
+            0.0,
+            0.9500000000000002,
+            0.65,
+            0.0
+          ]
+        ],
+        "ece_10_bins": 0.5578781474034795,
+        "per_class_recall": {
+          "pt-BR-interior_sp": 0.1749999999999999,
+          "pt-BR-minas_gerais": 0.0,
+          "pt-BR-nordeste": 0.5,
+          "pt-BR-rio_janeiro": 0.3555555555555556,
+          "pt-BR-sao_paulo": 0.0
+        },
+        "speaker_balanced_macro_f1": 0.1564488461341483,
+        "speakers": 13
+      },
+      "round": 3
+    },
+    {
+      "elapsed_seconds": 0.1923895003274083,
+      "labeled_clips": 194,
+      "labeled_seconds": 971.9559999999999,
+      "labeled_speakers": 21,
+      "metrics": {
+        "accuracy": 0.27948717948717955,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.27948717948717955,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.3033987694110752,
+            "coverage": 0.9211875843454796,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.3023344449737969,
+            "coverage": 0.7081646423751691,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.27471916360805243,
+            "coverage": 0.60668016194332,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 0.2962190031917506,
+            "coverage": 0.5496626180836708,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": 0.27832455939574274,
+            "coverage": 0.29480431848852906,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": 0.27708333333333335,
+            "coverage": 0.16194331983805665,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.26055555555555554,
+        "brier": 1.1292240837758718,
+        "clips": 142,
+        "confusion_matrix": [
+          [
+            0.5499999999999999,
+            0.0,
+            0.35,
+            1.1,
+            0.0
+          ],
+          [
+            1.0657894736842106,
+            0.55,
+            0.9210526315789469,
+            0.46315789473684205,
+            0.0
+          ],
+          [
+            1.1,
+            0.1,
+            1.8000000000000005,
+            0.0,
+            0.0
+          ],
+          [
+            0.39999999999999997,
+            0.0,
+            1.8666666666666671,
+            0.7333333333333334,
+            0.0
+          ],
+          [
+            0.25,
+            0.7500000000000001,
+            0.5499999999999999,
+            0.44999999999999996,
+            0.0
+          ]
+        ],
+        "ece_10_bins": 0.47925526366220966,
+        "per_class_recall": {
+          "pt-BR-interior_sp": 0.27499999999999986,
+          "pt-BR-minas_gerais": 0.1833333333333334,
+          "pt-BR-nordeste": 0.6000000000000001,
+          "pt-BR-rio_janeiro": 0.2444444444444445,
+          "pt-BR-sao_paulo": 0.0
+        },
+        "speaker_balanced_macro_f1": 0.22687457382797743,
+        "speakers": 13
+      },
+      "round": 4
+    }
+  ],
+  "seed": 73,
+  "simulation": true,
+  "status": "completed",
+  "strategy": "entropy",
+  "wall_seconds": 0.19343312550336123
+}
