@@ -49,3 +49,13 @@ Mocked controls passed for directory output-to-input mapping, one shared process
 ## Qwen fallback feasibility
 
 The [official Qwen3-ASR repository](https://github.com/QwenLM/Qwen3-ASR) also supports Portuguese. Its native-HF 0.6B checkpoint is Apache-2.0 at `Qwen/Qwen3-ASR-0.6B-hf`, revision `7f1569a48a89f3e3f4dc3a5c9d28bddd903bc76c`, with approximately 1.565 GB of safetensor weights. The original `qwen-asr` package currently pins Transformers 4.57.6, matching this study's version, but also pulls web/demo and multilingual tokenization extras. If needed, use an isolated environment and CPU float32 inference; CUDA/FlashAttention and the failed Torch MPS path must not be assumed usable on this Mac. No Qwen stack installation or model execution was necessary once native Parakeet built successfully; it remains a documented fallback, not a completed baseline.
+
+## Allocated real-clip infrastructure probe
+
+The official Q8_0 Parakeet model subsequently completed the same predeclared **5.125-second VoxForge infrastructure clip** used for native Whisper preflights. The process exited zero, produced its requested structured output, took **32.216 seconds** including cold native/Metal initialization, and reported **269,287,424 bytes** of macOS native-process peak RSS. This single cold sample establishes no steady-state throughput. RSS does not isolate GPU memory or account for all unified/mapped allocations.
+
+The log explicitly reports `[asr] model=... head=tdt backend=MTL0`. In pinned `src/asr/recognizer.cpp` lines 233–236, this summary is derived from `bm_->gpu_backend_handle()` and `ggml_backend_name(gpu)`, with `CPU` printed only when the GPU handle is null. Together with successful processing, it establishes selected native Metal execution.
+
+The initial Python proof parser conservatively returned false because it expected the separate low-level verbose `Using GPU backend` format. The parser now accepts the legitimate source-backed ASR summary as well. Regression controls reject device-enumeration or requested-device messages as proof. The original local run report/log remain unchanged; `results/infrastructure/parakeet-metal-probe.json` records the initial parser flag, source audit and corrected derived proof. No model rerun or CPU fallback was needed.
+
+No WER, dialect or translation accuracy was computed, no raw transcript/reference text was committed, and no sealed CoVoST sample was used. The process exited and its compute allocation was released before further model work.
