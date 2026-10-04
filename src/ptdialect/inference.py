@@ -242,7 +242,8 @@ def _asr_policy(artifact: dict, accepted: str | None, generic: str) -> tuple[str
 def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Path, *,
         asr_name: str = "whisper-small", translator: str | None = None,
         threshold: float | None = None, device: str = "cpu",
-        cache_dir: str | Path = ".artifacts/features", allow_unpinned: bool = False) -> dict:
+        cache_dir: str | Path = ".artifacts/features", allow_unpinned: bool = False,
+        pipeline_policy: str | Path | None = None) -> dict:
     """Process one complete file, retaining an atomic local checkpoint on failure."""
     audio_path, output = Path(audio_path).expanduser().resolve(), Path(output_path).expanduser()
     if not audio_path.is_file():
@@ -253,6 +254,12 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
         raise ValueError("Unsupported ASR/translation adapter")
     if device != "cpu":
         raise ValueError("Current local inference supports CPU; MPS failed native compatibility validation")
+    selected_policy = None
+    if pipeline_policy is not None:
+        if translator is not None:
+            raise ValueError('Frozen pipeline policy specifies translation; omit a manual translator override')
+        from .pipeline_policy import load_policy
+        selected_policy = load_policy(pipeline_policy)
     started = time.monotonic()
     try:
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
@@ -322,7 +329,15 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
                                "signal_quality": {"prefix_rms": prefix_rms, "silence_rms_threshold": SILENCE_RMS_THRESHOLD,
                                                   "numerical_silence": prefix_rms <= SILENCE_RMS_THRESHOLD},
                                "interpretation": "Only supplied artifact labels are modeled; confidence does not prove geographic origin or reject every unsupported dialect."}
-        chosen_asr, prompt, policy = _asr_policy(artifact, accepted, asr_name)
+        native_candidate = None
+        if selected_policy is not None:
+            from .pipeline_policy import select_asr
+            native_candidate, prompt, policy = select_asr(selected_policy, accepted)
+            chosen_asr = native_candidate['model']
+            report['pipeline_policy'] = {'path': str(pipeline_policy), 'sha256': _sha(Path(pipeline_policy)),
+                                         'verified_development_runs': selected_policy['_verified_development_runs']}
+        else:
+            chosen_asr, prompt, policy = _asr_policy(artifact, accepted, asr_name)
         report["conditioning"] = policy
         # Release the trained head before substantial downstream models load.
         del artifact["estimator"]
@@ -339,7 +354,11 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
                     text = ""
                 else:
                     if speech is None:
-                        speech = ASRAdapter(chosen_asr, device=device, revision=policy.get("model_revision"))
+                        if native_candidate is not None:
+                            from .native_adapters import create_native_adapter
+                            speech = create_native_adapter(native_candidate)
+                        else:
+                            speech = ASRAdapter(chosen_asr, device=device, revision=policy.get("model_revision"))
                         report["asr"] = {"name": chosen_asr, **speech.identity, "load_seconds": speech.load_seconds,
                                          "chunk_seconds": 30, "condition": "full audio in consecutive nonoverlapping chunks"}
                         t = time.monotonic()
@@ -353,11 +372,27 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
         finally:
             if speech is not None:
                 speech.close()
-        if translator:
-            report["stage"] = "translating"
-            mt = TranslationAdapter(translator, device=device)
+        selected_english = selected_policy['english'] if selected_policy is not None else None
+        if selected_english is not None and selected_english['type'] == 'direct_speech':
+            from .native_adapters import create_native_adapter
+            report['stage'] = 'direct_speech_translation'
+            st = create_native_adapter(selected_english['candidate'])
             try:
-                report["translation"] = {"name": translator, **mt.identity, "load_seconds": mt.load_seconds}
+                report['translation'] = {'type': 'direct_speech', **st.identity, 'load_seconds': st.load_seconds}
+                for chunk, (start, end, samples) in zip(report['chunks'], iter_audio_chunks(audio_path, 30)):
+                    t = time.monotonic()
+                    chunk['english'] = '' if chunk['asr_skipped_numerical_silence'] else st.transcribe(samples)
+                    chunk['translation_seconds'] = time.monotonic() - t
+                    _save(output, report)
+            finally:
+                st.close()
+        elif translator or selected_english is not None:
+            report["stage"] = "translating"
+            mt_name = selected_english['name'] if selected_english is not None else translator
+            mt_revision = selected_english['revision'] if selected_english is not None else None
+            mt = TranslationAdapter(mt_name, device=device, revision=mt_revision)
+            try:
+                report["translation"] = {"name": mt_name, **mt.identity, "load_seconds": mt.load_seconds}
                 for chunk in report["chunks"]:
                     t = time.monotonic()
                     chunk["english"] = mt.translate(chunk["portuguese"])
@@ -382,10 +417,12 @@ def main():
     parser.add_argument("--translator", choices=TRANSLATION_MODELS)
     parser.add_argument("--threshold", type=float, help="Override abstention threshold; explicitly unvalidated")
     parser.add_argument("--allow-unpinned", action="store_true", help="Explicitly allow unversioned detector dependencies with warnings")
+    parser.add_argument('--pipeline-policy', type=Path, help='Frozen development-selected native ASR and English translation configuration')
     args = parser.parse_args()
     output = args.output or Path(".artifacts/inference") / f"{args.audiofile.stem}-{uuid.uuid4().hex[:10]}.json"
     result = run(args.audiofile, args.detector, output, asr_name=args.asr,
-                 translator=args.translator, threshold=args.threshold, allow_unpinned=args.allow_unpinned)
+                 translator=args.translator, threshold=args.threshold, allow_unpinned=args.allow_unpinned,
+                 pipeline_policy=args.pipeline_policy)
     print(json.dumps({"status": result["status"], "output": str(output), "detection": result.get("detection"),
                       "error": result.get("error")}, indent=2))
     if result["status"] != "completed":
