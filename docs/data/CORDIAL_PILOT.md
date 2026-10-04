@@ -108,3 +108,24 @@ The `synthetic-control` command then ran the three alignment API functions on a 
 | Uniform low signal | −2.738 / −2.426 / −2.114 | 0 / 2 |
 
 This confirms the installed API's return format and the mechanical confidence-rejection path. Two synthetic sequences cannot calibrate a speech threshold, measure timing accuracy or establish speaker-role purity. Actual speech-model loading/inference remains **not run**, and the CORDIAL source remains outside every detector/ASR quality score.
+
+## Allocated speech-alignment result
+
+After preparation and dependency control, the coordinator explicitly allocated one CPU-only run with four threads, an external 300-second watchdog and a 10 GiB sampled RSS guard. The adapter retained its stricter 8 GiB process-RSS guard after each acoustic window. The integrated alignment module was `4b182bf`; the checkout had advanced to `482650e` with **no module difference**. No additional source/model download occurred.
+
+The process completed successfully in **28.66 seconds external wall time**, including Python/package startup. The alignment timer reported 23.38 seconds for 196.07 seconds of resampled working audio, real-time factor 0.119. Peak RSS sampled every 0.5 seconds was 2,955,132,928 bytes (2.75 GiB); this sampled value is not a guaranteed capture of the instantaneous peak. Compute was released immediately after exit.
+
+| Machine result | Northern | Central-southern | Total |
+|---|---:|---:|---:|
+| Eligible informant target turns | 7 | 2 | 9 |
+| Rejected below unvalidated −2.0 confidence gate | 5 | 2 | 7 |
+| Candidate spans surviving automated gates | 2 | 0 | 2 |
+| Candidate seconds after inward margins/cap | 14.28 | 0.00 | 14.28 |
+
+The two candidates come from two distinct participant/track components. All 26 supplied reference turns received finite, positive, in-range turn intervals; zero adjacent aligned-turn overlaps were observed. These arithmetic checks do **not** establish accurate timestamps, absence of interviewer speech inside a span, or faithful transcript correspondence. The seven rejected targets failed the confidence gate; no target was rejected for a later boundary gate. That ordering must not be reported as independent evidence that every rejected target had a good boundary.
+
+Across all 26 turns, the 5th/50th/95th percentile log-confidences were −4.115/−2.390/−0.739. Across the nine eligible targets they were −5.004/−2.625/−1.232, using linear interpolation at index `(n−1)q`. These are alignment scores from supplied text, not calibrated probabilities or dialect-quality scores. The small, unequal target counts and duration-selected excerpts cannot support a regional performance comparison.
+
+Aggregate machine evidence is in [cordial-pilot.json](../../results/data/cordial-pilot.json). Full transcripts, original source references, raw turn timings, spans, per-source checksums and logs remain private. No derived clip or new primary manifest was exported, no dialect detector was trained and no ASR WER was calculated. The only runtime message was the model library's `torch_dtype` deprecation notice; exit status was zero.
+
+**The experiment establishes bounded runtime/API feasibility only.** It failed to yield even candidate coverage of both groups under the predeclared gate. Do not lower the gate after inspecting these outcomes and call the same pilot validated. The next substantive step is Portuguese-proficient human review of reference reconstruction, audio channel treatment, role purity and boundaries, followed by a separately allocated alignment comparator or revised protocol if needed. Primary data remains blocked pending that QC and the unchanged speaker/minute thresholds.

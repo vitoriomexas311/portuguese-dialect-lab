@@ -1,0 +1,98 @@
+{
+  "protocol": "cordial-private-pilot-v1",
+  "status": "completed_machine_alignment_unvalidated",
+  "authorized_module_commit": "4b182bf",
+  "observed_checkout_at_launch": "482650e",
+  "module_diff_from_authorized_commit": "none",
+  "allocation": "root-4b182bf-cordial-cpu-300s",
+  "model": {
+    "id": "jonatasgrosman/wav2vec2-large-xlsr-53-portuguese",
+    "revision": "634ac655299bcdc46c83bc01da9bab52d2987e4f",
+    "license": "Apache-2.0"
+  },
+  "source": {
+    "name": "CORDIAL-SIN ALEPG-only conservative Cintra mainland pilot",
+    "xml_zip_sha256": "5a4755c809be5a20dd358018ea44ebcdec62fe9ab28d4b63abcf454065ce936b",
+    "license": "CC-BY-NC-ND-4.0 private noncommercial adaptation; no derived audio/transcript redistribution",
+    "excerpts": 4,
+    "distinct_localities": 4,
+    "participant_track_components": 4
+  },
+  "run": {
+    "cpu_threads": 4,
+    "maximum_window_seconds": 20,
+    "context_overlap_seconds": 1,
+    "external_wall_seconds": 28.659990333020687,
+    "model_alignment_wall_seconds": 23.37810624949634,
+    "model_alignment_real_time_factor": 0.11923381097829863,
+    "external_limit_seconds": 300,
+    "sampled_peak_rss_bytes": 2955132928,
+    "rss_sampling_interval_seconds": 0.5,
+    "exit_code": 0
+  },
+  "alignment": {
+    "aligned_reference_turns": 26,
+    "eligible_informant_target_turns": 9,
+    "candidate_spans": 2,
+    "candidate_seconds": 14.279999999999998,
+    "candidate_participant_track_components": 2,
+    "rejected_target_turns": {
+      "below_unvalidated_log_confidence_threshold": 7
+    },
+    "group_aggregates": {
+      "pt-PT-cintra-central-southern": {
+        "target_turns": 2,
+        "below_minus2_gate": 2,
+        "candidate_spans": 0,
+        "candidate_seconds": 0.0
+      },
+      "pt-PT-cintra-northern": {
+        "target_turns": 7,
+        "below_minus2_gate": 5,
+        "candidate_spans": 2,
+        "candidate_seconds": 14.279999999999998
+      }
+    },
+    "all_turn_log_confidence_percentiles_linear": {
+      "5": -4.114751089966133,
+      "50": -2.3900428950972277,
+      "95": -0.7386730327036406
+    },
+    "target_turn_log_confidence_percentiles_linear": {
+      "5": -5.00398946588762,
+      "50": -2.6249170320283155,
+      "95": -1.2324282917242582
+    },
+    "quantile_definition": "linear interpolation at index (n-1)*q/100",
+    "raw_turn_boundary_checks": {
+      "nonfinite": 0,
+      "outside_actual_audio": 0,
+      "nonpositive_duration": 0,
+      "adjacent_overlap": 0
+    },
+    "source_header_audio_seconds": 196.0692970521542,
+    "resampled_working_audio_seconds": 196.06943750000002,
+    "inward_margin_seconds": 0.25,
+    "maximum_candidate_seconds": 10,
+    "min_candidate_seconds": 3,
+    "min_log_confidence": -2.0,
+    "confidence_threshold_validated_on_speech": false
+  },
+  "versions": {
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "ctc-segmentation": "1.7.5"
+  },
+  "human_boundary_role_QC": "not_performed",
+  "primary_data": "blocked_pending_human_QC",
+  "dialect_detector_training": false,
+  "ASR_accuracy_evaluation": false,
+  "raw_results": "private local artifacts only",
+  "limitations": [
+    "No manual timing, role purity or transcript correspondence verification.",
+    "No central-southern target survived the unvalidated confidence gate.",
+    "Candidate spans are not a primary training manifest or ASR reference.",
+    "Confidence scores are not dialect accuracy, timing error or calibrated probabilities.",
+    "Participant aliases/source tracks are conservative grouping proxies, not verified identities."
+  ]
+}
