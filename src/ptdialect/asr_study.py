@@ -44,6 +44,9 @@ def asr_metrics(rows):
                       "normalized_wer": errors / words})
     for (label, speaker), (errors, words) in by_speaker.items():
         by_label[label][speaker] = errors / words
+    if not by_speaker:
+        return {"status": "unmeasured", "reason": "Portuguese references contain no words after normalization",
+                "reference_clips": len(scored)}
     per_label = {label: {"speaker_macro_normalized_wer": float(np.mean(list(values.values()))),
                          "speakers": len(values)} for label, values in by_label.items()}
     return {"status": "measured", "clips": len(scored), "speakers": len(by_speaker),

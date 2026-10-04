@@ -22,6 +22,11 @@ class ASRStudyControls(unittest.TestCase):
         result = asr_metrics([dict(task='translate', reference_pt='fonte', prediction='output')])
         self.assertEqual(result['status'], 'unmeasured')
 
+    def test_punctuation_only_reference_cannot_emit_nan_metric(self):
+        result = asr_metrics([dict(id='x', speaker_id='s', label='A', task='transcribe',
+                                   reference_pt='...', prediction='fala')])
+        self.assertEqual(result['status'], 'unmeasured')
+
 
 if __name__ == '__main__':
     unittest.main()
