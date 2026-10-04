@@ -67,7 +67,7 @@ The [checkpoint](https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-po
 
 The implemented adapter requires both `--allocated-run` and a nonempty `--allocation-tag`. These flags record a coordinator allocation; they do not grant one automatically. It requires exactly `ctc-segmentation` 1.7.5, verifies all staged checkpoint files and each original audio checksum, and uses CPU float32 with four threads. Original stereo audio remains unchanged; only the future inference array is downmixed and resampled to 16 kHz.
 
-CTC windows are at most 30 seconds with one second of overlap. The adapter checks that center-window ownership covers the expected global emission frame grid exactly once. It keeps every nonempty supplied reference turn, including interviewers, and never generates a replacement ASR hypothesis. Candidate gates reject nonfinite/out-of-range times, source uncertainty, overlapping or unresolved neighboring turn boundaries and intervals shorter than three seconds after a 0.25-second inward margin. Retained intervals are capped at ten seconds. The default log-confidence threshold of −2.0 is **unvalidated**.
+CTC windows are at most 20 seconds with one second of overlap, reduced from the initial 30-second implementation before any speech-model run. The adapter checks that center-window ownership covers the expected global emission frame grid exactly once. It keeps every nonempty supplied reference turn, including interviewers, and never generates a replacement ASR hypothesis. Candidate gates reject nonfinite/out-of-range times, source uncertainty, overlapping or unresolved neighboring turn boundaries and intervals shorter than three seconds after a 0.25-second inward margin. Retained intervals are capped at ten seconds. The default log-confidence threshold of −2.0 is **unvalidated**.
 
 Only private interval metadata is emitted. Cropped candidates have `text: null`: their separately retained whole-turn reference may contain words outside the crop and must not become an ASR scoring reference. A completed API call or accepted candidate gate would still leave primary-data status blocked pending human role and boundary QC.
 
@@ -83,3 +83,28 @@ python -m ptdialect.cordial_pilot align \
 ```
 
 This four-excerpt preparation supersedes the broader eight-excerpt proposal in the research plan for the initial bounded prototype only. No successful alignment, native-speaker purity, new detector coverage or new primary benchmark is inferred from the operations completed so far.
+
+## Optional dependency and synthetic API control
+
+The optional [requirements-cordial.txt](../../requirements-cordial.txt) pins `ctc-segmentation` 1.7.5 and its [PyPI source-distribution](https://pypi.org/project/ctc-segmentation/1.7.5/) SHA256. Installation used `uv pip install --no-deps --require-hashes` with default isolated build dependencies against the existing Python 3.11 environment. Installed package metadata and its included license identify the [official project's Apache-2.0 code](https://github.com/lumaku/ctc-segmentation/tree/v1.7.5).
+
+Complete package snapshots before and after installation showed **one addition (`ctc_segmentation` 1.7.5), zero removals and zero version changes**. Build tools were not added to the main environment. These core versions stayed identical:
+
+| Package | Before = after |
+|---|---|
+| torch | 2.15.0 |
+| transformers | 4.57.6 |
+| numpy | 2.4.6 |
+| scipy | 1.17.1 |
+| soundfile | 0.14.0 |
+| tokenizers | 0.22.2 |
+| safetensors | 0.8.0 |
+
+The `synthetic-control` command then ran the three alignment API functions on a constructed 16-symbol log-probability matrix, with two supplied two-token sequences. It read **no natural audio** and imported **no torch or transformers**. Both cases returned two finite in-range `(begin, end, log-confidence)` triples:
+
+| Constructed case | Log-confidence 5th / 50th / 95th percentile | Accepted / rejected by −2.0 gate |
+|---|---|---|
+| High signal | −0.015 / −0.015 / −0.015 | 2 / 0 |
+| Uniform low signal | −2.738 / −2.426 / −2.114 | 0 / 2 |
+
+This confirms the installed API's return format and the mechanical confidence-rejection path. Two synthetic sequences cannot calibrate a speech threshold, measure timing accuracy or establish speaker-role purity. Actual speech-model loading/inference remains **not run**, and the CORDIAL source remains outside every detector/ASR quality score.
