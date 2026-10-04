@@ -118,6 +118,26 @@ class InferenceControls(unittest.TestCase):
         self.assertEqual(self.seen_features[0][1]['start'], 10)
         self.assertEqual(self.seen_features[0][1]['end'], 15)
 
+    def test_frozen_native_policy_uses_selected_runtime_before_serial_translation(self):
+        from test_pipeline_policy import candidate
+        from ptdialect.downstream import TRANSLATION_MODELS
+        evidence = self.root / 'dev.json'
+        evidence.write_text(json.dumps(dict(status='completed', split='dev', run_id='mock-dev')))
+        path = self.root / 'policy.json'
+        path.write_text(json.dumps(dict(schema_version=1, frozen=True, validation_evidence=['dev.json'],
+                                       global_asr=candidate(model='medium'), dialect_conditioning=dict(validated=False),
+                                       english=dict(type='text_mt', name='opusmt', model_id=TRANSLATION_MODELS['opusmt'], revision='a'*40))))
+        joblib.dump(self.artifact, self.model)
+        with patch.object(module, 'ASRAdapter', side_effect=AssertionError('Torch fallback forbidden')), \
+             patch.object(module, 'TranslationAdapter', side_effect=self.translator), \
+             patch.object(module, 'build_features', side_effect=self.features), \
+             patch('ptdialect.native_adapters.create_native_adapter', side_effect=lambda spec: self.speech(spec['model'])):
+            result = module.run(self.audio, self.model, self.root / 'native-policy.json', pipeline_policy=path)
+        self.assertEqual(result['status'], 'completed')
+        self.assertEqual(result['asr']['name'], 'medium')
+        self.assertEqual(result['conditioning']['status'], 'development-selected-native-policy')
+        self.assertLess(self.events.index(('speech_close',)), self.events.index(('translation_open',)))
+
     def test_temperature_abstention_keeps_generic_asr(self):
         self.artifact.update(temperature={'T': 2}, abstention_threshold={'threshold': .8})
         result = self.infer('abstain.json')
