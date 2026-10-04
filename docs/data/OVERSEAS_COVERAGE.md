@@ -61,3 +61,42 @@ The [official project](https://profala.ufc.br/pt/o-portugues-falado-nos-paises-a
 Counts come from public HTML metadata only, canonicalizing YouTube video IDs and Drive paths; they are **not verified playable-file or unique-speaker counts**. Angola has a duplicate target under different displayed initials. Mozambique repeats some displayed initials across residence-time rows; do not infer whether this is a repeated person, a collision or a copy error. Transcript codes and media initials need an explicit source crosswalk, not identity inference.
 
 This is a curated study of overseas Portuguese in a Brazilian student/migration setting, so accommodation, education and time-inBrazil are important confounds. Country-of-origin coding is not independent phonetic accent adjudication or a complete L1 profile. No dataset reuse license was found in the audio/coding/citation pages; public YouTube/Drive links and a suggested citation do not grant an open training license. **Decision:** retain as a promising six-community lead; no downloading or primary promotion. Guinea-Bissau andSãoTomé have20 distinct indexed media targets, but independent labeled speakers, rights and usable minutes remain unverified. No owner outreach or login occurred.
+
+## Current releases, announcements and exclusions
+
+### SSD_PT: licensed real audio, missing independent groups
+
+The creators' [2026 SSD_PT paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC13571521/) and [official repository](https://doi.org/10.57979/UC876E) describe genuine and synthetic speech with Angola,Mozambique,Brazil and five Portuguese regional labels. Public Dataverse metadata version5.0,released2026-09-28, verifies **CC BY-NC4.0** and unrestricted file flags. The actual [data dictionary](https://datahub.polen.fccn.pt/api/access/datafile/9189) labels the filename's prefix as geographic origin/accent and its final number as a **sample ID**, not a speaker ID. The [repository README](https://datahub.polen.fccn.pt/api/access/datafile/9199) documents placeholder columns; the paper explicitly reports stripped/shuffled identifying/source metadata.
+
+This solves public noncommercial audio access but **does not solve speaker/session independence or accent-label validation**. The original regional assignments largely track broadcasters/programmes. Interview guests can come from elsewhere, and recording source is a strong class confound. Exact speaker counts are only estimates; no clip-to-speaker/source mapping is supplied. The Brazilian sources include CommonVoice/VoxForge/OpenSLR, so overlap with this campaign's detection data cannot be excluded from stripped metadata. Synthetic examples must never count as new independent human speakers.
+
+**Decision:** no primary detector benchmark, no audio acquisition in this audit. A separately authorized noncommercial source-confounded exploratory stress test could be considered, but a random clip split cannot be called independent-speaker dialect accuracy. The repository's operative data license is verified separately from its article license; no blanket legal conclusion about every upstream broadcaster is adopted here.
+
+### IILP/CLUP oral corpus: updated2026 status
+
+The [2023 project announcement](https://iilp.cplp.org/corpus-portugues-oral-cplp/) planned open oral collections during2023–2025. That schedule is not a released dataset. The [IILP's2026 activity plan](https://iilp.cplp.org/wp-content/uploads/2026/02/PA-IILP-2026.pdf),printedp.17, explicitly says the projected CPLP/Macau corpus was **not yet constituted**, despite activities inCapeVerde,Guinea-Bissau,Mozambique,SãoTomé/Príncipe andTimor-Leste, and keeps work open for2026. No current speaker totals, audio manifest or operative license were verified. Retain as a future source, with no present coverage credit.
+
+### Sources outside the present target or access scope
+
+- [ELAR's collection inventory](https://elararchive.org/collections/) includes Malaccan Portuguese **Creole**, Malabar Indo-Portuguese andSriLanka Portuguese. The [SriLanka project researcher's own description](https://patricia-costa.github.io/sri-lanka-portuguese/index.html) explicitly identifies a Portuguese-lexified creole. These recordings must not fill Goan/Macau/Timorese Portuguese leaves. Likewise,Kabuverdianu,Guinea-Bissau Kriol,Forro/Santome,Lung'Ie andPatuá need separate language definitions; shared lexical ancestry is insufficient.
+- The [Waima'a documentation project](https://dobes.mpi.nl/projects/waimaa/project/) provides Portuguese annotations/translations among other languages. Portuguese **annotation language** does not establish Portuguese **spoken audio**. Do not relabel its target-language recordings Timorese Portuguese.
+- [Macau university learner-corpus research](https://www.scielo.br/j/tl/a/RQSBMq33zDxwxjPQzWqzkzh/?format=html&lang=pt) concerns learner productions. Text or pedagogical proficiency cohorts need their own task and must not pad a habitual community-variety inventory.
+- [DataoceanAI's Timor-Leste product](https://dataoceanai.com/datasets/asr/timor-leste-portuguese-speech-recognition-corpus-mobile/) advertises5.1 h/nine speakers but lists **Brazilian Portuguese** in its language specification. This unresolved title/metadata contradiction, below20 count and commercial access make it unsuitable for the present$0 open-data benchmark. No sample played, account used or purchase initiated.
+- Portuguese-accented **English**, automatically generated Portuguese, written news/learner corpora and oral-history catalogue descriptions without licensed audio/role/group metadata contribute **zero** real labeled Portuguese-speaker coverage here.
+
+## What this means for the eight overseas targets
+
+| Inventory target | Best audited lead | Remaining concrete prerequisite |
+|---|---|---|
+| Angola | PALMA Luanda;C-ORAL-ANGOLA Libolo | Obtain operative audio rights/export and stable groups; keep city/regional scope explicit |
+| Mozambique | PALMA Maputo | Verify actual audio delivery/license; isolate interviewers and retain L1/primary/L2 metadata |
+| CapeVerde Portuguese | CLUL30 Praia profiles;licensed16-speaker command cohort | Clarify first corpus rights and profile/audio mapping; second remains below20 |
+| Guinea-Bissau Portuguese | PROFALA20 indexed media targets | Verify authorized files, independent interview groups, actual Portuguese/community use and minutes |
+| SãoTomé/Príncipe Portuguese | PALMA/VAPOR urban SãoTomé | Clear access/rights and deduplicate overlapping collections; do not imply Príncipe coverage |
+| Timorese Portuguese | PROFALA17 linked targets;Português Falado3 sessions | Additional qualifying independent habitual speakers and clear source rights |
+| Goan Portuguese | Português Falado3 sessions | Additional qualifying speakers; operative audio license; no creole substitution |
+| Macau Portuguese | Português Falado5 sessions | Additional habitual-community speakers and rights;14 moderate learners are a separate cohort |
+
+No newly audited overseas leaf is promoted to a primary benchmark. That is an honest acquisition outcome, not a negative claim about these speech communities. Published quantities make PALMA and the Praia collection the strongest substantial next routes. The machine-readable audit preserves unknowns rather than treating every missing field as a permanent project-wide block.
+
+Before any later acquisition/run: pin the exact release and license, use supplied conservative participant/session keys, preserve role/language-use attributes, audit cross-source duplication, and validate at least20 qualifying groups per intended label with five dev/five test groups and ten usable minutes. Do not combine all overseas audio into one catch-all class or split a handful of speakers into dozens of nominal dialects.
