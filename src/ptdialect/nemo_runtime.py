@@ -22,6 +22,16 @@ MODEL_FILENAME = "parakeet-tdt-0.6b-v3.q8_0.gguf"
 MODEL_SHA256 = "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e"
 
 
+def metal_backend_proof(logs: str) -> tuple[bool, list[str]]:
+    """Accept verbose backend init or the source-derived ASR engine summary."""
+    initialized = bool(re.search(r"Using GPU backend:\s*(?:MTL\d+|Metal)\b", logs, re.I))
+    summary = bool(re.search(r"(?m)^\[asr\]\s+model=\S+\s+head=\S+\s+backend=(?:MTL\d+|Metal)\b", logs))
+    evidence = [line for line in logs.splitlines()
+                if "Using GPU backend" in line or "GPU name" in line or
+                (line.startswith("[asr] model=") and " backend=" in line)]
+    return initialized or summary, evidence[:15]
+
+
 def model_identity(path: str | Path) -> dict:
     path = Path(path).resolve()
     if not path.is_file() or _sha(path) != MODEL_SHA256:
@@ -116,9 +126,10 @@ def transcribe_batch(audio_paths: list[str | Path], output_dir: str | Path, *,
         peak = re.search(r"(\d+)\s+maximum resident set size", logs) if use_time else None
         report["native_peak_rss_bytes"] = int(peak.group(1)) if peak else None
         report["native_peak_rss_scope"] = "macOS time-l native process; not isolated GPU allocation" if use_time else "unmeasured"
-        report["metal_backend_selected"] = bool(re.search(r"Using GPU backend:\s*(?:MTL\d+|Metal)", logs, re.I))
-        report["metal_backend_log_evidence"] = [line for line in logs.splitlines()
-                                               if "Using GPU backend" in line or "GPU name" in line][:15]
+        selected, proof = metal_backend_proof(logs)
+        report["metal_backend_selected"] = selected
+        report["metal_backend_log_evidence"] = proof
+        report["metal_backend_proof_source"] = "ASR summary uses actual non-null GPU backend handle in pinned src/asr/recognizer.cpp lines233-236; verbose backend init is also accepted"
         complete = []
         for item in files:
             path = Path(item["prediction_path"])
