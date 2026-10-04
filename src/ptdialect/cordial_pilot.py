@@ -333,7 +333,7 @@ def _bounded_emissions(audio, model, feature_extractor, torch, np, deadline=None
     for kernel, step in zip(model.config.conv_kernel, model.config.conv_stride):
         receptive_field += (kernel - 1) * stride
         stride *= step
-    window, overlap = 30 * sr, sr
+    window, overlap = 20 * sr, sr
     step_samples = window - overlap
     if any(value % stride for value in [window, overlap, step_samples]):
         raise ValueError("Window settings do not match the CTC frame grid")
@@ -367,6 +367,58 @@ def _bounded_emissions(audio, model, feature_extractor, torch, np, deadline=None
     if not np.array_equal(indices, np.arange(expected_frames)):
         raise ValueError("Chunk stitching has missing/duplicate global CTC frames")
     return np.concatenate(rows), stride / sr, receptive_field / (2 * sr)
+
+
+def synthetic_api_control(output_dir: Path) -> dict:
+    """Test alignment API using constructed arrays only; no audio/model input."""
+    from importlib.metadata import version
+    if version("ctc-segmentation") != "1.7.5":
+        raise ValueError("Synthetic control requires ctc-segmentation==1.7.5")
+    import numpy as np
+    import ctc_segmentation as ctc
+    before_models = {name for name in sys.modules if name in {"torch", "transformers"}}
+    if before_models:
+        raise ValueError("Run the synthetic-only control in a fresh process without speech models")
+    # A synthetic 16-symbol vocabulary and two two-token utterances. This is a
+    # mathematical API fixture, not a speech sample or natural-language label.
+    frame_labels = np.concatenate([np.full(count, label, dtype=np.int64) for label, count in
+                                   [(0, 8), (1, 12), (0, 6), (2, 12), (0, 12),
+                                    (3, 12), (0, 6), (4, 12), (0, 36)]])
+    probabilities = np.full((len(frame_labels), 16), 0.001, dtype=np.float32)
+    probabilities[np.arange(len(frame_labels)), frame_labels] = 0.985
+    cases = {"constructed_high_signal": np.log(probabilities),
+             "constructed_uniform_low_signal": np.full_like(probabilities, -np.log(16.0))}
+    observations = {}
+    for name, emissions in cases.items():
+        settings = ctc.CtcSegmentationParameters()
+        settings.char_list = [str(index) for index in range(16)]
+        settings.blank = 0
+        settings.index_duration = 0.02
+        sequences = [np.array([1, 2], dtype=np.int64), np.array([3, 4], dtype=np.int64)]
+        targets, begins = ctc.prepare_token_list(settings, sequences)
+        timings, char_probs, states = ctc.ctc_segmentation(settings, emissions, targets)
+        segments = ctc.determine_utterance_segments(settings, begins, char_probs, timings,
+                                                   ["synthetic_sequence_1", "synthetic_sequence_2"])
+        assert len(segments) == 2 and all(len(segment) == 3 for segment in segments)
+        rows = np.asarray(segments, dtype=float)
+        assert np.isfinite(rows).all() and (rows[:, 1] >= rows[:, 0]).all()
+        assert (rows[:, 0] >= 0).all() and (rows[:, 1] <= len(frame_labels) * 0.02).all()
+        scores = rows[:, 2]
+        observations[name] = {"segments": len(segments), "return_shape": list(rows.shape),
+            "finite_in_range": True,
+            "log_confidence_percentiles": {str(p): float(np.percentile(scores, p)) for p in [5, 50, 95]},
+            "accepted_at_unvalidated_minus2_gate": int((scores >= -2.0).sum()),
+            "rejected_at_unvalidated_minus2_gate": int((scores < -2.0).sum())}
+    assert observations["constructed_high_signal"]["accepted_at_unvalidated_minus2_gate"] == 2
+    assert observations["constructed_uniform_low_signal"]["rejected_at_unvalidated_minus2_gate"] == 2
+    assert not {"torch", "transformers"}.intersection(sys.modules)
+    report = {"status": "synthetic_alignment_API_control_completed",
+              "ctc_segmentation_version": version("ctc-segmentation"), "cases": observations,
+              "natural_audio_read": False, "speech_model_imported": False,
+              "speech_model_inference": False, "confidence_threshold_validated_on_speech": False,
+              "ASR_accuracy_evaluation": False, "dialect_detection_evaluation": False}
+    _write(output_dir / "synthetic-api-control.local.json", report)
+    return report
 
 
 def align_allocated(pilot: Path, model_dir: Path, output_dir: Path,
@@ -523,6 +575,8 @@ def main(argv=None) -> None:
     v = commands.add_parser("validate-reference")
     v.add_argument("--pilot", type=Path, required=True)
     v.add_argument("--model-dir", type=Path, required=True)
+    s = commands.add_parser("synthetic-control")
+    s.add_argument("--output-dir", type=Path, required=True)
     a = commands.add_parser("align")
     a.add_argument("--pilot", type=Path, required=True)
     a.add_argument("--model-dir", type=Path, required=True)
@@ -540,6 +594,8 @@ def main(argv=None) -> None:
         report = {k: staged[k] for k in ["model", "revision", "status", "bytes", "inference_run"]}
     elif args.command == "validate-reference":
         report = validate_reference(args.pilot, args.model_dir)
+    elif args.command == "synthetic-control":
+        report = synthetic_api_control(args.output_dir)
     else:
         report = align_allocated(args.pilot, args.model_dir, args.output_dir,
                                  args.allocation_tag, args.allocated_run,
