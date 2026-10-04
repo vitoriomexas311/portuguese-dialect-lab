@@ -17,7 +17,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from .benchmark import DataError, balanced_subset, validate_isolation
+from .benchmark import DataError, balanced_subset, benchmark_identity, summary, validate_isolation
 from .io import digest, read_jsonl, revision, utcnow, write_json
 from .metrics import detection_metrics, speaker_weights
 from .runner import labeled_pool_split
@@ -86,20 +86,28 @@ def reference_overlap(train, dev):
             "dev_unique_reference_texts": len({s for s in dev_text if s}),
             "dev_clips_with_exact_train_prompt": sum(overlap),
             "dev_exact_prompt_overlap_fraction": sum(overlap) / len(dev_text) if dev_text else None,
-            "normalization": "NFKC, casefold and whitespace collapse; no test text read"}
+            "normalization": "NFKC, casefold and whitespace collapse; no test reference supplied to overlap diagnostic"}
 
 
-def matched_cohort(manifest, benchmark_evidence="results/data/benchmark.json", train_limit=150, eval_limit=50, seed=42):
+def matched_cohort(manifest, benchmark_evidence="results/data/benchmark.json", train_limit=150, eval_limit=50, seed=42,
+                   allow_exploratory=False):
     """Use frozen eligibility; match runner's sampling and labeled-pool split."""
-    with open(benchmark_evidence) as stream:
-        evidence = json.load(stream)
-    labels = sorted(label for label, item in evidence["labels"].items() if item["primary_eligible"])
-    if len(labels) < 2:
-        raise DataError("At least two frozen primary-eligible labels are required")
     # Manifest test metadata may be validated for structural isolation, but no
     # test path is opened and no test annotation enters a control fit/score.
     records = read_jsonl(manifest)
     validate_isolation(records)
+    if allow_exploratory:
+        eligibility = summary(records)
+        labels = sorted(label for label, item in eligibility.items()
+                        if item["splits"]["train"]["speakers"] >= 2
+                        and item["splits"]["dev"]["speakers"] >= 2)
+    else:
+        # Preserve the existing national/default frozen-evidence selection.
+        with open(benchmark_evidence) as stream:
+            evidence = json.load(stream)
+        labels = sorted(label for label, item in evidence["labels"].items() if item["primary_eligible"])
+    if len(labels) < 2:
+        raise DataError("At least two eligible labels are required; exploratory eligibility needs explicit opt-in")
     train = balanced_subset([r for r in records if r["split"] == "train" and r["label"] in labels], train_limit, seed=42)
     dev = balanced_subset([r for r in records if r["split"] == "dev" and r["label"] in labels], eval_limit, seed=42)
     labeled, pool = labeled_pool_split(train, fraction=.8, seed=seed)
@@ -107,27 +115,36 @@ def matched_cohort(manifest, benchmark_evidence="results/data/benchmark.json", t
         raise DataError("Empty matched training or development cohort")
     if {r["label"] for r in labeled} != set(labels) or {r["label"] for r in dev} != set(labels):
         raise DataError("Every frozen class must occur in matched training and development cohorts")
-    return labels, labeled, pool, dev, digest(records)
+    return labels, labeled, pool, dev, digest(records), benchmark_identity(records)
 
 
 def run_controls(manifest=".artifacts/data/benchmark.jsonl", output_dir="results/controls", seed=42,
-                 benchmark_evidence="results/data/benchmark.json", include_signal=True):
+                 benchmark_evidence="results/data/benchmark.json", include_signal=True, allow_exploratory=False):
     started = time.monotonic()
-    labels, train, pool, dev, manifest_digest = matched_cohort(manifest, benchmark_evidence, seed=seed)
+    labels, train, pool, dev, manifest_digest, identity = matched_cohort(
+        manifest, benchmark_evidence, seed=seed, allow_exploratory=allow_exploratory)
     index = {label: k for k, label in enumerate(labels)}
     y = np.array([index[r["label"]] for r in train]); truth = np.array([index[r["label"]] for r in dev])
     train_speakers = [r["speaker_id"] for r in train]; dev_speakers = [r["speaker_id"] for r in dev]
     result = {"created_at": utcnow(), "code_commit": revision(), "seed": seed, "evaluation_split": "dev",
               "labels": labels, "manifest_digest": manifest_digest,
+              "benchmark_identity": identity, "benchmark_track": "exploratory" if allow_exploratory else "primary",
+              "sampling": {"maximum_per_label_train_before_group_mask": 150,
+                           "maximum_per_label_dev": 50, "balanced_subset_seed": 42,
+                           "labeled_group_fraction": .8, "labeled_group_seed": seed},
+              "label_levels": sorted({r.get("label_level", "unspecified") for r in train + dev}),
+              "label_provenance": sorted({r.get("label_provenance", "unknown") for r in train + dev}),
               "training_digest": digest([r["id"] for r in train]), "evaluation_digest": digest([r["id"] for r in dev]),
               "training_clips": len(train), "pool_clips_excluded": len(pool), "evaluation_clips": len(dev),
               "training_speakers": len(set(train_speakers)), "evaluation_speakers": len(set(dev_speakers)),
               "controls": {}, "reference_prompt_overlap": reference_overlap(train, dev),
               "method_count_policy": "diagnostics only; excluded from D01-D30 and supplemental detector counts",
-              "limitations": ["Single-source Common Voice national-variety labels are self-reported, not regional adjudications.",
+              "limitations": ["Labels retain manifest annotation provenance; these diagnostics do not establish independently adjudicated dialect ground truth.",
+                              "Supplied speaker/group keys are corpus proxies; these controls do not verify real-world speaker identity across accounts or sources.",
+                              "Exploratory eligibility, when explicitly enabled, requires only two train and two dev speaker groups per class and does not satisfy primary data thresholds.",
                               "Strong nuisance or oracle-text predictability flags alternative signals; it does not prove the audio detector uses them.",
                               "Weak diagnostic performance cannot rule out nonlinear, unmeasured or distribution-dependent confounds.",
-                              "No test audio is opened, and no test annotation is used for fitting or scoring."]}
+                              "No test audio is opened and no test annotation enters a diagnostic fit or score; frozen manifest metadata is used only for isolation and identity."]}
     baselines, prior = baseline_probabilities(y, train_speakers, len(labels), len(dev), seed)
     result["training_speaker_weighted_prior"] = dict(zip(labels, prior.tolist()))
     for name, probabilities in baselines.items():
@@ -182,8 +199,11 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--benchmark-evidence", default="results/data/benchmark.json")
     parser.add_argument("--no-signal", action="store_true")
+    parser.add_argument("--allow-exploratory", action="store_true",
+                        help="Explicit opt-in: require >=2 train and dev speaker groups per class, matching runner exploratory eligibility")
     args = parser.parse_args()
-    run_controls(args.manifest, args.output_dir, args.seed, args.benchmark_evidence, not args.no_signal)
+    run_controls(args.manifest, args.output_dir, args.seed, args.benchmark_evidence, not args.no_signal,
+                 args.allow_exploratory)
 
 
 if __name__ == "__main__":

@@ -6,9 +6,22 @@ These controls ask whether trivial prior information, recording conditions or th
 
 Run `python -m ptdialect.controls` from the integrated, committed project. Defaults use `.artifacts/data/benchmark.jsonl`, frozen eligibility in `results/data/benchmark.json`, and seed 42. For each primary label, use the runner's `balanced_subset` to select up to 150 training and 50 development clips, with sampling seed 42. Apply `labeled_pool_split` at fraction 0.8 and seed 42 to training rows and fit controls on its labeled portion only. The excluded pool is recorded, not secretly added to diagnostic training.
 
-The run stores manifest, training and evaluation digests, class order, clip/speaker counts, source-code commit, seed and timings. These digests must agree with the matched detector comparison before interpreting score differences. A different detector training seed or cohort requires a corresponding control run, rather than comparing unrelated subsets.
+The run stores portable `benchmark_identity`, manifest/training/evaluation digests, class order, clip/speaker counts, source-code commit, sampling settings, annotation provenance, seed and timings. These identities and digests must agree with the matched detector comparison before interpreting score differences. A different detector training seed or cohort requires a corresponding control run, rather than comparing unrelated subsets.
 
-Manifest test metadata is read only for structural speaker/session/hash isolation validation. No test audio path is opened, test transcript analyzed, or test annotation used in a fit or score. All reported control metrics use held-out development speakers. No raw audio, reference transcript, fitted vocabulary, absolute audio path or individual speaker identity is written to results. The official run must start only after its code commit is integrated; synthetic contract tests are separate from measured control evidence.
+Manifest test metadata is used only for structural speaker/session/hash isolation and portable manifest identity. No test audio path is opened, test transcript analyzed for a diagnostic, or test annotation used in a fit or score. All reported control metrics use held-out development speakers. No raw audio, reference transcript, fitted vocabulary, absolute audio path or individual speaker identity is written to results. The official run must start only after its code commit is integrated; synthetic contract tests are separate from measured control evidence.
+
+### Explicit exploratory track
+
+`--allow-exploratory` uses the runner's exact development eligibility rule: at least two supplied speaker groups in training and two in development per label. This flag is required; the primary/default selection still uses frozen primary evidence. Exploratory eligibility does not lower or satisfy the primary gate of twenty groups, five dev/five test groups and ten usable minutes. Supplied contributor keys remain grouping proxies rather than verified real identities.
+
+The five-region diagnostic uses the frozen regional manifest, up to 150 training/50 development clips **per label** selected with seed 42, then the same 0.8 group mask with seed 42. No pool clip enters fitting, no test clip enters audio/header/signal extraction, and the existing national control result is preserved:
+
+```sh
+python -m ptdialect.controls --manifest .artifacts/data/benchmark-regional.jsonl \
+  --output-dir results/controls-regional --allow-exploratory --seed 42
+```
+
+Set BLAS/OpenMP thread limits to one for this cheap diagnostic allocation. No neural feature/model is required. Oracle transcript scores remain nondeployable diagnostics and do not count as tested detectors.
 
 ## Controls
 
@@ -41,6 +54,6 @@ The present primary benchmark targets two coarse national varieties using anonym
 
 The maintained acquisition path receives only speaker/duration metadata for budget allocation. Whole retained speaker groups are queried together and charged once, preventing repeated clips from being counted as independent dialect-label purchases. Oracle labels remain confined to the simulation runner and become available to the classifier only after selection. Classification is evaluated on development speakers outside the acquisition pool.
 
-`tests/test_active_controls.py` uses restricted metadata mappings that fail on forbidden field access. Its eight tests check complete group revelation, indivisible budget accounting, no purchases when groups exceed the budget, empty budgets, valid acquisition order across all six strategies, inference-reference sanitization, speaker-prior invariance, random-seed reproducibility, reference-overlap aggregation without text export, and header/signal extraction using only the audio path. These are lightweight structural/numerical controls, not evidence of active-learning gains or Portuguese accuracy.
+`tests/test_active_controls.py` uses restricted metadata mappings that fail on forbidden field access. Its tests check complete group revelation, indivisible budget accounting, no purchases when groups exceed the budget, empty budgets, valid acquisition order across all six strategies, inference-reference sanitization, speaker-prior invariance, random-seed reproducibility, reference-overlap aggregation without text export, header/signal extraction using only the audio path, and explicit exploratory opt-in while preserving partition/group isolation and portable identity. These are lightweight structural/numerical controls, not evidence of active-learning gains or Portuguese accuracy.
 
 The tests passed on 2026-12-01 against the integrated active-learning implementation. Actual diagnostic measurements, once authorized and run from integrated code, belong under `results/controls/` and must be interpreted with their matching cohort digests and recorded code commit.

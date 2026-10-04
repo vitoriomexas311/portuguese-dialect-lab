@@ -1,12 +1,14 @@
 """Active acquisition isolation and confound diagnostic control invariants."""
 import tempfile
 import unittest
+import json
 from pathlib import Path
 import numpy as np
 import soundfile as sf
 
 from ptdialect.active import _duration_batch, _score_order
-from ptdialect.controls import baseline_probabilities, metadata_features, reference_overlap
+from ptdialect.controls import baseline_probabilities, matched_cohort, metadata_features, reference_overlap
+from ptdialect.benchmark import DataError, benchmark_identity
 from ptdialect.runner import inference_records
 
 
@@ -66,6 +68,34 @@ class ActiveIsolationTests(unittest.TestCase):
 
 
 class ConfoundControlTests(unittest.TestCase):
+    def test_exploratory_labels_require_opt_in_and_keep_frozen_groups(self):
+        rows = []
+        for label in ("region_a", "region_b"):
+            for split, count in (("train", 3), ("dev", 2), ("test", 1)):
+                for number in range(count):
+                    key = f"{label}:{split}:{number}"
+                    rows.append(dict(id=key, dataset="fixture", source="fixture", path="unopened.wav",
+                                     speaker_id=key, recording_id=key, label=label, duration=4,
+                                     label_level="region", label_provenance="self_report", split=split,
+                                     text="sealed reference" if split == "test" else "fixture prompt"))
+        with tempfile.TemporaryDirectory() as directory:
+            manifest = Path(directory) / "fixture.jsonl"
+            manifest.write_text("".join(json.dumps(row) + "\n" for row in rows))
+            evidence = Path(directory) / "evidence.json"
+            evidence.write_text(json.dumps({"labels": {label: {"primary_eligible": False}
+                                                       for label in ("region_a", "region_b")}}))
+            with self.assertRaises(DataError):
+                matched_cohort(manifest, evidence)
+            labels, train, pool, dev, _, identity = matched_cohort(
+                manifest, Path(directory) / "no_primary_evidence_needed.json", allow_exploratory=True)
+        self.assertEqual(labels, ["region_a", "region_b"])
+        self.assertEqual(identity, benchmark_identity(rows))
+        self.assertEqual(len(train) + len(pool), 6)
+        self.assertEqual(len(dev), 4)
+        self.assertTrue(all(row["split"] == "train" for row in train + pool))
+        self.assertTrue(all(row["split"] == "dev" for row in dev))
+        self.assertFalse({row["speaker_id"] for row in train} & {row["speaker_id"] for row in pool})
+
     def test_prior_counts_each_speaker_once_and_random_seed_is_reproducible(self):
         first, prior = baseline_probabilities([0, 0, 0, 1], ["a", "a", "a", "b"], 2, 20, 42)
         second, _ = baseline_probabilities([0, 1], ["a", "b"], 2, 20, 42)
