@@ -23,3 +23,20 @@ Active learning queries entire supplied speaker groups. An already-labeled speak
 Screening scores are closed-set classification results; abstention curves do not make uncalibrated probabilities calibrated. Final detector artifacts fit a scalar temperature on development speakers and select an empirical development acceptance threshold. Reusing development speakers for those two steps is disclosed; neither guarantees accuracy under distribution shift. Test labels never fit calibration or thresholds.
 
 The inference command requires pinned encoder/hypothesis identities by default, processes the full audio for ASR in bounded chunks, and uses dialect-conditioned ASR only when a validated policy and evidence are present. A working end-to-end demo is separate from evidence that dialect conditioning improves transcription.
+
+## 19:06 UTC: duration evidence and regional acquisition
+
+None of the frozen national, five-category regional or CV22 broad-regional
+benchmarks contains a natural clip of at least 30 seconds. Their maximum clip
+lengths are 10.440, 10.476 and 11.124 seconds respectively. Finalists retain
+3-second and up-to-10-second conditions. The planned 30-second condition is
+unavailable; padding, joining unrelated read clips or variable-budget
+speaker-level aggregation cannot establish continuous 30-second performance.
+
+The five-category active-learning simulation completed all 18 strategy/seed
+runs. Random acquisition has the highest mean normalized learning-curve area
+in this cohort; no regional active-learning improvement is claimed. Initial
+oracle-assisted class coverage uses 9.8–21.9% of pool audio across seeds, rather
+than a uniform 10%, because supplied speaker groups are indivisible. Within
+each seed all strategies share the same initial labels. See the
+[cohort-specific curves and budget disclosure](../results/active/70f80f1e17e5-whisper/REPORT.md).
