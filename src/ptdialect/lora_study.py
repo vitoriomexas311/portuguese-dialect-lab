@@ -5,8 +5,10 @@ import gc
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import resource
+import tempfile
 import time
 
 import numpy as np
@@ -105,6 +107,36 @@ def make_artifact_payload(model, labels, code_commit, training_digest):
     return dict(format_version=1, trainable_state=state, base_model=BASE_ID, base_revision=BASE_REVISION,
                 config=dict(CONFIG), labels=list(labels), source_sha256=_source_hash(), code_commit=code_commit,
                 training_digest=training_digest, feature_duration_seconds=10, state_sha256=_state_checksum(state))
+
+
+def _atomic_torch_save(payload, path):
+    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, temporary = tempfile.mkstemp(dir=path.parent, prefix=".checkpoint-", suffix=".tmp")
+    try:
+        with os.fdopen(descriptor, "wb") as stream:
+            torch.save(payload, stream); stream.flush(); os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        if os.path.exists(temporary): os.unlink(temporary)
+
+
+def _checkpoint(model, optimizer, result, labels, history, best_state, completed_epochs, steps, microbatches, phase):
+    """Private recovery state only; no base weights and no resume promise."""
+    if _source_hash() != result["source_sha256"]:
+        raise RuntimeError("D35 source changed; refuse checkpoint with inconsistent provenance")
+    trainable = {id(p) for p in model.parameters() if p.requires_grad}
+    if any(id(p) not in trainable for group in optimizer.param_groups for p in group["params"]):
+        raise RuntimeError("Checkpoint optimizer contains a frozen base parameter")
+    payload = dict(checkpoint_version=1, adapter_payload=make_artifact_payload(model, labels, result["code_commit"], result["training_digest"]),
+                   optimizer_state=optimizer.state_dict(), torch_rng_state=torch.get_rng_state(),
+                   completed_epochs=completed_epochs, optimizer_steps=steps, microbatches=microbatches,
+                   history=list(history), best_adapter_state=best_state,
+                   best_adapter_sha256=_state_checksum(best_state) if best_state is not None else None,
+                   phase=phase, saved_at=utcnow(), resume_implemented=False)
+    directory = Path(".artifacts/lora-checkpoints") / result["run_id"]
+    target = directory / (f"epoch-{completed_epochs:02d}.pt" if phase == "epoch_complete" else "latest-step.pt")
+    _atomic_torch_save(payload, target)
+    return str(target)
 
 
 def _read_artifact(path):
@@ -293,7 +325,7 @@ def run(mode, manifest, seed=42, allow_exploratory=False, smoke_record=None, out
         deadline = started + (300 if mode == "smoke" else 2700)
         _guard(deadline)
         best_loss, best_state, history = float("inf"), None, []
-        training_started = time.monotonic(); steps = 0; microbatches = 0
+        training_started = time.monotonic(); steps = 0; microbatches = 0; completed_epochs = 0
         with time_limit(max(1, int(math.ceil(deadline - time.monotonic())))):
             for epoch in range(1 if mode == "smoke" else 3):
                 model.set_training(True); optimizer.zero_grad()
@@ -307,17 +339,30 @@ def run(mode, manifest, seed=42, allow_exploratory=False, smoke_record=None, out
                     # uses its actual size instead of shrinking its update.
                     group_size = min(8, len(order) - (offset // 8) * 8)
                     loss = nn.functional.cross_entropy(logits, torch.tensor([lookup[record["label"]]]), weight=class_weights, reduction="sum")
+                    if not torch.isfinite(loss): raise RuntimeError("D35 nonfinite training loss")
                     (loss / group_size).backward(); microbatches += 1
                     if (offset + 1) % 8 == 0 or offset + 1 == len(order):
                         optimizer.step(); optimizer.zero_grad(); steps += 1
+                        if mode == "train" and steps % 10 == 0:
+                            saved = _checkpoint(model, optimizer, result, labels, history, best_state, completed_epochs, steps, microbatches, "optimizer_progress")
+                            result.update(history=list(history), progress={"current_epoch": epoch + 1, "completed_epochs": completed_epochs,
+                                          "optimizer_steps": steps, "microbatches": microbatches,
+                                          "last_training_loss": float(loss.detach()), "checkpoint": saved, "updated_at": utcnow()})
+                            write_json(destination, result)
                     _guard(deadline)
                 if mode == "train":
                     dev_loss, probability = _evaluate(model, dev, labels, processor, deadline)
                     history.append({"epoch": epoch + 1, "speaker_weighted_dev_loss": dev_loss})
-                    if dev_loss < best_loss:
+                    improved = dev_loss < best_loss
+                    if improved:
                         best_loss, best_state = dev_loss, adapter_state(model)
-                    else:
-                        break  # Development-loss early stopping, never test.
+                    completed_epochs = epoch + 1
+                    saved = _checkpoint(model, optimizer, result, labels, history, best_state, completed_epochs, steps, microbatches, "epoch_complete")
+                    result.update(history=list(history), progress={"current_epoch": epoch + 1, "completed_epochs": completed_epochs,
+                                  "optimizer_steps": steps, "microbatches": microbatches,
+                                  "best_development_loss": best_loss, "checkpoint": saved, "updated_at": utcnow()})
+                    write_json(destination, result)
+                    if not improved: break  # Development-loss early stopping, never test.
         elapsed = time.monotonic() - training_started
         if frozen_fingerprint(model) != before: raise RuntimeError("Frozen base weights changed")
         result.update(optimizer_steps=steps, microbatches=microbatches, peak_process_memory_bytes=_peak_memory(), history=history,

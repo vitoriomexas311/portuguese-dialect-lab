@@ -1,6 +1,7 @@
 """Tiny mocked encoder only; no pretrained weights or downloads."""
 from types import SimpleNamespace
 import copy
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -122,6 +123,28 @@ class LoRAControlTests(unittest.TestCase):
                     torch.save(payload, path)
                     with self.subTest(defect=defect), self.assertRaises(ValueError):
                         lora_study.load_trained_adapter(path)
+
+    def test_atomic_private_checkpoint_preserves_history_best_and_optimizer_only(self):
+        model = AudioLoRADetector(TinyEncoder(), 2, hidden_size=4)
+        optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=.01)
+        result = dict(run_id="fixture", source_sha256=lora_study._source_hash(), code_commit="a" * 40, training_digest="b" * 64)
+        history = [{"epoch": 1, "speaker_weighted_dev_loss": .5}]
+        previous = Path.cwd()
+        with tempfile.TemporaryDirectory() as directory, patch.dict(lora_study.CONFIG, {"hidden_size": 4}):
+            try:
+                os.chdir(directory)
+                path = lora_study._checkpoint(model, optimizer, result, ["a", "b"], history, adapter_state(model), 1, 10, 80, "epoch_complete")
+                payload = torch.load(path, weights_only=True, map_location="cpu")
+                self.assertEqual(payload["completed_epochs"], 1)
+                self.assertEqual(payload["optimizer_steps"], 10)
+                self.assertEqual(payload["history"], history)
+                self.assertIsNotNone(payload["best_adapter_sha256"])
+                self.assertEqual(len(payload["adapter_payload"]["trainable_state"]), 10)
+                self.assertEqual(len(payload["best_adapter_state"]), 10)
+                self.assertFalse(list(Path(path).parent.glob("*.tmp")))
+                self.assertFalse(payload["resume_implemented"])
+            finally:
+                os.chdir(previous)
 
 
 if __name__ == "__main__": unittest.main()
