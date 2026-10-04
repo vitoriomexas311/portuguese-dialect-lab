@@ -15,7 +15,9 @@ class PolicyControls(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); self.root = Path(self.tmp.name)
         self.evidence = self.root / 'dev.json'
-        self.evidence.write_text(json.dumps(dict(status='completed', split='dev', run_id='controlled-dev')))
+        self.evidence.write_text(json.dumps(dict(status='completed', split='dev', run_id='controlled-dev',
+                                                 human_english_provenance_enabled=True,
+                                                 translation_metrics={'chrf_plus_plus': 10})))
         self.path = self.root / 'policy.json'
         self.policy = dict(schema_version=1, frozen=True, validation_evidence=['dev.json'],
                            global_asr=candidate(), dialect_conditioning=dict(validated=False),
@@ -52,6 +54,10 @@ class PolicyControls(unittest.TestCase):
 
     def test_missing_weight_pin_is_rejected(self):
         del self.policy['global_asr']['pins']['sha256']
+        with self.assertRaises(ValueError): self.load()
+
+    def test_english_model_cannot_be_selected_without_reference_scoring(self):
+        self.evidence.write_text(json.dumps(dict(status='completed', split='dev', run_id='controlled-dev')))
         with self.assertRaises(ValueError): self.load()
 
     def test_direct_translation_requires_a_translation_trained_model(self):

@@ -122,7 +122,9 @@ class InferenceControls(unittest.TestCase):
         from test_pipeline_policy import candidate
         from ptdialect.downstream import TRANSLATION_MODELS
         evidence = self.root / 'dev.json'
-        evidence.write_text(json.dumps(dict(status='completed', split='dev', run_id='mock-dev')))
+        evidence.write_text(json.dumps(dict(status='completed', split='dev', run_id='mock-dev',
+                                            human_english_provenance_enabled=True,
+                                            translation_metrics={'chrf_plus_plus': 10})))
         path = self.root / 'policy.json'
         path.write_text(json.dumps(dict(schema_version=1, frozen=True, validation_evidence=['dev.json'],
                                        global_asr=candidate(model='medium'), dialect_conditioning=dict(validated=False),

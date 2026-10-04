@@ -147,7 +147,7 @@ def score_predictions(rows: list[dict], *, english_references_human: bool = Fals
                                  "chrf_plus_plus": chrf.corpus_score(hyps, [refs]).score,
                                  "bleu_signature": str(bleu.get_signature()), "chrf_signature": str(chrf.get_signature())}
     else:
-        result["translation"] = {"status": "unmeasured", "reason": "No verified human English reference set enabled"}
+        result["translation"] = {"status": "unmeasured", "reason": "No paired translation hypotheses and English references" if not translated else "Human English reference provenance not verified"}
     return result
 
 

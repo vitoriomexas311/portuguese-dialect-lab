@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from .downstream import TRANSLATION_MODELS
+from .cpp_runtime import MODEL_HASHES
 
 
 def _revision(value):
@@ -18,6 +19,8 @@ def _candidate(value, task):
         raise ValueError('Policy candidate has the wrong speech task')
     if value['backend'] == 'nemo' and (value.get('model') != 'parakeet' or task != 'transcribe'):
         raise ValueError('Parakeet supports transcription only')
+    if value['backend'] == 'whisper.cpp' and value.get('model') not in MODEL_HASHES:
+        raise ValueError('Unknown native Whisper model')
     if task == 'translate' and 'turbo' in value.get('model', ''):
         raise ValueError('Turbo is not trained for direct speech translation')
     pins = value.get('pins')
@@ -39,7 +42,7 @@ def load_policy(path):
     evidence = policy.get('validation_evidence', [])
     if not isinstance(evidence, list) or not evidence:
         raise ValueError('Pipeline policy requires saved development evidence')
-    verified = []
+    verified, evidence_records = [], []
     for item in evidence:
         source = (path.parent / item).resolve()
         if not source.is_relative_to(path.parent) or source.suffix != '.json':
@@ -48,6 +51,7 @@ def load_policy(path):
         if record.get('status') != 'completed' or record.get('split', record.get('evaluation_split')) != 'dev':
             raise ValueError('Only completed development evidence can select a pipeline')
         verified.append(record.get('run_id', str(source.name)))
+        evidence_records.append(record)
     _candidate(policy.get('global_asr'), 'transcribe')
     conditioning = policy.get('dialect_conditioning', {})
     if not isinstance(conditioning, dict):
@@ -55,6 +59,8 @@ def load_policy(path):
     if conditioning.get('validated') is True:
         if not conditioning.get('validation_evidence'):
             raise ValueError('Conditioning requires its own development comparison evidence')
+        if not set(conditioning['validation_evidence']) <= set(evidence):
+            raise ValueError('Conditioning comparison evidence must be among the verified development runs')
         for label, candidate in conditioning.get('routes', {}).items():
             _candidate(candidate, 'transcribe')
         for label, prompt in conditioning.get('prompts', {}).items():
@@ -74,6 +80,10 @@ def load_policy(path):
         _candidate(english.get('candidate'), 'translate')
     else:
         raise ValueError('Unknown English translation mechanism')
+    if not any(r.get('human_english_provenance_enabled') is True and
+               isinstance(r.get('translation_metrics', {}).get('chrf_plus_plus'), (int, float))
+               for r in evidence_records):
+        raise ValueError('English pipeline selection requires measured human-reference development evidence')
     policy['_verified_development_runs'] = verified
     return policy
 
