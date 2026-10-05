@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-from collections import Counter
 import csv
 import hashlib
 import json
@@ -225,12 +224,14 @@ def plot_figures(output: Path, data: dict):
             values = [r["splits"][split]["speakers"] for r in rows]
             ax.barh(y, values, left=left, height=.58, color=SPLIT_COLORS[split], label=split)
             for position, count, offset in zip(y, values, left):
-                ax.text(offset + count / 2, position, str(count), ha="center", va="center", fontsize=11,
-                        color="white" if split != "dev" else "#172B3B", fontweight="bold")
+                if count >= 4:
+                    ax.text(offset + count / 2, position, str(count), ha="center", va="center", fontsize=11,
+                            color="white" if split != "dev" else "#172B3B", fontweight="bold")
             left = [a + b for a, b in zip(left, values)]
         for position, row in zip(y, rows):
             clips = "/".join(str(row["splits"][s]["clips"]) for s in ["train", "dev", "test"])
-            ax.text(61, position, f"{row['groups']} groups\nclips {clips}", va="center", fontsize=10.5)
+            groups = "/".join(str(row["splits"][s]["speakers"]) for s in ["train", "dev", "test"])
+            ax.text(61, position, f"groups {groups} (total {row['groups']})\nclips {clips}", va="center", fontsize=10.5)
         ax.set_yticks(y, [_wrap(r["name"], 25) for r in rows], fontsize=11)
         ax.invert_yaxis(); ax.set_xlim(0, 94); ax.set_xticks([0, 10, 20, 30, 40, 50, 60])
         ax.set_xlabel("Contributor account groups", fontsize=11)
@@ -260,7 +261,8 @@ def plot_figures(output: Path, data: dict):
     fig.suptitle("Eight overseas targets · source leads are not acquired benchmark coverage", fontsize=21, fontweight="bold", y=.98)
     fig.text(.03, .915, "Every target remains unsupported by a qualifying benchmark here. Interview/profile/media counts are different units; unknown usable groups are never shown as zero.", fontsize=12)
     fig.text(.03, .055, "Curated habitual Portuguese L1/primary/L2 varieties remain in scope; learner cohorts and Portuguese-based creoles cannot fill missing leaves.", fontsize=11)
-    fig.text(.03, .025, "CORDIAL pilot: two unvalidated northern spans, zero central-southern candidates; human role/boundary QC pending. It promotes none of the ten Portuguese leaves.", fontsize=11)
+    cordial = data["cordial_pilot"]
+    fig.text(.03, .025, f"CORDIAL pilot: {cordial['machine_candidate_spans']} unvalidated spans, {cordial['central_southern_candidate_spans']} central-southern candidates; human role/boundary QC pending. No Portuguese leaf is promoted.", fontsize=11)
     fig.subplots_adjust(top=.88, bottom=.09, left=.03, right=.98)
     _save(fig, output, "overseas-gaps"); plt.close(fig)
 
@@ -272,6 +274,8 @@ def main():
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
     sources, provenance = load_sources(root, args.source_ref)
+    provenance["generator_commit"] = _git(root, "rev-parse", "HEAD")
+    provenance["generator_file_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     data = build_tables(sources, provenance)
     export_tables(args.output_dir, data)
     plot_figures(args.output_dir, data)
