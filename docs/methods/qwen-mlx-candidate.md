@@ -1,0 +1,27 @@
+# Qwen3-ASR through isolated community MLX: audited candidate
+
+This is an adaptive candidate, not an additional completed dialect method or an established pipeline winner. [Official Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) supports Portuguese recognition. Its advertised **22 dialects are Chinese**, alongside30 supported languages; this provides no Portuguese regional label taxonomy or dialect-accuracy guarantee. The [official0.6B model card](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) declares Apache-2.0. Qwen's implementation and the separate [moona3k MLX reimplementation](https://github.com/moona3k/mlx-qwen3-asr) use Apache-2.0, with independently pinned license-file hashes retained in the audit. The MLX package is community software, not an official Qwen backend or endorsement. Upstream benchmark claims have not been reproduced on this campaign's audio/M1.
+
+## Audited files and environment
+
+[Staging evidence](../../results/infrastructure/qwen3-asr-0.6b-staging.json) records runtime version0.4.4, all installed source/license file hashes, a deterministic source-tree hash and the independently downloaded released wheel hash. Each installed source/license file is checked against that exact PyPI wheel. Repository main-license pins are separate source snapshots and are not asserted to be the wheel's release commit. No source README walls or weights enter Git.
+
+The independent [MLX environment snapshot](../../requirements-mlx-asr.lock.txt) fixes installed package versions, including mlx/mlx-metal0.32.5, mlx-qwen3-asr0.4.4 and NumPy2.4.6. This is a version snapshot, not a hash-pinned cross-platform resolver lock. Core project requirements and active ASR/phone implementation files are unchanged. Optional diarization, server, microphone and aligner extras are outside this audit; no gated pyannote assets or service tokens are needed for basic local ASR.
+
+Official checkpoint pin: `5eb144179a02acc5e5ba31e748d22b0cf3e303b0`. The1,876,091,704-byte safetensors expected SHA-256 is `79d6cbd4c98c7bbffe9db2edac07f56cd6637d0d5944b27f6c2b8353840323ea`; the evidence distinguishes an advertised checksum from successful local verification. Config, preprocessing, chat template and BPE vocabulary/merges are staged with it under the ignored `.artifacts/models/qwen3-asr-0.6b/<pin>` directory.
+
+`Session(model=local_snapshot, tokenizer_model=local_snapshot)` can own both model and tokenizer locally. Passing a repo ID is unsuitable for a frozen campaign: installed `_resolve_path` calls `snapshot_download` without a revision argument. A future wrapper must use the verified local directory plus offline environment flags and retain official ID/pin, file hashes, runtime source-tree hash, dtype and device in output identity. Staging itself performs no MLX runtime import, model load, audio read or speech inference.
+
+## Frozen audio representation feasibility
+
+Installed `audio.compute_features` accepts float32 mono16kHz NumPy audio and returns128-bin log-Mel input plus actual frame lengths. Native STFT uses400-sample FFT/hop160 and a cached mel filterbank. This frontend must be versioned separately; substituting Whisper-small's80-bin features is invalid.
+
+`model.audio_tower(mel, feature_lens)` returns `(B, max_tokens, 1024)` projected audio states and valid output lengths. It has18 encoder layers with896 internal channels and an eightfold convolutional time reduction. Mean/std over **valid** states gives2,048 values; that width coincides with Whisper-medium by chance and is a different representation. This path precedes text-token fusion and can run without reference text or dialect labels. Initial implementation could load the audited full model and call only its tower, then release decoder ownership; an encoder-only weight loader is future work requiring its own key/shape and parity checks.
+
+The hypothesis is that a different multilingual speech pretraining backbone may retain useful regional pronunciation. Mean pooling can erase time order, and projected ASR features may normalize accent differences or encode speaker/channel/content confounds. Any probe must retain the exact group-isolated training/dev cohort and train-only scaling/head fitting. It cannot claim to distinguish Portuguese regions using Qwen's language output: the installed tokenizer maps `pt`, `pt-BR` and `pt-PT` to the same `Portuguese` name.
+
+## Remaining gates
+
+The owner's tiny GPU matrix multiplication only establishes basic MLX Metal operation. It does not establish this model's convolution/attention/STFT compatibility or ASR correctness. After coordinator allocation, run a bounded real training-audio smoke with offline pinned `Session`, explicit float16/device, valid frame/finite-value checks, finite decoding budget, blank context and language `Portuguese`. Capture actual termination/truncation, model-load time, synchronized inference time, RSS and Metal allocator peak. A future encoder pilot must force `mx.eval`/synchronization so lazy dispatch is not reported as inference time. No model run is authorized by staging alone.
+
+Only a successful gate should lead to matched dev ASR WER/CER and/or a separately declared frozen-feature probe. Keep every test reference sealed during adaptation, and do not inject the true dialect/province into prompts. A0.6B label and advertised memory figures are not measured local memory evidence. Resource/quality failures remain explicit negative outcomes.
