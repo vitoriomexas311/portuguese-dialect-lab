@@ -314,7 +314,9 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
         report["detector"] = {"artifact_sha256": artifact_sha, "training_code_commit": artifact["code_commit"],
                               "training_digest": artifact["training_digest"], "feature": feature,
                               "training_condition_seconds": duration, "detection_window": [prefix_start, prefix_end],
-                              "window_selection": "first window above numerical-silence energy threshold; not speech VAD"}
+                              "window_selection": "first window above numerical-silence energy threshold; not speech VAD",
+                              "supported_labels": list(artifact["labels"]), "classification_scope": "closed-set",
+                              "coverage_note": "Scores assume one of the listed trained categories. Confidence and abstention do not establish coverage or reliable rejection of unseen Portuguese dialects."}
         report["stage"] = "detecting"
         if feature in {"text_char", "text_word", "acoustic_text"}:
             provisional = ASRAdapter(hypothesis["asr_name"], device=device, revision=hypothesis["revision"])
