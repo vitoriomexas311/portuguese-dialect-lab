@@ -76,7 +76,7 @@ class ASRAdapter:
         self.torch = torch
 
     def transcribe(self, audio: np.ndarray, prompt: str | None = None) -> str:
-        inputs = self.processor(audio, sampling_rate=SAMPLE_RATE, return_tensors="pt")
+        inputs = self.processor(audio, sampling_rate=SAMPLE_RATE, return_tensors="pt", return_attention_mask=True)
         inputs = {k: v.to(self.device) for k, v in inputs.items()}
         kwargs = {"max_new_tokens": 256, "do_sample": False}
         if self.name != "parakeet":
