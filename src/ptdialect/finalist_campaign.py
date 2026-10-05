@@ -70,6 +70,9 @@ def run(manifest, selection_file, *, durations=(3, 10, 30), job_seconds=1800, co
                 if time.time() >= stop_at:
                     state.update(stopped_reason="reporting_reserve", finished_at=utcnow())
                     write_json(checkpoint, state)
+                    if commit:
+                        subprocess.run(["git", "add", str(checkpoint)], check=True)
+                        subprocess.run(["git", "commit", "-m", "research(finalists): checkpoint reporting reserve stop"], check=True)
                     return state
                 prior = completed_match(selection, method, seed, duration)
                 if prior:
@@ -125,6 +128,9 @@ def run(manifest, selection_file, *, durations=(3, 10, 30), job_seconds=1800, co
                     subprocess.run(["git", "commit", "-m", f"research({method}): frozen {duration}s test seed {seed} {status}"], check=True)
     state["finished_at"] = utcnow()
     write_json(checkpoint, state)
+    if commit:
+        subprocess.run(["git", "add", str(checkpoint)], check=True)
+        subprocess.run(["git", "commit", "-m", "research(finalists): finalize frozen evaluation checkpoint"], check=True)
     return state
 
 

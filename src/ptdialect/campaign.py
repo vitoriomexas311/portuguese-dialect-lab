@@ -115,6 +115,9 @@ def run_queue(manifest, method_ids, *, train_limit=150, eval_limit=50, seed=42,
             subprocess.run(["git", "commit", "-m", f"research({mid}): record {status} screening evidence"], check=True)
     state["finished_at"] = utcnow()
     write_json("results/checkpoints/queue.json", state)
+    if commit:
+        subprocess.run(["git", "add", "results/checkpoints/queue.json"], check=True)
+        subprocess.run(["git", "commit", "-m", "research(queue): finalize sequential screening checkpoint"], check=True)
     return state
 
 
