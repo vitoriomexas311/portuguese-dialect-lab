@@ -3,7 +3,6 @@
   "branch": "codex/research-001",
   "completed": [
     "private repo + granular history",
-    "30 primary +4 supplemental methods implemented and documented",
     "CV17 national 87-group primary benchmark",
     "CV17 5-region 62-group exploratory benchmark",
     "CV22 2 broad regions 47-group primary benchmark",
@@ -11,38 +10,43 @@
     "domain train/challenge cohort and overlap audit",
     "150 human-reference CoVoST clips verified; study dev50/test100",
     "21 primary+3 supplemental configurations scored on national validation",
-    "18 simulated speaker-group active-learning runs",
     "4 train-only C tuning jobs and heldout recipe checks",
     "native small/medium Metal infrastructure probes passed",
-    "43 scientific/interface controls passed",
-    "24 five-region detector configurations measured on validation",
-    "D35 throughput smoke passed; full adaptation in progress",
     "CORDIAL pilot alignment rejected 7 of 9 targets; no usable two-class corpus",
     "Parakeet native Metal backend verified without accuracy claim",
     "variable-budget validation aggregation measured with paired speaker intervals",
-    "strict pinned native end-to-end pipeline policy implementation"
+    "strict pinned native end-to-end pipeline policy implementation",
+    "30 primary +6 supplemental configs implemented/documented; supplemental success counts separate",
+    "25 five-region configs measured throughD35; D36 cache-only adaptive result awaiting evidence integration",
+    "36 simulated AL runs across national and exploratoryregional cohorts; regional random bestmean",
+    "D35 fullLoRA completed F1.3556 vsfrozenensemble.5148; actualadapterreload exactprobabilityagreement",
+    "106-control fullsuite passed at6b04af0; laterchanges have focusedcontrols",
+    "worldwide coverage source matrices with30targets; no new overseas primarypromotion",
+    "native unquantizedlarge-v3 and Torchmedium staged withfullhash; noqualityclaim",
+    "isolated MLXoptionalenv tinyGPUarithpassed; QwenASR stagingaudit allocated"
   ],
   "compute_boundary": "one substantial speech/model job at a time; CPU validated; native Metal separately validated; Torch MPS aborts",
-  "current_compute": "D35 CPU LoRA session34964; cheap cached regional AL heads allocated to methods agent",
+  "current_compute": "ASR agent session91454: pinned Torch Whisper-small national+regional hypotheses, then genuine CTC phone gate/jobs; root and other workers no speech model",
   "deadline": "2026-12-02T05:01:18Z",
   "goal_started": "2026-12-01T17:01:18Z",
   "live_sessions": {
-    "regional_lora_train": 34964
+    "national_screening_asr": 91454
   },
   "pending": [
+    "complete ASR+phone features and score five remaining primary configurations on bothscreeningcohorts",
+    "probe/study largerWhisper D11 variants and investigateQwenMLX feasibility withinlocalbudget",
     "score CV22 broad-region detector shortlist",
     "score D17/D18/D20 on domain cohort and D19 on hierarchy",
     "generate genuine machine ASR+phone hypotheses then D21/D22/D23/D25/D26",
     "attempt optional ECAPA or record dependency blocker",
-    "regional simulated active learning",
     "freeze per-benchmark finalists BEFORE test, run calibrated test3seeds withspeakerbootstrap",
     "ASR generic/predicted/oracle dialect comparison on CV development",
     "CoVoST50 study dev choose cascade/direct translation; freeze then test100",
     "full end-to-end real-audio smoke with pinnedartifact",
     "clean-checkout reproduction, plots/summary/erroranalysis/deliverables"
   ],
-  "phase": "regional LoRA adaptation; cache-only regional active learning; downstream hypothesis preparation",
+  "phase": "real machine ASR and phone feature preparation; adaptive cache-only detector objectives; stronger checkpoint staging",
   "repository": "vitoriomexas311/portuguese-dialect-lab",
   "test_state": "No detection final-test or CoVoST sealed-test metrics accessed",
-  "updated_at": "2026-12-01T18:57:43.161521+00:00"
+  "updated_at": "2026-12-01T19:22:44.151354+00:00"
 }
