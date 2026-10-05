@@ -2,7 +2,7 @@
 
 The primary campaign has thirty preregistered **configurations across methodological families**, not thirty unrelated foundation models. Repeated seeds, regularization sweeps, failed jobs, and unrun configurations do not increase the completed-method count. The executable registry is `ptdialect.methods.METHODS`; a machine-readable snapshot is in `configs/methods.json`. `PRIMARY_METHOD_IDS` fixes D01–D30, while `SUPPLEMENTAL_METHOD_IDS` identifies subsequent additions. An unavailable primary method does not become completed because a supplemental method ran.
 
-The [per-method implementation reference](registry/README.md) gives individual D01–D35 recipes, inputs, fitted parameters, hypotheses, limitations, primary sources, rights and reproduction commands.
+The [per-method implementation reference](registry/README.md) gives individual D01–D36 recipes, inputs, fitted parameters, hypotheses, limitations, primary sources, rights and reproduction commands.
 
 ## Shared estimator contract
 
@@ -17,6 +17,8 @@ est = make_estimator("D18", n_classes=3, seed=17)
 est.fit_context(train_records)  # same rows and order as X/y
 est.fit(X_train, y_train)
 ```
+
+D36 requires matching training record IDs, contributor-group IDs and sorted string labels, using only that training context for its equal-label/equal-speaker weights. It fits weighted scalers and weighted logistic heads, then averages their probabilities equally. [Exact objective, invariants and limitations](registry/D36.md).
 
 `fit_context` uses source/dataset metadata only for D17/D18/D20; no source identifier is passed to inference. D19 requires explicit `parent_label` or `country` metadata, consistent within each child label. It blocks if there are fewer than two parents or no parent has multiple children: two national-variety classes alone do not constitute a useful region hierarchy.
 
