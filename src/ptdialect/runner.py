@@ -191,7 +191,7 @@ def _experiment(manifest, method_id, output_root="results/experiments", seed=42,
             estimator.fit(X, y)
         result["fit_seconds"] = time.monotonic() - t
         result["training_audit"] = {name: getattr(estimator, name) for name in
-                                    ("fold_metadata_", "training_speakers_per_class_", "stacking_policy_", "pseudo_count_")
+                                    ("fold_metadata_", "training_speakers_per_class_", "stacking_policy_", "pseudo_count_", "training_weight_audit_")
                                     if hasattr(estimator, name)}
         import joblib
         model_path = Path(".artifacts/models") / f"{run_id}.joblib"
