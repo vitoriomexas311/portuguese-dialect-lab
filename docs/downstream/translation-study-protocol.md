@@ -17,3 +17,11 @@ Before accessing sealed-test quality results, record the selected pipeline, exac
 The original source data's test split is preserved as provenance. Original 150-all-test output is not a selection set. Account/clip/audio isolation audits remain applicable because partitioning changes only study metadata. Reference texts and audio remain local. The seal is a procedural policy; local files are technically readable, and this document does not claim technical access enforcement.
 
 `results/data/covost-study-protocol.json` records source/study hashes, group-assignment digests, sizes and acquisition code identity. No actual translation quality or model run is implied by creating this partition.
+
+## Executable sealed-study recipe
+
+`asr_study` also validates the frozen native model/runtime pins and actual binary/library hashes before decoding a test clip. The selection JSON must contain `test_recipe` with `beam_size`, `maximum_per_label`, `minimum_clip_seconds: 3` and `maximum_clip_seconds: 10`; `native_candidates` keyed by `BACKEND:MODEL` using the strict native-adapter schema; and `native_builds` keyed by backend, with exact binary and library hashes. Whisper uses the declared beam size. Parakeet has no beam-size API and its result records `beam_size: null`.
+
+For this study's hundred test contributors, set `maximum_per_label: 10000` and invoke `--limit-per-label 10000`; the development default of fifty must not accidentally cap the sealed test to fifty clips. Preserve actual selected counts and the evaluation-ID digest in every result.
+
+A text-translation cascade additionally requires `translation_revisions` mapping its exact model ID to a full immutable commit. Non-generic prompting requires a `conditioning_prompt_digest` matching the declared map. Requested model/task/backend/condition/translator combinations must already occur in `allowed_native_runs`. None of these guards selects a winner using test quality; the development choice is committed first.

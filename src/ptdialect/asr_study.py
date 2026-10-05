@@ -163,7 +163,7 @@ def run(manifest, *, model="small", split="dev", condition="generic", task="tran
               "condition": condition, "split": split, "benchmark_identity": benchmark_identity(records),
               "study_identity": study_identity(records),
               "evaluation_digest": digest([r["id"] for r in chosen]), "clips": len(chosen),
-              "beam_size": beam_size, "private_output": str(directory),
+              "beam_size": beam_size if backend == "whisper.cpp" else None, "private_output": str(directory),
               "maximum_per_label": limit_per_label, "clip_duration_range_seconds": [3, 10],
               "frozen_runtime_validation": frozen_identity,
               "prompt_map_digest": digest(prompts) if condition != "generic" else None,
