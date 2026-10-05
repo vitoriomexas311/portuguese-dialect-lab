@@ -2,6 +2,8 @@
 
 The thirty operational targets currently comprise **0 with exact-target primary data support, 4 exploratory and 26 unsupported**. Unsupported means no qualifying benchmark has been established; it does **not** mean a population contains zero speakers. Unknown/unacquired group counts remain JSON `null`, CSV `UNKNOWN / NOT ACQUIRED`, and `?` in the inventory figure.
 
+The primary gate remains at least 20 qualifying independent group proxies, five development and five test groups, ten usable audio minutes per label, explicit label provenance and cleared rights. Passing counts alone does not establish speaker identity, representative coverage or detector accuracy.
+
 ![Thirty-target inventory](worldwide-inventory.png)
 
 The four exploratory targets have exact-category Common Voice self-reports: Minas Gerais, interior São Paulo, São Paulo city and Rio de Janeiro city. CV17 frozen and CV22 raw-pool account counts appear in separate columns. They share accounts/audio and must not be added. Nordestino is a broad parent, so its examples cannot establish Fortaleza, Recife or Salvador leaf support; likewise, São Paulo state and Southern Brazil do not establish their city children.
