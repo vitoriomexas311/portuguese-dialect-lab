@@ -152,7 +152,7 @@ def build_tables(sources: dict, provenance: dict) -> dict:
 
 def _csv(path: Path, rows: list[dict], fields: list[str]):
     with path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fields, extrasaction="ignore")
+        writer = csv.DictWriter(stream, fields, extrasaction="ignore", lineterminator="\n")
         writer.writeheader()
         for row in rows:
             writer.writerow({k: ("UNKNOWN / NOT ACQUIRED" if row.get(k) is None else row.get(k)) for k in fields})
@@ -176,6 +176,10 @@ def _wrap(value, width):
 def _save(fig, output: Path, stem: str):
     fig.savefig(output / (stem + ".png"), dpi=180, facecolor="white", bbox_inches="tight")
     fig.savefig(output / (stem + ".svg"), facecolor="white", bbox_inches="tight", metadata={"Date": None})
+    # Matplotlib's path formatting includes harmless trailing spaces. Normalize
+    # text exports so ordinary repository whitespace checks remain useful.
+    vector = output / (stem + ".svg")
+    vector.write_text("\n".join(line.rstrip() for line in vector.read_text().splitlines()) + "\n")
 
 
 def plot_figures(output: Path, data: dict):
