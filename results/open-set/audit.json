@@ -1,0 +1,803 @@
+{
+  "cache_guards": [
+    "_FrozenEncoder construction blocked",
+    "_audio waveform decoding blocked"
+  ],
+  "code_commit": "1826c1b1d669c3ed7626c0229c1fda79493db2e9",
+  "cohort": {
+    "benchmark_identity": "70f80f1e17e5e25b31f23c13de17b8663cb1e7d1b0c30e112730767e551f9a57",
+    "evaluation_digest": "72556a174eafc14759a24edf417a24465f55d1a3d52b2e46fedf8dfd2e97be1e",
+    "training_digest": "ed67d8b6c5d9f5c112c98cd1f43ddc133476a13131e88782e15014f04bc79655"
+  },
+  "diagnostic_only": true,
+  "feature_identities": [
+    {
+      "device": "cpu",
+      "dtype": "float32",
+      "feature": "xlsr",
+      "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+      "max_seconds": 10,
+      "model_id": "facebook/wav2vec2-xls-r-300m",
+      "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+      "sample_rate": 16000,
+      "schema": "features-v1",
+      "versions": {
+        "librosa": "0.11.0",
+        "numpy": "2.4.6",
+        "soundfile": "0.14.0",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      }
+    },
+    {
+      "device": "cpu",
+      "dtype": "float32",
+      "feature": "wavlm",
+      "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+      "max_seconds": 10,
+      "model_id": "microsoft/wavlm-base-plus",
+      "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+      "sample_rate": 16000,
+      "schema": "features-v1",
+      "versions": {
+        "librosa": "0.11.0",
+        "numpy": "2.4.6",
+        "soundfile": "0.14.0",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      }
+    },
+    {
+      "device": "cpu",
+      "dtype": "float32",
+      "feature": "whisper",
+      "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+      "max_seconds": 10,
+      "model_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "sample_rate": 16000,
+      "schema": "features-v1",
+      "versions": {
+        "librosa": "0.11.0",
+        "numpy": "2.4.6",
+        "soundfile": "0.14.0",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      }
+    }
+  ],
+  "finished_at": "2026-12-01T19:34:46.046882+00:00",
+  "fits": [
+    {
+      "bootstrap": {
+        "heads_refitted": false,
+        "interpretation": "Conditional development-group resampling; only 2/3 unknown groups; no population or training uncertainty guarantee",
+        "intervals": {
+          "known_accepted_only_accuracy": {
+            "high": 0.5710161808100334,
+            "low": 0.2658294959877051,
+            "valid_draws": 1000
+          },
+          "known_accuracy_rejections_wrong": {
+            "high": 0.5160287081339713,
+            "low": 0.24027113237639552,
+            "valid_draws": 1000
+          },
+          "known_closed_accuracy": {
+            "high": 0.5374003189792662,
+            "low": 0.24848484848484845,
+            "valid_draws": 1000
+          },
+          "known_coverage": {
+            "high": 0.9545454545454543,
+            "low": 0.85311004784689,
+            "valid_draws": 1000
+          },
+          "novelty_auroc": {
+            "high": 0.852950558213716,
+            "low": 0.5425119617224883,
+            "valid_draws": 1000
+          },
+          "unknown_false_accept_rate": {
+            "high": 1.0,
+            "low": 0.8499999999999999,
+            "valid_draws": 1000
+          }
+        },
+        "repeated_cluster_multiplicity_counted": true,
+        "resamples": 1000,
+        "seed": 42,
+        "stratified_by_original_reference_class": true,
+        "threshold_refitted": false,
+        "unit": "contributor_group"
+      },
+      "fit_seconds": 0.053213125094771385,
+      "known_class_order": [
+        "pt-BR-minas_gerais",
+        "pt-BR-nordeste",
+        "pt-BR-rio_janeiro",
+        "pt-BR-sao_paulo"
+      ],
+      "known_dev_clips": 121,
+      "known_dev_groups": 11,
+      "method": "D11",
+      "metrics": {
+        "known_accepted_only_accuracy": 0.41168166578436544,
+        "known_accuracy_rejections_wrong": 0.37208931419457725,
+        "known_closed_accuracy": 0.38620414673046244,
+        "known_coverage": 0.9038277511961724,
+        "novelty_auroc": 0.6841686602870816,
+        "unknown_false_accept_rate": 0.925
+      },
+      "remaining_train_clips": 262,
+      "remaining_train_groups": 24,
+      "remaining_training_digest": "678194d5d2f71d7c410eb161bcc0f77fda2e40b6e2044638414d8d2b343f240f",
+      "threshold": 0.4983375668525696,
+      "unknown_dev_clips": 21,
+      "unknown_dev_groups": 2,
+      "unknown_train_rows_removed": 65,
+      "withheld": "pt-BR-interior_sp"
+    },
+    {
+      "bootstrap": {
+        "heads_refitted": false,
+        "interpretation": "Conditional development-group resampling; only 2/3 unknown groups; no population or training uncertainty guarantee",
+        "intervals": {
+          "known_accepted_only_accuracy": {
+            "high": 0.7002546521787776,
+            "low": 0.30376284841664597,
+            "valid_draws": 1000
+          },
+          "known_accuracy_rejections_wrong": {
+            "high": 0.640909090909091,
+            "low": 0.2764593301435405,
+            "valid_draws": 1000
+          },
+          "known_closed_accuracy": {
+            "high": 0.6768959330143539,
+            "low": 0.30909090909090914,
+            "valid_draws": 1000
+          },
+          "known_coverage": {
+            "high": 0.9588516746411482,
+            "low": 0.8378787878787882,
+            "valid_draws": 1000
+          },
+          "novelty_auroc": {
+            "high": 0.5105473484848482,
+            "low": 0.1259270334928228,
+            "valid_draws": 1000
+          },
+          "unknown_false_accept_rate": {
+            "high": 1.0,
+            "low": 0.8999999999999999,
+            "valid_draws": 1000
+          }
+        },
+        "repeated_cluster_multiplicity_counted": true,
+        "resamples": 1000,
+        "seed": 42,
+        "stratified_by_original_reference_class": true,
+        "threshold_refitted": false,
+        "unit": "contributor_group"
+      },
+      "fit_seconds": 0.14724237564951181,
+      "known_class_order": [
+        "pt-BR-minas_gerais",
+        "pt-BR-nordeste",
+        "pt-BR-rio_janeiro",
+        "pt-BR-sao_paulo"
+      ],
+      "known_dev_clips": 121,
+      "known_dev_groups": 11,
+      "method": "D27",
+      "metrics": {
+        "known_accepted_only_accuracy": 0.50101241306453,
+        "known_accuracy_rejections_wrong": 0.45382775119617214,
+        "known_closed_accuracy": 0.49043062200956916,
+        "known_coverage": 0.9058213716108455,
+        "novelty_auroc": 0.3351774322169068,
+        "unknown_false_accept_rate": 0.9500000000000001
+      },
+      "remaining_train_clips": 262,
+      "remaining_train_groups": 24,
+      "remaining_training_digest": "678194d5d2f71d7c410eb161bcc0f77fda2e40b6e2044638414d8d2b343f240f",
+      "threshold": 0.41352900862693787,
+      "unknown_dev_clips": 21,
+      "unknown_dev_groups": 2,
+      "unknown_train_rows_removed": 65,
+      "withheld": "pt-BR-interior_sp"
+    },
+    {
+      "bootstrap": {
+        "heads_refitted": false,
+        "interpretation": "Conditional development-group resampling; only 2/3 unknown groups; no population or training uncertainty guarantee",
+        "intervals": {
+          "known_accepted_only_accuracy": {
+            "high": 0.7122040072859742,
+            "low": 0.34999869227711156,
+            "valid_draws": 1000
+          },
+          "known_accuracy_rejections_wrong": {
+            "high": 0.6517499999999996,
+            "low": 0.30662500000000004,
+            "valid_draws": 1000
+          },
+          "known_closed_accuracy": {
+            "high": 0.6867083333333334,
+            "low": 0.32666666666666677,
+            "valid_draws": 1000
+          },
+          "known_coverage": {
+            "high": 0.9399999999999998,
+            "low": 0.8699999999999998,
+            "valid_draws": 1000
+          },
+          "novelty_auroc": {
+            "high": 0.6540372807017544,
+            "low": 0.3919618055555557,
+            "valid_draws": 1000
+          },
+          "unknown_false_accept_rate": {
+            "high": 1.0,
+            "low": 0.7894736842105262,
+            "valid_draws": 1000
+          }
+        },
+        "repeated_cluster_multiplicity_counted": true,
+        "resamples": 1000,
+        "seed": 42,
+        "stratified_by_original_reference_class": true,
+        "threshold_refitted": false,
+        "unit": "contributor_group"
+      },
+      "fit_seconds": 0.030085583217442036,
+      "known_class_order": [
+        "pt-BR-interior_sp",
+        "pt-BR-nordeste",
+        "pt-BR-rio_janeiro",
+        "pt-BR-sao_paulo"
+      ],
+      "known_dev_clips": 101,
+      "known_dev_groups": 10,
+      "method": "D11",
+      "metrics": {
+        "known_accepted_only_accuracy": 0.5377532228360954,
+        "known_accuracy_rejections_wrong": 0.48666666666666636,
+        "known_closed_accuracy": 0.5166666666666664,
+        "known_coverage": 0.9050000000000001,
+        "novelty_auroc": 0.5201929824561408,
+        "unknown_false_accept_rate": 0.9131578947368421
+      },
+      "remaining_train_clips": 263,
+      "remaining_train_groups": 23,
+      "remaining_training_digest": "9364d8bea48c115a4b1217617592fee8f1404c7a7d37dea506e4e834a475b250",
+      "threshold": 0.5286723971366882,
+      "unknown_dev_clips": 41,
+      "unknown_dev_groups": 3,
+      "unknown_train_rows_removed": 64,
+      "withheld": "pt-BR-minas_gerais"
+    },
+    {
+      "bootstrap": {
+        "heads_refitted": false,
+        "interpretation": "Conditional development-group resampling; only 2/3 unknown groups; no population or training uncertainty guarantee",
+        "intervals": {
+          "known_accepted_only_accuracy": {
+            "high": 0.7802655677655679,
+            "low": 0.39074074074074056,
+            "valid_draws": 1000
+          },
+          "known_accuracy_rejections_wrong": {
+            "high": 0.7116666666666663,
+            "low": 0.3516666666666664,
+            "valid_draws": 1000
+          },
+          "known_closed_accuracy": {
+            "high": 0.7416666666666663,
+            "low": 0.3816249999999997,
+            "valid_draws": 1000
+          },
+          "known_coverage": {
+            "high": 0.9502499999999999,
+            "low": 0.85,
+            "valid_draws": 1000
+          },
+          "novelty_auroc": {
+            "high": 0.6777346491228069,
+            "low": 0.2358180555555556,
+            "valid_draws": 1000
+          },
+          "unknown_false_accept_rate": {
+            "high": 1.0000000000000002,
+            "low": 0.8947368421052632,
+            "valid_draws": 1000
+          }
+        },
+        "repeated_cluster_multiplicity_counted": true,
+        "resamples": 1000,
+        "seed": 42,
+        "stratified_by_original_reference_class": true,
+        "threshold_refitted": false,
+        "unit": "contributor_group"
+      },
+      "fit_seconds": 0.117102125659585,
+      "known_class_order": [
+        "pt-BR-interior_sp",
+        "pt-BR-nordeste",
+        "pt-BR-rio_janeiro",
+        "pt-BR-sao_paulo"
+      ],
+      "known_dev_clips": 101,
+      "known_dev_groups": 10,
+      "method": "D27",
+      "metrics": {
+        "known_accepted_only_accuracy": 0.5874769797421728,
+        "known_accuracy_rejections_wrong": 0.5316666666666664,
+        "known_closed_accuracy": 0.5616666666666664,
+        "known_coverage": 0.9050000000000001,
+        "novelty_auroc": 0.4170394736842108,
+        "unknown_false_accept_rate": 0.9649122807017544
+      },
+      "remaining_train_clips": 263,
+      "remaining_train_groups": 23,
+      "remaining_training_digest": "9364d8bea48c115a4b1217617592fee8f1404c7a7d37dea506e4e834a475b250",
+      "threshold": 0.4020771086215973,
+      "unknown_dev_clips": 41,
+      "unknown_dev_groups": 3,
+      "unknown_train_rows_removed": 64,
+      "withheld": "pt-BR-minas_gerais"
+    },
+    {
+      "bootstrap": {
+        "heads_refitted": false,
+        "interpretation": "Conditional development-group resampling; only 2/3 unknown groups; no population or training uncertainty guarantee",
+        "intervals": {
+          "known_accepted_only_accuracy": {
+            "high": 0.6816546762589926,
+            "low": 0.2851890510093464,
+            "valid_draws": 1000
+          },
+          "known_accuracy_rejections_wrong": {
+            "high": 0.6316864035087716,
+            "low": 0.24576973684210524,
+            "valid_draws": 1000
+          },
+          "known_closed_accuracy": {
+            "high": 0.6694868421052628,
+            "low": 0.29500000000000004,
+            "valid_draws": 1000
+          },
+          "known_coverage": {
+            "high": 0.9683552631578948,
+            "low": 0.837543859649123,
+            "valid_draws": 1000
+          },
+          "novelty_auroc": {
+            "high": 0.6631976851851854,
+            "low": 0.3488596491228071,
+            "valid_draws": 1000
+          },
+          "unknown_false_accept_rate": {
+            "high": 1.0,
+            "low": 0.7000000000000001,
+            "valid_draws": 1000
+          }
+        },
+        "repeated_cluster_multiplicity_counted": true,
+        "resamples": 1000,
+        "seed": 42,
+        "stratified_by_original_reference_class": true,
+        "threshold_refitted": false,
+        "unit": "contributor_group"
+      },
+      "fit_seconds": 0.03089616633951664,
+      "known_class_order": [
+        "pt-BR-interior_sp",
+        "pt-BR-minas_gerais",
+        "pt-BR-rio_janeiro",
+        "pt-BR-sao_paulo"
+      ],
+      "known_dev_clips": 126,
+      "known_dev_groups": 10,
+      "method": "D11",
+      "metrics": {
+        "known_accepted_only_accuracy": 0.4722519195257068,
+        "known_accuracy_rejections_wrong": 0.42622807017543834,
+        "known_closed_accuracy": 0.46815789473684183,
+        "known_coverage": 0.9025438596491228,
+        "novelty_auroc": 0.5239444444444445,
+        "unknown_false_accept_rate": 0.9000000000000002
+      },
+      "remaining_train_clips": 243,
+      "remaining_train_groups": 22,
+      "remaining_training_digest": "b7b432c80bfeee71a90542b4b67e221426db4324a60468eaa495475c19d124fc",
+      "threshold": 0.5188105702400208,
+      "unknown_dev_clips": 16,
+      "unknown_dev_groups": 3,
+      "unknown_train_rows_removed": 84,
+      "withheld": "pt-BR-nordeste"
+    },
+    {
+      "bootstrap": {
+        "heads_refitted": false,
+        "interpretation": "Conditional development-group resampling; only 2/3 unknown groups; no population or training uncertainty guarantee",
+        "intervals": {
+          "known_accepted_only_accuracy": {
+            "high": 0.7448082420145489,
+            "low": 0.34850270983190385,
+            "valid_draws": 1000
+          },
+          "known_accuracy_rejections_wrong": {
+            "high": 0.689828947368421,
+            "low": 0.3099999999999998,
+            "valid_draws": 1000
+          },
+          "known_closed_accuracy": {
+            "high": 0.7251491228070172,
+            "low": 0.3674802631578948,
+            "valid_draws": 1000
+          },
+          "known_coverage": {
+            "high": 0.97,
+            "low": 0.8368421052631579,
+            "valid_draws": 1000
+          },
+          "novelty_auroc": {
+            "high": 0.7286883771929822,
+            "low": 0.4967027290448343,
+            "valid_draws": 1000
+          },
+          "unknown_false_accept_rate": {
+            "high": 1.0,
+            "low": 0.6666666666666666,
+            "valid_draws": 1000
+          }
+        },
+        "repeated_cluster_multiplicity_counted": true,
+        "resamples": 1000,
+        "seed": 42,
+        "stratified_by_original_reference_class": true,
+        "threshold_refitted": false,
+        "unit": "contributor_group"
+      },
+      "fit_seconds": 0.12343408353626728,
+      "known_class_order": [
+        "pt-BR-interior_sp",
+        "pt-BR-minas_gerais",
+        "pt-BR-rio_janeiro",
+        "pt-BR-sao_paulo"
+      ],
+      "known_dev_clips": 126,
+      "known_dev_groups": 10,
+      "method": "D27",
+      "metrics": {
+        "known_accepted_only_accuracy": 0.54218856199631,
+        "known_accuracy_rejections_wrong": 0.4898245614035085,
+        "known_closed_accuracy": 0.5425438596491224,
+        "known_coverage": 0.9034210526315789,
+        "novelty_auroc": 0.605582846003899,
+        "unknown_false_accept_rate": 0.8222222222222224
+      },
+      "remaining_train_clips": 243,
+      "remaining_train_groups": 22,
+      "remaining_training_digest": "b7b432c80bfeee71a90542b4b67e221426db4324a60468eaa495475c19d124fc",
+      "threshold": 0.4724704325199127,
+      "unknown_dev_clips": 16,
+      "unknown_dev_groups": 3,
+      "unknown_train_rows_removed": 84,
+      "withheld": "pt-BR-nordeste"
+    },
+    {
+      "bootstrap": {
+        "heads_refitted": false,
+        "interpretation": "Conditional development-group resampling; only 2/3 unknown groups; no population or training uncertainty guarantee",
+        "intervals": {
+          "known_accepted_only_accuracy": {
+            "high": 0.7192531865058651,
+            "low": 0.3025675675675674,
+            "valid_draws": 1000
+          },
+          "known_accuracy_rejections_wrong": {
+            "high": 0.6823684210526315,
+            "low": 0.2786842105263158,
+            "valid_draws": 1000
+          },
+          "known_closed_accuracy": {
+            "high": 0.6910526315789473,
+            "low": 0.30000000000000004,
+            "valid_draws": 1000
+          },
+          "known_coverage": {
+            "high": 0.955125,
+            "low": 0.9149999999999998,
+            "valid_draws": 1000
+          },
+          "novelty_auroc": {
+            "high": 0.5910597953216375,
+            "low": 0.19133333333333336,
+            "valid_draws": 1000
+          },
+          "unknown_false_accept_rate": {
+            "high": 1.0000000000000002,
+            "low": 0.8000000000000002,
+            "valid_draws": 1000
+          }
+        },
+        "repeated_cluster_multiplicity_counted": true,
+        "resamples": 1000,
+        "seed": 42,
+        "stratified_by_original_reference_class": true,
+        "threshold_refitted": false,
+        "unit": "contributor_group"
+      },
+      "fit_seconds": 0.021232916973531246,
+      "known_class_order": [
+        "pt-BR-interior_sp",
+        "pt-BR-minas_gerais",
+        "pt-BR-nordeste",
+        "pt-BR-sao_paulo"
+      ],
+      "known_dev_clips": 102,
+      "known_dev_groups": 10,
+      "method": "D11",
+      "metrics": {
+        "known_accepted_only_accuracy": 0.5173093160709257,
+        "known_accuracy_rejections_wrong": 0.48368421052631544,
+        "known_closed_accuracy": 0.4986842105263155,
+        "known_coverage": 0.935,
+        "novelty_auroc": 0.403147660818714,
+        "unknown_false_accept_rate": 0.933333333333333
+      },
+      "remaining_train_clips": 255,
+      "remaining_train_groups": 21,
+      "remaining_training_digest": "d7cd2e19a390a5dcc3d4769500365e2aadedc92951cfa1be7e2a74a344cf79f1",
+      "threshold": 0.4933776557445526,
+      "unknown_dev_clips": 40,
+      "unknown_dev_groups": 3,
+      "unknown_train_rows_removed": 72,
+      "withheld": "pt-BR-rio_janeiro"
+    },
+    {
+      "bootstrap": {
+        "heads_refitted": false,
+        "interpretation": "Conditional development-group resampling; only 2/3 unknown groups; no population or training uncertainty guarantee",
+        "intervals": {
+          "known_accepted_only_accuracy": {
+            "high": 0.8613504676970013,
+            "low": 0.3690460275019099,
+            "valid_draws": 1000
+          },
+          "known_accuracy_rejections_wrong": {
+            "high": 0.7939736842105263,
+            "low": 0.32394736842105276,
+            "valid_draws": 1000
+          },
+          "known_closed_accuracy": {
+            "high": 0.819736842105263,
+            "low": 0.36934868421052597,
+            "valid_draws": 1000
+          },
+          "known_coverage": {
+            "high": 0.97,
+            "low": 0.8292105263157895,
+            "valid_draws": 1000
+          },
+          "novelty_auroc": {
+            "high": 0.6365578947368423,
+            "low": 0.1508096491228071,
+            "valid_draws": 1000
+          },
+          "unknown_false_accept_rate": {
+            "high": 1.0000000000000002,
+            "low": 0.9333333333333336,
+            "valid_draws": 1000
+          }
+        },
+        "repeated_cluster_multiplicity_counted": true,
+        "resamples": 1000,
+        "seed": 42,
+        "stratified_by_original_reference_class": true,
+        "threshold_refitted": false,
+        "unit": "contributor_group"
+      },
+      "fit_seconds": 0.1254202499985695,
+      "known_class_order": [
+        "pt-BR-interior_sp",
+        "pt-BR-minas_gerais",
+        "pt-BR-nordeste",
+        "pt-BR-sao_paulo"
+      ],
+      "known_dev_clips": 102,
+      "known_dev_groups": 10,
+      "method": "D27",
+      "metrics": {
+        "known_accepted_only_accuracy": 0.6181606519208378,
+        "known_accuracy_rejections_wrong": 0.5589473684210523,
+        "known_closed_accuracy": 0.5944736842105258,
+        "known_coverage": 0.9042105263157896,
+        "novelty_auroc": 0.4055540935672523,
+        "unknown_false_accept_rate": 0.9777777777777774
+      },
+      "remaining_train_clips": 255,
+      "remaining_train_groups": 21,
+      "remaining_training_digest": "d7cd2e19a390a5dcc3d4769500365e2aadedc92951cfa1be7e2a74a344cf79f1",
+      "threshold": 0.4436669647693634,
+      "unknown_dev_clips": 40,
+      "unknown_dev_groups": 3,
+      "unknown_train_rows_removed": 72,
+      "withheld": "pt-BR-rio_janeiro"
+    },
+    {
+      "bootstrap": {
+        "heads_refitted": false,
+        "interpretation": "Conditional development-group resampling; only 2/3 unknown groups; no population or training uncertainty guarantee",
+        "intervals": {
+          "known_accepted_only_accuracy": {
+            "high": 0.6879258301591568,
+            "low": 0.26982406159890215,
+            "valid_draws": 1000
+          },
+          "known_accuracy_rejections_wrong": {
+            "high": 0.6377531897926634,
+            "low": 0.25139354066985664,
+            "valid_draws": 1000
+          },
+          "known_closed_accuracy": {
+            "high": 0.7047049441786282,
+            "low": 0.30622009569377995,
+            "valid_draws": 1000
+          },
+          "known_coverage": {
+            "high": 0.9679425837320574,
+            "low": 0.8454545454545456,
+            "valid_draws": 1000
+          },
+          "novelty_auroc": {
+            "high": 0.663496112440191,
+            "low": 0.5495216307814991,
+            "valid_draws": 1000
+          },
+          "unknown_false_accept_rate": {
+            "high": 1.0,
+            "low": 0.9500000000000004,
+            "valid_draws": 1000
+          }
+        },
+        "repeated_cluster_multiplicity_counted": true,
+        "resamples": 1000,
+        "seed": 42,
+        "stratified_by_original_reference_class": true,
+        "threshold_refitted": false,
+        "unit": "contributor_group"
+      },
+      "fit_seconds": 0.037575374357402325,
+      "known_class_order": [
+        "pt-BR-interior_sp",
+        "pt-BR-minas_gerais",
+        "pt-BR-nordeste",
+        "pt-BR-rio_janeiro"
+      ],
+      "known_dev_clips": 118,
+      "known_dev_groups": 11,
+      "method": "D11",
+      "metrics": {
+        "known_accepted_only_accuracy": 0.47519763704282825,
+        "known_accuracy_rejections_wrong": 0.43620414673046226,
+        "known_closed_accuracy": 0.5000797448165867,
+        "known_coverage": 0.9179425837320575,
+        "novelty_auroc": 0.6054326156299843,
+        "unknown_false_accept_rate": 0.9750000000000002
+      },
+      "remaining_train_clips": 285,
+      "remaining_train_groups": 26,
+      "remaining_training_digest": "dc2f0975aa7a58239b0524620a05cba55af003831b5971fa2670111070c9e2b5",
+      "threshold": 0.4241020679473877,
+      "unknown_dev_clips": 24,
+      "unknown_dev_groups": 2,
+      "unknown_train_rows_removed": 42,
+      "withheld": "pt-BR-sao_paulo"
+    },
+    {
+      "bootstrap": {
+        "heads_refitted": false,
+        "interpretation": "Conditional development-group resampling; only 2/3 unknown groups; no population or training uncertainty guarantee",
+        "intervals": {
+          "known_accepted_only_accuracy": {
+            "high": 0.6861535337824648,
+            "low": 0.24747208931419454,
+            "valid_draws": 1000
+          },
+          "known_accuracy_rejections_wrong": {
+            "high": 0.6436543062200955,
+            "low": 0.22270334928229668,
+            "valid_draws": 1000
+          },
+          "known_closed_accuracy": {
+            "high": 0.6813397129186602,
+            "low": 0.2696590909090909,
+            "valid_draws": 1000
+          },
+          "known_coverage": {
+            "high": 0.9722488038277514,
+            "low": 0.8363636363636363,
+            "valid_draws": 1000
+          },
+          "novelty_auroc": {
+            "high": 0.847666467304625,
+            "low": 0.6324689992025518,
+            "valid_draws": 1000
+          },
+          "unknown_false_accept_rate": {
+            "high": 0.8000000000000002,
+            "low": 0.5,
+            "valid_draws": 1000
+          }
+        },
+        "repeated_cluster_multiplicity_counted": true,
+        "resamples": 1000,
+        "seed": 42,
+        "stratified_by_original_reference_class": true,
+        "threshold_refitted": false,
+        "unit": "contributor_group"
+      },
+      "fit_seconds": 0.1430474165827036,
+      "known_class_order": [
+        "pt-BR-interior_sp",
+        "pt-BR-minas_gerais",
+        "pt-BR-nordeste",
+        "pt-BR-rio_janeiro"
+      ],
+      "known_dev_clips": 118,
+      "known_dev_groups": 11,
+      "method": "D27",
+      "metrics": {
+        "known_accepted_only_accuracy": 0.4591890468667717,
+        "known_accuracy_rejections_wrong": 0.41722488038277483,
+        "known_closed_accuracy": 0.46164274322169024,
+        "known_coverage": 0.9086124401913874,
+        "novelty_auroc": 0.7488696172248805,
+        "unknown_false_accept_rate": 0.6500000000000001
+      },
+      "remaining_train_clips": 285,
+      "remaining_train_groups": 26,
+      "remaining_training_digest": "dc2f0975aa7a58239b0524620a05cba55af003831b5971fa2670111070c9e2b5",
+      "threshold": 0.4649835526943207,
+      "unknown_dev_clips": 24,
+      "unknown_dev_groups": 2,
+      "unknown_train_rows_removed": 42,
+      "withheld": "pt-BR-sao_paulo"
+    }
+  ],
+  "not_a_new_primary_method": true,
+  "protocol_sha256": "9bf38d4fe88e1c22184a081e5bd5d1181366144db8b7953903217c86685af542",
+  "recipe": {
+    "C": 1,
+    "bootstrap": 1000,
+    "dev_cap": 50,
+    "duration": 10,
+    "known_coverage_target": 0.9,
+    "labeled_fraction": 0.8,
+    "methods": [
+      "D11",
+      "D27"
+    ],
+    "seed": 42,
+    "threshold_selection": "known development only, reused for diagnostic scoring",
+    "train_cap": 150,
+    "unknown_positive_score": "1-max_probability"
+  },
+  "schema": "regional-label-holdout-confidence-v1",
+  "source_sha256": "35a8b90e8e3f23c234b5fda60269145b599ec3026fd7af2708680d0d63fe706f",
+  "started_at": "2026-12-01T19:34:31.830859+00:00",
+  "status": "completed",
+  "support": {
+    "dev_clips": 142,
+    "dev_groups": 13,
+    "labeled_train_clips": 327,
+    "training_groups": 29,
+    "unlabeled_pool_used": false
+  },
+  "test_audio_accessed": false,
+  "wall_seconds": 14.247498957440257
+}
