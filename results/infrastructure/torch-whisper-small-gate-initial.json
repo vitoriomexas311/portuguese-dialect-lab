@@ -1,0 +1,77 @@
+{
+  "status": "completed",
+  "kind": "asr_text",
+  "n": 10,
+  "cache_hits": 0,
+  "model": {
+    "model_id": "openai/whisper-small",
+    "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+    "asr_name": "whisper-small",
+    "task": "transcribe",
+    "kind": "asr_text",
+    "sample_rate": 16000,
+    "max_seconds": 10,
+    "device": "cpu",
+    "dtype": "float32",
+    "decoding": "greedy_whisper",
+    "implementation_sha256": "0910e7cfdf940ec44b5e2319f0516cd11351b2cd3d52ace6ce865d22f9124461",
+    "audio_implementation_sha256": "7e52b64561c2a30d18beb80c5e0f36352f9701a538fad775ea642c81819ed5e7",
+    "decoder_implementation_sha256": "4fca5b8dc46ad85706eb316bf879cf8eab8b5fc8caf8cf5d502e5acf06cd9793",
+    "decoding_config": {
+      "language": "portuguese",
+      "task": "transcribe",
+      "do_sample": false,
+      "max_new_tokens": 256,
+      "beam_size": 1,
+      "prompt": null
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "torch": "2.15.0",
+      "transformers": "4.57.6",
+      "librosa": "0.11.0",
+      "soundfile": "0.14.0"
+    }
+  },
+  "inference_seconds": 17.949724334292114,
+  "load_seconds": 1.4070862494409084,
+  "wall_seconds": 22.745577041991055,
+  "empty_machine_hypotheses": 0,
+  "screening_only": true,
+  "interpretation": "machine predictions, not human phonetic/transcript ground truth",
+  "code_commit": "dc340c1253db51bc782a25756223aef8aef08a79",
+  "gate_plan": {
+    "purpose": "ten-clip Torch decoder infrastructure and throughput gate; no quality scoring",
+    "integration_commit": "4c8d41b1fb57dd7367ecef51bba932656fd5cfca",
+    "request_sha256": "6ff443114092a29853cc0db1900e3a8fcd1c817eb5b0db8e6b9720c8b0191db3",
+    "records": 10,
+    "split_counts": {
+      "train": 10
+    },
+    "class_counts": {
+      "pt-BR": 5,
+      "pt-PT": 5
+    },
+    "audio_seconds": 50.040000000000006,
+    "duration_range_seconds": [
+      3.096,
+      7.236
+    ],
+    "thread_env": {
+      "OMP_NUM_THREADS": 4,
+      "VECLIB_MAXIMUM_THREADS": 4,
+      "OPENBLAS_NUM_THREADS": 4
+    },
+    "quality_metrics": "not_run"
+  },
+  "native_peak_rss_bytes": 1921925120,
+  "memory_scope": "macOS time -l Python process RSS; not isolated GPU memory",
+  "warning": "Transformers missing attention mask with pad token equal EOS; explicit mask follow-up required before full jobs",
+  "stderr_sha256": "10b2ab3c1be6939cc9d43d55b6e92056140e9d512d04516bf66c70f8dbce5eb7",
+  "forecast": {
+    "unique_content_keys": 891,
+    "full_inference_minutes": 26.655340636423787,
+    "remaining_inference_minutes": 26.356178564185587,
+    "interpretation": "ten representative training clips; estimate excludes loading/preprocessing/longer output variance; no ASR quality scoring"
+  }
+}
