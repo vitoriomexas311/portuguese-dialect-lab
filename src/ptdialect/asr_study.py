@@ -12,10 +12,44 @@ import numpy as np
 
 from .benchmark import balanced_subset, benchmark_identity, validate_isolation
 from .cpp_runtime import transcribe_batch
-from .downstream import TranslationAdapter, normalize_transcript, score_predictions
+from .downstream import TRANSLATION_MODELS, TranslationAdapter, normalize_transcript, score_predictions
 from .io import digest, read_jsonl, revision, utcnow, write_json, write_jsonl
 
 PROMPTS = {"pt-BR": "Português brasileiro.", "pt-PT": "Português europeu."}
+
+
+def frozen_runtime(selection, *, backend, model, task, translator, beam_size, limit_per_label):
+    """Validate explicit test decoding/sampling and actual local runtime pins."""
+    recipe = selection.get("test_recipe", {})
+    expected = {"beam_size": beam_size, "maximum_per_label": limit_per_label,
+                "minimum_clip_seconds": 3, "maximum_clip_seconds": 10}
+    if any(recipe.get(k) != v for k, v in expected.items()):
+        raise ValueError("Sealed study decoding or sampling differs from the frozen test recipe")
+    key = f"{backend}:{model}"
+    candidate = dict(selection.get("native_candidates", {}).get(key, {}))
+    if (candidate.get("backend") != backend or candidate.get("model") != model
+            or candidate.get("device") != "metal" or not candidate.get("pins")):
+        raise ValueError("Sealed study requires an explicitly pinned native candidate")
+    candidate["task"] = task
+    if backend == "whisper.cpp":
+        if candidate.get("beam_size") != beam_size:
+            raise ValueError("Frozen candidate beam size differs from requested decoding")
+    from .native_adapters import create_native_adapter
+    adapter = create_native_adapter(candidate)
+    try:
+        identity = adapter.identity
+        actual_build = {k: identity["runtime"][k] for k in ("binary_sha256", "library_sha256")}
+        if selection.get("native_builds", {}).get(backend) != actual_build:
+            raise ValueError("Sealed study native binary/library hashes differ from the frozen build")
+    finally:
+        adapter.close()
+    mt_revision = None
+    if translator:
+        mt_revision = selection.get("translation_revisions", {}).get(TRANSLATION_MODELS[translator])
+        if (not isinstance(mt_revision, str) or len(mt_revision) != 40
+                or any(c not in "0123456789abcdef" for c in mt_revision)):
+            raise ValueError("Sealed text translation requires a frozen immutable model revision")
+    return identity, mt_revision
 
 
 def study_identity(records):
@@ -89,6 +123,7 @@ def run(manifest, *, model="small", split="dev", condition="generic", task="tran
         selection_file="results/pipeline-selection.json", beam_size=5, backend="whisper.cpp"):
     records = read_jsonl(manifest)
     validate_isolation(records)
+    frozen_identity, mt_revision = None, None
     if split == "test":
         selection_path = Path(selection_file)
         if not selection_path.exists():
@@ -101,6 +136,8 @@ def run(manifest, *, model="small", split="dev", condition="generic", task="tran
             raise ValueError("Sealed study manifest differs from the recorded selection")
         if selection.get("study_identity") != study_identity(records):
             raise ValueError("Sealed study English references or provenance differ from the selection")
+        frozen_identity, mt_revision = frozen_runtime(selection, backend=backend, model=model, task=task,
+                          translator=translator, beam_size=beam_size, limit_per_label=limit_per_label)
     chosen = balanced_subset([r for r in records if r["split"] == split and 3 <= r["duration"] <= 10], limit_per_label)
     if not chosen:
         raise ValueError("No aligned 3–10 second clips in selected partition")
@@ -112,6 +149,8 @@ def run(manifest, *, model="small", split="dev", condition="generic", task="tran
         raise ValueError("Parakeet native baseline requires model=parakeet, generic transcription; no direct translation or prompt API")
     prompts = json.loads(Path(prompt_file).read_text()) if prompt_file else PROMPTS
     predictions = json.loads(Path(prediction_file).read_text()) if prediction_file else {}
+    if split == "test" and condition != "generic" and selection.get("conditioning_prompt_digest") != digest(prompts):
+        raise ValueError("Sealed conditioning prompt map differs from the frozen policy")
     groups = _prompt_groups(chosen, condition, predictions, prompts)
     stamp = utcnow().replace(":", "").replace("-", "").replace(".", "")
     run_id = f"native-{model}-{task}-{translator or 'none'}-{condition}-{split}-{stamp}"
@@ -125,6 +164,10 @@ def run(manifest, *, model="small", split="dev", condition="generic", task="tran
               "study_identity": study_identity(records),
               "evaluation_digest": digest([r["id"] for r in chosen]), "clips": len(chosen),
               "beam_size": beam_size, "private_output": str(directory),
+              "maximum_per_label": limit_per_label, "clip_duration_range_seconds": [3, 10],
+              "frozen_runtime_validation": frozen_identity,
+              "prompt_map_digest": digest(prompts) if condition != "generic" else None,
+              "detector_prediction_map_digest": digest(predictions) if condition == "predicted" else None,
               "label_levels": sorted({r.get("label_level", "unspecified") for r in chosen})}
     public_path = Path(evidence_root) / f"{run_id}.json"
     write_json(public_path, result)
@@ -153,7 +196,7 @@ def run(manifest, *, model="small", split="dev", condition="generic", task="tran
                 rows.append(row)
         mt_identity = None
         if translator:
-            mt = TranslationAdapter(translator, device="cpu")
+            mt = TranslationAdapter(translator, device="cpu", revision=mt_revision)
             mt_identity = mt.identity
             try:
                 for row in rows:

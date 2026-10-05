@@ -1,5 +1,6 @@
 import unittest
-from ptdialect.asr_study import asr_metrics, _prompt_groups
+from unittest.mock import Mock, patch
+from ptdialect.asr_study import asr_metrics, _prompt_groups, frozen_runtime
 
 
 class ASRStudyControls(unittest.TestCase):
@@ -26,6 +27,29 @@ class ASRStudyControls(unittest.TestCase):
         result = asr_metrics([dict(id='x', speaker_id='s', label='A', task='transcribe',
                                    reference_pt='...', prediction='fala')])
         self.assertEqual(result['status'], 'unmeasured')
+
+    def test_frozen_test_sampling_and_runtime_build_are_exact(self):
+        build = {'binary_sha256': 'b'*64, 'library_sha256': {'lib': 'c'*64}}
+        selection = {'test_recipe': dict(beam_size=5, maximum_per_label=10000,
+                                         minimum_clip_seconds=3, maximum_clip_seconds=10),
+                     'native_candidates': {'whisper.cpp:small': dict(backend='whisper.cpp', model='small',
+                            device='metal', beam_size=5, pins={'fixture': 'pin'})},
+                     'native_builds': {'whisper.cpp': build},
+                     'translation_revisions': {'Helsinki-NLP/opus-mt-ROMANCE-en': 'a'*40}}
+        adapter = Mock(identity={'runtime': build})
+        args = dict(backend='whisper.cpp', model='small', task='transcribe', translator='opusmt',
+                    beam_size=5, limit_per_label=10000)
+        with patch('ptdialect.native_adapters.create_native_adapter', return_value=adapter) as factory:
+            identity, pin = frozen_runtime(selection, **args)
+            self.assertEqual(pin, 'a'*40)
+            adapter.close.assert_called_once()
+            factory.reset_mock()
+            with self.assertRaises(ValueError):
+                frozen_runtime(selection, **dict(args, limit_per_label=50))
+            factory.assert_not_called()
+            selection['native_builds']['whisper.cpp'] = dict(build, binary_sha256='different')
+            with self.assertRaises(ValueError):
+                frozen_runtime(selection, **args)
 
 
 if __name__ == '__main__':
