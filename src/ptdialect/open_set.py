@@ -255,7 +255,9 @@ def render(report, output):
     supports = {label: next(r["unknown_dev_groups"] for r in report["fits"] if r["withheld"] == label) for label in labels}
     axes[0].set_yticks(range(len(labels)), [f"{names[label]}  (n={supports[label]})" for label in labels]); axes[0].invert_yaxis()
     axes[0].set_ylabel("Withheld regional label (unknown contributor groups)")
-    axes[-1].legend(loc="lower right", title="Frozen head recipe")
+    handles, legend_labels = axes[-1].get_legend_handles_labels()
+    fig.legend(handles, legend_labels, loc="upper right", bbox_to_anchor=(.98, .94),
+               ncol=2, title="Frozen head recipe", frameon=False)
     fig.suptitle("Withholding a regional label: does confidence recognize the unknown?", fontsize=16, weight="bold", y=.98)
     fig.text(.5, .025, "Five-region development diagnostic • 142 clips / 13 contributor groups • 95% stratified group-bootstrap intervals (1,000 draws)\nThreshold uses known development only at ≥90% empirical known coverage; same known examples reused. Not worldwide OOD evidence.", ha="center", va="bottom", fontsize=10)
     fig.tight_layout(rect=(0, .13, 1, .91))
