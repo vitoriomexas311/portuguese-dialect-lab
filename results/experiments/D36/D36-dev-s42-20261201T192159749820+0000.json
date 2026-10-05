@@ -1,0 +1,59 @@
+{
+  "benchmark_identity": "ea2045fc66ba4107faaaff6a95a124950a110031d62fde17cc8b3bce37156f98",
+  "benchmark_track": "primary",
+  "code_commit": "500d2e1779717b552a6a4cdd6569703a0fc9cdc1",
+  "condition_seconds": 10,
+  "error": "D36 strict cache-only guard: encoder/audio invocation forbidden",
+  "error_type": "CacheMissBlocked",
+  "estimator_parameters": {},
+  "evaluation_clips": 79,
+  "evaluation_digest": "b3fbaa6d7e91742be5f47d5ec271e957375c30637f766cb3a52014bbdc1bb2fa",
+  "evaluation_split": "dev",
+  "feature": "multi_encoder",
+  "feature_model_overrides": {},
+  "feature_override_helper_sha256": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+  "finished_at": "2026-12-01T19:21:59.954630+00:00",
+  "fit_cap_seconds": 300,
+  "label_levels": [
+    "variety"
+  ],
+  "labeled_fraction": 0.8,
+  "labels": [
+    "pt-BR",
+    "pt-PT"
+  ],
+  "manifest_digest": "b4cccae2f43e453c7baa341d591d2ef8691b31e6debcd3af54fd76d1a66aad0b",
+  "method_id": "D36",
+  "method_name": "Speaker-balanced multi-encoder fusion",
+  "peak_process_memory_bytes": 440320000,
+  "run_id": "D36-dev-s42-20261201T192159749820+0000",
+  "seed": 42,
+  "started_at": "2026-12-01T19:21:59.771617+00:00",
+  "status": "failed",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/backupmac/Documents/Codex/portuguese-dialect-lab/src/ptdialect/runner.py\", line 150, in _experiment\n    matrix, ids = features.build_features(inference_records(records), result[\"feature\"], Path(\".artifacts/features\"))\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/backupmac/Documents/Codex/portuguese-dialect-lab/src/ptdialect/features.py\", line 239, in build_features\n    return np.concatenate([build_features(records, part, cache_dir)[0] for part in fusion[name]], axis=1), ids\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/backupmac/Documents/Codex/portuguese-dialect-lab/src/ptdialect/features.py\", line 239, in <listcomp>\n    return np.concatenate([build_features(records, part, cache_dir)[0] for part in fusion[name]], axis=1), ids\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/backupmac/Documents/Codex/portuguese-dialect-lab/src/ptdialect/features.py\", line 274, in build_features\n    encoder = _FrozenEncoder(name, identity, cache)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/backupmac/.local/share/uv/python/cpython-3.11.18-macos-aarch64-none/lib/python3.11/unittest/mock.py\", line 1124, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/backupmac/.local/share/uv/python/cpython-3.11.18-macos-aarch64-none/lib/python3.11/unittest/mock.py\", line 1128, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/backupmac/.local/share/uv/python/cpython-3.11.18-macos-aarch64-none/lib/python3.11/unittest/mock.py\", line 1189, in _execute_mock_call\n    result = effect(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/backupmac/Documents/Codex/portuguese-dialect-lab/.artifacts/run_d36_cache_only.py\", line 11, in deny\n    raise CacheMissBlocked('D36 strict cache-only guard: encoder/audio invocation forbidden')\nCacheMissBlocked: D36 strict cache-only guard: encoder/audio invocation forbidden\n",
+  "training_clips": 236,
+  "training_digest": "b934b36c4bee6deb5f65c861c2cf949e14d0386c685084984268b0f140a3d564",
+  "training_source_audit": {
+    "cells": [
+      {
+        "clips": 125,
+        "label": "pt-BR",
+        "source": "Common Voice 17 validated (historical public CC0 mirror)",
+        "speaker_groups": 27
+      },
+      {
+        "clips": 111,
+        "label": "pt-PT",
+        "source": "Common Voice 17 validated (historical public CC0 mirror)",
+        "speaker_groups": 14
+      }
+    ],
+    "every_source_label_cell_present": true,
+    "interpretation": "Supplied source metadata and contributor grouping proxies, not inferred identity; source is context for declared training objectives only",
+    "missing_source_rows": 0,
+    "source_count": 1
+  },
+  "training_speakers": 41,
+  "unlabeled_pool_clips": 64,
+  "wall_seconds": 0.1821839176118374
+}
