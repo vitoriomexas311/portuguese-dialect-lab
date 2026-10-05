@@ -5,14 +5,20 @@
       "code_commit": "cf8d2946759df064140e1334325aab34d06d8ad8",
       "confidence_status": "uncalibrated",
       "cost": {
+        "components": [
+          "mfcc"
+        ],
         "estimated_compute_rtf": null,
+        "estimated_rtf": null,
         "known": false,
-        "reason": "run frontend identity missing or incompatible with timing provenance"
+        "provenance": [],
+        "reason": "no qualifying uncached CPU/10-second measurement"
       },
       "error": null,
       "evidence_digest": "d3c5e32dbd7e00fbc1b58e755b4848225548520e6f0fbc8c59a04b81556cd208",
       "evidence_path": "experiments/D01/D01-dev-s42-20261201T171701854882+0000.json",
       "feature": "mfcc",
+      "feature_model_overrides": {},
       "macro_f1": 0.5543637542568229,
       "method_id": "D01",
       "method_name": "MFCC Gaussian mixtures",
@@ -86,14 +92,20 @@
       "code_commit": "eedcbf61915466ed952c358afbe1877bf3ccb617",
       "confidence_status": "uncalibrated",
       "cost": {
+        "components": [
+          "mfcc"
+        ],
         "estimated_compute_rtf": null,
+        "estimated_rtf": null,
         "known": false,
-        "reason": "run frontend identity missing or incompatible with timing provenance"
+        "provenance": [],
+        "reason": "no qualifying uncached CPU/10-second measurement"
       },
       "error": null,
       "evidence_digest": "2d775bd061fe4547b60b1051af4d53b37d294e4b55b6c23d94f1ad868c0b37e4",
       "evidence_path": "experiments/D02/D02-dev-s42-20261201T171706858010+0000.json",
       "feature": "mfcc",
+      "feature_model_overrides": {},
       "macro_f1": 0.6433335807466934,
       "method_id": "D02",
       "method_name": "MFCC RBF SVM",
@@ -167,14 +179,43 @@
       "code_commit": "4b25179f69dae6e8aa3e7fac71d7e9063c8588b9",
       "confidence_status": "uncalibrated",
       "cost": {
-        "estimated_compute_rtf": null,
-        "known": false,
-        "reason": "run frontend identity missing or incompatible with timing provenance"
+        "classifier_rtf": 3.650335529265823e-06,
+        "components": [
+          "mfcc"
+        ],
+        "estimated_compute_rtf": 0.0006842335325596727,
+        "estimated_rtf": 0.0006805831970304069,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 379,
+            "event_digest": "09b7d5b052d28394574ee8ff026f7ef55aab3a945980b0442a9fdcb84b50eba6",
+            "event_line": 3,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "mfcc",
+              "implementation_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149",
+              "max_seconds": 10,
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "measured inference seconds divided by processed audio seconds"
       },
       "error": null,
       "evidence_digest": "d87b60ba20bffbc0c79be3045dd51b1c5ef487799cc62402dcf580727e1ecf3c",
       "evidence_path": "experiments/D02/D02-dev-s42-20261201T174904495426+0000.json",
       "feature": "mfcc",
+      "feature_model_overrides": {},
       "macro_f1": 0.7452547059225483,
       "method_id": "D02",
       "method_name": "MFCC RBF SVM",
@@ -250,14 +291,20 @@
       "code_commit": "8d3dbd8c75dab53224a297afcc364cc4f10437a3",
       "confidence_status": "uncalibrated",
       "cost": {
+        "components": [
+          "prosody"
+        ],
         "estimated_compute_rtf": null,
+        "estimated_rtf": null,
         "known": false,
-        "reason": "run frontend identity missing or incompatible with timing provenance"
+        "provenance": [],
+        "reason": "no qualifying uncached CPU/10-second measurement"
       },
       "error": null,
       "evidence_digest": "b4adc353313e1bf7aa92c6c7ff1b62bd7237a11883a9d0e1dee103cacb516c08",
       "evidence_path": "experiments/D03/D03-dev-s42-20261201T171708769462+0000.json",
       "feature": "prosody",
+      "feature_model_overrides": {},
       "macro_f1": 0.4262173296413856,
       "method_id": "D03",
       "method_name": "Prosodic gradient boosting",
@@ -331,14 +378,20 @@
       "code_commit": "c49d80f4d275f2e3ffed042db5970f512ffa7517",
       "confidence_status": "uncalibrated",
       "cost": {
+        "components": [
+          "acoustic"
+        ],
         "estimated_compute_rtf": null,
+        "estimated_rtf": null,
         "known": false,
-        "reason": "run frontend identity missing or incompatible with timing provenance"
+        "provenance": [],
+        "reason": "no qualifying uncached CPU/10-second measurement"
       },
       "error": null,
       "evidence_digest": "7c67ac7f736482690905ef3d99b48a381e14f11c043ea40737f38bfb509d9916",
       "evidence_path": "experiments/D04/D04-dev-s42-20261201T171716988922+0000.json",
       "feature": "acoustic",
+      "feature_model_overrides": {},
       "macro_f1": 0.5161500061078391,
       "method_id": "D04",
       "method_name": "Combined acoustic random forest",
@@ -412,14 +465,20 @@
       "code_commit": "e94857baac710d3b7472d7a3ae7b55ea4a4470a5",
       "confidence_status": "uncalibrated",
       "cost": {
+        "components": [
+          "logmel"
+        ],
         "estimated_compute_rtf": null,
+        "estimated_rtf": null,
         "known": false,
-        "reason": "run frontend identity missing or incompatible with timing provenance"
+        "provenance": [],
+        "reason": "no qualifying uncached CPU/10-second measurement"
       },
       "error": null,
       "evidence_digest": "712b14fc92f292260bf13a44c1b403e8922d39e0d230d2100bee4e568712ea45",
       "evidence_path": "experiments/D05/D05-dev-s42-20261201T171726548393+0000.json",
       "feature": "logmel",
+      "feature_model_overrides": {},
       "macro_f1": 0.36107186026319804,
       "method_id": "D05",
       "method_name": "Log-mel CNN",
@@ -493,14 +552,20 @@
       "code_commit": "21c935c0c9bca2db28beeccbc376cebffaba4ed8",
       "confidence_status": "uncalibrated",
       "cost": {
+        "components": [
+          "logmel"
+        ],
         "estimated_compute_rtf": null,
+        "estimated_rtf": null,
         "known": false,
-        "reason": "run frontend identity missing or incompatible with timing provenance"
+        "provenance": [],
+        "reason": "no qualifying uncached CPU/10-second measurement"
       },
       "error": null,
       "evidence_digest": "7c75889900a63632c031a4f507b048c0d7eb7b55779708d3ba2d45c9b71e6687",
       "evidence_path": "experiments/D06/D06-dev-s42-20261201T171742336525+0000.json",
       "feature": "logmel",
+      "feature_model_overrides": {},
       "macro_f1": 0.626954269047518,
       "method_id": "D06",
       "method_name": "Log-mel TDNN",
@@ -574,14 +639,20 @@
       "code_commit": "f947c8c55a3526faf5deb2faab6437a4bb8ca3ca",
       "confidence_status": "uncalibrated",
       "cost": {
+        "components": [
+          "wav2vec2"
+        ],
         "estimated_compute_rtf": null,
+        "estimated_rtf": null,
         "known": false,
-        "reason": "run frontend identity missing or incompatible with timing provenance"
+        "provenance": [],
+        "reason": "no qualifying uncached CPU/10-second measurement"
       },
       "error": null,
       "evidence_digest": "90ac23b0808a507ed0073242e3a5239c384a796becd624788312e71921c2b580",
       "evidence_path": "experiments/D07/D07-dev-s42-20261201T171749518662+0000.json",
       "feature": "wav2vec2",
+      "feature_model_overrides": {},
       "macro_f1": 0.5092221331194866,
       "method_id": "D07",
       "method_name": "Wav2Vec2 linear probe",
@@ -655,14 +726,20 @@
       "code_commit": "c0dc712e74e044dc35995d9802102fc8d97ccb7d",
       "confidence_status": "uncalibrated",
       "cost": {
+        "components": [
+          "xlsr_mean"
+        ],
         "estimated_compute_rtf": null,
+        "estimated_rtf": null,
         "known": false,
-        "reason": "run frontend identity missing or incompatible with timing provenance"
+        "provenance": [],
+        "reason": "no qualifying uncached CPU/10-second measurement"
       },
       "error": null,
       "evidence_digest": "db9c9446de2c77f419f4be442996bcc19fc21803a69284d9830cb9c64412f5d3",
       "evidence_path": "experiments/D08/D08-dev-s42-20261201T171903559112+0000.json",
       "feature": "xlsr_mean",
+      "feature_model_overrides": {},
       "macro_f1": 0.6452826738636698,
       "method_id": "D08",
       "method_name": "XLS-R linear probe",
@@ -736,14 +813,20 @@
       "code_commit": "7399da7f7560f3b74936c89e7f3c40c22490dc82",
       "confidence_status": "uncalibrated",
       "cost": {
+        "components": [
+          "wavlm"
+        ],
         "estimated_compute_rtf": null,
+        "estimated_rtf": null,
         "known": false,
-        "reason": "run frontend identity missing or incompatible with timing provenance"
+        "provenance": [],
+        "reason": "no qualifying uncached CPU/10-second measurement"
       },
       "error": null,
       "evidence_digest": "e40f45c2ca6dfc4e8e82318963b653d1c888d07f3e189c26a357a4ce9bf480e1",
       "evidence_path": "experiments/D09/D09-dev-s42-20261201T172224768160+0000.json",
       "feature": "wavlm",
+      "feature_model_overrides": {},
       "macro_f1": 0.857752188930168,
       "method_id": "D09",
       "method_name": "WavLM linear probe",
@@ -855,6 +938,7 @@
       "evidence_digest": "bedf18198f2994328b219c23079a3817a0f6e26b93273428f18596c38abf8c4b",
       "evidence_path": "experiments/D09/D09-dev-s42-20261201T174904013778+0000.json",
       "feature": "wavlm",
+      "feature_model_overrides": {},
       "macro_f1": 0.7581108691514018,
       "method_id": "D09",
       "method_name": "WavLM linear probe",
@@ -968,6 +1052,7 @@
       "evidence_digest": "d0fa74c92403d54deecc4ea8321e121fd7d7dc83d5126c221c06f2a2fbaddd31",
       "evidence_path": "experiments/D10/D10-dev-s42-20261201T172400716805+0000.json",
       "feature": "hubert",
+      "feature_model_overrides": {},
       "macro_f1": 0.6381482444537602,
       "method_id": "D10",
       "method_name": "HuBERT linear probe",
@@ -1079,6 +1164,7 @@
       "evidence_digest": "241a9a792336de99770690ef33aa4eeaf6c706c8457023235efbe689e3d683f3",
       "evidence_path": "experiments/D11/D11-dev-s42-20261201T172532816753+0000.json",
       "feature": "whisper",
+      "feature_model_overrides": {},
       "macro_f1": 0.9432488582400156,
       "method_id": "D11",
       "method_name": "Whisper encoder linear probe",
@@ -1190,6 +1276,7 @@
       "evidence_digest": "a3f32133595dd1645ee2d8058c053500ba47385dada68dbc71fc27eef6062ffa",
       "evidence_path": "experiments/D12/D12-dev-s42-20261201T173203775649+0000.json",
       "feature": "xlsr",
+      "feature_model_overrides": {},
       "macro_f1": 0.6739310601193651,
       "method_id": "D12",
       "method_name": "XLS-R statistical pooling",
@@ -1301,6 +1388,7 @@
       "evidence_digest": "138be8e8f50930f89c23eaaeae06b4a2fa304ebfcb194ac7271006830fd136e3",
       "evidence_path": "experiments/D13/D13-dev-s42-20261201T173526992846+0000.json",
       "feature": "xlsr_layers",
+      "feature_model_overrides": {},
       "macro_f1": 0.6303094500731778,
       "method_id": "D13",
       "method_name": "Learned XLS-R layer weighting",
@@ -1412,6 +1500,7 @@
       "evidence_digest": "34f72d3f194455ec4586ec01209742997cc227e3bd2509a68bcd18311f9712cf",
       "evidence_path": "experiments/D14/D14-dev-s42-20261201T173904369581+0000.json",
       "feature": "xlsr_sequence",
+      "feature_model_overrides": {},
       "macro_f1": 0.49135391935953043,
       "method_id": "D14",
       "method_name": "XLS-R temporal attention",
@@ -1523,6 +1612,7 @@
       "evidence_digest": "c1995eedb9de49f8474a4c93dfa43293ac7a2ce123ecf4e4d00dc4ee732b3d6c",
       "evidence_path": "experiments/D15/D15-dev-s42-20261201T174229524810+0000.json",
       "feature": "xlsr",
+      "feature_model_overrides": {},
       "macro_f1": 0.45447031271525007,
       "method_id": "D15",
       "method_name": "XLS-R nearest prototypes",
@@ -1634,6 +1724,7 @@
       "evidence_digest": "e716a592ccdf92a19cfd452290ff5ab9d4a44014b7571e856d394f7119a1d7bf",
       "evidence_path": "experiments/D16/D16-dev-s42-20261201T174232400844+0000.json",
       "feature": "xlsr",
+      "feature_model_overrides": {},
       "macro_f1": 0.629685254589599,
       "method_id": "D16",
       "method_name": "Supervised contrastive projection",
@@ -1711,6 +1802,7 @@
       "evidence_digest": "cff7baeb291ea6cd50e38c35b7c3a0994dd1d4e0cfdfe200e21402f6d8e04d28",
       "evidence_path": "experiments/D17/D17-dev-s42-20261201T174235642348+0000.json",
       "feature": "xlsr",
+      "feature_model_overrides": {},
       "macro_f1": null,
       "method_id": "D17",
       "method_name": "Train-source covariance alignment",
@@ -1729,6 +1821,7 @@
       "evidence_digest": "f5eecf2e90ee0d352b45cce653bf03539bdecdf1ebfc5a9488526412ca77d3ff",
       "evidence_path": "experiments/D18/D18-dev-s42-20261201T174237752691+0000.json",
       "feature": "xlsr",
+      "feature_model_overrides": {},
       "macro_f1": null,
       "method_id": "D18",
       "method_name": "Domain-adversarial bottleneck",
@@ -1747,6 +1840,7 @@
       "evidence_digest": "5469dbe5be2b166c0081f709d791bc93bd9a046234070a763d56bd3a159e2296",
       "evidence_path": "experiments/D19/D19-dev-s42-20261201T174239871806+0000.json",
       "feature": "xlsr",
+      "feature_model_overrides": {},
       "macro_f1": null,
       "method_id": "D19",
       "method_name": "Country to region hierarchy",
@@ -1765,6 +1859,7 @@
       "evidence_digest": "927bba1163b3080b70369be9332a0e0f85711e61d6828ba3c5d40ef647bc8ddb",
       "evidence_path": "experiments/D20/D20-dev-s42-20261201T174242037880+0000.json",
       "feature": "xlsr",
+      "feature_model_overrides": {},
       "macro_f1": null,
       "method_id": "D20",
       "method_name": "Source-label group DRO",
@@ -1817,6 +1912,7 @@
       "evidence_digest": "c9a19cc76f577bdbc59dd5109c839a0f9f354d9bb2de432c2a530053f963c640",
       "evidence_path": "experiments/D24/D24-dev-s42-20261201T174244202141+0000.json",
       "feature": "xlsr_sequence",
+      "feature_model_overrides": {},
       "macro_f1": 0.5570205048446548,
       "method_id": "D24",
       "method_name": "Acoustic-unit n-grams",
@@ -1976,6 +2072,7 @@
       "evidence_digest": "814483d72aa98ebd6011c5b5773d0d426ebc44b09230a7b8430cc7df7c604752",
       "evidence_path": "experiments/D27/D27-dev-s42-20261201T174247145689+0000.json",
       "feature": "multi_encoder",
+      "feature_model_overrides": {},
       "macro_f1": 0.898639971615095,
       "method_id": "D27",
       "method_name": "Late multi-encoder fusion",
@@ -2087,6 +2184,7 @@
       "evidence_digest": "7da84a54225911a2ce0fe0308a7ca8fe0ffcc2b912e99da05b031a3eade0bd5f",
       "evidence_path": "experiments/D28/D28-dev-s42-20261201T174249601221+0000.json",
       "feature": "xlsr",
+      "feature_model_overrides": {},
       "macro_f1": 0.44027138783576636,
       "method_id": "D28",
       "method_name": "Train-pool graph propagation",
@@ -2198,6 +2296,7 @@
       "evidence_digest": "7b0c933953aa238f2f8043e18b5ed65918721c6cc3e4d81003c74a82c20de1c6",
       "evidence_path": "experiments/D29/D29-dev-s42-20261201T174251796893+0000.json",
       "feature": "xlsr",
+      "feature_model_overrides": {},
       "macro_f1": 0.6335312345643586,
       "method_id": "D29",
       "method_name": "Paired feature-perturbation consistency",
@@ -2309,6 +2408,7 @@
       "evidence_digest": "caa7a28935848108e744d87c3d337fc977fe064bc3ec9ef64a347a2e4c35a201",
       "evidence_path": "experiments/D30/D30-dev-s42-20261201T174254954116+0000.json",
       "feature": "xlsr",
+      "feature_model_overrides": {},
       "macro_f1": 0.6039075739740294,
       "method_id": "D30",
       "method_name": "Confidence-filtered self-training",
@@ -2420,6 +2520,7 @@
       "evidence_digest": "c6a07c004eb74a0f17f07c643e714041d308b8cad7b70e3032d88fdfa6569a9d",
       "evidence_path": "experiments/D32/D32-dev-s42-20261201T174904695846+0000.json",
       "feature": "wavlm",
+      "feature_model_overrides": {},
       "macro_f1": 0.818397911881714,
       "method_id": "D32",
       "method_name": "WavLM shrinkage LDA",
@@ -2531,6 +2632,7 @@
       "evidence_digest": "2771c026913c988d3055ec02b7d4c3abbfc038a5da5f46185878ca864a5beff2",
       "evidence_path": "experiments/D33/D33-dev-s42-20261201T174905869796+0000.json",
       "feature": "wavlm",
+      "feature_model_overrides": {},
       "macro_f1": 0.6556090149404911,
       "method_id": "D33",
       "method_name": "WavLM RBF SVM",
@@ -2692,6 +2794,7 @@
       "evidence_digest": "2aa6e945918740d0118db37f20b4f5aec27e69701c46c81366c88fadf984a725",
       "evidence_path": "experiments/D34/D34-dev-s42-20261201T174906167833+0000.json",
       "feature": "multi_encoder",
+      "feature_model_overrides": {},
       "macro_f1": 0.946483608921419,
       "method_id": "D34",
       "method_name": "Speaker-grouped learned encoder stacking",
@@ -2764,7 +2867,7 @@
   "benchmark_identities": [
     "ea2045fc66ba4107faaaff6a95a124950a110031d62fde17cc8b3bce37156f98"
   ],
-  "code_commit": "e7eaf8755463c34163c53acec393983f8fc19a46",
+  "code_commit": "4ba296cfa783e95d42a39aab64f9b120d1963506",
   "cohort": {
     "benchmark_track": "primary",
     "condition_seconds": 10,
@@ -2796,7 +2899,7 @@
       41
     ]
   },
-  "generated_at": "2026-12-01T18:11:58.659384+00:00",
+  "generated_at": "2026-12-01T19:16:48.371403+00:00",
   "selected_run_ids": [
     "D01-dev-s42-20261201T171701854882+0000",
     "D02-dev-s42-20261201T174904495426+0000",
@@ -2824,5 +2927,5 @@
     "D34-dev-s42-20261201T174906167833+0000"
   ],
   "selection_policy": "highest saved validation score within each method; adaptive maxima, not independent assessment",
-  "source_cost_table_digest": "0a82b2871fc948e9d83fafab6ef64793473c1a90dc76a87d8953c369c2455ba2"
+  "source_cost_table_digest": "dc1d8c202e71241ac0bc2a0f1efa75aa687c72c3d3048dbfccb5befa72e1e74c"
 }

@@ -26,30 +26,60 @@ The highest observed validation configuration within each method supplies its po
 
 | Method | Macro-F1 | Configuration | Estimated compute RTF | Selected evidence |
 |---|---:|---|---:|---|
+| D27 Late multi-encoder fusion | 0.514838 | registered/default recipe | 0.349684 | [D27-dev-s42-20261201T182806859006+0000](../../experiments/D27/D27-dev-s42-20261201T182806859006+0000.json) |
+| D29 Paired feature-perturbation consistency | 0.424806 | registered/default recipe | 0.105612 | [D29-dev-s42-20261201T182811778714+0000](../../experiments/D29/D29-dev-s42-20261201T182811778714+0000.json) |
 | D02 MFCC RBF SVM | 0.415719 | registered/default recipe | 0.000720 | [D02-dev-s42-20261201T175337820616+0000](../../experiments/D02/D02-dev-s42-20261201T175337820616+0000.json) |
+| D11 Whisper encoder linear probe | 0.394262 | registered/default recipe | 0.196373 | [D11-dev-s42-20261201T180514951002+0000](../../experiments/D11/D11-dev-s42-20261201T180514951002+0000.json) |
 | D06 Log-mel TDNN | 0.382775 | registered/default recipe | 0.000604 | [D06-dev-s42-20261201T175424490783+0000](../../experiments/D06/D06-dev-s42-20261201T175424490783+0000.json) |
-| D09 WavLM linear probe | 0.380710 | registered/default recipe | unknown | [D09-dev-s42-20261201T180100160322+0000](../../experiments/D09/D09-dev-s42-20261201T180100160322+0000.json) |
+| D09 WavLM linear probe | 0.380710 | registered/default recipe | 0.047700 | [D09-dev-s42-20261201T180100160322+0000](../../experiments/D09/D09-dev-s42-20261201T180100160322+0000.json) |
 | D01 MFCC Gaussian mixtures | 0.359311 | registered/default recipe | 0.000716 | [D01-dev-s42-20261201T175331976171+0000](../../experiments/D01/D01-dev-s42-20261201T175331976171+0000.json) |
-| D10 HuBERT linear probe | 0.356160 | registered/default recipe | unknown | [D10-dev-s42-20261201T180312675492+0000](../../experiments/D10/D10-dev-s42-20261201T180312675492+0000.json) |
+| D14 XLS-R temporal attention | 0.357162 | registered/default recipe | 0.101483 | [D14-dev-s42-20261201T182322393117+0000](../../experiments/D14/D14-dev-s42-20261201T182322393117+0000.json) |
+| D10 HuBERT linear probe | 0.356160 | registered/default recipe | 0.043755 | [D10-dev-s42-20261201T180312675492+0000](../../experiments/D10/D10-dev-s42-20261201T180312675492+0000.json) |
+| D35 Whisper encoder LoRA detector | 0.355585 | registered/default recipe | unknown | [D35-train-s42-20261201T183732545323+0000](../../experiments/D35/D35-train-s42-20261201T183732545323+0000.json) |
 | D03 Prosodic gradient boosting | 0.345195 | registered/default recipe | 0.002616 | [D03-dev-s42-20261201T175339823389+0000](../../experiments/D03/D03-dev-s42-20261201T175339823389+0000.json) |
-| D07 Wav2Vec2 linear probe | 0.340313 | registered/default recipe | unknown | [D07-dev-s42-20261201T175433673556+0000](../../experiments/D07/D07-dev-s42-20261201T175433673556+0000.json) |
-| D08 XLS-R linear probe | 0.288260 | registered/default recipe | unknown | [D08-dev-s42-20261201T175616814941+0000](../../experiments/D08/D08-dev-s42-20261201T175616814941+0000.json) |
+| D07 Wav2Vec2 linear probe | 0.340313 | registered/default recipe | 0.036886 | [D07-dev-s42-20261201T175433673556+0000](../../experiments/D07/D07-dev-s42-20261201T175433673556+0000.json) |
+| D16 Supervised contrastive projection | 0.332196 | registered/default recipe | 0.105612 | [D16-dev-s42-20261201T182800163122+0000](../../experiments/D16/D16-dev-s42-20261201T182800163122+0000.json) |
+| D32 WavLM shrinkage LDA | 0.323713 | adaptive follow-up | 0.047700 | [D32-dev-s42-20261201T182817630885+0000](../../experiments/D32/D32-dev-s42-20261201T182817630885+0000.json) |
+| D12 XLS-R statistical pooling | 0.316649 | registered/default recipe | 0.105611 | [D12-dev-s42-20261201T181354240508+0000](../../experiments/D12/D12-dev-s42-20261201T181354240508+0000.json) |
+| D15 XLS-R nearest prototypes | 0.310506 | registered/default recipe | 0.105612 | [D15-dev-s42-20261201T182757770891+0000](../../experiments/D15/D15-dev-s42-20261201T182757770891+0000.json) |
+| D30 Confidence-filtered self-training | 0.292281 | registered/default recipe | 0.105612 | [D30-dev-s42-20261201T182815200952+0000](../../experiments/D30/D30-dev-s42-20261201T182815200952+0000.json) |
+| D08 XLS-R linear probe | 0.288260 | registered/default recipe | 0.105712 | [D08-dev-s42-20261201T175616814941+0000](../../experiments/D08/D08-dev-s42-20261201T175616814941+0000.json) |
+| D13 Learned XLS-R layer weighting | 0.269682 | registered/default recipe | 0.106113 | [D13-dev-s42-20261201T181837367285+0000](../../experiments/D13/D13-dev-s42-20261201T181837367285+0000.json) |
+| D33 WavLM RBF SVM | 0.259301 | adaptive follow-up | 0.047738 | [D33-dev-s42-20261201T182820752096+0000](../../experiments/D33/D33-dev-s42-20261201T182820752096+0000.json) |
 | D04 Combined acoustic random forest | 0.248087 | registered/default recipe | 0.003327 | [D04-dev-s42-20261201T175351057764+0000](../../experiments/D04/D04-dev-s42-20261201T175351057764+0000.json) |
 | D05 Log-mel CNN | 0.236825 | registered/default recipe | 0.000648 | [D05-dev-s42-20261201T175403937571+0000](../../experiments/D05/D05-dev-s42-20261201T175403937571+0000.json) |
+| D34 Speaker-grouped learned encoder stacking | 0.214426 | adaptive follow-up | 0.349684 | [D34-dev-s42-20261201T182823289278+0000](../../experiments/D34/D34-dev-s42-20261201T182823289278+0000.json) |
+| D28 Train-pool graph propagation | 0.202123 | registered/default recipe | 0.105619 | [D28-dev-s42-20261201T182809575115+0000](../../experiments/D28/D28-dev-s42-20261201T182809575115+0000.json) |
+| D24 Acoustic-unit n-grams | 0.190987 | registered/default recipe | 0.101485 | [D24-dev-s42-20261201T182803606857+0000](../../experiments/D24/D24-dev-s42-20261201T182803606857+0000.json) |
 
 Confidence curves default to uncalibrated unless an explicit saved status identifies scaling. Temperature scaling is not an out-of-distribution guarantee. Cost estimates exclude decoding/loading and remain unknown when timing provenance is missing or incompatible; cached feature wall time is never deployment latency.
 
 ## All saved validation attempts
 
-| Method | Status | Macro-F1 | Parameters | Evidence |
+| Method | Status | Macro-F1 | Configuration | Evidence |
 |---|---|---:|---|---|
-| D01 | completed | 0.359311 | `{}` | [D01-dev-s42-20261201T175331976171+0000](../../experiments/D01/D01-dev-s42-20261201T175331976171+0000.json) |
-| D02 | completed | 0.415719 | `{}` | [D02-dev-s42-20261201T175337820616+0000](../../experiments/D02/D02-dev-s42-20261201T175337820616+0000.json) |
-| D03 | completed | 0.345195 | `{}` | [D03-dev-s42-20261201T175339823389+0000](../../experiments/D03/D03-dev-s42-20261201T175339823389+0000.json) |
-| D04 | completed | 0.248087 | `{}` | [D04-dev-s42-20261201T175351057764+0000](../../experiments/D04/D04-dev-s42-20261201T175351057764+0000.json) |
-| D05 | completed | 0.236825 | `{}` | [D05-dev-s42-20261201T175403937571+0000](../../experiments/D05/D05-dev-s42-20261201T175403937571+0000.json) |
-| D06 | completed | 0.382775 | `{}` | [D06-dev-s42-20261201T175424490783+0000](../../experiments/D06/D06-dev-s42-20261201T175424490783+0000.json) |
-| D07 | completed | 0.340313 | `{}` | [D07-dev-s42-20261201T175433673556+0000](../../experiments/D07/D07-dev-s42-20261201T175433673556+0000.json) |
-| D08 | completed | 0.288260 | `{}` | [D08-dev-s42-20261201T175616814941+0000](../../experiments/D08/D08-dev-s42-20261201T175616814941+0000.json) |
-| D09 | completed | 0.380710 | `{}` | [D09-dev-s42-20261201T180100160322+0000](../../experiments/D09/D09-dev-s42-20261201T180100160322+0000.json) |
-| D10 | completed | 0.356160 | `{}` | [D10-dev-s42-20261201T180312675492+0000](../../experiments/D10/D10-dev-s42-20261201T180312675492+0000.json) |
+| D01 | completed | 0.359311 | registered/default recipe | [D01-dev-s42-20261201T175331976171+0000](../../experiments/D01/D01-dev-s42-20261201T175331976171+0000.json) |
+| D02 | completed | 0.415719 | registered/default recipe | [D02-dev-s42-20261201T175337820616+0000](../../experiments/D02/D02-dev-s42-20261201T175337820616+0000.json) |
+| D03 | completed | 0.345195 | registered/default recipe | [D03-dev-s42-20261201T175339823389+0000](../../experiments/D03/D03-dev-s42-20261201T175339823389+0000.json) |
+| D04 | completed | 0.248087 | registered/default recipe | [D04-dev-s42-20261201T175351057764+0000](../../experiments/D04/D04-dev-s42-20261201T175351057764+0000.json) |
+| D05 | completed | 0.236825 | registered/default recipe | [D05-dev-s42-20261201T175403937571+0000](../../experiments/D05/D05-dev-s42-20261201T175403937571+0000.json) |
+| D06 | completed | 0.382775 | registered/default recipe | [D06-dev-s42-20261201T175424490783+0000](../../experiments/D06/D06-dev-s42-20261201T175424490783+0000.json) |
+| D07 | completed | 0.340313 | registered/default recipe | [D07-dev-s42-20261201T175433673556+0000](../../experiments/D07/D07-dev-s42-20261201T175433673556+0000.json) |
+| D08 | completed | 0.288260 | registered/default recipe | [D08-dev-s42-20261201T175616814941+0000](../../experiments/D08/D08-dev-s42-20261201T175616814941+0000.json) |
+| D09 | completed | 0.380710 | registered/default recipe | [D09-dev-s42-20261201T180100160322+0000](../../experiments/D09/D09-dev-s42-20261201T180100160322+0000.json) |
+| D10 | completed | 0.356160 | registered/default recipe | [D10-dev-s42-20261201T180312675492+0000](../../experiments/D10/D10-dev-s42-20261201T180312675492+0000.json) |
+| D11 | completed | 0.394262 | registered/default recipe | [D11-dev-s42-20261201T180514951002+0000](../../experiments/D11/D11-dev-s42-20261201T180514951002+0000.json) |
+| D12 | completed | 0.316649 | registered/default recipe | [D12-dev-s42-20261201T181354240508+0000](../../experiments/D12/D12-dev-s42-20261201T181354240508+0000.json) |
+| D13 | completed | 0.269682 | registered/default recipe | [D13-dev-s42-20261201T181837367285+0000](../../experiments/D13/D13-dev-s42-20261201T181837367285+0000.json) |
+| D14 | completed | 0.357162 | registered/default recipe | [D14-dev-s42-20261201T182322393117+0000](../../experiments/D14/D14-dev-s42-20261201T182322393117+0000.json) |
+| D15 | completed | 0.310506 | registered/default recipe | [D15-dev-s42-20261201T182757770891+0000](../../experiments/D15/D15-dev-s42-20261201T182757770891+0000.json) |
+| D16 | completed | 0.332196 | registered/default recipe | [D16-dev-s42-20261201T182800163122+0000](../../experiments/D16/D16-dev-s42-20261201T182800163122+0000.json) |
+| D24 | completed | 0.190987 | registered/default recipe | [D24-dev-s42-20261201T182803606857+0000](../../experiments/D24/D24-dev-s42-20261201T182803606857+0000.json) |
+| D27 | completed | 0.514838 | registered/default recipe | [D27-dev-s42-20261201T182806859006+0000](../../experiments/D27/D27-dev-s42-20261201T182806859006+0000.json) |
+| D28 | completed | 0.202123 | registered/default recipe | [D28-dev-s42-20261201T182809575115+0000](../../experiments/D28/D28-dev-s42-20261201T182809575115+0000.json) |
+| D29 | completed | 0.424806 | registered/default recipe | [D29-dev-s42-20261201T182811778714+0000](../../experiments/D29/D29-dev-s42-20261201T182811778714+0000.json) |
+| D30 | completed | 0.292281 | registered/default recipe | [D30-dev-s42-20261201T182815200952+0000](../../experiments/D30/D30-dev-s42-20261201T182815200952+0000.json) |
+| D32 | completed | 0.323713 | adaptive follow-up | [D32-dev-s42-20261201T182817630885+0000](../../experiments/D32/D32-dev-s42-20261201T182817630885+0000.json) |
+| D33 | completed | 0.259301 | adaptive follow-up | [D33-dev-s42-20261201T182820752096+0000](../../experiments/D33/D33-dev-s42-20261201T182820752096+0000.json) |
+| D34 | completed | 0.214426 | adaptive follow-up | [D34-dev-s42-20261201T182823289278+0000](../../experiments/D34/D34-dev-s42-20261201T182823289278+0000.json) |
+| D35 | completed | 0.355585 | registered/default recipe | [D35-train-s42-20261201T183732545323+0000](../../experiments/D35/D35-train-s42-20261201T183732545323+0000.json) |

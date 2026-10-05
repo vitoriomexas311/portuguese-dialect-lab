@@ -31,7 +31,7 @@ The highest observed validation configuration within each method supplies its po
 | D27 Late multi-encoder fusion | 0.898640 | registered/default recipe | 0.336941 | [D27-dev-s42-20261201T174247145689+0000](../../experiments/D27/D27-dev-s42-20261201T174247145689+0000.json) |
 | D09 WavLM linear probe | 0.857752 | registered/default recipe | unknown | [D09-dev-s42-20261201T172224768160+0000](../../experiments/D09/D09-dev-s42-20261201T172224768160+0000.json) |
 | D32 WavLM shrinkage LDA | 0.818398 | adaptive follow-up | 0.040980 | [D32-dev-s42-20261201T174904695846+0000](../../experiments/D32/D32-dev-s42-20261201T174904695846+0000.json) |
-| D02 MFCC RBF SVM | 0.745255 | parameter override {"C": 10} | unknown | [D02-dev-s42-20261201T174904495426+0000](../../experiments/D02/D02-dev-s42-20261201T174904495426+0000.json) |
+| D02 MFCC RBF SVM | 0.745255 | parameter override {"C": 10} | 0.000684 | [D02-dev-s42-20261201T174904495426+0000](../../experiments/D02/D02-dev-s42-20261201T174904495426+0000.json) |
 | D12 XLS-R statistical pooling | 0.673931 | registered/default recipe | 0.105967 | [D12-dev-s42-20261201T173203775649+0000](../../experiments/D12/D12-dev-s42-20261201T173203775649+0000.json) |
 | D33 WavLM RBF SVM | 0.655609 | adaptive follow-up; parameter override {"C": 1} | 0.041003 | [D33-dev-s42-20261201T174905869796+0000](../../experiments/D33/D33-dev-s42-20261201T174905869796+0000.json) |
 | D08 XLS-R linear probe | 0.645283 | registered/default recipe | unknown | [D08-dev-s42-20261201T171903559112+0000](../../experiments/D08/D08-dev-s42-20261201T171903559112+0000.json) |
@@ -55,35 +55,35 @@ Confidence curves default to uncalibrated unless an explicit saved status identi
 
 ## All saved validation attempts
 
-| Method | Status | Macro-F1 | Parameters | Evidence |
+| Method | Status | Macro-F1 | Configuration | Evidence |
 |---|---|---:|---|---|
-| D01 | completed | 0.554364 | `{}` | [D01-dev-s42-20261201T171701854882+0000](../../experiments/D01/D01-dev-s42-20261201T171701854882+0000.json) |
-| D02 | completed | 0.643334 | `{}` | [D02-dev-s42-20261201T171706858010+0000](../../experiments/D02/D02-dev-s42-20261201T171706858010+0000.json) |
-| D02 | completed | 0.745255 | `{"C": 10}` | [D02-dev-s42-20261201T174904495426+0000](../../experiments/D02/D02-dev-s42-20261201T174904495426+0000.json) |
-| D03 | completed | 0.426217 | `{}` | [D03-dev-s42-20261201T171708769462+0000](../../experiments/D03/D03-dev-s42-20261201T171708769462+0000.json) |
-| D04 | completed | 0.516150 | `{}` | [D04-dev-s42-20261201T171716988922+0000](../../experiments/D04/D04-dev-s42-20261201T171716988922+0000.json) |
-| D05 | completed | 0.361072 | `{}` | [D05-dev-s42-20261201T171726548393+0000](../../experiments/D05/D05-dev-s42-20261201T171726548393+0000.json) |
-| D06 | completed | 0.626954 | `{}` | [D06-dev-s42-20261201T171742336525+0000](../../experiments/D06/D06-dev-s42-20261201T171742336525+0000.json) |
-| D07 | completed | 0.509222 | `{}` | [D07-dev-s42-20261201T171749518662+0000](../../experiments/D07/D07-dev-s42-20261201T171749518662+0000.json) |
-| D08 | completed | 0.645283 | `{}` | [D08-dev-s42-20261201T171903559112+0000](../../experiments/D08/D08-dev-s42-20261201T171903559112+0000.json) |
-| D09 | completed | 0.857752 | `{}` | [D09-dev-s42-20261201T172224768160+0000](../../experiments/D09/D09-dev-s42-20261201T172224768160+0000.json) |
-| D09 | completed | 0.758111 | `{"C": 0.01}` | [D09-dev-s42-20261201T174904013778+0000](../../experiments/D09/D09-dev-s42-20261201T174904013778+0000.json) |
-| D10 | completed | 0.638148 | `{}` | [D10-dev-s42-20261201T172400716805+0000](../../experiments/D10/D10-dev-s42-20261201T172400716805+0000.json) |
-| D11 | completed | 0.943249 | `{}` | [D11-dev-s42-20261201T172532816753+0000](../../experiments/D11/D11-dev-s42-20261201T172532816753+0000.json) |
-| D12 | completed | 0.673931 | `{}` | [D12-dev-s42-20261201T173203775649+0000](../../experiments/D12/D12-dev-s42-20261201T173203775649+0000.json) |
-| D13 | completed | 0.630309 | `{}` | [D13-dev-s42-20261201T173526992846+0000](../../experiments/D13/D13-dev-s42-20261201T173526992846+0000.json) |
-| D14 | completed | 0.491354 | `{}` | [D14-dev-s42-20261201T173904369581+0000](../../experiments/D14/D14-dev-s42-20261201T173904369581+0000.json) |
-| D15 | completed | 0.454470 | `{}` | [D15-dev-s42-20261201T174229524810+0000](../../experiments/D15/D15-dev-s42-20261201T174229524810+0000.json) |
-| D16 | completed | 0.629685 | `{}` | [D16-dev-s42-20261201T174232400844+0000](../../experiments/D16/D16-dev-s42-20261201T174232400844+0000.json) |
-| D17 | blocked_data | unmeasured | `{}` | [D17-dev-s42-20261201T174235642348+0000](../../experiments/D17/D17-dev-s42-20261201T174235642348+0000.json) |
-| D18 | blocked_data | unmeasured | `{}` | [D18-dev-s42-20261201T174237752691+0000](../../experiments/D18/D18-dev-s42-20261201T174237752691+0000.json) |
-| D19 | blocked_data | unmeasured | `{}` | [D19-dev-s42-20261201T174239871806+0000](../../experiments/D19/D19-dev-s42-20261201T174239871806+0000.json) |
-| D20 | blocked_data | unmeasured | `{}` | [D20-dev-s42-20261201T174242037880+0000](../../experiments/D20/D20-dev-s42-20261201T174242037880+0000.json) |
-| D24 | completed | 0.557021 | `{}` | [D24-dev-s42-20261201T174244202141+0000](../../experiments/D24/D24-dev-s42-20261201T174244202141+0000.json) |
-| D27 | completed | 0.898640 | `{}` | [D27-dev-s42-20261201T174247145689+0000](../../experiments/D27/D27-dev-s42-20261201T174247145689+0000.json) |
-| D28 | completed | 0.440271 | `{}` | [D28-dev-s42-20261201T174249601221+0000](../../experiments/D28/D28-dev-s42-20261201T174249601221+0000.json) |
-| D29 | completed | 0.633531 | `{}` | [D29-dev-s42-20261201T174251796893+0000](../../experiments/D29/D29-dev-s42-20261201T174251796893+0000.json) |
-| D30 | completed | 0.603908 | `{}` | [D30-dev-s42-20261201T174254954116+0000](../../experiments/D30/D30-dev-s42-20261201T174254954116+0000.json) |
-| D32 | completed | 0.818398 | `{}` | [D32-dev-s42-20261201T174904695846+0000](../../experiments/D32/D32-dev-s42-20261201T174904695846+0000.json) |
-| D33 | completed | 0.655609 | `{"C": 1}` | [D33-dev-s42-20261201T174905869796+0000](../../experiments/D33/D33-dev-s42-20261201T174905869796+0000.json) |
-| D34 | completed | 0.946484 | `{}` | [D34-dev-s42-20261201T174906167833+0000](../../experiments/D34/D34-dev-s42-20261201T174906167833+0000.json) |
+| D01 | completed | 0.554364 | registered/default recipe | [D01-dev-s42-20261201T171701854882+0000](../../experiments/D01/D01-dev-s42-20261201T171701854882+0000.json) |
+| D02 | completed | 0.643334 | registered/default recipe | [D02-dev-s42-20261201T171706858010+0000](../../experiments/D02/D02-dev-s42-20261201T171706858010+0000.json) |
+| D02 | completed | 0.745255 | parameter override {"C": 10} | [D02-dev-s42-20261201T174904495426+0000](../../experiments/D02/D02-dev-s42-20261201T174904495426+0000.json) |
+| D03 | completed | 0.426217 | registered/default recipe | [D03-dev-s42-20261201T171708769462+0000](../../experiments/D03/D03-dev-s42-20261201T171708769462+0000.json) |
+| D04 | completed | 0.516150 | registered/default recipe | [D04-dev-s42-20261201T171716988922+0000](../../experiments/D04/D04-dev-s42-20261201T171716988922+0000.json) |
+| D05 | completed | 0.361072 | registered/default recipe | [D05-dev-s42-20261201T171726548393+0000](../../experiments/D05/D05-dev-s42-20261201T171726548393+0000.json) |
+| D06 | completed | 0.626954 | registered/default recipe | [D06-dev-s42-20261201T171742336525+0000](../../experiments/D06/D06-dev-s42-20261201T171742336525+0000.json) |
+| D07 | completed | 0.509222 | registered/default recipe | [D07-dev-s42-20261201T171749518662+0000](../../experiments/D07/D07-dev-s42-20261201T171749518662+0000.json) |
+| D08 | completed | 0.645283 | registered/default recipe | [D08-dev-s42-20261201T171903559112+0000](../../experiments/D08/D08-dev-s42-20261201T171903559112+0000.json) |
+| D09 | completed | 0.857752 | registered/default recipe | [D09-dev-s42-20261201T172224768160+0000](../../experiments/D09/D09-dev-s42-20261201T172224768160+0000.json) |
+| D09 | completed | 0.758111 | parameter override {"C": 0.01} | [D09-dev-s42-20261201T174904013778+0000](../../experiments/D09/D09-dev-s42-20261201T174904013778+0000.json) |
+| D10 | completed | 0.638148 | registered/default recipe | [D10-dev-s42-20261201T172400716805+0000](../../experiments/D10/D10-dev-s42-20261201T172400716805+0000.json) |
+| D11 | completed | 0.943249 | registered/default recipe | [D11-dev-s42-20261201T172532816753+0000](../../experiments/D11/D11-dev-s42-20261201T172532816753+0000.json) |
+| D12 | completed | 0.673931 | registered/default recipe | [D12-dev-s42-20261201T173203775649+0000](../../experiments/D12/D12-dev-s42-20261201T173203775649+0000.json) |
+| D13 | completed | 0.630309 | registered/default recipe | [D13-dev-s42-20261201T173526992846+0000](../../experiments/D13/D13-dev-s42-20261201T173526992846+0000.json) |
+| D14 | completed | 0.491354 | registered/default recipe | [D14-dev-s42-20261201T173904369581+0000](../../experiments/D14/D14-dev-s42-20261201T173904369581+0000.json) |
+| D15 | completed | 0.454470 | registered/default recipe | [D15-dev-s42-20261201T174229524810+0000](../../experiments/D15/D15-dev-s42-20261201T174229524810+0000.json) |
+| D16 | completed | 0.629685 | registered/default recipe | [D16-dev-s42-20261201T174232400844+0000](../../experiments/D16/D16-dev-s42-20261201T174232400844+0000.json) |
+| D17 | blocked_data | unmeasured | registered/default recipe | [D17-dev-s42-20261201T174235642348+0000](../../experiments/D17/D17-dev-s42-20261201T174235642348+0000.json) |
+| D18 | blocked_data | unmeasured | registered/default recipe | [D18-dev-s42-20261201T174237752691+0000](../../experiments/D18/D18-dev-s42-20261201T174237752691+0000.json) |
+| D19 | blocked_data | unmeasured | registered/default recipe | [D19-dev-s42-20261201T174239871806+0000](../../experiments/D19/D19-dev-s42-20261201T174239871806+0000.json) |
+| D20 | blocked_data | unmeasured | registered/default recipe | [D20-dev-s42-20261201T174242037880+0000](../../experiments/D20/D20-dev-s42-20261201T174242037880+0000.json) |
+| D24 | completed | 0.557021 | registered/default recipe | [D24-dev-s42-20261201T174244202141+0000](../../experiments/D24/D24-dev-s42-20261201T174244202141+0000.json) |
+| D27 | completed | 0.898640 | registered/default recipe | [D27-dev-s42-20261201T174247145689+0000](../../experiments/D27/D27-dev-s42-20261201T174247145689+0000.json) |
+| D28 | completed | 0.440271 | registered/default recipe | [D28-dev-s42-20261201T174249601221+0000](../../experiments/D28/D28-dev-s42-20261201T174249601221+0000.json) |
+| D29 | completed | 0.633531 | registered/default recipe | [D29-dev-s42-20261201T174251796893+0000](../../experiments/D29/D29-dev-s42-20261201T174251796893+0000.json) |
+| D30 | completed | 0.603908 | registered/default recipe | [D30-dev-s42-20261201T174254954116+0000](../../experiments/D30/D30-dev-s42-20261201T174254954116+0000.json) |
+| D32 | completed | 0.818398 | adaptive follow-up | [D32-dev-s42-20261201T174904695846+0000](../../experiments/D32/D32-dev-s42-20261201T174904695846+0000.json) |
+| D33 | completed | 0.655609 | adaptive follow-up; parameter override {"C": 1} | [D33-dev-s42-20261201T174905869796+0000](../../experiments/D33/D33-dev-s42-20261201T174905869796+0000.json) |
+| D34 | completed | 0.946484 | adaptive follow-up | [D34-dev-s42-20261201T174906167833+0000](../../experiments/D34/D34-dev-s42-20261201T174906167833+0000.json) |
