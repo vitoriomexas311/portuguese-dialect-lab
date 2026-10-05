@@ -262,7 +262,10 @@ def render(report, output):
     fig.text(.5, .025, "Five-region development diagnostic • 142 clips / 13 contributor groups • 95% stratified group-bootstrap intervals (1,000 draws)\nThreshold uses known development only at ≥90% empirical known coverage; same known examples reused. Not worldwide OOD evidence.", ha="center", va="bottom", fontsize=10)
     fig.tight_layout(rect=(0, .13, 1, .91))
     for ext in ("png", "svg"):
-        fig.savefig(Path(output) / f"regional-label-holdout.{ext}", dpi=180, bbox_inches="tight")
+        target = Path(output) / f"regional-label-holdout.{ext}"
+        fig.savefig(target, dpi=180, bbox_inches="tight")
+        if ext == "svg":
+            target.write_text("\n".join(line.rstrip() for line in target.read_text().splitlines()) + "\n")
     plt.close(fig)
 
 
