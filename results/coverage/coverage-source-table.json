@@ -1,0 +1,1123 @@
+{
+  "provenance": {
+    "source_commit": "2417c150f7d6c431c9179fc7809dd236efd449a1",
+    "inputs": {
+      "taxonomy": {
+        "path": "configs/taxonomy.v0.1.json",
+        "sha256": "01f9f6962c9b15a80da19a6a2cbb69ed6cecfcc6924b67dd01ab8bb7000ed8a3"
+      },
+      "national": {
+        "path": "results/data/benchmark.json",
+        "sha256": "e4e6822ffd0af3b2d6422fa1bc48913f8ab569dc19d67f5087bdda245965105a"
+      },
+      "regional5": {
+        "path": "results/data/benchmark-regional.json",
+        "sha256": "3ebc7c86699b27bb3e51451149775e251779f15ec7376c2c199f9858a90405ec"
+      },
+      "broad22": {
+        "path": "results/data/benchmark-regional22.json",
+        "sha256": "3cae6dd7f606fed7d72ac1fa176f9d21f90d02bd03c92b800c055e85ecd779a1"
+      },
+      "hierarchy22": {
+        "path": "results/data/benchmark-hierarchy22.json",
+        "sha256": "6e91cfbf68e8441b10ea09e8762f5c15e1ff58e40c7247795140d06eb75624b4"
+      },
+      "cv22_raw": {
+        "path": "results/data/common-voice22-acquisition-audit.json",
+        "sha256": "3fcc2b584e80ae525d27ca3c01f8f294f76130acaa6c3e107a6554a457697d83"
+      },
+      "overseas": {
+        "path": "results/data/overseas-source-audit.json",
+        "sha256": "23665ebba31b7778ca21a3a96f82fe75f958baff7a6443f355cad55db84256db"
+      },
+      "overlap": {
+        "path": "results/data/cohort-overlap.json",
+        "sha256": "18e3608f8345560e2a0d1f67d534153ccb969c461881e6ac843235f15fedefb7"
+      },
+      "cordial": {
+        "path": "results/data/cordial-pilot.json",
+        "sha256": "32d627138a84a00f1029d978a0eb2bbf2977b286556681efbb3273e265ffde69"
+      }
+    },
+    "policy": "Only git-show of these committed taxonomy/aggregate JSON files; no raw manifests, audio, model or quality-score inputs.",
+    "generator_commit": "d63930542718dde4033cbd946baff3f88e8bfd04",
+    "generator_file_sha256": "117c86df0e3a3fb60fb830217d53f7ea9a29c60efd8e459c7e78ea3f732d4a34"
+  },
+  "taxonomy_version": "0.1-research-inventory",
+  "status_definition": {
+    "supported": "Exact operational target with qualifying primary data; no accuracy claim",
+    "exploratory": "Acquired exact-category corpus labels; insufficient primary eligibility",
+    "unsupported": "No qualifying exact-target benchmark established; not a measured zero-speaker population"
+  },
+  "status_counts": {
+    "supported": 0,
+    "exploratory": 4,
+    "unsupported": 26
+  },
+  "inventory": [
+    {
+      "target_id": "pt-BR-belem",
+      "name": "Belém/Pará speech",
+      "display_name": "Belém/Pará",
+      "branch": "Brazil",
+      "level": "regional_research_target",
+      "parent": "pt-BR",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-BR-fortaleza",
+      "name": "Fortaleza/Ceará speech",
+      "display_name": "Fortaleza/Ceará",
+      "branch": "Brazil",
+      "level": "regional_research_target",
+      "parent": "pt-BR-nordeste",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-BR-recife",
+      "name": "Recife speech",
+      "display_name": "Recife",
+      "branch": "Brazil",
+      "level": "regional_research_target",
+      "parent": "pt-BR-nordeste",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-BR-salvador",
+      "name": "Salvador/Bahia speech",
+      "display_name": "Salvador/Bahia",
+      "branch": "Brazil",
+      "level": "regional_research_target",
+      "parent": "pt-BR-nordeste",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-BR-minas_gerais",
+      "name": "Minas Gerais Portuguese (regional research target)",
+      "display_name": "Minas Gerais Portuguese",
+      "branch": "Brazil",
+      "level": "regional_research_target",
+      "parent": "pt-BR",
+      "status": "exploratory",
+      "cv17_frozen_groups": 13,
+      "cv22_raw_pool_groups": 17,
+      "speaker_support_state": "measured_corpus_account_groups",
+      "primary_supported": false,
+      "scope_note": "Mineiro self-report is broader than Belo Horizonte. Do not equate these scopes.",
+      "evidence": [
+        "results/data/benchmark-regional.json",
+        "results/data/common-voice22-acquisition-audit.json"
+      ]
+    },
+    {
+      "target_id": "pt-BR-interior_sp",
+      "name": "Interior São Paulo speech (heterogeneous regional research target)",
+      "display_name": "Interior São Paulo",
+      "branch": "Brazil",
+      "level": "regional_research_target",
+      "parent": "pt-BR-sao_paulo_state_self_report",
+      "status": "exploratory",
+      "cv17_frozen_groups": 10,
+      "cv22_raw_pool_groups": 13,
+      "speaker_support_state": "measured_corpus_account_groups",
+      "primary_supported": false,
+      "scope_note": "ALIP supplies one sampled interior community; Common Voice interior self-reports are broader and are not automatically that community.",
+      "evidence": [
+        "results/data/benchmark-regional.json",
+        "results/data/common-voice22-acquisition-audit.json"
+      ]
+    },
+    {
+      "target_id": "pt-BR-sao_paulo",
+      "name": "São Paulo city speech",
+      "display_name": "São Paulo city",
+      "branch": "Brazil",
+      "level": "regional_research_target",
+      "parent": "pt-BR-sao_paulo_state_self_report",
+      "status": "exploratory",
+      "cv17_frozen_groups": 8,
+      "cv22_raw_pool_groups": 9,
+      "speaker_support_state": "measured_corpus_account_groups",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": [
+        "results/data/benchmark-regional.json",
+        "results/data/common-voice22-acquisition-audit.json"
+      ]
+    },
+    {
+      "target_id": "pt-BR-rio_janeiro",
+      "name": "Rio de Janeiro city speech",
+      "display_name": "Rio de Janeiro city",
+      "branch": "Brazil",
+      "level": "regional_research_target",
+      "parent": "pt-BR",
+      "status": "exploratory",
+      "cv17_frozen_groups": 16,
+      "cv22_raw_pool_groups": 19,
+      "speaker_support_state": "measured_corpus_account_groups",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": [
+        "results/data/benchmark-regional.json",
+        "results/data/common-voice22-acquisition-audit.json"
+      ]
+    },
+    {
+      "target_id": "pt-BR-brasilia",
+      "name": "Brasília speech",
+      "display_name": "Brasília",
+      "branch": "Brazil",
+      "level": "regional_research_target",
+      "parent": "pt-BR",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-BR-curitiba",
+      "name": "Curitiba/Paraná speech",
+      "display_name": "Curitiba/Paraná",
+      "branch": "Brazil",
+      "level": "regional_research_target",
+      "parent": "pt-BR-south_self_report",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-BR-florianopolis",
+      "name": "Florianópolis speech",
+      "display_name": "Florianópolis",
+      "branch": "Brazil",
+      "level": "regional_research_target",
+      "parent": "pt-BR-south_self_report",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-BR-porto_alegre",
+      "name": "Porto Alegre/Rio Grande do Sul speech",
+      "display_name": "Porto Alegre/Rio Grande do Sul",
+      "branch": "Brazil",
+      "level": "regional_research_target",
+      "parent": "pt-BR-south_self_report",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-PT-alto_minho",
+      "name": "Alto Minho speech",
+      "display_name": "Alto Minho",
+      "branch": "Portugal",
+      "level": "regional_research_target",
+      "parent": "pt-PT",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-PT-tras_os_montes",
+      "name": "Trás-os-Montes speech",
+      "display_name": "Trás-os-Montes",
+      "branch": "Portugal",
+      "level": "regional_research_target",
+      "parent": "pt-PT",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-PT-baixo_minho_douro",
+      "name": "Baixo Minho/Douro Litoral speech",
+      "display_name": "Baixo Minho/Douro Litoral",
+      "branch": "Portugal",
+      "level": "regional_research_target",
+      "parent": "pt-PT",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-PT-beira_litoral",
+      "name": "Beira Litoral speech",
+      "display_name": "Beira Litoral",
+      "branch": "Portugal",
+      "level": "regional_research_target",
+      "parent": "pt-PT",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-PT-beira_interior",
+      "name": "Beira Interior speech",
+      "display_name": "Beira Interior",
+      "branch": "Portugal",
+      "level": "regional_research_target",
+      "parent": "pt-PT",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-PT-lisboa_estremadura",
+      "name": "Lisboa/Estremadura speech",
+      "display_name": "Lisboa/Estremadura",
+      "branch": "Portugal",
+      "level": "regional_research_target",
+      "parent": "pt-PT",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-PT-alentejo",
+      "name": "Alentejo speech",
+      "display_name": "Alentejo",
+      "branch": "Portugal",
+      "level": "regional_research_target",
+      "parent": "pt-PT",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-PT-algarve",
+      "name": "Algarve speech",
+      "display_name": "Algarve",
+      "branch": "Portugal",
+      "level": "regional_research_target",
+      "parent": "pt-PT",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-PT-azores",
+      "name": "Azorean Portuguese (aggregate research target)",
+      "display_name": "Azorean Portuguese",
+      "branch": "Portugal",
+      "level": "regional_research_target",
+      "parent": "pt-PT",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-PT-madeira",
+      "name": "Madeiran Portuguese",
+      "display_name": "Madeiran Portuguese",
+      "branch": "Portugal",
+      "level": "regional_research_target",
+      "parent": "pt-PT",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-AO",
+      "name": "Angolan Portuguese",
+      "display_name": "Angolan Portuguese",
+      "branch": "Overseas",
+      "level": "community_variety_research_target",
+      "parent": "pt",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-MZ",
+      "name": "Mozambican Portuguese",
+      "display_name": "Mozambican Portuguese",
+      "branch": "Overseas",
+      "level": "community_variety_research_target",
+      "parent": "pt",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-CV",
+      "name": "Cape Verdean Portuguese",
+      "display_name": "Cape Verdean Portuguese",
+      "branch": "Overseas",
+      "level": "community_variety_research_target",
+      "parent": "pt",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-GW",
+      "name": "Guinea-Bissau Portuguese",
+      "display_name": "Guinea-Bissau Portuguese",
+      "branch": "Overseas",
+      "level": "community_variety_research_target",
+      "parent": "pt",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-ST",
+      "name": "São Tomé and Príncipe Portuguese",
+      "display_name": "São Tomé and Príncipe Portuguese",
+      "branch": "Overseas",
+      "level": "community_variety_research_target",
+      "parent": "pt",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-TL",
+      "name": "Timorese Portuguese",
+      "display_name": "Timorese Portuguese",
+      "branch": "Overseas",
+      "level": "community_variety_research_target",
+      "parent": "pt",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-IN",
+      "name": "Goan Portuguese",
+      "display_name": "Goan Portuguese",
+      "branch": "Overseas",
+      "level": "community_variety_research_target",
+      "parent": "pt",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    },
+    {
+      "target_id": "pt-MO",
+      "name": "Macanese Portuguese",
+      "display_name": "Macanese Portuguese",
+      "branch": "Overseas",
+      "level": "community_variety_research_target",
+      "parent": "pt",
+      "status": "unsupported",
+      "cv17_frozen_groups": null,
+      "cv22_raw_pool_groups": null,
+      "speaker_support_state": "unknown_or_not_acquired_for_exact_target",
+      "primary_supported": false,
+      "scope_note": "Exact target only; parent labels cannot establish this leaf",
+      "evidence": []
+    }
+  ],
+  "benchmark_panels": [
+    {
+      "key": "national",
+      "title": "CV17 · Two national varieties",
+      "scope": "Primary-eligible broad labels; not regional leaves",
+      "audit": "results/data/benchmark.json",
+      "manifest_digest": "b4cccae2f43e453c7baa341d591d2ef8691b31e6debcd3af54fd76d1a66aad0b",
+      "rows": [
+        {
+          "label": "pt-BR",
+          "name": "Brazilian Portuguese",
+          "groups": 58,
+          "primary_data_eligible": true,
+          "minutes_10s_condition": 48.07633333333333,
+          "splits": {
+            "train": {
+              "speakers": 34,
+              "clips": 377
+            },
+            "dev": {
+              "speakers": 12,
+              "clips": 85
+            },
+            "test": {
+              "speakers": 12,
+              "clips": 132
+            }
+          },
+          "label_level": [
+            "variety"
+          ],
+          "label_provenance": [
+            "self_report:CommonVoice17:variant"
+          ]
+        },
+        {
+          "label": "pt-PT",
+          "name": "European Portuguese",
+          "groups": 29,
+          "primary_data_eligible": true,
+          "minutes_10s_condition": 19.706866666666667,
+          "splits": {
+            "train": {
+              "speakers": 17,
+              "clips": 157
+            },
+            "dev": {
+              "speakers": 6,
+              "clips": 29
+            },
+            "test": {
+              "speakers": 6,
+              "clips": 63
+            }
+          },
+          "label_level": [
+            "variety"
+          ],
+          "label_provenance": [
+            "self_report:CommonVoice17:variant"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "regional5",
+      "title": "CV17 · Five regional categories",
+      "scope": "Exploratory; unequal geographic scales",
+      "audit": "results/data/benchmark-regional.json",
+      "manifest_digest": "a5a1e2dd0ea6ff010cc1e3e598bd545ca36552c3de98a1232008365a14933c15",
+      "rows": [
+        {
+          "label": "pt-BR-interior_sp",
+          "name": "Interior São Paulo",
+          "groups": 10,
+          "primary_data_eligible": false,
+          "minutes_10s_condition": 10.296600000000003,
+          "splits": {
+            "train": {
+              "speakers": 6,
+              "clips": 79
+            },
+            "dev": {
+              "speakers": 2,
+              "clips": 21
+            },
+            "test": {
+              "speakers": 2,
+              "clips": 21
+            }
+          },
+          "label_level": [
+            "regional_self_report"
+          ],
+          "label_provenance": [
+            "self_report:CommonVoice17:accents:exact_reviewed_mapping"
+          ]
+        },
+        {
+          "label": "pt-BR-minas_gerais",
+          "name": "Minas Gerais Portuguese",
+          "groups": 13,
+          "primary_data_eligible": false,
+          "minutes_10s_condition": 8.985600000000002,
+          "splits": {
+            "train": {
+              "speakers": 7,
+              "clips": 74
+            },
+            "dev": {
+              "speakers": 3,
+              "clips": 41
+            },
+            "test": {
+              "speakers": 3,
+              "clips": 8
+            }
+          },
+          "label_level": [
+            "regional_self_report"
+          ],
+          "label_provenance": [
+            "self_report:CommonVoice17:accents:exact_reviewed_mapping"
+          ]
+        },
+        {
+          "label": "pt-BR-nordeste",
+          "name": "Northeast (broad)",
+          "groups": 15,
+          "primary_data_eligible": false,
+          "minutes_10s_condition": 11.281800000000006,
+          "splits": {
+            "train": {
+              "speakers": 9,
+              "clips": 105
+            },
+            "dev": {
+              "speakers": 3,
+              "clips": 16
+            },
+            "test": {
+              "speakers": 3,
+              "clips": 26
+            }
+          },
+          "label_level": [
+            "regional_self_report"
+          ],
+          "label_provenance": [
+            "self_report:CommonVoice17:accents:exact_reviewed_mapping"
+          ]
+        },
+        {
+          "label": "pt-BR-rio_janeiro",
+          "name": "Rio de Janeiro city",
+          "groups": 16,
+          "primary_data_eligible": false,
+          "minutes_10s_condition": 12.218133333333334,
+          "splits": {
+            "train": {
+              "speakers": 10,
+              "clips": 112
+            },
+            "dev": {
+              "speakers": 3,
+              "clips": 40
+            },
+            "test": {
+              "speakers": 3,
+              "clips": 8
+            }
+          },
+          "label_level": [
+            "regional_self_report"
+          ],
+          "label_provenance": [
+            "self_report:CommonVoice17:accents:exact_reviewed_mapping"
+          ]
+        },
+        {
+          "label": "pt-BR-sao_paulo",
+          "name": "São Paulo city",
+          "groups": 8,
+          "primary_data_eligible": false,
+          "minutes_10s_condition": 9.236266666666669,
+          "splits": {
+            "train": {
+              "speakers": 4,
+              "clips": 46
+            },
+            "dev": {
+              "speakers": 2,
+              "clips": 24
+            },
+            "test": {
+              "speakers": 2,
+              "clips": 36
+            }
+          },
+          "label_level": [
+            "regional_self_report"
+          ],
+          "label_provenance": [
+            "self_report:CommonVoice17:accents:exact_reviewed_mapping"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "broad22",
+      "title": "CV22 · Two broad Brazilian regions",
+      "scope": "Primary-eligible broad self-report categories",
+      "audit": "results/data/benchmark-regional22.json",
+      "manifest_digest": "c2a075a7e0509073ba00d2f78a0798c19a82bfff5008cf93f3cc14cd48b49b73",
+      "rows": [
+        {
+          "label": "pt-BR-sao_paulo_state_self_report",
+          "name": "São Paulo state (broad)",
+          "groups": 24,
+          "primary_data_eligible": true,
+          "minutes_10s_condition": 19.676866666666676,
+          "splits": {
+            "train": {
+              "speakers": 14,
+              "clips": 162
+            },
+            "dev": {
+              "speakers": 5,
+              "clips": 32
+            },
+            "test": {
+              "speakers": 5,
+              "clips": 45
+            }
+          },
+          "label_level": [
+            "broad_regional_self_report"
+          ],
+          "label_provenance": [
+            "self_report:CommonVoice22:accents:exact_reviewed_mapping"
+          ]
+        },
+        {
+          "label": "pt-BR-south_self_report",
+          "name": "Southern Brazil (broad)",
+          "groups": 23,
+          "primary_data_eligible": true,
+          "minutes_10s_condition": 17.537866666666652,
+          "splits": {
+            "train": {
+              "speakers": 13,
+              "clips": 110
+            },
+            "dev": {
+              "speakers": 5,
+              "clips": 82
+            },
+            "test": {
+              "speakers": 5,
+              "clips": 12
+            }
+          },
+          "label_level": [
+            "broad_regional_self_report"
+          ],
+          "label_provenance": [
+            "self_report:CommonVoice22:accents:exact_reviewed_mapping"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hierarchy22",
+      "title": "CV22 · Mixed-resolution hierarchy",
+      "scope": "Exploratory task: two BR regions + unspecified PT",
+      "audit": "results/data/benchmark-hierarchy22.json",
+      "manifest_digest": "dd5d66cc926e0ea3acb89b21ee5c817d749406ee8455a3e6f577b408106eedb8",
+      "rows": [
+        {
+          "label": "pt-BR-sao_paulo_state_self_report",
+          "name": "São Paulo state (broad)",
+          "groups": 24,
+          "primary_data_eligible": true,
+          "minutes_10s_condition": 19.676866666666676,
+          "splits": {
+            "train": {
+              "speakers": 14,
+              "clips": 136
+            },
+            "dev": {
+              "speakers": 5,
+              "clips": 58
+            },
+            "test": {
+              "speakers": 5,
+              "clips": 45
+            }
+          },
+          "label_level": [
+            "hierarchical_mixed_resolution"
+          ],
+          "label_provenance": [
+            "self_report:CommonVoice22:accents:exact_reviewed_mapping"
+          ]
+        },
+        {
+          "label": "pt-BR-south_self_report",
+          "name": "Southern Brazil (broad)",
+          "groups": 23,
+          "primary_data_eligible": true,
+          "minutes_10s_condition": 17.537866666666652,
+          "splits": {
+            "train": {
+              "speakers": 13,
+              "clips": 116
+            },
+            "dev": {
+              "speakers": 5,
+              "clips": 65
+            },
+            "test": {
+              "speakers": 5,
+              "clips": 23
+            }
+          },
+          "label_level": [
+            "hierarchical_mixed_resolution"
+          ],
+          "label_provenance": [
+            "self_report:CommonVoice22:accents:exact_reviewed_mapping"
+          ]
+        },
+        {
+          "label": "pt-PT-unspecified",
+          "name": "Portugal (region unspecified)",
+          "groups": 30,
+          "primary_data_eligible": true,
+          "minutes_10s_condition": 15.458200000000003,
+          "splits": {
+            "train": {
+              "speakers": 18,
+              "clips": 124
+            },
+            "dev": {
+              "speakers": 6,
+              "clips": 43
+            },
+            "test": {
+              "speakers": 6,
+              "clips": 18
+            }
+          },
+          "label_level": [
+            "hierarchical_mixed_resolution"
+          ],
+          "label_provenance": [
+            "self_report:CommonVoice22:variant:Portuguese(Portugal);regional_unspecified"
+          ]
+        }
+      ]
+    }
+  ],
+  "overseas_gaps": [
+    {
+      "target_id": "pt-AO",
+      "name": "Angolan Portuguese",
+      "lead": "PALMA · Luanda",
+      "published_or_indexed_quantity": 58,
+      "quantity_type": "published_interviews_not_audited_usable_groups",
+      "published_hours": 34,
+      "potential_display": "58 interviews",
+      "acquired_qualifying_groups": null,
+      "audio_gap": "Public audio export unverified",
+      "rights_gap": "Dataset terms unverified",
+      "grouping_gap": "Codes described; actual export unverified",
+      "source_id": "palma",
+      "source_urls": [
+        "https://aclanthology.org/2022.lrec-1.539.pdf"
+      ],
+      "source_rights_verbatim_audit": "Dataset license unspecified future Creative Commons academic authenticated distribution in 2022 paper; article CC-BY-NC is not dataset permission",
+      "source_audio_verbatim_audit": "Recordings documented; current public authorized download unverified",
+      "status": "unsupported_no_qualifying_benchmark_established"
+    },
+    {
+      "target_id": "pt-MZ",
+      "name": "Mozambican Portuguese",
+      "lead": "PALMA · Maputo",
+      "published_or_indexed_quantity": 70,
+      "quantity_type": "published_interviews_not_audited_usable_groups",
+      "published_hours": 42,
+      "potential_display": "70 interviews",
+      "acquired_qualifying_groups": null,
+      "audio_gap": "Public audio export unverified",
+      "rights_gap": "Dataset terms unverified",
+      "grouping_gap": "Codes described; actual export unverified",
+      "source_id": "palma",
+      "source_urls": [
+        "https://aclanthology.org/2022.lrec-1.539.pdf"
+      ],
+      "source_rights_verbatim_audit": "Dataset license unspecified future Creative Commons academic authenticated distribution in 2022 paper; article CC-BY-NC is not dataset permission",
+      "source_audio_verbatim_audit": "Recordings documented; current public authorized download unverified",
+      "status": "unsupported_no_qualifying_benchmark_established"
+    },
+    {
+      "target_id": "pt-CV",
+      "name": "Cape Verdean Portuguese",
+      "lead": "CLUL · Praia",
+      "published_or_indexed_quantity": 30,
+      "quantity_type": "published_profiles_not_audited_usable_groups",
+      "published_hours": null,
+      "potential_display": "30 profiles",
+      "acquired_qualifying_groups": null,
+      "audio_gap": "Official audio ZIP; not acquired",
+      "rights_gap": "Reuse terms unverified",
+      "grouping_gap": "Profile-to-audio linkage unverified",
+      "source_id": "clul-cape-verde",
+      "source_urls": [
+        "https://www.clul.ulisboa.pt/recurso/corpus-de-portugues-de-cabo-verde",
+        "https://www.clul.ulisboa.pt/files/ENTRVISTAS.zip"
+      ],
+      "source_rights_verbatim_audit": "No dataset reuse license found on official page; site reserves rights",
+      "source_audio_verbatim_audit": "Official linked ZIP HEAD200,396064277 bytes; audio not downloaded",
+      "status": "unsupported_no_qualifying_benchmark_established"
+    },
+    {
+      "target_id": "pt-GW",
+      "name": "Guinea-Bissau Portuguese",
+      "lead": "PROFALA · migrant cohort",
+      "published_or_indexed_quantity": 20,
+      "quantity_type": "indexed_media_targets_not_verified_speakers",
+      "published_hours": null,
+      "potential_display": "20 media targets",
+      "acquired_qualifying_groups": null,
+      "audio_gap": "Indexed media; not acquired",
+      "rights_gap": "Reuse terms unverified",
+      "grouping_gap": "Media targets are not verified speakers",
+      "source_id": "profala-overseas",
+      "source_urls": [
+        "https://profala.ufc.br/pt/corpus-do-projeto-audio/",
+        "https://profala.ufc.br/pt/o-portugues-falado-nos-paises-africanos-de-lingua-oficial-portuguesa-palop-e-no-timor-leste/corpus-do-projeto/",
+        "https://profala.ufc.br/pt/o-portugues-falado-nos-paises-africanos-de-lingua-oficial-portuguesa-palop-e-no-timor-leste/codificacao-dos-arquivos-audio-e-transcricoes/",
+        "https://profala.ufc.br/pt/o-portugues-falado-nos-paises-africanos-de-lingua-oficial-portuguesa-palop-e-no-timor-leste/forma-de-citacao-do-corpus/",
+        "https://www.periodicos.ufc.br/eu/article/view/63643"
+      ],
+      "source_rights_verbatim_audit": "No dataset reuse license found; public media links/citation do not establish training permission",
+      "source_audio_verbatim_audit": "Official index links YouTube and Drive; media playability not checked,no audio acquired",
+      "status": "unsupported_no_qualifying_benchmark_established"
+    },
+    {
+      "target_id": "pt-ST",
+      "name": "São Tomé and Príncipe Portuguese",
+      "lead": "PALMA · urban São Tomé",
+      "published_or_indexed_quantity": 77,
+      "quantity_type": "published_interviews_not_audited_usable_groups",
+      "published_hours": 32,
+      "potential_display": "77 interviews",
+      "acquired_qualifying_groups": null,
+      "audio_gap": "Public audio export unverified",
+      "rights_gap": "Dataset terms unverified",
+      "grouping_gap": "Príncipe coverage not established",
+      "source_id": "palma",
+      "source_urls": [
+        "https://aclanthology.org/2022.lrec-1.539.pdf"
+      ],
+      "source_rights_verbatim_audit": "Dataset license unspecified future Creative Commons academic authenticated distribution in 2022 paper; article CC-BY-NC is not dataset permission",
+      "source_audio_verbatim_audit": "Recordings documented; current public authorized download unverified",
+      "status": "unsupported_no_qualifying_benchmark_established"
+    },
+    {
+      "target_id": "pt-TL",
+      "name": "Timorese Portuguese",
+      "lead": "PROFALA · migrant cohort",
+      "published_or_indexed_quantity": 17,
+      "quantity_type": "indexed_media_targets_not_verified_speakers",
+      "published_hours": null,
+      "potential_display": "17 media targets",
+      "acquired_qualifying_groups": null,
+      "audio_gap": "Indexed media; not acquired",
+      "rights_gap": "Reuse terms unverified",
+      "grouping_gap": "Independent habitual groups unverified",
+      "source_id": "profala-overseas",
+      "source_urls": [
+        "https://profala.ufc.br/pt/corpus-do-projeto-audio/",
+        "https://profala.ufc.br/pt/o-portugues-falado-nos-paises-africanos-de-lingua-oficial-portuguesa-palop-e-no-timor-leste/corpus-do-projeto/",
+        "https://profala.ufc.br/pt/o-portugues-falado-nos-paises-africanos-de-lingua-oficial-portuguesa-palop-e-no-timor-leste/codificacao-dos-arquivos-audio-e-transcricoes/",
+        "https://profala.ufc.br/pt/o-portugues-falado-nos-paises-africanos-de-lingua-oficial-portuguesa-palop-e-no-timor-leste/forma-de-citacao-do-corpus/",
+        "https://www.periodicos.ufc.br/eu/article/view/63643"
+      ],
+      "source_rights_verbatim_audit": "No dataset reuse license found; public media links/citation do not establish training permission",
+      "source_audio_verbatim_audit": "Official index links YouTube and Drive; media playability not checked,no audio acquired",
+      "status": "unsupported_no_qualifying_benchmark_established"
+    },
+    {
+      "target_id": "pt-IN",
+      "name": "Goan Portuguese",
+      "lead": "Português Falado",
+      "published_or_indexed_quantity": 3,
+      "quantity_type": "recordings_not_verified_speakers",
+      "published_hours": null,
+      "potential_display": "3 recordings",
+      "acquired_qualifying_groups": null,
+      "audio_gap": "Official archive; not acquired",
+      "rights_gap": "MIT/noncommercial metadata conflict",
+      "grouping_gap": "Exact speaker count unknown",
+      "source_id": "portugues-falado-worldwide",
+      "source_urls": [
+        "https://www.clul.ulisboa.pt/recurso/portugues-falado-variedades-geograficas-e-sociais",
+        "https://www.clul.ulisboa.pt/sectores/linguistica_de_corpus/Portugues_Falado/Instrucoes%20de%20utilizacao.txt",
+        "https://catalog.elra.info/en-us/repository/browse/ELRA-S0345/",
+        "https://portulanclarin.net/repository/browse/spoken-portuguese-geographical-and-social-varieties/12fdc090a35e11e1a404080027e73ea2c200dc17aff642fe980ba7a2da7f5ca1/"
+      ],
+      "source_rights_verbatim_audit": "CLUL free download; PORTULAN simultaneously MIT and academic-noncommercial restrictions; operative license requires clarification",
+      "source_audio_verbatim_audit": "Official ZIP links; Goa HEAD200,31509121 bytes; no archive downloaded",
+      "status": "unsupported_no_qualifying_benchmark_established"
+    },
+    {
+      "target_id": "pt-MO",
+      "name": "Macanese Portuguese",
+      "lead": "Português Falado",
+      "published_or_indexed_quantity": 5,
+      "quantity_type": "recordings_not_verified_speakers",
+      "published_hours": null,
+      "potential_display": "5 recordings",
+      "acquired_qualifying_groups": null,
+      "audio_gap": "Official archive; not acquired",
+      "rights_gap": "MIT/noncommercial metadata conflict",
+      "grouping_gap": "Learner cohort excluded; community groups unknown",
+      "source_id": "portugues-falado-worldwide",
+      "source_urls": [
+        "https://www.clul.ulisboa.pt/recurso/portugues-falado-variedades-geograficas-e-sociais",
+        "https://www.clul.ulisboa.pt/sectores/linguistica_de_corpus/Portugues_Falado/Instrucoes%20de%20utilizacao.txt",
+        "https://catalog.elra.info/en-us/repository/browse/ELRA-S0345/",
+        "https://portulanclarin.net/repository/browse/spoken-portuguese-geographical-and-social-varieties/12fdc090a35e11e1a404080027e73ea2c200dc17aff642fe980ba7a2da7f5ca1/"
+      ],
+      "source_rights_verbatim_audit": "CLUL free download; PORTULAN simultaneously MIT and academic-noncommercial restrictions; operative license requires clarification",
+      "source_audio_verbatim_audit": "Official ZIP links; Goa HEAD200,31509121 bytes; no archive downloaded",
+      "status": "unsupported_no_qualifying_benchmark_established"
+    }
+  ],
+  "nonadditivity": {
+    "policy": "Never add CV17/CV22 groups or related benchmark totals; shared accounts/audio and different scopes remain separate.",
+    "audited_pairwise_overlaps": [
+      {
+        "left": "cv17_national_frozen",
+        "right": "cv17_regional_frozen",
+        "clip_ids": 137,
+        "cv_clients": 14
+      },
+      {
+        "left": "cv17_national_frozen",
+        "right": "cv22_broad_regional_frozen",
+        "clip_ids": 53,
+        "cv_clients": 5
+      },
+      {
+        "left": "cv17_national_frozen",
+        "right": "cv22_hierarchy_frozen",
+        "clip_ids": 132,
+        "cv_clients": 22
+      },
+      {
+        "left": "cv17_national_frozen",
+        "right": "domain_mixed_frozen",
+        "clip_ids": 843,
+        "cv_clients": 87
+      },
+      {
+        "left": "cv17_regional_frozen",
+        "right": "domain_mixed_frozen",
+        "clip_ids": 137,
+        "cv_clients": 14
+      },
+      {
+        "left": "cv22_broad_regional_frozen",
+        "right": "cv22_hierarchy_frozen",
+        "clip_ids": 443,
+        "cv_clients": 47
+      },
+      {
+        "left": "cv22_broad_regional_frozen",
+        "right": "domain_mixed_frozen",
+        "clip_ids": 53,
+        "cv_clients": 5
+      },
+      {
+        "left": "cv22_hierarchy_frozen",
+        "right": "domain_mixed_frozen",
+        "clip_ids": 132,
+        "cv_clients": 22
+      }
+    ]
+  },
+  "cordial_pilot": {
+    "machine_candidate_spans": 2,
+    "candidate_seconds": 14.279999999999998,
+    "central_southern_candidate_spans": 0,
+    "human_QC": "not_performed",
+    "primary_data": "blocked_pending_human_QC",
+    "promotes_any_inventory_target": false
+  },
+  "quality_scores_read_or_claimed": false,
+  "raw_audio_or_manifests_read": false
+}
