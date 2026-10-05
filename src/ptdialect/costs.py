@@ -23,7 +23,7 @@ def _positive(value):
 
 
 def build_cost_table(events, source=None):
-    """Select largest qualifying CPU/10s uncached sample per feature.
+    """Select largest qualifying CPU/10s uncached sample per exact identity.
 
     A small smoke or cache-hit event cannot silently become a deployment cost.
     Source events are embedded so the ignored local JSONL need not be published.
@@ -48,21 +48,26 @@ def build_cost_table(events, source=None):
             continue
         candidate = {"event": event, "event_line": line, "event_digest": digest(event)}
         key = (event["computed"], event["processed_audio_seconds"], line)
-        previous = selected.get(name)
+        variant_key = (name, digest(identity))
+        previous = selected.get(variant_key)
         if previous is None or key > previous[0]:
-            selected[name] = (key, candidate)
-    features = {}
-    for name, (_, candidate) in sorted(selected.items()):
+            selected[variant_key] = (key, candidate)
+    features, variants, largest = {}, {}, {}
+    for (name, identity_key), (sample_key, candidate) in sorted(selected.items()):
         event = candidate["event"]
-        features[name] = {"estimated_rtf": event["inference_seconds"] / event["processed_audio_seconds"],
+        measured = {"estimated_rtf": event["inference_seconds"] / event["processed_audio_seconds"],
                           "computed_rows": event["computed"], "processed_audio_seconds": event["processed_audio_seconds"],
                           "inference_seconds": event["inference_seconds"],
                           "observed_model_load_seconds_excluded": event.get("model_load_seconds"),
                           "identity": event["identity"], **candidate}
+        variants.setdefault(name, {})[identity_key] = measured
+        if name not in largest or sample_key > largest[name]:
+            largest[name] = sample_key; features[name] = measured
     table = {"generated_at": utcnow(), "code_commit": revision(), "source": source,
              "device_condition": "cpu", "maximum_audio_seconds_condition": 10,
-             "selection_policy": "largest computed row count >=100, then audio duration, then latest event line",
+             "selection_policy": "per exact feature identity: largest computed row count >=100, then audio duration, then latest event line; legacy features alias chooses largest event across identities",
              "raw_event_count": len(events), "excluded_event_counts": dict(rejected), "features": features,
+             "feature_variants": variants,
              "scope": "frontend inference/computation seconds per processed audio second; estimate, not full deployment latency",
              "limitations": ["Audio file read/decoding/resampling, model loading, cache serialization and classifier time are excluded.",
                              "Timed encoder call includes preprocessing/pooling performed inside that call and its first inference.",
@@ -73,17 +78,18 @@ def build_cost_table(events, source=None):
     return table
 
 
-def feature_cost(name, table):
+def feature_cost(name, table, identities=None):
     """Return {known, estimated_rtf, components, provenance, reason}.
 
     Unknown frontend cost must not win a near-tie on tiny cached head timings.
+    Supply identities for a run comparison; name-only access is a legacy summary.
     """
     if name in UNKNOWN_STAGES:
         components = ["acoustic", "ASR recognition"] if name == "acoustic_text" else ["phone recognition" if name == "phone_ngram" else "ASR recognition"]
         return {"known": False, "estimated_rtf": None, "components": components,
                 "provenance": [], "reason": UNKNOWN_STAGES[name]}
     if name in COMPOSITES:
-        parts = [feature_cost(part, table) for part in COMPOSITES[name]]
+        parts = [feature_cost(part, table, identities=identities) for part in COMPOSITES[name]]
         if not all(part["known"] for part in parts):
             return {"known": False, "estimated_rtf": None, "components": list(COMPOSITES[name]),
                     "provenance": [p for part in parts for p in part["provenance"]],
@@ -92,6 +98,16 @@ def feature_cost(name, table):
                 "components": list(COMPOSITES[name]), "provenance": [p for part in parts for p in part["provenance"]],
                 "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"}
     measured = table.get("features", {}).get(name)
+    if identities is not None:
+        targets = [identity for identity in identities if identity.get("feature") == name]
+        if not targets or len({digest(identity) for identity in targets}) != 1:
+            measured = None
+        else:
+            target = targets[0]
+            candidate = table.get("feature_variants", {}).get(name, {}).get(digest(target))
+            if candidate is None and measured is not None and measured.get("identity") == target:
+                candidate = measured  # Backward-compatible older cost-table schema.
+            measured = candidate
     if measured is None:
         return {"known": False, "estimated_rtf": None, "components": [name], "provenance": [],
                 "reason": "no qualifying uncached CPU/10-second measurement"}

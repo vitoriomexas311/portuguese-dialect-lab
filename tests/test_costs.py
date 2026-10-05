@@ -41,6 +41,20 @@ class CostTests(unittest.TestCase):
         table = build_cost_table([event("whisper", computed=10), short])
         self.assertFalse(feature_cost("whisper", table)["known"])
 
+    def test_checkpoint_costs_are_retained_and_matched_exactly(self):
+        small, medium = event("whisper"), event("whisper", seconds=90)
+        small["identity"]["model_id"] = "openai/whisper-small"
+        medium["identity"]["model_id"] = "openai/whisper-medium"
+        table = build_cost_table([small, medium])
+        self.assertEqual(len(table["feature_variants"]["whisper"]), 2)
+        self.assertEqual(feature_cost("whisper", table, [small["identity"]])["estimated_rtf"], .2)
+        self.assertEqual(feature_cost("whisper", table, [medium["identity"]])["estimated_rtf"], .9)
+        large = {**medium["identity"], "model_id": "openai/whisper-large-v3"}
+        self.assertFalse(feature_cost("whisper", table, [large])["known"])
+        self.assertFalse(feature_cost("whisper", table, [small["identity"], medium["identity"]])["known"])
+        legacy = {"features": {"whisper": table["features"]["whisper"]}}
+        self.assertFalse(feature_cost("whisper", legacy, [small["identity"]])["known"])
+
 
 if __name__ == "__main__":
     unittest.main()

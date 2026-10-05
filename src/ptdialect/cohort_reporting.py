@@ -79,7 +79,7 @@ def confidence_status(run):
 
 
 def cost_for_run(run, table):
-    front = feature_cost(run.get("feature", "unknown"), table)
+    front = feature_cost(run.get("feature", "unknown"), table, identities=run.get("feature_identities", []))
     if not front["known"]:
         return {**front, "estimated_compute_rtf": None}
     if run.get("condition_seconds") != table.get("maximum_audio_seconds_condition", 10):
@@ -105,6 +105,8 @@ def _adaptation(run):
         notes.append("adaptive follow-up")
     if parameters(run):
         notes.append("parameter override " + json.dumps(parameters(run), sort_keys=True))
+    if run.get("feature_model_overrides"):
+        notes.append("checkpoint variant " + json.dumps(run["feature_model_overrides"], sort_keys=True))
     return "; ".join(notes) or "registered/default recipe"
 
 
@@ -147,7 +149,8 @@ def _task_description(spec, coverage):
 def _source_row(run, selected_ids, table):
     return {"run_id": run.get("run_id"), "method_id": run.get("method_id"), "method_name": run.get("method_name"),
             "status": run.get("status"), "macro_f1": score(run), "selected_method_point": run.get("run_id") in selected_ids,
-            "parameters": parameters(run), "adaptation": _adaptation(run), "confidence_status": confidence_status(run),
+            "parameters": parameters(run), "feature_model_overrides": run.get("feature_model_overrides", {}),
+            "adaptation": _adaptation(run), "confidence_status": confidence_status(run),
             "feature": run.get("feature"), "cost": cost_for_run(run, table) if score(run) is not None else None,
             "metrics": run.get("metrics") if score(run) is not None else None,
             "code_commit": run.get("code_commit"), "evidence_path": run["_evidence_path"],
@@ -167,7 +170,7 @@ def _plot(directory, spec, selected, sources):
             ax.text(.5, .5, "No completed measured validation result", ha="center", va="center", transform=ax.transAxes)
             ax.axis("off")
     else:
-        ids = [r["method_id"] + (" *" if parameters(r) else "") for r in selected]
+        ids = [r["method_id"] + (" *" if parameters(r) or r.get("feature_model_overrides") else "") for r in selected]
         axes[0, 0].barh(ids[::-1], [score(r) for r in selected][::-1], color="#28628d")
         axes[0, 0].set(xlim=(0, 1), xlabel="Speaker-balanced macro-F1", title="One best validation configuration per method (* override)")
         recall = np.array([[r.get("metrics", {}).get("per_class_recall", {}).get(label, np.nan) for label in spec["labels"]] for r in selected])
@@ -241,11 +244,12 @@ def report_all(results_root="results", make_figures=True):
                     "selected_run_ids": sorted(chosen_ids), "all_runs": sources}
         write_json(directory / "source-table.json", artifact)
         with (directory / "source-table.csv").open("w", newline="") as stream:
-            fields = ("run_id", "method_id", "status", "macro_f1", "selected_method_point", "parameters", "adaptation", "confidence_status", "feature", "estimated_compute_rtf", "evidence_path", "evidence_digest", "code_commit")
+            fields = ("run_id", "method_id", "status", "macro_f1", "selected_method_point", "parameters", "feature_model_overrides", "adaptation", "confidence_status", "feature", "estimated_compute_rtf", "evidence_path", "evidence_digest", "code_commit")
             writer = csv.DictWriter(stream, fieldnames=fields); writer.writeheader()
             for row in sources:
                 output = {k: row.get(k) for k in fields}
                 output["parameters"] = json.dumps(row["parameters"], sort_keys=True)
+                output["feature_model_overrides"] = json.dumps(row["feature_model_overrides"], sort_keys=True)
                 output["estimated_compute_rtf"] = row["cost"].get("estimated_compute_rtf") if row["cost"] else None
                 writer.writerow(output)
         if make_figures:
@@ -271,10 +275,10 @@ def report_all(results_root="results", make_figures=True):
         if not selected:
             lines += ["", "No completed, valid score exists in this cohort."]
         lines += ["", "Confidence curves default to uncalibrated unless an explicit saved status identifies scaling. Temperature scaling is not an out-of-distribution guarantee. Cost estimates exclude decoding/loading and remain unknown when timing provenance is missing or incompatible; cached feature wall time is never deployment latency.", "",
-                  "## All saved validation attempts", "", "| Method | Status | Macro-F1 | Parameters | Evidence |", "|---|---|---:|---|---|"]
+                  "## All saved validation attempts", "", "| Method | Status | Macro-F1 | Configuration | Evidence |", "|---|---|---:|---|---|"]
         for run in cohort:
             value = score(run); text = f"{value:.6f}" if value is not None else "unmeasured"
-            lines.append(f"| {_escape(run.get('method_id'))} | {_escape(run.get('status'))} | {text} | `{_escape(json.dumps(parameters(run), sort_keys=True))}` | {_link(run)} |")
+            lines.append(f"| {_escape(run.get('method_id'))} | {_escape(run.get('status'))} | {text} | {_escape(_adaptation(run))} | {_link(run)} |")
         (directory / "REPORT.md").write_text("\n".join(lines) + "\n")
         index.append(f"| [{key}](cohorts/{key}/REPORT.md) | {_escape(spec['benchmark_track'])} | {_escape(', '.join(spec['labels']))} | {spec['condition_seconds']} s / {spec['seed']} | {len(selected)} | {len(cohort)} |")
         generated.append({"key": key, "measured_methods": len(selected), "saved_runs": len(cohort)})

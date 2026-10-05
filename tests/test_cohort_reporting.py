@@ -43,6 +43,11 @@ class CohortReportingTests(unittest.TestCase):
         chosen = best_per_method([base, tuned, failed])
         self.assertEqual(len(chosen), 1)
         self.assertEqual(chosen[0]["run_id"], "C-variant")
+        checkpoint = run("medium-checkpoint", method="D09", value=.8,
+                         feature_model_overrides={"whisper": "openai/whisper-medium"})
+        chosen = best_per_method([base, tuned, checkpoint, failed])
+        self.assertEqual(len(chosen), 1)
+        self.assertEqual(chosen[0]["run_id"], "medium-checkpoint")
 
     def test_source_tables_keep_attempts_and_test_does_not_select(self):
         with tempfile.TemporaryDirectory() as directory:
