@@ -101,7 +101,7 @@ def cost_for_run(run, table):
 
 def _adaptation(run):
     notes = []
-    if run.get("method_id") in {"D32", "D33", "D34"}:
+    if run.get("method_id") in {"D32", "D33", "D34", "D35", "D36", "D37"}:
         notes.append("adaptive follow-up")
     if parameters(run):
         notes.append("parameter override " + json.dumps(parameters(run), sort_keys=True))

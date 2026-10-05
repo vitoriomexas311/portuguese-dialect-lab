@@ -22,7 +22,8 @@ import numpy as np
 
 from .downstream import ASRAdapter, ASR_MODELS, TranslationAdapter, TRANSLATION_MODELS
 from . import features
-from .features import SAMPLE_RATE, build_features
+from .features import SAMPLE_RATE
+from .feature_dispatch import build_features
 from .phones import PhoneAdapter, PHONE_MODEL
 
 SILENCE_RMS_THRESHOLD = 1e-6  # -120 dBFS: conservative numerical-silence gate, not a speech VAD.
@@ -175,6 +176,12 @@ def _pinning(artifact: dict, feature: str, allow_unpinned: bool) -> tuple[dict, 
         base = "xlsr" if feature.startswith("xlsr_") else feature
         names = [base] if base in features.MODELS else []
     required = [features.MODELS[n] for n in names]
+    if feature == "qwen_encoder":
+        from .mlx_features import MODEL_ID, validate_pin
+        if MODEL_ID not in pins:
+            raise ValueError("Qwen detector requires its explicitly saved immutable checkpoint pin")
+        validate_pin(pins)
+        required = [MODEL_ID]
     missing = [m for m in required if m not in pins]
     if missing and not allow_unpinned:
         raise ValueError(f"Detector lacks required frozen-feature checkpoint pins: {missing}")

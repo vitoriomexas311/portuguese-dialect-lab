@@ -16,6 +16,7 @@ import numpy as np
 from .benchmark import DataError, balanced_subset, benchmark_identity, summary, validate_isolation
 from .io import digest, read_jsonl, revision, utcnow, write_json
 from .metrics import bootstrap_f1, detection_metrics, deployed_detection_metrics
+from .feature_dispatch import build_features
 
 
 @contextlib.contextmanager
@@ -147,7 +148,7 @@ def _experiment(manifest, method_id, output_root="results/experiments", seed=42,
         feature_events = Path(".artifacts/features/events.jsonl")
         event_offset = feature_events.stat().st_size if feature_events.exists() else 0
         t = time.monotonic()
-        matrix, ids = features.build_features(inference_records(records), result["feature"], Path(".artifacts/features"))
+        matrix, ids = build_features(inference_records(records), result["feature"], Path(".artifacts/features"))
         if ids != [r["id"] for r in records]:
             raise DataError("Feature IDs do not align with manifest")
         result["feature_seconds"] = time.monotonic() - t
@@ -210,7 +211,7 @@ def _experiment(manifest, method_id, output_root="results/experiments", seed=42,
         if split == "test":
             from .calibration import fit_temperature, apply_temperature, choose_abstention_threshold
             calibration_rows = [r for r in all_records if r["split"] == "dev" and r["label"] in eligible]
-            C, cids = features.build_features(inference_records(calibration_rows), result["feature"], Path(".artifacts/features"))
+            C, cids = build_features(inference_records(calibration_rows), result["feature"], Path(".artifacts/features"))
             if cids != [r["id"] for r in calibration_rows]:
                 raise DataError("Calibration features are misaligned")
             raw_calibration = estimator.predict_proba(C)

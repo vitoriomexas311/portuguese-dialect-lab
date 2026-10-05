@@ -10,7 +10,7 @@ from .estimators import (
 from .balanced_estimators import SpeakerBalancedFusion
 
 PRIMARY_METHOD_IDS = tuple(f"D{i:02d}" for i in range(1, 31))
-SUPPLEMENTAL_METHOD_IDS = ("D31", "D32", "D33", "D34", "D35", "D36")
+SUPPLEMENTAL_METHOD_IDS = ("D31", "D32", "D33", "D34", "D35", "D36", "D37")
 
 
 def _method(name, family, feature, description):
@@ -54,6 +54,7 @@ METHODS = {
     "D34": _method("Speaker-grouped learned encoder stacking", "supplemental_fusion", "multi_encoder", "Meta-logistic fusion trained on three-fold speaker-grouped out-of-fold XLS-R/WavLM/Whisper training probabilities; no development weighting."),
     "D35": _method("Whisper encoder LoRA detector", "supplemental_encoder_adaptation", "whisper_audio_lora", "Throughput-gated end-to-end detection: rank-8 q/v LoRA in last two Whisper encoder layers, frozen base and trainable mean/std class head; use lora_study CLI."),
     "D36": _method("Speaker-balanced multi-encoder fusion", "supplemental_training_objective", "multi_encoder", "Equal-weight XLS-R/WavLM/Whisper fusion with train-only equal-label/equal-speaker weighted scaling and logistic loss."),
+    "D37": _method("Qwen3-ASR audio-tower linear probe", "supplemental_foundation", "qwen_encoder", "Adaptive frozen official Qwen0.6B projected audio-tower valid-token mean/std through isolated community MLX runtime, with standard train-only linear probe."),
 }
 
 
