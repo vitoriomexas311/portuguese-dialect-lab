@@ -17,7 +17,7 @@ from .metrics import detection_metrics
 from .runner import inference_records, labeled_pool_split, time_limit
 
 C_GRID = (.001, .01, .1, 1., 10.)
-ALLOWED_METHODS = ("D11", "D09", "D02", "D33")
+ALLOWED_METHODS = ("D11", "D09", "D02", "D33", "D27")
 
 
 class CacheUnavailable(RuntimeError):
@@ -27,8 +27,14 @@ class CacheUnavailable(RuntimeError):
 def load_cached_features(records, name, cache_dir):
     """Read verified existing cache objects only; never compute or load a model."""
     from . import features
-    if name not in {"mfcc", "wavlm", "whisper"}:
-        raise CacheUnavailable("Cache-only tuning supports mfcc, wavlm and whisper only")
+    if name == "multi_encoder":
+        parts = [load_cached_features(records, part, cache_dir) for part in ("xlsr", "wavlm", "whisper")]
+        if any(part[1] != parts[0][1] for part in parts):
+            raise DataError("Composite cached feature row alignment failed")
+        return np.concatenate([part[0] for part in parts], axis=1), parts[0][1], {
+            "feature": name, "components": [part[2] for part in parts]}
+    if name not in {"mfcc", "xlsr", "wavlm", "whisper"}:
+        raise CacheUnavailable("Cache-only tuning supports MFCC and declared frozen encoder features only")
     features.MAX_SECONDS = 10
     identity = features._identity(name)
     identity_json = json.dumps(identity, sort_keys=True)

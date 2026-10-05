@@ -343,9 +343,10 @@ class SemiSupervised(Head):
 
 
 class FeatureFusion(Head):
-    def __init__(self, n_classes, seed=17, mode="D26"):
+    def __init__(self, n_classes, seed=17, mode="D26", C=None):
         super().__init__(n_classes, seed)
         self.mode = mode
+        self.C = C
 
     def _blocks(self, X):
         from .features import FEATURE_BLOCKS
@@ -357,6 +358,10 @@ class FeatureFusion(Head):
 
     def fit(self, X, y):
         y = self._y(y)
+        if self.C is not None and (self.mode != "D27" or isinstance(self.C, (bool, np.bool_))
+                                  or not isinstance(self.C, (int, float, np.integer, np.floating))
+                                  or not np.isfinite(self.C) or self.C <= 0):
+            raise ValueError("A fusion C override must be finite, positive and restricted to D27")
         if self.mode == "D25":
             X = np.asarray(X, dtype=object)
             self.scaler_ = StandardScaler().fit(np.asarray(X[:, :-1], dtype=float))
@@ -367,7 +372,7 @@ class FeatureFusion(Head):
             X = np.asarray(X, dtype=object)
             self.models_ = [EstimatorAdapter(self.n_classes, self.seed).fit(np.asarray(X[:, :-1], dtype=float), y), TextClassifier(self.n_classes, self.seed, "char").fit(X[:, -1], y)]
         else:
-            self.models_ = [EstimatorAdapter(self.n_classes, self.seed).fit(block, y) for block in self._blocks(X)]
+            self.models_ = [EstimatorAdapter(self.n_classes, self.seed, C=self.C).fit(block, y) for block in self._blocks(X)]
         return self
 
     def predict_proba(self, X):
