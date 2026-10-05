@@ -1,0 +1,170 @@
+{
+  "schema": "ecapa-optional-feasibility-v1",
+  "accessed_utc": "2026-12-01",
+  "status": "dependency_imports_passed_model_staged_not_loaded",
+  "code_baseline": "362a71e5e99a06ecba39a89b4aca16ff94431354",
+  "platform": "CPython3.11.18 macOS14.8.4 arm64",
+  "constrained_dry_run": "Resolved 33 packages in 1.30s\nWould download 5 packages\nWould install 5 packages\n + hyperpyyaml==1.2.3\n + ruamel-yaml==0.18.17\n + ruamel-yaml-clib==0.2.15\n + speechbrain==1.1.2\n + torchaudio==2.11.1\n",
+  "constraints_sha256": "c7a52bf9aa32fe8055d7d7f05842a0b0454802f1995599a15003d6de8540d23a",
+  "installation": {
+    "before_packages": 69,
+    "after_packages": 74,
+    "changed_existing": {},
+    "added": {
+      "speechbrain": "1.1.2",
+      "HyperPyYAML": "1.2.3",
+      "torchaudio": "2.11.1",
+      "ruamel.yaml.clib": "0.2.15",
+      "ruamel.yaml": "0.18.17"
+    },
+    "imports": {
+      "torch": "2.15.0",
+      "torchaudio": "2.11.1",
+      "speechbrain": "1.1.2",
+      "EncoderClassifier": true
+    },
+    "model_instantiated": false,
+    "forward_executed": false
+  },
+  "optional_packages": [
+    {
+      "name": "speechbrain",
+      "version": "1.1.2",
+      "wheel": "speechbrain-1.1.2-py3-none-any.whl",
+      "bytes": 912709,
+      "sha256": "9fea4144c917ea58bcf13f17a1a1759179ed7472a30ec8416e7c7c8cf21d9c9a",
+      "pypi_version_url": "https://pypi.org/pypi/speechbrain/1.1.2/json"
+    },
+    {
+      "name": "torchaudio",
+      "version": "2.11.1",
+      "wheel": "torchaudio-2.11.1-py3-none-macosx_14_0_arm64.whl",
+      "bytes": 699189,
+      "sha256": "917667ab3e357d286b0e2405a33dc538e4344d554b72e1b2b03382a4352ca857",
+      "pypi_version_url": "https://pypi.org/pypi/torchaudio/2.11.1/json"
+    },
+    {
+      "name": "HyperPyYAML",
+      "version": "1.2.3",
+      "wheel": "hyperpyyaml-1.2.3-py3-none-any.whl",
+      "bytes": 16456,
+      "sha256": "0088c8ce97dc7c7d3460112b6ccc92dca46fade4d0320bc39f58b1fdda60f7f1",
+      "pypi_version_url": "https://pypi.org/pypi/HyperPyYAML/1.2.3/json"
+    },
+    {
+      "name": "ruamel.yaml",
+      "version": "0.18.17",
+      "wheel": "ruamel_yaml-0.18.17-py3-none-any.whl",
+      "bytes": 121594,
+      "sha256": "9c8ba9eb3e793efdf924b60d521820869d5bf0cb9c6f1b82d82de8295e290b9d",
+      "pypi_version_url": "https://pypi.org/pypi/ruamel.yaml/0.18.17/json"
+    },
+    {
+      "name": "ruamel.yaml.clib",
+      "version": "0.2.15",
+      "wheel": "ruamel_yaml_clib-0.2.15-cp311-cp311-macosx_11_0_arm64.whl",
+      "bytes": 132743,
+      "sha256": "56ea19c157ed8c74b6be51b5fa1c3aff6e289a041575f0556f66e5fb848bb137",
+      "pypi_version_url": "https://pypi.org/pypi/ruamel.yaml.clib/0.2.15/json"
+    }
+  ],
+  "licenses": {
+    "speechbrain": "Apache-2.0",
+    "torchaudio": "BSD-2-Clause",
+    "HyperPyYAML": "Apache-2.0",
+    "ruamel.yaml": "MIT",
+    "ruamel.yaml.clib": "MIT"
+  },
+  "isolated_import_probe": {
+    "torch": "2.15.0",
+    "torchaudio": "2.11.1",
+    "speechbrain": "1.1.2",
+    "EncoderClassifier_import": true,
+    "Fbank_import": true,
+    "ECAPA_TDNN_import": true,
+    "from_hparams_signature": "(source, hparams_file='hyperparams.yaml', **kwargs)",
+    "encode_batch_signature": "(self, wavs, wav_lens=None, normalize=False)"
+  },
+  "model_stage": {
+    "repo": "speechbrain/spkrec-ecapa-voxceleb",
+    "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+    "license_from_official_card": "apache-2.0",
+    "files": [
+      {
+        "file": "README.md",
+        "bytes": 5377,
+        "sha256": "00f58c3cbd7a7510de9374080da0e82a4c4e8f4df567f7338fe6efe108be705a",
+        "hf_lfs_sha256": null
+      },
+      {
+        "file": "hyperparams.yaml",
+        "bytes": 1919,
+        "sha256": "6f78854fa04ba59e761437b76a2575d3aba5e5016de3e9b69f0c9a5077fb1a41",
+        "hf_lfs_sha256": null
+      },
+      {
+        "file": "config.json",
+        "bytes": 51,
+        "sha256": "15ff7afad09adec0936c31493a7397c13f855914f4579a8393fe82649778a664",
+        "hf_lfs_sha256": null
+      },
+      {
+        "file": "embedding_model.ckpt",
+        "bytes": 83316686,
+        "sha256": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2",
+        "hf_lfs_sha256": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2"
+      },
+      {
+        "file": "classifier.ckpt",
+        "bytes": 5534328,
+        "sha256": "fd9e3634fe68bd0a427c95e354c0c677374f62b3f434e45b78599950d860d535",
+        "hf_lfs_sha256": "fd9e3634fe68bd0a427c95e354c0c677374f62b3f434e45b78599950d860d535"
+      },
+      {
+        "file": "mean_var_norm_emb.ckpt",
+        "bytes": 1921,
+        "sha256": "cd70225b05b37be64fc5a95e24395d804231d43f74b2e1e5a513db7b69b34c33",
+        "hf_lfs_sha256": null
+      },
+      {
+        "file": "label_encoder.txt",
+        "bytes": 128619,
+        "sha256": "e13c3a167bb4112685670ee896d20e2b565af16b3a4ceeaa8689fa4d22adb8b9",
+        "hf_lfs_sha256": null
+      }
+    ],
+    "total_bytes": 88988901,
+    "hf_main_ref_verified_equal_pinned_revision": true,
+    "no_example_audio_downloaded": true,
+    "model_loaded": false,
+    "inference_executed": false
+  },
+  "offline_cache_control": {
+    "offline_local_snapshot": true,
+    "offline_main_cache_ref_matches_pin": true,
+    "files_verified": {
+      "README.md": true,
+      "hyperparams.yaml": true,
+      "config.json": true,
+      "embedding_model.ckpt": true,
+      "classifier.ckpt": true,
+      "mean_var_norm_emb.ckpt": true,
+      "label_encoder.txt": true
+    },
+    "model_loaded": false,
+    "forward_executed": false
+  },
+  "limits": [
+    "No model construction/checkpoint load/forward or speech audio decoding was run.",
+    "Import and dependency resolution are not inference compatibility/quality evidence.",
+    "Feature identity must record SpeechBrain and TorchAudio versions before D31 extraction; existing frozen _versions omits them.",
+    "Original YAML pretrainer paths use repository main; allocated run requires offline mode, pinning, and all cached-file hashes checked."
+  ],
+  "primary_sources": [
+    "https://pypi.org/pypi/speechbrain/1.1.2/json",
+    "https://pypi.org/pypi/torchaudio/2.11.1/json",
+    "https://docs.pytorch.org/audio/stable/index.html",
+    "https://github.com/speechbrain/speechbrain/tree/v1.1.2",
+    "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/tree/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286"
+  ]
+}
