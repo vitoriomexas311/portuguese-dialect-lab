@@ -295,6 +295,13 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
                              "feature_override_helper_sha256": helper_sha256()}
         report["feature_runtime"] = {"versions": features._versions(),
                                      "implementation_sha256": _sha(Path(features.__file__))}
+        if feature == "qwen_encoder":
+            from .mlx_features import identity as qwen_identity
+            current = qwen_identity(artifact["duration"], pins)  # Metadata only; no model load.
+            report["feature_runtime"] = {"versions": current["versions"],
+                "implementation_sha256": current["implementation_sha256"],
+                "runtime_source_tree_sha256": current["runtime_source_tree_sha256"],
+                "waveform_versions": current["waveform_versions"], "device": current["device"]}
         if artifact.get("feature_versions") and artifact["feature_versions"] != report["feature_runtime"]["versions"]:
             warnings.append("Feature package versions differ from training metadata; compatibility unvalidated")
         if artifact.get("feature_implementation_sha256") and artifact["feature_implementation_sha256"] != report["feature_runtime"]["implementation_sha256"]:

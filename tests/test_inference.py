@@ -215,6 +215,19 @@ class InferenceControls(unittest.TestCase):
         self.assertEqual(module.features.MODELS['whisper'], original_model)
         self.assertEqual(module.features.FEATURE_BLOCKS['whisper'], original_width)
 
+    def test_qwen_runtime_provenance_uses_isolated_versions(self):
+        from ptdialect.mlx_features import MODEL_ID, PIN
+        current=dict(versions={'isolated-runtime': 'fixture'}, implementation_sha256='f'*64,
+                     runtime_source_tree_sha256='e'*64,waveform_versions={'core': 'fixture'},device='mlx-metal')
+        self.artifact.update(feature='qwen_encoder',feature_revisions={MODEL_ID:PIN},
+                             feature_versions=current['versions'],feature_implementation_sha256=current['implementation_sha256'])
+        with patch('ptdialect.mlx_features.identity',return_value=current) as identify:
+            result=self.infer('qwen-runtime.json')
+        self.assertEqual(result['status'],'completed')
+        identify.assert_called_once_with(5,{MODEL_ID:PIN})
+        self.assertEqual(result['feature_runtime']['versions'],current['versions'])
+        self.assertFalse(any('Feature package versions differ' in warning for warning in result['warnings']))
+
 
 if __name__ == '__main__':
     unittest.main()
