@@ -31,3 +31,9 @@ The [official grouped stratification documentation](https://scikit-learn.org/sta
 The result's `parameter_overrides` is intended for the runner's explicit recorded override path. Freeze the selected parameter and data recipe before test access. A favorable training-group CV score makes no claim about global development accuracy, regional dialect coverage or a universal best model. Record adaptive selection history alongside the [follow-up declaration](adaptive-followups.md).
 
 Five lightweight controls passed before real tuning: default C preservation and clone/set-params behavior; fold-local scaler fits with speaker disjointness; exact-score tie handling; insufficient-group rejection; and a cache miss/hit test proving the encoder constructor is never called. These synthetic checks are numerical/isolation verification, not Portuguese performance evidence.
+
+## Adaptive regional ensemble regularization
+
+After the frozen D27 ensemble reached 0.5148 regional development macro-F1, declare a training-only follow-up of its shared logistic-head C. The grid remains 0.001, 0.01, 0.1, 1 and 10. Use the identical seed42 labeled327-clip/29-contributor training subset, three speaker-disjoint stratified folds, independent train-fold scaling within every encoder head, and mean held-out training-fold speaker-balanced macro-F1. Exact ties prefer smaller C. Outer regional development and all test quality stay outside this parameter choice.
+
+D27 applies the selected C equally to its XLS-R, WavLM and Whisper linear heads, then keeps the same equal probability mean. Default C=None retains the original effective C=1 recipe exactly; tests compare their predictions. D25/D26 do not accept this override. Read only existing checksum/model/source-identified encoder caches. This is a variant of D27, not another detector method. Score the selected recipe on the existing outer development cohort afterward and retain its outcome even if tuning makes it worse.
