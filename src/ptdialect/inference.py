@@ -6,6 +6,7 @@ only supply a locally trained, trusted artifact, never a downloaded pickle.
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack
 import gc
 import hashlib
 import json
@@ -269,13 +270,22 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
               "code_commit": commit, "implementation_sha256": _sha(Path(__file__)), "platform": platform.platform(),
               "device": device, "chunks": [], "timestamp_kind": "source-audio segment boundaries; not word alignment"}
     _save(output, report)
+    runtime_scope = ExitStack()
     try:
         artifact, artifact_sha = load_detector(detector_path)
         feature = artifact["feature"]
+        from .model_variants import normalize_overrides, scoped_feature_models, helper_sha256
+        overrides = normalize_overrides(artifact.get("feature_model_overrides", {}))
+        if overrides and feature != "whisper":
+            raise ValueError("Checkpoint overrides require a D11 Whisper feature artifact")
+        runtime_scope.enter_context(scoped_feature_models(overrides, artifact["duration"]))
         pins, hypothesis, warnings = _pinning(artifact, feature, allow_unpinned)
+        if artifact.get("feature_override_helper_sha256") and artifact["feature_override_helper_sha256"] != helper_sha256():
+            warnings.append("Feature override helper differs from training provenance; compatibility unvalidated")
         report["warnings"] = warnings
         report["pinning"] = {"allow_unpinned": allow_unpinned, "feature_revisions": pins,
-                             "hypothesis_policy": hypothesis}
+                             "hypothesis_policy": hypothesis, "feature_model_overrides": overrides,
+                             "feature_override_helper_sha256": helper_sha256()}
         report["feature_runtime"] = {"versions": features._versions(),
                                      "implementation_sha256": _sha(Path(features.__file__))}
         if artifact.get("feature_versions") and artifact["feature_versions"] != report["feature_runtime"]["versions"]:
@@ -317,6 +327,9 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
                 features.MODEL_REVISIONS = previous_pins
         if ids != [record["id"]]:
             raise ValueError("Inference feature row misalignment")
+        if artifact.get("feature_width") is not None and (matrix.ndim != 2 or matrix.shape[1] != artifact["feature_width"]):
+            raise ValueError("Inference feature width differs from trained checkpoint variant")
+        runtime_scope.close()
         probabilities, calibration = _probabilities(artifact, matrix)
         selected_threshold, threshold_status = _threshold(artifact, threshold)
         order = np.argsort(-probabilities)
@@ -403,6 +416,8 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
         report.update(status="completed", stage="complete", audio_duration=report["chunks"][-1]["end"])
     except Exception as exc:
         report.update(status="failed", error_type=type(exc).__name__, error=str(exc))
+    finally:
+        runtime_scope.close()
     report["wall_seconds"] = time.monotonic() - started
     _save(output, report)
     return report

@@ -65,7 +65,20 @@ def _name_for(spec):
 def experiment(manifest, method_id, output_root="results/experiments", seed=42,
                train_limit=150, eval_limit=50, split="dev", allow_exploratory=False,
                fit_seconds=300, bootstrap=0, duration=10, labeled_fraction=.8,
-               selection_file="results/selection.json", regularization=None):
+               selection_file="results/selection.json", regularization=None, whisper_model=None):
+    from .model_variants import normalize_overrides, scoped_feature_models
+    overrides = normalize_overrides({"whisper": whisper_model} if whisper_model else {})
+    if overrides and method_id != "D11":
+        raise ValueError("Whisper checkpoint overrides are restricted to D11")
+    with scoped_feature_models(overrides, duration):
+        return _experiment(manifest, method_id, output_root, seed, train_limit, eval_limit, split, allow_exploratory,
+                           fit_seconds, bootstrap, duration, labeled_fraction, selection_file, regularization, overrides)
+
+
+def _experiment(manifest, method_id, output_root="results/experiments", seed=42,
+               train_limit=150, eval_limit=50, split="dev", allow_exploratory=False,
+               fit_seconds=300, bootstrap=0, duration=10, labeled_fraction=.8,
+               selection_file="results/selection.json", regularization=None, feature_model_overrides=None):
     from . import features
     from .methods import METHODS, make_estimator
     stamp = utcnow().replace(":", "").replace("-", "").replace(".", "")
@@ -75,7 +88,10 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
               "code_commit": revision(), "started_at": utcnow(), "status": "running",
               "seed": seed, "evaluation_split": split, "condition_seconds": duration,
               "labeled_fraction": labeled_fraction, "fit_cap_seconds": fit_seconds,
-              "estimator_parameters": {} if regularization is None else {"C": regularization}}
+              "estimator_parameters": {} if regularization is None else {"C": regularization},
+              "feature_model_overrides": feature_model_overrides or {}}
+    from .model_variants import helper_sha256
+    result["feature_override_helper_sha256"] = helper_sha256()
     write_json(destination, result)
     started = time.monotonic()
     try:
@@ -97,6 +113,14 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
                 raise DataError("Test arguments differ from the frozen seed, duration, training, or uncertainty recipe")
             if result["estimator_parameters"] != freeze.get("selected_estimator_parameters", {}).get(method_id, {}):
                 raise DataError("Test estimator parameters differ from the selected validation recipe")
+            if result["feature_model_overrides"] != freeze.get("selected_feature_model_overrides", {}).get(method_id, {}):
+                raise DataError("Test feature checkpoint differs from the frozen validation recipe")
+            selected_helper = freeze.get("selected_feature_override_helper_sha256", {}).get(method_id)
+            if selected_helper and result["feature_override_helper_sha256"] != selected_helper:
+                raise DataError("Test feature override helper differs from selected validation source")
+            selected_pins = freeze.get("selected_feature_revisions", {}).get(method_id)
+            if selected_pins is not None:
+                features.MODEL_REVISIONS.clear(); features.MODEL_REVISIONS.update(selected_pins)
             result["selection_freeze"] = freeze
         eligibility = summary(all_records)
         eligible = sorted(k for k, v in eligibility.items() if v["primary_eligible"])
@@ -175,6 +199,9 @@ def experiment(manifest, method_id, output_root="results/experiments", seed=42,
                     "training_digest": result["training_digest"], "feature_revisions": feature_revisions,
                     "feature_identities": identities, "hypothesis_policy": hypothesis_policy,
                     "estimator_parameters": result["estimator_parameters"]}
+        artifact.update(feature_model_overrides=result["feature_model_overrides"],
+                        feature_override_helper_sha256=result["feature_override_helper_sha256"],
+                        feature_width=matrix.shape[1] if matrix.ndim == 2 else None)
         if identities:
             artifact["feature_versions"] = identities[0].get("versions", {})
             artifact["feature_implementation_sha256"] = identities[0].get("implementation_sha256")
@@ -292,7 +319,7 @@ def freeze_selection(manifest, count=3, selection_file="results/selection.json",
     cost_table = json.loads(cost_path.read_text()) if cost_path.exists() else {}
     costs = {}
     for r in near:
-        estimate = feature_cost(r["feature"], cost_table)
+        estimate = feature_cost(r["feature"], cost_table, identities=r.get("feature_identities", []))
         if estimate["known"]:
             costs[r["method_id"]] = estimate["estimated_rtf"] + r["predict_seconds"] / max(r.get("evaluation_audio_seconds", 0), 1e-9)
     known_near = [r for r in near if r["method_id"] in costs]
@@ -305,6 +332,9 @@ def freeze_selection(manifest, count=3, selection_file="results/selection.json",
               "benchmark_track": "exploratory" if allow_exploratory else "primary",
               "finalists": [r["method_id"] for r in selected], "validation_winner": winner["method_id"],
               "selected_estimator_parameters": {r["method_id"]: r.get("estimator_parameters", {}) for r in selected},
+              "selected_feature_model_overrides": {r["method_id"]: r.get("feature_model_overrides", {}) for r in selected},
+              "selected_feature_override_helper_sha256": {r["method_id"]: r.get("feature_override_helper_sha256") for r in selected},
+              "selected_feature_revisions": {r["method_id"]: {identity["model_id"]: identity["revision"] for identity in r.get("feature_identities", []) if "model_id" in identity} for r in selected},
               "selection_run_ids": [r["run_id"] for r in selected],
               "near_tie_estimated_frontend_plus_classifier_rtf": costs,
               "test_recipe": {"seeds": [17, 42, 73], "duration_seconds": [3, 10, 30],

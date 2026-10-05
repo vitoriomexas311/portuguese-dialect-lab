@@ -31,6 +31,7 @@ def main():
     run.add_argument("--labeled-fraction", type=float, default=.8)
     run.add_argument("--selection-file", default="results/selection.json")
     run.add_argument("--regularization", type=float, help="Recorded C override for compatible classifiers; tuning is not a new method")
+    run.add_argument("--whisper-model", choices=("openai/whisper-small", "openai/whisper-medium", "openai/whisper-large-v3"), help="D11 checkpoint variant; same method ID")
     sub.add_parser("report")
     active = sub.add_parser("active")
     active.add_argument("manifest")

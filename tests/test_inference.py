@@ -192,6 +192,29 @@ class InferenceControls(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             self.infer('failed.json')
 
+    def test_medium_override_applies_before_pins_and_restores_on_width_failure(self):
+        original_model = module.features.MODELS['whisper']
+        original_width = module.features.FEATURE_BLOCKS['whisper']
+        medium = 'openai/whisper-medium'
+        self.artifact.update(feature='whisper', feature_model_overrides={'whisper': medium},
+                             feature_revisions={medium: 'a' * 40}, feature_width=2048)
+        def medium_features(records, name, cache):
+            self.assertEqual(module.features.MODELS['whisper'], medium)
+            self.assertEqual(module.features.FEATURE_BLOCKS['whisper'], (2048,))
+            self.assertEqual(module.features.MODEL_REVISIONS, {medium: 'a' * 40})
+            return np.zeros((1, 2048)), [records[0]['id']]
+        with patch.object(self, 'features', side_effect=medium_features):
+            result = self.infer('medium.json')
+        self.assertEqual(result['status'], 'completed')
+        self.assertEqual(result['pinning']['feature_model_overrides'], {'whisper': medium})
+        self.assertEqual(module.features.MODELS['whisper'], original_model)
+        self.assertEqual(module.features.FEATURE_BLOCKS['whisper'], original_width)
+        failed = self.infer('medium-bad-width.json')
+        self.assertEqual(failed['status'], 'failed')
+        self.assertIn('feature width', failed['error'])
+        self.assertEqual(module.features.MODELS['whisper'], original_model)
+        self.assertEqual(module.features.FEATURE_BLOCKS['whisper'], original_width)
+
 
 if __name__ == '__main__':
     unittest.main()
