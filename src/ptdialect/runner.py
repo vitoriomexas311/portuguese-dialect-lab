@@ -135,6 +135,8 @@ def _experiment(manifest, method_id, output_root="results/experiments", seed=42,
         train = balanced_subset([r for r in all_records if r["split"] == "train" and r["label"] in eligible], train_limit, seed=42)
         evaluation = balanced_subset([r for r in all_records if r["split"] == split and r["label"] in eligible], eval_limit, seed=42)
         labeled, pool = labeled_pool_split(train, labeled_fraction, seed)
+        from .context_audit import training_sources
+        result["training_source_audit"] = training_sources(labeled, require_crossed=method_id in {"D17", "D18", "D20"})
         index = {label: i for i, label in enumerate(eligible)}
         records = labeled + pool + evaluation
         result.update(training_clips=len(labeled), unlabeled_pool_clips=len(pool), evaluation_clips=len(evaluation),
