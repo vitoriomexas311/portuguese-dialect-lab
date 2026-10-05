@@ -82,7 +82,9 @@ def work(job_path):
             raise ValueError('Worker requires finite mono float32 canonical16kHz audio <=10s')
         started=time.monotonic()
         mel,lens=compute_features(waveform,sr=16000,padding='do_not_pad')
-        states,valid=tower(mel,lens)
+        # Match the audited package's transcription encoder path: frontend
+        # computes float32, then inputs use the loaded tower's float16 dtype.
+        states,valid=tower(mel.astype(mx.float16),lens)
         mx.eval(states,valid);mx.synchronize()
         if mx.get_peak_memory()>10*1024**3:raise MemoryError('Metal allocator peak exceeds10GiB')
         row=pool_valid(np.asarray(states[0]),int(valid[0].item()),np)
