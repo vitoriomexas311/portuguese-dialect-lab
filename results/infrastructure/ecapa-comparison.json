@@ -1,0 +1,108 @@
+{
+  "schema": "ecapa-matched-development-comparison-v1",
+  "rows": [
+    {
+      "cohort": "regional",
+      "D31_run": "D31-dev-s42-20261201T195719512521+0000.json",
+      "D27_comparator": "D27-dev-s42-20261201T182806859006+0000.json",
+      "checks": {
+        "benchmark_identity": true,
+        "training_digest": true,
+        "evaluation_digest": true,
+        "labels": true,
+        "seed": true,
+        "condition_seconds": true,
+        "labeled_fraction": true,
+        "training_clips": true,
+        "evaluation_clips": true,
+        "unlabeled_pool_clips": true,
+        "training_speakers": true
+      },
+      "training_clips": 327,
+      "training_groups": 29,
+      "dev_clips": 142,
+      "dev_groups": 13,
+      "D31_macro_f1": 0.3353667571176409,
+      "D27_macro_f1": 0.5148383458316067,
+      "delta_D31_minus_D27": -0.1794715887139658,
+      "D31_feature_identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "ecapa",
+        "feature_dispatch_sha256": "d565d8f8e1c4a18de694d4371c6de7bf94dbc51f904411cbe3be7e216b0b4542",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 10,
+        "model_id": "speechbrain/spkrec-ecapa-voxceleb",
+        "optional_versions": {
+          "speechbrain": "1.1.2",
+          "torchaudio": "2.11.1"
+        },
+        "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "D27_feature_source_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae"
+    },
+    {
+      "cohort": "national",
+      "D31_run": "D31-dev-s42-20261201T195820285935+0000.json",
+      "D27_comparator": "D27-dev-s42-20261201T174247145689+0000.json",
+      "checks": {
+        "benchmark_identity": true,
+        "training_digest": true,
+        "evaluation_digest": true,
+        "labels": true,
+        "seed": true,
+        "condition_seconds": true,
+        "labeled_fraction": true,
+        "training_clips": true,
+        "evaluation_clips": true,
+        "unlabeled_pool_clips": true,
+        "training_speakers": true
+      },
+      "training_clips": 236,
+      "training_groups": 41,
+      "dev_clips": 79,
+      "dev_groups": 18,
+      "D31_macro_f1": 0.669938289744343,
+      "D27_macro_f1": 0.898639971615095,
+      "delta_D31_minus_D27": -0.22870168187075202,
+      "D31_feature_identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "ecapa",
+        "feature_dispatch_sha256": "d565d8f8e1c4a18de694d4371c6de7bf94dbc51f904411cbe3be7e216b0b4542",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 10,
+        "model_id": "speechbrain/spkrec-ecapa-voxceleb",
+        "optional_versions": {
+          "speechbrain": "1.1.2",
+          "torchaudio": "2.11.1"
+        },
+        "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "D27_feature_source_sha256": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149"
+    }
+  ],
+  "development_only": true,
+  "test_audio_accessed": false,
+  "bootstrap_resamples": 0,
+  "source_audit_note": "National D27 source00c2d90a vs current15b0d3e9: git diff 767a4ff:features.py vs086bd6f:features.py only adds MODEL_REVISIONS immutable pin lookup/validation; extraction math unchanged. Regional D27 source15b0d3e9 matches frozen core. Different model families/objectives/widths/late fusion remain substantive differences.",
+  "independence_note": "Related CV17 cohorts overlap contributor/audio accounts; primary national varieties and exploratory regional categories answer different tasks. National46cachehits are reuse, not independent encodings."
+}
