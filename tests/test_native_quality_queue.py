@@ -55,7 +55,7 @@ class NativeQueueControls(unittest.TestCase):
             with self.assertRaises(ValueError): queue.validate_result(changed, plan, job)
 
     def test_exclusive_lock_refuses_second_model_job(self):
-        plan,job,_ = self.fixture(); plan.update(jobs=[job], code_sources={'fixture':'hash'})
+        plan,job,_ = self.fixture(); plan.update(jobs=[job], code_sources={'fixture':'hash'}, package_versions=queue.versions())
         original = Path.cwd()
         with tempfile.TemporaryDirectory() as tmp:
             try:

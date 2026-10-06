@@ -5,6 +5,7 @@ import argparse
 import collections
 import fcntl
 import hashlib
+import importlib.metadata
 import json
 from pathlib import Path
 
@@ -36,6 +37,11 @@ def sources():
     return {name: sha(directory / name) for name in SOURCE_FILES}
 
 
+def versions():
+    return {name: importlib.metadata.version(name) for name in
+            ("numpy", "jiwer", "librosa", "soundfile", "transformers", "torch", "sacrebleu", "huggingface-hub")}
+
+
 def selected(records):
     validate_isolation(records)
     rows = balanced_subset([r for r in records if r["split"] == "dev" and 3 <= r["duration"] <= 10], 50)
@@ -57,6 +63,8 @@ def cohort_identity(manifest):
             "evaluation_digest": digest([r["id"] for r in rows]), "clips": len(rows),
             "speakers": len({r["speaker_id"] for r in rows}),
             "per_label_clips": dict(collections.Counter(r["label"] for r in rows)),
+            "per_label_speakers": {label: len({r["speaker_id"] for r in rows if r["label"] == label})
+                                   for label in sorted({r["label"] for r in rows})},
             "audio_seconds": sum(r["duration"] for r in rows),
             "sampling": "dev only; whole 3–10 s clips; seed42 speaker round-robin; maximum50 per label"}
 
@@ -90,10 +98,11 @@ def prepare(output):
              "split": "dev", "condition": "generic", "task": "transcribe"}
             for model in candidates for cohort in cohorts]
     plan = {"schema_version": 1, "kind": "development-only-native-ASR-baselines",
-            "created_at": utcnow(), "prepared_code_commit": revision(), "code_sources": sources(),
+            "created_at": utcnow(), "prepared_code_commit": revision(), "code_sources": sources(), "package_versions": versions(),
             "cohorts": cohorts, "candidates": candidates, "jobs": jobs,
             "execution": {"maximum_native_batch_seconds": 3600, "one_job_per_invocation": True,
-                          "parallel_models": False, "automatic_downloads": False, "automatic_fallback": False},
+                          "parallel_models": False, "native_threads": 4,
+                          "automatic_downloads": False, "automatic_fallback": False},
             "selection_metric": "speaker_then_label_macro_normalized_wer",
             "secondary_metrics": ["corpus_normalized_wer", "corpus_normalized_cer", "raw_wer", "native_subprocess_seconds", "native_peak_rss_bytes"],
             "inference_run": False}
@@ -122,12 +131,12 @@ def prepare_translation(output, manifest):
              "translator": "opusmt" if route == "cascade" else None}
             for model in candidates for route in ("cascade", "direct")]
     plan = {"schema_version": 1, "kind": "development-only-native-translation-pilot",
-            "created_at": utcnow(), "prepared_code_commit": revision(), "code_sources": sources(),
+            "created_at": utcnow(), "prepared_code_commit": revision(), "code_sources": sources(), "package_versions": versions(),
             "cohorts": {"covost-dev": cohort}, "candidates": candidates, "jobs": jobs,
             "translation_identity": mt, "selection_metric": "chrf_plus_plus",
             "secondary_metrics": ["sacrebleu", "wall_seconds"], "inference_run": False,
             "execution": {"maximum_native_batch_seconds": 3600, "one_job_per_invocation": True,
-                          "parallel_models": False, "automatic_native_downloads": False,
+                          "parallel_models": False, "native_threads": 4, "automatic_native_downloads": False,
                           "automatic_fallback": False,
                           "translation_weights": "pinned immutable revision; load only after native process exit and compute allocation"}}
     write_json(output, plan)
@@ -188,6 +197,8 @@ def execute(plan_file, job_id):
     plan = read_committed_json(plan_file)
     if plan.get("kind") not in QUEUE_KINDS or plan.get("code_sources") != sources():
         raise ValueError("Queue kind or source identities differ; prepare a new version explicitly")
+    if plan.get("package_versions") != versions():
+        raise ValueError("Scientific/runtime package versions differ from the committed queue")
     matches = [j for j in plan.get("jobs", []) if j["id"] == job_id]
     if len(matches) != 1:
         raise ValueError("Require exactly one declared job ID")
