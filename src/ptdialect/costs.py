@@ -11,7 +11,8 @@ from pathlib import Path
 from .io import digest, revision, utcnow, write_json
 
 MIN_COMPUTED = 100
-COMPOSITES = {"multi_encoder": ("xlsr", "wavlm", "whisper"), "acoustic_xlsr": ("acoustic", "xlsr")}
+COMPOSITES = {"multi_encoder": ("xlsr", "wavlm", "whisper"), "acoustic_xlsr": ("acoustic", "xlsr"),
+              "multi_encoder_qwen": ("xlsr", "wavlm", "whisper", "qwen_encoder")}
 UNKNOWN_STAGES = {"text_char": "actual ASR recognition/decoding cost was not measured",
                   "text_word": "actual ASR recognition/decoding cost was not measured",
                   "phone_ngram": "actual phone recognition cost was not measured",

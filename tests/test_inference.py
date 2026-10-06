@@ -229,5 +229,33 @@ class InferenceControls(unittest.TestCase):
         self.assertFalse(any('Feature package versions differ' in warning for warning in result['warnings']))
 
 
+    def test_four_encoder_all_component_runtime_proof_and_prediction(self):
+        import copy
+        from ptdialect import extended_features as route
+        from ptdialect.mlx_features import PIN
+        components=[dict(feature=name,model_id=route.MODEL_IDS[name],revision=PIN if name=='qwen_encoder' else 'a'*40,
+                         versions={'fixture':name},implementation_sha256='f'*64,max_seconds=5)
+                    for name in route.COMPONENTS]
+        pins={item['model_id']:item['revision'] for item in components}
+        self.artifact.update(feature=route.NAME,feature_revisions=pins,feature_width=7168,
+                             feature_routing=route.routing_provenance(route.NAME),feature_identities=copy.deepcopy(components))
+        def four_features(records,name,cache):
+            self.assertEqual(module.features.MODEL_REVISIONS,pins)
+            return np.zeros((1,7168)),[records[0]['id']]
+        with patch('ptdialect.extended_features.runtime_provenance',return_value=components), \
+             patch.object(self,'features',side_effect=four_features):
+            result=self.infer('four-valid.json')
+        self.assertEqual(result['status'],'completed')
+        self.assertEqual([r['feature'] for r in result['feature_runtime']['components']],list(route.COMPONENTS))
+        self.artifact['feature_identities'][-1]['versions']={'changed':'runtime'}
+        self.events.clear();self.seen_features.clear()
+        with patch('ptdialect.extended_features.runtime_provenance',return_value=components):
+            rejected=self.infer('four-changed-runtime.json')
+        self.assertEqual(rejected['status'],'failed')
+        self.assertIn('provenance differs',rejected['error'])
+        self.assertFalse(self.events)
+        self.assertFalse(self.seen_features)
+
+
 if __name__ == '__main__':
     unittest.main()

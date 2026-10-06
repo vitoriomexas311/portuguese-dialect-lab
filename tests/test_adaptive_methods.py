@@ -17,7 +17,7 @@ class OnlySpeaker(dict):
 class AdaptiveMethodsTests(unittest.TestCase):
     def test_primary_ids_unchanged_and_followups_explicit(self):
         self.assertEqual(PRIMARY_METHOD_IDS, tuple(f"D{i:02d}" for i in range(1, 31)))
-        self.assertEqual(SUPPLEMENTAL_METHOD_IDS, ("D31", "D32", "D33", "D34", "D35", "D36", "D37"))
+        self.assertEqual(SUPPLEMENTAL_METHOD_IDS, ("D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38"))
         self.assertEqual(METHODS["D32"]["feature"], "wavlm")
         self.assertEqual(METHODS["D33"]["feature"], "wavlm")
         self.assertEqual(METHODS["D34"]["feature"], "multi_encoder")

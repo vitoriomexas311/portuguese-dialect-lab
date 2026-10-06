@@ -8,9 +8,10 @@ from .estimators import (
 )
 
 from .balanced_estimators import SpeakerBalancedFusion
+from .four_encoder import FourEncoderFusion
 
 PRIMARY_METHOD_IDS = tuple(f"D{i:02d}" for i in range(1, 31))
-SUPPLEMENTAL_METHOD_IDS = ("D31", "D32", "D33", "D34", "D35", "D36", "D37")
+SUPPLEMENTAL_METHOD_IDS = ("D31", "D32", "D33", "D34", "D35", "D36", "D37", "D38")
 
 
 def _method(name, family, feature, description):
@@ -55,6 +56,7 @@ METHODS = {
     "D35": _method("Whisper encoder LoRA detector", "supplemental_encoder_adaptation", "whisper_audio_lora", "Throughput-gated end-to-end detection: rank-8 q/v LoRA in last two Whisper encoder layers, frozen base and trainable mean/std class head; use lora_study CLI."),
     "D36": _method("Speaker-balanced multi-encoder fusion", "supplemental_training_objective", "multi_encoder", "Equal-weight XLS-R/WavLM/Whisper fusion with train-only equal-label/equal-speaker weighted scaling and logistic loss."),
     "D37": _method("Qwen3-ASR audio-tower linear probe", "supplemental_foundation", "qwen_encoder", "Adaptive frozen official Qwen0.6B projected audio-tower valid-token mean/std through isolated community MLX runtime, with standard train-only linear probe."),
+    "D38": _method("Fixed four-encoder probability fusion", "supplemental_fusion", "multi_encoder_qwen", "Adaptive runnable equal vote of independently scaled C1 balanced linear heads over frozen XLS-R/WavLM/Whisper/Qwen; no weight search or new foundation-model family."),
 }
 
 
@@ -96,6 +98,8 @@ def make_estimator(method_id: str, n_classes: int, seed: int = 17):
         return GroupedStacking(n_classes, seed)
     if method_id == "D36":
         return SpeakerBalancedFusion(n_classes, seed)
+    if method_id == "D38":
+        return FourEncoderFusion(n_classes, seed)
     if method_id == "D35":
         raise MethodBlocked("blocked_dependency: D35 requires allocated lora_study smoke/train CLI; no cached-head substitution")
     return EstimatorAdapter(n_classes, seed, "logistic")

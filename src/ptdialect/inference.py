@@ -23,7 +23,7 @@ import numpy as np
 from .downstream import ASRAdapter, ASR_MODELS, TranslationAdapter, TRANSLATION_MODELS
 from . import features
 from .features import SAMPLE_RATE
-from .feature_dispatch import build_features
+from .extended_features import build_features
 from .phones import PhoneAdapter, PHONE_MODEL
 
 SILENCE_RMS_THRESHOLD = 1e-6  # -120 dBFS: conservative numerical-silence gate, not a speech VAD.
@@ -171,17 +171,20 @@ def _pinning(artifact: dict, feature: str, allow_unpinned: bool) -> tuple[dict, 
         warnings.append("Detector has no frozen-feature revision manifest; reproducibility unvalidated")
     if any(not isinstance(k, str) or not _immutable_revision(v) for k, v in pins.items()):
         raise ValueError("feature_revisions must map model IDs to immutable 40-character commit SHAs")
-    names = {"multi_encoder": ["xlsr", "wavlm", "whisper"], "acoustic_xlsr": ["xlsr"]}.get(feature)
+    names = {"multi_encoder": ["xlsr", "wavlm", "whisper"], "acoustic_xlsr": ["xlsr"],
+             "multi_encoder_qwen": ["xlsr", "wavlm", "whisper"]}.get(feature)
     if names is None:
         base = "xlsr" if feature.startswith("xlsr_") else feature
         names = [base] if base in features.MODELS else []
     required = [features.MODELS[n] for n in names]
-    if feature == "qwen_encoder":
+    if feature in {"qwen_encoder", "multi_encoder_qwen"}:
         from .mlx_features import MODEL_ID, validate_pin
         if MODEL_ID not in pins:
             raise ValueError("Qwen detector requires its explicitly saved immutable checkpoint pin")
         validate_pin(pins)
-        required = [MODEL_ID]
+        required.append(MODEL_ID)
+    if feature == "multi_encoder_qwen" and any(model not in pins for model in required):
+        raise ValueError("D38 requires explicitly saved immutable pins for all four encoders")
     missing = [m for m in required if m not in pins]
     if missing and not allow_unpinned:
         raise ValueError(f"Detector lacks required frozen-feature checkpoint pins: {missing}")
@@ -302,6 +305,17 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
                 "implementation_sha256": current["implementation_sha256"],
                 "runtime_source_tree_sha256": current["runtime_source_tree_sha256"],
                 "waveform_versions": current["waveform_versions"], "device": current["device"]}
+        elif feature == "multi_encoder_qwen":
+            from .extended_features import routing_provenance, runtime_provenance, validate_components
+            if artifact.get("feature_routing") != routing_provenance(feature):
+                raise ValueError("D38 artifact outer-router/estimator source differs from the current recipe")
+            current_components = runtime_provenance(artifact["duration"], pins)
+            stored = validate_components(artifact.get("feature_identities", []))
+            actual = validate_components(current_components)
+            if stored != actual:
+                raise ValueError("D38 component model/runtime/source provenance differs from training")
+            report["feature_runtime"].update(components=current_components,
+                feature_routing=artifact["feature_routing"], devices=["cpu", "mlx-metal"])
         if artifact.get("feature_versions") and artifact["feature_versions"] != report["feature_runtime"]["versions"]:
             warnings.append("Feature package versions differ from training metadata; compatibility unvalidated")
         if artifact.get("feature_implementation_sha256") and artifact["feature_implementation_sha256"] != report["feature_runtime"]["implementation_sha256"]:

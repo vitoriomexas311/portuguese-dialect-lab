@@ -16,7 +16,7 @@ import numpy as np
 from .benchmark import DataError, balanced_subset, benchmark_identity, summary, validate_isolation
 from .io import digest, read_committed_json, read_jsonl, revision, utcnow, write_json
 from .metrics import bootstrap_f1, detection_metrics, deployed_detection_metrics
-from .feature_dispatch import build_features
+from .extended_features import build_features, routing_provenance, validate_components
 
 
 @contextlib.contextmanager
@@ -93,9 +93,13 @@ def _experiment(manifest, method_id, output_root="results/experiments", seed=42,
               "feature_model_overrides": feature_model_overrides or {}}
     from .model_variants import helper_sha256
     result["feature_override_helper_sha256"] = helper_sha256()
+    if method_id == "D38":
+        result["feature_routing"] = routing_provenance(_feature_for(METHODS[method_id]))
     write_json(destination, result)
     started = time.monotonic()
     try:
+        if method_id == "D38" and regularization is not None:
+            raise DataError("D38 fixes C=1 in every head; a scalar C override is unsupported")
         all_records = read_jsonl(manifest)
         validate_isolation(all_records)
         if split == "test":
@@ -122,6 +126,9 @@ def _experiment(manifest, method_id, output_root="results/experiments", seed=42,
             selected_helper = freeze.get("selected_feature_override_helper_sha256", {}).get(method_id)
             if selected_helper and result["feature_override_helper_sha256"] != selected_helper:
                 raise DataError("Test feature override helper differs from selected validation source")
+            selected_routing = freeze.get("selected_feature_routing", {}).get(method_id)
+            if method_id == "D38" and result.get("feature_routing") != selected_routing:
+                raise DataError("D38 outer routing/estimator source differs from the frozen validation recipe")
             selected_pins = freeze.get("selected_feature_revisions", {}).get(method_id)
             if selected_pins is not None:
                 features.MODEL_REVISIONS.clear(); features.MODEL_REVISIONS.update(selected_pins)
@@ -161,6 +168,8 @@ def _experiment(manifest, method_id, output_root="results/experiments", seed=42,
                 event_stream.seek(event_offset)
                 identities = [json.loads(line)["identity"] for line in event_stream if line.strip()]
         feature_revisions = {i["model_id"]: i["revision"] for i in identities if "model_id" in i}
+        if method_id == "D38":
+            validate_components(identities)
         hypothesis_policy = {}
         for field in ("asr_text", "phones"):
             provenance = [r.get(field + "_provenance") for r in records if r.get(field + "_provenance")]
@@ -195,7 +204,7 @@ def _experiment(manifest, method_id, output_root="results/experiments", seed=42,
             estimator.fit(X, y)
         result["fit_seconds"] = time.monotonic() - t
         result["training_audit"] = {name: getattr(estimator, name) for name in
-                                    ("fold_metadata_", "training_speakers_per_class_", "stacking_policy_", "pseudo_count_", "training_weight_audit_")
+                                    ("fold_metadata_", "training_speakers_per_class_", "stacking_policy_", "pseudo_count_", "training_weight_audit_", "fusion_policy_")
                                     if hasattr(estimator, name)}
         import joblib
         model_path = Path(".artifacts/models") / f"{run_id}.joblib"
@@ -208,6 +217,8 @@ def _experiment(manifest, method_id, output_root="results/experiments", seed=42,
         artifact.update(feature_model_overrides=result["feature_model_overrides"],
                         feature_override_helper_sha256=result["feature_override_helper_sha256"],
                         feature_width=matrix.shape[1] if matrix.ndim == 2 else None)
+        if method_id == "D38":
+            artifact["feature_routing"] = result["feature_routing"]
         if identities:
             artifact["feature_versions"] = identities[0].get("versions", {})
             artifact["feature_implementation_sha256"] = identities[0].get("implementation_sha256")
@@ -340,6 +351,7 @@ def freeze_selection(manifest, count=3, selection_file="results/selection.json",
               "selected_estimator_parameters": {r["method_id"]: r.get("estimator_parameters", {}) for r in selected},
               "selected_feature_model_overrides": {r["method_id"]: r.get("feature_model_overrides", {}) for r in selected},
               "selected_feature_override_helper_sha256": {r["method_id"]: r.get("feature_override_helper_sha256") for r in selected},
+              "selected_feature_routing": {r["method_id"]: r.get("feature_routing") for r in selected},
               "selected_feature_revisions": {r["method_id"]: {identity["model_id"]: identity["revision"] for identity in r.get("feature_identities", []) if "model_id" in identity} for r in selected},
               "selection_run_ids": [r["run_id"] for r in selected],
               "near_tie_estimated_frontend_plus_classifier_rtf": costs,
