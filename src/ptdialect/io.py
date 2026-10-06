@@ -41,6 +41,19 @@ def read_jsonl(path):
         return [json.loads(line) for line in f if line.strip()]
 
 
+def read_committed_json(path):
+    """Read a scientific selection only when its bytes match repository HEAD."""
+    path = Path(path)
+    try:
+        relative = path.resolve().relative_to(Path.cwd().resolve())
+        committed = subprocess.check_output(["git", "show", f"HEAD:{relative.as_posix()}"], stderr=subprocess.DEVNULL)
+    except (ValueError, subprocess.CalledProcessError) as exc:
+        raise ValueError("Scientific selection must be a committed file inside the current repository") from exc
+    if committed != path.read_bytes():
+        raise ValueError("Scientific selection differs from its committed HEAD bytes")
+    return json.loads(committed)
+
+
 def write_jsonl(path, records):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

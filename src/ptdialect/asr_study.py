@@ -13,7 +13,7 @@ import numpy as np
 from .benchmark import balanced_subset, benchmark_identity, validate_isolation
 from .cpp_runtime import transcribe_batch
 from .downstream import TRANSLATION_MODELS, TranslationAdapter, normalize_transcript, score_predictions
-from .io import digest, read_jsonl, revision, utcnow, write_json, write_jsonl
+from .io import digest, read_committed_json, read_jsonl, revision, utcnow, write_json, write_jsonl
 
 PROMPTS = {"pt-BR": "Português brasileiro.", "pt-PT": "Português europeu."}
 
@@ -128,7 +128,7 @@ def run(manifest, *, model="small", split="dev", condition="generic", task="tran
         selection_path = Path(selection_file)
         if not selection_path.exists():
             raise ValueError("Sealed study evaluation requires a committed frozen pipeline selection")
-        selection = json.loads(selection_path.read_text())
+        selection = read_committed_json(selection_path)
         recipe = {"model": model, "task": task, "condition": condition, "translator": translator, "backend": backend}
         if selection.get("frozen") is not True or recipe not in selection.get("allowed_native_runs", []):
             raise ValueError("Requested sealed-test recipe is outside the frozen selection")

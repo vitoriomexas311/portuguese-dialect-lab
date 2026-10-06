@@ -14,17 +14,13 @@ import time
 
 from .benchmark import benchmark_identity
 from .campaign import DEADLINE, finish_interrupted
-from .io import read_jsonl, utcnow, write_json
+from .io import read_committed_json, read_jsonl, utcnow, write_json
 
 
 def committed_selection(path):
     path = Path(path)
-    relative = path.resolve().relative_to(Path.cwd().resolve())
-    committed = subprocess.check_output(["git", "show", f"HEAD:{relative.as_posix()}"])
+    selection = read_committed_json(path)
     current = path.read_bytes()
-    if committed != current:
-        raise ValueError("Finalist selection must match a committed HEAD file before test access")
-    selection = json.loads(current)
     if not selection.get("finalists") or not selection.get("test_recipe"):
         raise ValueError("Missing frozen finalists or recipe")
     return selection, hashlib.sha256(current).hexdigest()
