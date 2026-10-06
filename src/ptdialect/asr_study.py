@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import re
 from pathlib import Path
 import time
 
@@ -120,7 +121,11 @@ def _prompt_groups(records, condition, predictions, prompts):
 def run(manifest, *, model="small", split="dev", condition="generic", task="transcribe",
         translator=None, prompt_file=None, prediction_file=None, limit_per_label=50,
         output_root=".artifacts/asr-studies", evidence_root="results/asr",
-        selection_file="results/pipeline-selection.json", beam_size=5, backend="whisper.cpp"):
+        selection_file="results/pipeline-selection.json", beam_size=5, backend="whisper.cpp",
+        translator_revision=None):
+    if translator_revision is not None:
+        if not translator or not isinstance(translator_revision, str) or not re.fullmatch(r"[0-9a-f]{40}", translator_revision):
+            raise ValueError("A translator revision requires a translator and an immutable full 40-character SHA")
     records = read_jsonl(manifest)
     validate_isolation(records)
     frozen_identity, mt_revision = None, None
@@ -138,6 +143,10 @@ def run(manifest, *, model="small", split="dev", condition="generic", task="tran
             raise ValueError("Sealed study English references or provenance differ from the selection")
         frozen_identity, mt_revision = frozen_runtime(selection, backend=backend, model=model, task=task,
                           translator=translator, beam_size=beam_size, limit_per_label=limit_per_label)
+        if translator_revision is not None and translator_revision != mt_revision:
+            raise ValueError("Requested translator revision differs from the frozen sealed-test revision")
+    else:
+        mt_revision = translator_revision
     chosen = balanced_subset([r for r in records if r["split"] == split and 3 <= r["duration"] <= 10], limit_per_label)
     if not chosen:
         raise ValueError("No aligned 3–10 second clips in selected partition")
@@ -160,6 +169,7 @@ def run(manifest, *, model="small", split="dev", condition="generic", task="tran
     started = time.monotonic()
     result = {"run_id": run_id, "status": "running", "code_commit": revision(), "created_at": utcnow(),
               "model": model, "backend": backend + "/metal", "task": task, "translator": translator,
+              "translator_revision_requested": translator_revision,
               "condition": condition, "split": split, "benchmark_identity": benchmark_identity(records),
               "study_identity": study_identity(records),
               "evaluation_digest": digest([r["id"] for r in chosen]), "clips": len(chosen),
@@ -181,9 +191,11 @@ def run(manifest, *, model="small", split="dev", condition="generic", task="tran
                 native = transcribe_batch([r["path"] for r in group], directory / f"batch-{number}",
                                           model_name=model, device="metal", task=task, prompt=prompt,
                                           beam_size=beam_size, timeout_seconds=3600)
+            native_reports.append({k: v for k, v in native.items() if k not in {"predictions", "files"}})
             if native["status"] != "completed":
                 raise RuntimeError(f"Native ASR batch failed: {native.get('error')}")
-            native_reports.append({k: v for k, v in native.items() if k not in {"predictions", "files"}})
+            if native.get("metal_acceleration_claim") is not True:
+                raise RuntimeError("Native Metal execution was not verified; CPU/backend fallback is forbidden")
             if len(native["predictions"]) != len(group):
                 raise ValueError("Native prediction count mismatch")
             for r, prediction in zip(group, native["predictions"]):
@@ -198,7 +210,10 @@ def run(manifest, *, model="small", split="dev", condition="generic", task="tran
         if translator:
             mt = TranslationAdapter(translator, device="cpu", revision=mt_revision)
             mt_identity = mt.identity
+            result.update(translation_identity=mt_identity, translator_revision_actual=mt_identity.get("revision"))
             try:
+                if mt_revision is not None and mt_identity.get("revision") != mt_revision:
+                    raise ValueError("Actual text translator revision differs from the requested/frozen revision")
                 for row in rows:
                     row["translation"] = mt.translate(row["prediction"])
             finally:
@@ -206,13 +221,14 @@ def run(manifest, *, model="small", split="dev", condition="generic", task="tran
         write_jsonl(directory / "predictions.jsonl", rows)
         human_english = all(r.get("english_provenance") and r.get("reference_en") for r in rows)
         result.update(status="completed", native=native_reports, translation_identity=mt_identity,
+                      translator_revision_actual=mt_identity.get("revision") if mt_identity else None,
                       asr_metrics=asr_metrics(rows),
                       translation_metrics=score_predictions(rows, english_references_human=human_english)["translation"],
                       human_english_provenance_enabled=human_english,
                       inference_audio_seconds=sum(r["duration"] for r in chosen),
                       native_subprocess_seconds=sum(r["subprocess_wall_seconds"] for r in native_reports))
     except Exception as exc:
-        result.update(status="failed", error_type=type(exc).__name__, error=str(exc))
+        result.update(status="failed", native=native_reports, error_type=type(exc).__name__, error=str(exc))
     result["wall_seconds"] = time.monotonic() - started
     write_json(public_path, result)
     print(json.dumps({k: result[k] for k in ("run_id", "status", "asr_metrics", "translation_metrics", "error") if k in result}, indent=2))
@@ -228,6 +244,7 @@ def main():
     parser.add_argument("--condition", choices=("generic", "oracle", "predicted", "wrong"), default="generic")
     parser.add_argument("--task", choices=("transcribe", "translate"), default="transcribe")
     parser.add_argument("--translator", choices=("opusmt",))
+    parser.add_argument("--translator-revision", help="Immutable translator commit SHA; must match the frozen pin on sealed test")
     parser.add_argument("--prompt-file")
     parser.add_argument("--prediction-file")
     parser.add_argument("--limit-per-label", type=int, default=50)
