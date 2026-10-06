@@ -8,6 +8,23 @@ No paid services or cloud GPUs. Raw audio and model downloads stay outside Git. 
 
 Start with the [live research report](results/REPORT.md), [methodology and literature](docs/methods/README.md), [worldwide target inventory](docs/taxonomy/INVENTORY.md), and [reproduction commands](docs/REPRODUCE.md).
 
+Use the [matched cohort reports](results/COHORTS.md) for fair model comparisons,
+and the [worldwide coverage figures](results/coverage/README.md) for what the
+data actually supports. Country labels, broad regional self-reports and local
+speech-community targets remain different tasks.
+
+The [unseen-category diagnostic](results/open-set/README.md) found that high
+closed-set confidence often accepts a withheld regional category. Thresholding
+does not establish recognition of unrepresented dialects. The inference output
+therefore lists its trained labels and this scope explicitly.
+
+Research includes the [actual LoRA adaptation result](results/experiments/D35/README.md),
+[negative regional active-learning result](results/active/70f80f1e17e5-whisper/REPORT.md),
+[overseas source audit](docs/data/OVERSEAS_COVERAGE.md), and
+[machine-hypothesis generation protocol](docs/downstream/hypothesis-screening.md).
+All outcomes are retained. A staged model, successful resource gate or passing
+implementation test is distinct from measured dialect or transcription quality.
+
 The first primary benchmark evaluates **Brazilian versus European Portuguese**, with 87 supplied contributor groups. A separate five-region Brazilian benchmark uses 62 contributor groups and is explicitly exploratory. Neither benchmark establishes detection of 30 regional dialects. Audio is volunteered read speech; labels are corpus self-reports, not independent expert judgments.
 
 Synthetic checks validate implementation only. Completed, failed, blocked, and unrun experiments remain separate. Validation scores select recipes; test evaluation requires a recorded selection freeze. The campaign also investigates speaker/source bias, simulated speaker-group active learning, calibrated abstention, and whether dialect conditioning actually improves ASR.
