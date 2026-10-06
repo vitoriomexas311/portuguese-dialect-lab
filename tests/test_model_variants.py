@@ -61,7 +61,8 @@ class ModelVariantTests(unittest.TestCase):
                 test_recipe=dict(seeds=[42], duration_seconds=[10], labeled_fraction=.8,
                                  maximum_per_label_train=150, maximum_per_label_test=50, bootstrap_speaker_resamples=0),
                 selected_feature_model_overrides={'D11': {'whisper': 'openai/whisper-medium'}})))
-            with patch.object(features, 'build_features', side_effect=AssertionError('extraction forbidden')):
+            with patch.object(features, 'build_features', side_effect=AssertionError('extraction forbidden')), \
+                 patch.object(runner, 'read_committed_json', return_value=json.loads(selection.read_text())):
                 result, _ = runner.experiment(manifest, 'D11', output_root=root / 'out', split='test', selection_file=selection)
             self.assertEqual(result['status'], 'blocked_data')
             self.assertIn('checkpoint differs', result['error'])

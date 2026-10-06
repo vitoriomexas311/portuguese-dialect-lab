@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 from .benchmark import DataError, balanced_subset, benchmark_identity, summary, validate_isolation
-from .io import digest, read_jsonl, revision, utcnow, write_json
+from .io import digest, read_committed_json, read_jsonl, revision, utcnow, write_json
 from .metrics import bootstrap_f1, detection_metrics, deployed_detection_metrics
 from .feature_dispatch import build_features
 
@@ -102,7 +102,10 @@ def _experiment(manifest, method_id, output_root="results/experiments", seed=42,
             freeze_path = Path(selection_file)
             if not freeze_path.exists():
                 raise DataError("Frozen-test evaluation requires results/selection.json recorded before test access")
-            freeze = json.loads(freeze_path.read_text())
+            try:
+                freeze = read_committed_json(freeze_path)
+            except ValueError as exc:
+                raise DataError(str(exc)) from exc
             if method_id not in freeze["finalists"] or freeze["benchmark_identity"] != benchmark_identity(all_records):
                 raise DataError("Method or manifest is outside the recorded test-selection freeze")
             recipe = freeze["test_recipe"]
