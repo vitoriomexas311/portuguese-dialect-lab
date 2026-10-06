@@ -1,0 +1,27 @@
+{
+  "protocol": "context-and-broad-region-screening-v1",
+  "purpose": "Complete source-aware and hierarchical primary configurations on genuine context, then compare a broad-regional shortlist",
+  "notes": [
+    "All jobs use development only, seed42, 150 training/50 evaluation clips per label and the same 0.8 labeled speaker fraction.",
+    "Each task has its own cohort identity. Results from different tasks are not one leaderboard or independent confirmations.",
+    "Original benchmarks, test partitions and source/hierarchy metadata remain frozen.",
+    "One substantial speech model process at a time; no paid compute or model fallback."
+  ],
+  "jobs": [
+    {
+      "manifest": ".artifacts/data/benchmark-domain.jsonl",
+      "method_ids": ["D12", "D17", "D18", "D20"],
+      "allow_exploratory": false
+    },
+    {
+      "manifest": ".artifacts/data/benchmark-hierarchy22.jsonl",
+      "method_ids": ["D12", "D19"],
+      "allow_exploratory": true
+    },
+    {
+      "manifest": ".artifacts/data/benchmark-regional22.jsonl",
+      "method_ids": ["D02", "D09", "D11", "D12", "D27", "D32", "D33", "D34", "D37"],
+      "allow_exploratory": false
+    }
+  ]
+}
