@@ -1,0 +1,230 @@
+{
+  "C_grid": [
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "cache_only": true,
+  "candidates": [
+    {
+      "C": 0.001,
+      "fold_macro_f1": [
+        0.21496037717563693,
+        0.24046900479811512,
+        0.1781960547140839
+      ],
+      "fold_wall_seconds": [
+        0.1370184998959303,
+        0.10619383305311203,
+        0.11095816735178232
+      ],
+      "max_macro_f1": 0.24046900479811512,
+      "mean_macro_f1": 0.21120847889594532,
+      "min_macro_f1": 0.1781960547140839
+    },
+    {
+      "C": 0.01,
+      "fold_macro_f1": [
+        0.21542567726096123,
+        0.2301854398978101,
+        0.17669213138502332
+      ],
+      "fold_wall_seconds": [
+        0.202458375133574,
+        0.16317487508058548,
+        0.1717853331938386
+      ],
+      "max_macro_f1": 0.2301854398978101,
+      "mean_macro_f1": 0.2074344161812649,
+      "min_macro_f1": 0.17669213138502332
+    },
+    {
+      "C": 0.1,
+      "fold_macro_f1": [
+        0.20903784524975708,
+        0.22533344387893214,
+        0.18428921748060215
+      ],
+      "fold_wall_seconds": [
+        0.19352329056710005,
+        0.14928266685456038,
+        0.14754687529057264
+      ],
+      "max_macro_f1": 0.22533344387893214,
+      "mean_macro_f1": 0.2062201688697638,
+      "min_macro_f1": 0.18428921748060215
+    },
+    {
+      "C": 1.0,
+      "fold_macro_f1": [
+        0.20838058454628094,
+        0.2170819997100703,
+        0.18339722834563746
+      ],
+      "fold_wall_seconds": [
+        0.09860850032418966,
+        0.09721154160797596,
+        0.09418450016528368
+      ],
+      "max_macro_f1": 0.2170819997100703,
+      "mean_macro_f1": 0.2029532708673296,
+      "min_macro_f1": 0.18339722834563746
+    },
+    {
+      "C": 10.0,
+      "fold_macro_f1": [
+        0.20754231144964813,
+        0.2113971788454922,
+        0.16442688408504985
+      ],
+      "fold_wall_seconds": [
+        0.0453397911041975,
+        0.04380137473344803,
+        0.0413702093064785
+      ],
+      "max_macro_f1": 0.2113971788454922,
+      "mean_macro_f1": 0.19445545812673007,
+      "min_macro_f1": 0.16442688408504985
+    }
+  ],
+  "code_commit": "08cb14821ad47265e8c8b8bfc832d3322aaa2e80",
+  "condition_seconds": 10,
+  "development_or_test_used": false,
+  "excluded_unlabeled_pool_clips": 89,
+  "feature": "multi_encoder",
+  "feature_identity": {
+    "components": [
+      {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "xlsr",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 10,
+        "model_id": "facebook/wav2vec2-xls-r-300m",
+        "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "wavlm",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 10,
+        "model_id": "microsoft/wavlm-base-plus",
+        "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "whisper",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 10,
+        "model_id": "openai/whisper-small",
+        "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      }
+    ],
+    "feature": "multi_encoder"
+  },
+  "finished_at": "2026-12-01T19:40:44.416456+00:00",
+  "folds": [
+    {
+      "fold": 0,
+      "speaker_overlap": false,
+      "training_clips": 215,
+      "training_digest": "d15d42506774f5f777babe8157ce300ade7af5fd57804effea4ce453a4228786",
+      "training_speaker_digest": "74240b410fdc458a6322b1085183d0814ede8c604bd09cb46bb6f657a120e4dd",
+      "training_speakers": 19,
+      "validation_clips": 112,
+      "validation_digest": "7800a7f77a2e5b8bd9ca20e66f774b074b147d412cc19a866dea8a5e6cb7dddc",
+      "validation_speaker_digest": "f279bfa7b3c4b691d4b4587dfe434f5f2a3283a4d03337f33d80cbc4cde82dec",
+      "validation_speakers": 10
+    },
+    {
+      "fold": 1,
+      "speaker_overlap": false,
+      "training_clips": 225,
+      "training_digest": "59e21eea3b9a90393de685c66653c3be3c030521143f1c8e72bdaf7fbaddb45c",
+      "training_speaker_digest": "3bde3edbeca2f6840f79b282dd7d3ff0bfedc81184b1ea01b1e89b378834aafd",
+      "training_speakers": 20,
+      "validation_clips": 102,
+      "validation_digest": "7ec740ab066a781c918969952aae8ace2a1d229522f02f753e4bfb2dd3876761",
+      "validation_speaker_digest": "6813393b10f45562f9ddeb0e6a63a67c500215d44352535aac5e48b3b82e374e",
+      "validation_speakers": 9
+    },
+    {
+      "fold": 2,
+      "speaker_overlap": false,
+      "training_clips": 214,
+      "training_digest": "1e4dbbf35bcc1deba6467201334d0b7331ffd5530d4a481cd9cb8e2df2db3d71",
+      "training_speaker_digest": "80bc23decbfc894f84addeb4245689333382d1dfcd14e85c32e43a55abd5a834",
+      "training_speakers": 19,
+      "validation_clips": 113,
+      "validation_digest": "ffcfc9c077691308e99348bab1aac0b717d37302b8e7e390b00ad23d9641f28b",
+      "validation_speaker_digest": "015b76f2b01b4f40688c1b956b2094eb13936876002455162ea1b5931c565cd1",
+      "validation_speakers": 10
+    }
+  ],
+  "label_set_policy": "labels observed in training partition only",
+  "labeled_fraction": 0.8,
+  "labels": [
+    "pt-BR-interior_sp",
+    "pt-BR-minas_gerais",
+    "pt-BR-nordeste",
+    "pt-BR-rio_janeiro",
+    "pt-BR-sao_paulo"
+  ],
+  "manifest_digest": "a5a1e2dd0ea6ff010cc1e3e598bd545ca36552c3de98a1232008365a14933c15",
+  "method_id": "D27",
+  "new_method_count": 0,
+  "parameter_overrides": {
+    "C": 0.001
+  },
+  "partition_policy": "current runner labeled_pool_split; group policy recorded in code commit",
+  "policy": "training-only tuning; no new independent method and no outer development quality claim",
+  "seed": 42,
+  "selected_C": 0.001,
+  "selection_metric": "mean three-fold speaker-balanced macro-F1 on labeled training speakers",
+  "started_at": "2026-12-01T19:40:41.508823+00:00",
+  "status": "completed",
+  "tie_rule": "equal mean macro-F1 prefers smaller C (stronger regularization)",
+  "training_clips": 327,
+  "training_digest": "ed67d8b6c5d9f5c112c98cd1f43ddc133476a13131e88782e15014f04bc79655",
+  "training_per_label_cap": 150,
+  "training_speakers": 29,
+  "training_speakers_per_class": {
+    "0": 5,
+    "1": 6,
+    "2": 7,
+    "3": 8,
+    "4": 3
+  },
+  "wall_seconds": 2.9262932501733303
+}
