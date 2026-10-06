@@ -1,0 +1,2530 @@
+{
+  "baseline_files_sha256": {
+    "anonymous-predictions.csv": "189ffd2a99a72b58952ea3ba7ed35126fbd2def3a5c397385af3337b3a6a79b4",
+    "audit.json": "047b761209b1d14f08d957d12d796b34db027c00f6ac2c5a1ed6d139b6cabd02"
+  },
+  "cache_guards": [
+    "_FrozenEncoder construction blocked",
+    "_audio waveform loading blocked"
+  ],
+  "code_commit": "c2b5354ffa5bcbeaab3a3bbf1f0d759ea06410ac",
+  "cohort": {
+    "benchmark_identity": "70f80f1e17e5e25b31f23c13de17b8663cb1e7d1b0c30e112730767e551f9a57",
+    "evaluation_digest": "72556a174eafc14759a24edf417a24465f55d1a3d52b2e46fedf8dfd2e97be1e",
+    "training_digest": "ed67d8b6c5d9f5c112c98cd1f43ddc133476a13131e88782e15014f04bc79655"
+  },
+  "diagnostic_only": true,
+  "feature_identities": [
+    {
+      "device": "cpu",
+      "dtype": "float32",
+      "feature": "xlsr",
+      "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+      "max_seconds": 10,
+      "model_id": "facebook/wav2vec2-xls-r-300m",
+      "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+      "sample_rate": 16000,
+      "schema": "features-v1",
+      "versions": {
+        "librosa": "0.11.0",
+        "numpy": "2.4.6",
+        "soundfile": "0.14.0",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      }
+    },
+    {
+      "device": "cpu",
+      "dtype": "float32",
+      "feature": "wavlm",
+      "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+      "max_seconds": 10,
+      "model_id": "microsoft/wavlm-base-plus",
+      "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+      "sample_rate": 16000,
+      "schema": "features-v1",
+      "versions": {
+        "librosa": "0.11.0",
+        "numpy": "2.4.6",
+        "soundfile": "0.14.0",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      }
+    },
+    {
+      "device": "cpu",
+      "dtype": "float32",
+      "feature": "whisper",
+      "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+      "max_seconds": 10,
+      "model_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "sample_rate": 16000,
+      "schema": "features-v1",
+      "versions": {
+        "librosa": "0.11.0",
+        "numpy": "2.4.6",
+        "soundfile": "0.14.0",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      }
+    }
+  ],
+  "finished_at": "2026-12-01T19:43:40.323207+00:00",
+  "fits": [
+    {
+      "baseline_metrics_and_intervals_reproduced": true,
+      "bootstrap": {
+        "intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.5395058376323649,
+              "low": 0.23689727463312357,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.4863636363636363,
+              "low": 0.21515151515151515,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.5374003189792662,
+              "low": 0.24848484848484845,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9272727272727272,
+              "low": 0.8758373205741626,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.6193261562998403,
+              "low": 0.5074242424242423,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 0.8499999999999999,
+              "valid_draws": 1000
+            }
+          },
+          "max_probability": {
+            "known_accepted_only_accuracy": {
+              "high": 0.5710161808100334,
+              "low": 0.2658294959877051,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.5160287081339713,
+              "low": 0.24027113237639552,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.5374003189792662,
+              "low": 0.24848484848484845,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9545454545454543,
+              "low": 0.85311004784689,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.852950558213716,
+              "low": 0.5425119617224883,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 0.8499999999999999,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.5122695390696098,
+              "low": 0.25439920596573534,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.46650717703349276,
+              "low": 0.2287878787878788,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.5374003189792662,
+              "low": 0.24848484848484845,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.948560606060606,
+              "low": 0.8666666666666667,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.9106060606060605,
+              "low": 0.4250757575757576,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 0.8999999999999999,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "paired_difference": "new_minus_max_probability",
+        "paired_intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.012908373145731155,
+              "low": -0.0829615805057891,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.0004784688995215239,
+              "low": -0.060372807017543974,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.043939393939393834,
+              "low": -0.037878787878787956,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.014264653110047718,
+              "low": -0.3122749202551837,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.0213424656719259,
+              "low": -0.081017773013471,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.01307814992025519,
+              "low": -0.0783213716108453,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.08477073365231261,
+              "low": -0.07426236044657085,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.2031897926634768,
+              "low": -0.21163915470494443,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.050000000000000044,
+              "low": 0.0,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "resamples": 1000,
+        "seed": 42,
+        "shared_draws_for_all_selectors": true,
+        "stratified_by_original_reference_class": true,
+        "transforms_heads_thresholds_refitted": false,
+        "unit": "contributor_group"
+      },
+      "known_class_order": [
+        "pt-BR-minas_gerais",
+        "pt-BR-nordeste",
+        "pt-BR-rio_janeiro",
+        "pt-BR-sao_paulo"
+      ],
+      "known_dev_clips": 121,
+      "known_dev_groups": 11,
+      "method": "D11",
+      "metrics": {
+        "cosine_neighbors": {
+          "known_accepted_only_accuracy": 0.379054352629253,
+          "known_accuracy_rejections_wrong": 0.3420255183413077,
+          "known_closed_accuracy": 0.38620414673046244,
+          "known_coverage": 0.9023125996810207,
+          "novelty_auroc": 0.5579585326953749,
+          "unknown_false_accept_rate": 0.925
+        },
+        "max_probability": {
+          "known_accepted_only_accuracy": 0.41168166578436544,
+          "known_accuracy_rejections_wrong": 0.37208931419457725,
+          "known_closed_accuracy": 0.38620414673046244,
+          "known_coverage": 0.9038277511961724,
+          "novelty_auroc": 0.6841686602870816,
+          "unknown_false_accept_rate": 0.925
+        },
+        "within_class_mahalanobis": {
+          "known_accepted_only_accuracy": 0.3760781552543565,
+          "known_accuracy_rejections_wrong": 0.34074960127591697,
+          "known_closed_accuracy": 0.38620414673046244,
+          "known_coverage": 0.9060606060606061,
+          "novelty_auroc": 0.659902312599681,
+          "unknown_false_accept_rate": 0.9500000000000001
+        }
+      },
+      "projection_audit": {
+        "covariance": "LedoitWolf pooled within-class train residuals; assume_centered=True",
+        "covariance_max_eigenvalue": 183.88191990737545,
+        "covariance_min_eigenvalue": 6.7347011755022095,
+        "covariance_rank": 32,
+        "covariance_shrinkage": 0.06691767581613044,
+        "explained_variance_ratio_sum": 0.5012260610815947,
+        "input_width": 1536,
+        "nearest_train_vectors": 5,
+        "pca_iterated_power": 7,
+        "pca_oversamples": 10,
+        "pca_power_normalizer": "QR",
+        "pca_seed": 42,
+        "pca_solver": "randomized",
+        "pca_whiten": false,
+        "projection_dimension": 32,
+        "scaler": "unweighted training StandardScaler",
+        "training_rows": 262
+      },
+      "remaining_train_clips": 262,
+      "remaining_train_groups": 24,
+      "remaining_training_digest": "678194d5d2f71d7c410eb161bcc0f77fda2e40b6e2044638414d8d2b343f240f",
+      "thresholds": {
+        "cosine_neighbors": 0.5211987366732445,
+        "max_probability": 0.5016624331474304,
+        "within_class_mahalanobis": 24.774864379523535
+      },
+      "transform_seconds": 0.050600290298461914,
+      "unknown_dev_clips": 21,
+      "unknown_dev_groups": 2,
+      "unknown_train_rows_removed": 65,
+      "withheld": "pt-BR-interior_sp"
+    },
+    {
+      "baseline_metrics_and_intervals_reproduced": true,
+      "bootstrap": {
+        "intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.6422979695883766,
+              "low": 0.29676882670766064,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.5776236044657095,
+              "low": 0.27878787878787875,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.6768959330143539,
+              "low": 0.30909090909090914,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9818181818181819,
+              "low": 0.8683373205741628,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.9952153110047848,
+              "low": 0.6102772129186601,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.75,
+              "low": 0.0,
+              "valid_draws": 1000
+            }
+          },
+          "max_probability": {
+            "known_accepted_only_accuracy": {
+              "high": 0.7002546521787776,
+              "low": 0.30376284841664597,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.640909090909091,
+              "low": 0.2764593301435405,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.6768959330143539,
+              "low": 0.30909090909090914,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9588516746411482,
+              "low": 0.8378787878787882,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.5105473484848482,
+              "low": 0.1259270334928228,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 0.8999999999999999,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.7170263469721609,
+              "low": 0.3210557374552653,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.6717822966507178,
+              "low": 0.28170454545454543,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.6768959330143539,
+              "low": 0.30909090909090914,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9636363636363636,
+              "low": 0.8499621212121212,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.9273484848484848,
+              "low": 0.3343480861244024,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 1.0,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "paired_difference": "new_minus_max_probability",
+        "paired_intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.008053416798498358,
+              "low": -0.08475993515350791,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.035645933014354036,
+              "low": -0.08931419457735262,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.12503987240829373,
+              "low": -0.0733871610845296,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.8540669856459331,
+              "low": 0.1294046052631578,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": -0.1499999999999999,
+              "low": -1.0,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.0874106863869323,
+              "low": -0.05744322310093142,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.04617224880382775,
+              "low": -0.013157894736842146,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.09290271132376371,
+              "low": -0.0876395534290274,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.752791068580541,
+              "low": -0.14356628787878759,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.10000000000000009,
+              "low": 0.0,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "resamples": 1000,
+        "seed": 42,
+        "shared_draws_for_all_selectors": true,
+        "stratified_by_original_reference_class": true,
+        "transforms_heads_thresholds_refitted": false,
+        "unit": "contributor_group"
+      },
+      "known_class_order": [
+        "pt-BR-minas_gerais",
+        "pt-BR-nordeste",
+        "pt-BR-rio_janeiro",
+        "pt-BR-sao_paulo"
+      ],
+      "known_dev_clips": 121,
+      "known_dev_groups": 11,
+      "method": "D27",
+      "metrics": {
+        "cosine_neighbors": {
+          "known_accepted_only_accuracy": 0.46549204984959136,
+          "known_accuracy_rejections_wrong": 0.43189792663476856,
+          "known_closed_accuracy": 0.49043062200956916,
+          "known_coverage": 0.9278309409888361,
+          "novelty_auroc": 0.8173305422647528,
+          "unknown_false_accept_rate": 0.3750000000000001
+        },
+        "max_probability": {
+          "known_accepted_only_accuracy": 0.50101241306453,
+          "known_accuracy_rejections_wrong": 0.45382775119617214,
+          "known_closed_accuracy": 0.49043062200956916,
+          "known_coverage": 0.9058213716108455,
+          "novelty_auroc": 0.3351774322169068,
+          "unknown_false_accept_rate": 0.9500000000000001
+        },
+        "within_class_mahalanobis": {
+          "known_accepted_only_accuracy": 0.5212110543918324,
+          "known_accuracy_rejections_wrong": 0.47224880382775114,
+          "known_closed_accuracy": 0.49043062200956916,
+          "known_coverage": 0.9060606060606061,
+          "novelty_auroc": 0.6224541467304625,
+          "unknown_false_accept_rate": 1.0
+        }
+      },
+      "projection_audit": {
+        "covariance": "LedoitWolf pooled within-class train residuals; assume_centered=True",
+        "covariance_max_eigenvalue": 783.8362341316665,
+        "covariance_min_eigenvalue": 13.404260652662565,
+        "covariance_rank": 32,
+        "covariance_shrinkage": 0.04803789127332309,
+        "explained_variance_ratio_sum": 0.6278751380925576,
+        "input_width": 5120,
+        "nearest_train_vectors": 5,
+        "pca_iterated_power": 7,
+        "pca_oversamples": 10,
+        "pca_power_normalizer": "QR",
+        "pca_seed": 42,
+        "pca_solver": "randomized",
+        "pca_whiten": false,
+        "projection_dimension": 32,
+        "scaler": "unweighted training StandardScaler",
+        "training_rows": 262
+      },
+      "remaining_train_clips": 262,
+      "remaining_train_groups": 24,
+      "remaining_training_digest": "678194d5d2f71d7c410eb161bcc0f77fda2e40b6e2044638414d8d2b343f240f",
+      "thresholds": {
+        "cosine_neighbors": 0.49495211120229454,
+        "max_probability": 0.5864709913730621,
+        "within_class_mahalanobis": 32.630962049285095
+      },
+      "transform_seconds": 0.10506562516093254,
+      "unknown_dev_clips": 21,
+      "unknown_dev_groups": 2,
+      "unknown_train_rows_removed": 65,
+      "withheld": "pt-BR-interior_sp"
+    },
+    {
+      "baseline_metrics_and_intervals_reproduced": true,
+      "bootstrap": {
+        "intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.6758652094717662,
+              "low": 0.2832554945054946,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.6217499999999996,
+              "low": 0.25325,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.6867083333333334,
+              "low": 0.32666666666666677,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9350000000000002,
+              "low": 0.8748749999999998,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.5671798245614037,
+              "low": 0.3811666666666669,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 0.7894736842105262,
+              "valid_draws": 1000
+            }
+          },
+          "max_probability": {
+            "known_accepted_only_accuracy": {
+              "high": 0.7122040072859742,
+              "low": 0.34999869227711156,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.6517499999999996,
+              "low": 0.30662500000000004,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.6867083333333334,
+              "low": 0.32666666666666677,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9399999999999998,
+              "low": 0.8699999999999998,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.6540372807017544,
+              "low": 0.3919618055555557,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 0.7894736842105262,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.6967617074286876,
+              "low": 0.3500412261453555,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.66,
+              "low": 0.3100000000000001,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.6867083333333334,
+              "low": 0.32666666666666677,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9766666666666666,
+              "low": 0.8716666666666669,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.4907578581871349,
+              "low": 0.24207090643274834,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0000000000000002,
+              "low": 0.8999999999999999,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "paired_difference": "new_minus_max_probability",
+        "paired_intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": -0.008543708543708561,
+              "low": -0.09156682900432878,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": -0.00666666666666671,
+              "low": -0.07999999999999993,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.03499999999999993,
+              "low": -0.030000000000000027,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.10423282163742659,
+              "low": -0.18380263157894716,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.0,
+              "low": -0.04999999999999993,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.04879120879120863,
+              "low": -0.0598903553829242,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.040000000000000036,
+              "low": -0.030000000000000027,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.0900000000000003,
+              "low": -0.048333333333333235,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.058623611111111154,
+              "low": -0.3907039473684205,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.21052631578947378,
+              "low": -0.04999999999999993,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "resamples": 1000,
+        "seed": 42,
+        "shared_draws_for_all_selectors": true,
+        "stratified_by_original_reference_class": true,
+        "transforms_heads_thresholds_refitted": false,
+        "unit": "contributor_group"
+      },
+      "known_class_order": [
+        "pt-BR-interior_sp",
+        "pt-BR-nordeste",
+        "pt-BR-rio_janeiro",
+        "pt-BR-sao_paulo"
+      ],
+      "known_dev_clips": 101,
+      "known_dev_groups": 10,
+      "method": "D11",
+      "metrics": {
+        "cosine_neighbors": {
+          "known_accepted_only_accuracy": 0.489871086556169,
+          "known_accuracy_rejections_wrong": 0.44333333333333313,
+          "known_closed_accuracy": 0.5166666666666664,
+          "known_coverage": 0.9050000000000002,
+          "novelty_auroc": 0.4795497076023393,
+          "unknown_false_accept_rate": 0.8964912280701754
+        },
+        "max_probability": {
+          "known_accepted_only_accuracy": 0.5377532228360954,
+          "known_accuracy_rejections_wrong": 0.48666666666666636,
+          "known_closed_accuracy": 0.5166666666666664,
+          "known_coverage": 0.9050000000000001,
+          "novelty_auroc": 0.5201929824561408,
+          "unknown_false_accept_rate": 0.9131578947368421
+        },
+        "within_class_mahalanobis": {
+          "known_accepted_only_accuracy": 0.5314183123877914,
+          "known_accuracy_rejections_wrong": 0.49333333333333307,
+          "known_closed_accuracy": 0.5166666666666664,
+          "known_coverage": 0.9283333333333336,
+          "novelty_auroc": 0.3698786549707607,
+          "unknown_false_accept_rate": 0.9666666666666667
+        }
+      },
+      "projection_audit": {
+        "covariance": "LedoitWolf pooled within-class train residuals; assume_centered=True",
+        "covariance_max_eigenvalue": 180.32285385032424,
+        "covariance_min_eigenvalue": 6.724033546882168,
+        "covariance_rank": 32,
+        "covariance_shrinkage": 0.0729998770487078,
+        "explained_variance_ratio_sum": 0.5042638762575754,
+        "input_width": 1536,
+        "nearest_train_vectors": 5,
+        "pca_iterated_power": 7,
+        "pca_oversamples": 10,
+        "pca_power_normalizer": "QR",
+        "pca_seed": 42,
+        "pca_solver": "randomized",
+        "pca_whiten": false,
+        "projection_dimension": 32,
+        "scaler": "unweighted training StandardScaler",
+        "training_rows": 263
+      },
+      "remaining_train_clips": 263,
+      "remaining_train_groups": 23,
+      "remaining_training_digest": "9364d8bea48c115a4b1217617592fee8f1404c7a7d37dea506e4e834a475b250",
+      "thresholds": {
+        "cosine_neighbors": 0.5259220269603716,
+        "max_probability": 0.47132760286331177,
+        "within_class_mahalanobis": 23.69693980771628
+      },
+      "transform_seconds": 0.0434817923232913,
+      "unknown_dev_clips": 41,
+      "unknown_dev_groups": 3,
+      "unknown_train_rows_removed": 64,
+      "withheld": "pt-BR-minas_gerais"
+    },
+    {
+      "baseline_metrics_and_intervals_reproduced": true,
+      "bootstrap": {
+        "intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.74036850921273,
+              "low": 0.41016333938293986,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.7366666666666662,
+              "low": 0.37666666666666637,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.7416666666666663,
+              "low": 0.3816249999999997,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9950000000000001,
+              "low": 0.8899999999999999,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.6241554824561402,
+              "low": 0.2994499999999998,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 0.9473684210526315,
+              "valid_draws": 1000
+            }
+          },
+          "max_probability": {
+            "known_accepted_only_accuracy": {
+              "high": 0.7802655677655679,
+              "low": 0.39074074074074056,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.7116666666666663,
+              "low": 0.3516666666666664,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.7416666666666663,
+              "low": 0.3816249999999997,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9502499999999999,
+              "low": 0.85,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.6777346491228069,
+              "low": 0.2358180555555556,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0000000000000002,
+              "low": 0.8947368421052632,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.7753284664223197,
+              "low": 0.3921568627450979,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.7266666666666663,
+              "low": 0.3666666666666664,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.7416666666666663,
+              "low": 0.3816249999999997,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9800000000000002,
+              "low": 0.89,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.5293902777777777,
+              "low": 0.25108187134502935,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0000000000000002,
+              "low": 0.9500000000000001,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "paired_difference": "new_minus_max_probability",
+        "paired_intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.029159613783010293,
+              "low": -0.05117647058823516,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.06000000000000005,
+              "low": -0.0050000000000001155,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.13000000000000012,
+              "low": -0.04166666666666674,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.24472222222222198,
+              "low": -0.14876790935672493,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.05263157894736836,
+              "low": -2.220446049250313e-16,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.0077266909898756,
+              "low": -0.011922070369293603,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.03499999999999992,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.05500000000000016,
+              "low": 0.009999999999999782,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.25081527777777757,
+              "low": -0.34675877192982435,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.10526315789473684,
+              "low": -0.04999999999999982,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "resamples": 1000,
+        "seed": 42,
+        "shared_draws_for_all_selectors": true,
+        "stratified_by_original_reference_class": true,
+        "transforms_heads_thresholds_refitted": false,
+        "unit": "contributor_group"
+      },
+      "known_class_order": [
+        "pt-BR-interior_sp",
+        "pt-BR-nordeste",
+        "pt-BR-rio_janeiro",
+        "pt-BR-sao_paulo"
+      ],
+      "known_dev_clips": 101,
+      "known_dev_groups": 10,
+      "method": "D27",
+      "metrics": {
+        "cosine_neighbors": {
+          "known_accepted_only_accuracy": 0.5818815331010451,
+          "known_accuracy_rejections_wrong": 0.5566666666666664,
+          "known_closed_accuracy": 0.5616666666666664,
+          "known_coverage": 0.9566666666666667,
+          "novelty_auroc": 0.4696959064327486,
+          "unknown_false_accept_rate": 0.9824561403508772
+        },
+        "max_probability": {
+          "known_accepted_only_accuracy": 0.5874769797421728,
+          "known_accuracy_rejections_wrong": 0.5316666666666664,
+          "known_closed_accuracy": 0.5616666666666664,
+          "known_coverage": 0.9050000000000001,
+          "novelty_auroc": 0.4170394736842108,
+          "unknown_false_accept_rate": 0.9649122807017544
+        },
+        "within_class_mahalanobis": {
+          "known_accepted_only_accuracy": 0.5846702317290551,
+          "known_accuracy_rejections_wrong": 0.5466666666666664,
+          "known_closed_accuracy": 0.5616666666666664,
+          "known_coverage": 0.9349999999999998,
+          "novelty_auroc": 0.38797514619883067,
+          "unknown_false_accept_rate": 0.9833333333333334
+        }
+      },
+      "projection_audit": {
+        "covariance": "LedoitWolf pooled within-class train residuals; assume_centered=True",
+        "covariance_max_eigenvalue": 794.3064737694522,
+        "covariance_min_eigenvalue": 13.061715441009348,
+        "covariance_rank": 32,
+        "covariance_shrinkage": 0.04930569612013577,
+        "explained_variance_ratio_sum": 0.6255430089049152,
+        "input_width": 5120,
+        "nearest_train_vectors": 5,
+        "pca_iterated_power": 7,
+        "pca_oversamples": 10,
+        "pca_power_normalizer": "QR",
+        "pca_seed": 42,
+        "pca_solver": "randomized",
+        "pca_whiten": false,
+        "projection_dimension": 32,
+        "scaler": "unweighted training StandardScaler",
+        "training_rows": 263
+      },
+      "remaining_train_clips": 263,
+      "remaining_train_groups": 23,
+      "remaining_training_digest": "9364d8bea48c115a4b1217617592fee8f1404c7a7d37dea506e4e834a475b250",
+      "thresholds": {
+        "cosine_neighbors": 0.577346491290265,
+        "max_probability": 0.5979228913784027,
+        "within_class_mahalanobis": 39.491214158347745
+      },
+      "transform_seconds": 0.1365202907472849,
+      "unknown_dev_clips": 41,
+      "unknown_dev_groups": 3,
+      "unknown_train_rows_removed": 64,
+      "withheld": "pt-BR-minas_gerais"
+    },
+    {
+      "baseline_metrics_and_intervals_reproduced": true,
+      "bootstrap": {
+        "intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.6795795287551802,
+              "low": 0.28575813117793136,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.6316666666666664,
+              "low": 0.25025657894736825,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.6694868421052628,
+              "low": 0.29500000000000004,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9383333333333334,
+              "low": 0.8628947368421054,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.5489232456140348,
+              "low": 0.39197083333333343,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 0.6666666666666666,
+              "valid_draws": 1000
+            }
+          },
+          "max_probability": {
+            "known_accepted_only_accuracy": {
+              "high": 0.6816546762589926,
+              "low": 0.2851890510093464,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.6316864035087716,
+              "low": 0.24576973684210524,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.6694868421052628,
+              "low": 0.29500000000000004,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9683552631578948,
+              "low": 0.837543859649123,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.6631976851851854,
+              "low": 0.3488596491228071,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 0.7000000000000001,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.6678638407347742,
+              "low": 0.29792324806978243,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.6631907894736844,
+              "low": 0.2799078947368422,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.6694868421052628,
+              "low": 0.29500000000000004,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9949999999999999,
+              "low": 0.9400000000000002,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.5689429824561405,
+              "low": 0.3842064814814813,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 0.6666666666666666,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "paired_difference": "new_minus_max_probability",
+        "paired_intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.030853644494739856,
+              "low": -0.035667607346908325,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.04011184210526315,
+              "low": -0.04526315789473684,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.04333333333333311,
+              "low": -0.04719298245614034,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.17847173489278714,
+              "low": -0.2517287037037039,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.19999999999999984,
+              "low": -0.33333333333333337,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.025219213913286544,
+              "low": -0.026538248231521008,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.0624561403508771,
+              "low": 0.005131578947368447,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.12657894736842124,
+              "low": 0.009999999999999998,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.17244459064327455,
+              "low": -0.25636106237816747,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.19999999999999984,
+              "low": -0.33333333333333337,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "resamples": 1000,
+        "seed": 42,
+        "shared_draws_for_all_selectors": true,
+        "stratified_by_original_reference_class": true,
+        "transforms_heads_thresholds_refitted": false,
+        "unit": "contributor_group"
+      },
+      "known_class_order": [
+        "pt-BR-interior_sp",
+        "pt-BR-minas_gerais",
+        "pt-BR-rio_janeiro",
+        "pt-BR-sao_paulo"
+      ],
+      "known_dev_clips": 126,
+      "known_dev_groups": 10,
+      "method": "D11",
+      "metrics": {
+        "cosine_neighbors": {
+          "known_accepted_only_accuracy": 0.4729716567643904,
+          "known_accuracy_rejections_wrong": 0.4259649122807016,
+          "known_closed_accuracy": 0.46815789473684183,
+          "known_coverage": 0.9006140350877196,
+          "novelty_auroc": 0.47549025341130624,
+          "unknown_false_accept_rate": 0.8555555555555557
+        },
+        "max_probability": {
+          "known_accepted_only_accuracy": 0.4722519195257068,
+          "known_accuracy_rejections_wrong": 0.42622807017543834,
+          "known_closed_accuracy": 0.46815789473684183,
+          "known_coverage": 0.9025438596491228,
+          "novelty_auroc": 0.5239444444444445,
+          "unknown_false_accept_rate": 0.9000000000000002
+        },
+        "within_class_mahalanobis": {
+          "known_accepted_only_accuracy": 0.47232772653282673,
+          "known_accuracy_rejections_wrong": 0.4581578947368419,
+          "known_closed_accuracy": 0.46815789473684183,
+          "known_coverage": 0.97,
+          "novelty_auroc": 0.4807738791423004,
+          "unknown_false_accept_rate": 0.8555555555555556
+        }
+      },
+      "projection_audit": {
+        "covariance": "LedoitWolf pooled within-class train residuals; assume_centered=True",
+        "covariance_max_eigenvalue": 169.03364927728524,
+        "covariance_min_eigenvalue": 8.14922786826892,
+        "covariance_rank": 32,
+        "covariance_shrinkage": 0.08884547261736525,
+        "explained_variance_ratio_sum": 0.5156800646933051,
+        "input_width": 1536,
+        "nearest_train_vectors": 5,
+        "pca_iterated_power": 7,
+        "pca_oversamples": 10,
+        "pca_power_normalizer": "QR",
+        "pca_seed": 42,
+        "pca_solver": "randomized",
+        "pca_whiten": false,
+        "projection_dimension": 32,
+        "scaler": "unweighted training StandardScaler",
+        "training_rows": 243
+      },
+      "remaining_train_clips": 243,
+      "remaining_train_groups": 22,
+      "remaining_training_digest": "b7b432c80bfeee71a90542b4b67e221426db4324a60468eaa495475c19d124fc",
+      "thresholds": {
+        "cosine_neighbors": 0.5319937047837737,
+        "max_probability": 0.48118942975997925,
+        "within_class_mahalanobis": 24.344956046912284
+      },
+      "transform_seconds": 0.035295333713293076,
+      "unknown_dev_clips": 16,
+      "unknown_dev_groups": 3,
+      "unknown_train_rows_removed": 84,
+      "withheld": "pt-BR-nordeste"
+    },
+    {
+      "baseline_metrics_and_intervals_reproduced": true,
+      "bootstrap": {
+        "intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.7281764499721949,
+              "low": 0.3577477269454416,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.7149999999999996,
+              "low": 0.33778070175438596,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.7251491228070172,
+              "low": 0.3674802631578948,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.99,
+              "low": 0.9292105263157893,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.618884917153996,
+              "low": 0.35977538986354785,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 0.8999999999999999,
+              "valid_draws": 1000
+            }
+          },
+          "max_probability": {
+            "known_accepted_only_accuracy": {
+              "high": 0.7448082420145489,
+              "low": 0.34850270983190385,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.689828947368421,
+              "low": 0.3099999999999998,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.7251491228070172,
+              "low": 0.3674802631578948,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.97,
+              "low": 0.8368421052631579,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.7286883771929822,
+              "low": 0.4967027290448343,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 0.6666666666666666,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.7527256188837964,
+              "low": 0.37128140246729485,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.7251491228070172,
+              "low": 0.3674802631578948,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.7251491228070172,
+              "low": 0.3674802631578948,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 1.0000000000000002,
+              "low": 0.9400000000000001,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.4052573099415203,
+              "low": 0.19139619883040912,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 1.0,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "paired_difference": "new_minus_max_probability",
+        "paired_intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.011018409154171849,
+              "low": -0.02177713695504791,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.05491228070175452,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.10894736842105268,
+              "low": 0.004999999999999893,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.07293143274853799,
+              "low": -0.30890277777777786,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.33333333333333337,
+              "low": 0.0,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.042974357513062784,
+              "low": -0.014162346835970396,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.0937982456140349,
+              "low": 0.014999999999999958,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.14815789473684238,
+              "low": -0.01846052631578931,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": -0.13446722709551684,
+              "low": -0.4712761695906429,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.33333333333333337,
+              "low": 0.0,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "resamples": 1000,
+        "seed": 42,
+        "shared_draws_for_all_selectors": true,
+        "stratified_by_original_reference_class": true,
+        "transforms_heads_thresholds_refitted": false,
+        "unit": "contributor_group"
+      },
+      "known_class_order": [
+        "pt-BR-interior_sp",
+        "pt-BR-minas_gerais",
+        "pt-BR-rio_janeiro",
+        "pt-BR-sao_paulo"
+      ],
+      "known_dev_clips": 126,
+      "known_dev_groups": 10,
+      "method": "D27",
+      "metrics": {
+        "cosine_neighbors": {
+          "known_accepted_only_accuracy": 0.5389818115345942,
+          "known_accuracy_rejections_wrong": 0.5172807017543857,
+          "known_closed_accuracy": 0.5425438596491224,
+          "known_coverage": 0.9597368421052634,
+          "novelty_auroc": 0.47517251461988336,
+          "unknown_false_accept_rate": 0.9666666666666669
+        },
+        "max_probability": {
+          "known_accepted_only_accuracy": 0.54218856199631,
+          "known_accuracy_rejections_wrong": 0.4898245614035085,
+          "known_closed_accuracy": 0.5425438596491224,
+          "known_coverage": 0.9034210526315789,
+          "novelty_auroc": 0.605582846003899,
+          "unknown_false_accept_rate": 0.8222222222222224
+        },
+        "within_class_mahalanobis": {
+          "known_accepted_only_accuracy": 0.55932356664858,
+          "known_accuracy_rejections_wrong": 0.5425438596491224,
+          "known_closed_accuracy": 0.5425438596491224,
+          "known_coverage": 0.97,
+          "novelty_auroc": 0.3000545808966867,
+          "unknown_false_accept_rate": 1.0
+        }
+      },
+      "projection_audit": {
+        "covariance": "LedoitWolf pooled within-class train residuals; assume_centered=True",
+        "covariance_max_eigenvalue": 742.9890200964896,
+        "covariance_min_eigenvalue": 17.717707871772987,
+        "covariance_rank": 32,
+        "covariance_shrinkage": 0.05880450143959051,
+        "explained_variance_ratio_sum": 0.6363604969825468,
+        "input_width": 5120,
+        "nearest_train_vectors": 5,
+        "pca_iterated_power": 7,
+        "pca_oversamples": 10,
+        "pca_power_normalizer": "QR",
+        "pca_seed": 42,
+        "pca_solver": "randomized",
+        "pca_whiten": false,
+        "projection_dimension": 32,
+        "scaler": "unweighted training StandardScaler",
+        "training_rows": 243
+      },
+      "remaining_train_clips": 243,
+      "remaining_train_groups": 22,
+      "remaining_training_digest": "b7b432c80bfeee71a90542b4b67e221426db4324a60468eaa495475c19d124fc",
+      "thresholds": {
+        "cosine_neighbors": 0.5309553871734372,
+        "max_probability": 0.5275295674800873,
+        "within_class_mahalanobis": 43.97446925620198
+      },
+      "transform_seconds": 0.1230356665328145,
+      "unknown_dev_clips": 16,
+      "unknown_dev_groups": 3,
+      "unknown_train_rows_removed": 84,
+      "withheld": "pt-BR-nordeste"
+    },
+    {
+      "baseline_metrics_and_intervals_reproduced": true,
+      "bootstrap": {
+        "intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.6952674473150601,
+              "low": 0.29347826086956524,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.6600328947368421,
+              "low": 0.27499999999999974,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.6910526315789473,
+              "low": 0.30000000000000004,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9742105263157894,
+              "low": 0.8926315789473683,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.5346701388888889,
+              "low": 0.2752407894736843,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.8,
+              "low": 0.7333333333333334,
+              "valid_draws": 1000
+            }
+          },
+          "max_probability": {
+            "known_accepted_only_accuracy": {
+              "high": 0.7192531865058651,
+              "low": 0.3025675675675674,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.6823684210526315,
+              "low": 0.2786842105263158,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.6910526315789473,
+              "low": 0.30000000000000004,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.955125,
+              "low": 0.9149999999999998,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.5910597953216375,
+              "low": 0.19133333333333336,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0000000000000002,
+              "low": 0.8000000000000002,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.6741955029305081,
+              "low": 0.31800766283524917,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.6270350877192981,
+              "low": 0.2766666666666667,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.6910526315789473,
+              "low": 0.30000000000000004,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9467500000000001,
+              "low": 0.8699999999999998,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.5726486842105265,
+              "low": 0.2639833333333338,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0000000000000002,
+              "low": 0.9499999999999998,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "paired_difference": "new_minus_max_probability",
+        "paired_intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.015667099104496925,
+              "low": -0.04963077969718693,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.01499999999999996,
+              "low": -0.05105263157894746,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.03421052631578958,
+              "low": -0.03657894736842093,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.31993190789473697,
+              "low": -0.19559605263157873,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": -0.06666666666666676,
+              "low": -0.24999999999999978,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.03735399031445861,
+              "low": -0.061340860847986525,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.015000000000000069,
+              "low": -0.0767500000000001,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.010000000000000012,
+              "low": -0.06499999999999984,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.27965886939571166,
+              "low": -0.19714527290448317,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.20000000000000007,
+              "low": -0.04999999999999982,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "resamples": 1000,
+        "seed": 42,
+        "shared_draws_for_all_selectors": true,
+        "stratified_by_original_reference_class": true,
+        "transforms_heads_thresholds_refitted": false,
+        "unit": "contributor_group"
+      },
+      "known_class_order": [
+        "pt-BR-interior_sp",
+        "pt-BR-minas_gerais",
+        "pt-BR-nordeste",
+        "pt-BR-sao_paulo"
+      ],
+      "known_dev_clips": 102,
+      "known_dev_groups": 10,
+      "method": "D11",
+      "metrics": {
+        "cosine_neighbors": {
+          "known_accepted_only_accuracy": 0.50112676056338,
+          "known_accuracy_rejections_wrong": 0.4681578947368418,
+          "known_closed_accuracy": 0.4986842105263155,
+          "known_coverage": 0.9342105263157893,
+          "novelty_auroc": 0.4240155945419106,
+          "unknown_false_accept_rate": 0.761111111111111
+        },
+        "max_probability": {
+          "known_accepted_only_accuracy": 0.5173093160709257,
+          "known_accuracy_rejections_wrong": 0.48368421052631544,
+          "known_closed_accuracy": 0.4986842105263155,
+          "known_coverage": 0.935,
+          "novelty_auroc": 0.403147660818714,
+          "unknown_false_accept_rate": 0.933333333333333
+        },
+        "within_class_mahalanobis": {
+          "known_accepted_only_accuracy": 0.5040784618372495,
+          "known_accuracy_rejections_wrong": 0.45535087719298206,
+          "known_closed_accuracy": 0.4986842105263155,
+          "known_coverage": 0.9033333333333333,
+          "novelty_auroc": 0.43060380116959096,
+          "unknown_false_accept_rate": 0.9833333333333331
+        }
+      },
+      "projection_audit": {
+        "covariance": "LedoitWolf pooled within-class train residuals; assume_centered=True",
+        "covariance_max_eigenvalue": 171.91207945765302,
+        "covariance_min_eigenvalue": 8.194158577235063,
+        "covariance_rank": 32,
+        "covariance_shrinkage": 0.08360833004590366,
+        "explained_variance_ratio_sum": 0.5127280713247471,
+        "input_width": 1536,
+        "nearest_train_vectors": 5,
+        "pca_iterated_power": 7,
+        "pca_oversamples": 10,
+        "pca_power_normalizer": "QR",
+        "pca_seed": 42,
+        "pca_solver": "randomized",
+        "pca_whiten": false,
+        "projection_dimension": 32,
+        "scaler": "unweighted training StandardScaler",
+        "training_rows": 255
+      },
+      "remaining_train_clips": 255,
+      "remaining_train_groups": 21,
+      "remaining_training_digest": "d7cd2e19a390a5dcc3d4769500365e2aadedc92951cfa1be7e2a74a344cf79f1",
+      "thresholds": {
+        "cosine_neighbors": 0.5100798546586399,
+        "max_probability": 0.5066223442554474,
+        "within_class_mahalanobis": 24.209671910073016
+      },
+      "transform_seconds": 0.04148929100483656,
+      "unknown_dev_clips": 40,
+      "unknown_dev_groups": 3,
+      "unknown_train_rows_removed": 72,
+      "withheld": "pt-BR-rio_janeiro"
+    },
+    {
+      "baseline_metrics_and_intervals_reproduced": true,
+      "bootstrap": {
+        "intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.8378631878209831,
+              "low": 0.406703110717648,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.8039473684210522,
+              "low": 0.3449999999999998,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.819736842105263,
+              "low": 0.36934868421052597,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9744868421052633,
+              "low": 0.8527236842105262,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.4727159356725144,
+              "low": 0.23108168859649125,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0000000000000002,
+              "low": 0.9499999999999998,
+              "valid_draws": 1000
+            }
+          },
+          "max_probability": {
+            "known_accepted_only_accuracy": {
+              "high": 0.8613504676970013,
+              "low": 0.3690460275019099,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.7939736842105263,
+              "low": 0.32394736842105276,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.819736842105263,
+              "low": 0.36934868421052597,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.97,
+              "low": 0.8292105263157895,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.6365578947368423,
+              "low": 0.1508096491228071,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0000000000000002,
+              "low": 0.9333333333333336,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.844995621853207,
+              "low": 0.3719119226638024,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.819473684210526,
+              "low": 0.3599999999999997,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.819736842105263,
+              "low": 0.36934868421052597,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9950000000000003,
+              "low": 0.925,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.6003294590643273,
+              "low": 0.35505208333333327,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0000000000000002,
+              "low": 0.8999999999999999,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "paired_difference": "new_minus_max_probability",
+        "paired_intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.060560570258598484,
+              "low": -0.06136797738642896,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.030000000000000027,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.10526315789473684,
+              "low": -0.08422368421052646,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.15742185672514603,
+              "low": -0.2848108187134499,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.06666666666666665,
+              "low": -0.050000000000000044,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.03523754199903506,
+              "low": -0.06864564007421181,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.06053947368421058,
+              "low": -0.009999999999999898,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.14578947368421058,
+              "low": -0.03000000000000003,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.3143019005847946,
+              "low": -0.19866842105263188,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.06666666666666665,
+              "low": -0.09999999999999998,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "resamples": 1000,
+        "seed": 42,
+        "shared_draws_for_all_selectors": true,
+        "stratified_by_original_reference_class": true,
+        "transforms_heads_thresholds_refitted": false,
+        "unit": "contributor_group"
+      },
+      "known_class_order": [
+        "pt-BR-interior_sp",
+        "pt-BR-minas_gerais",
+        "pt-BR-nordeste",
+        "pt-BR-sao_paulo"
+      ],
+      "known_dev_clips": 102,
+      "known_dev_groups": 10,
+      "method": "D27",
+      "metrics": {
+        "cosine_neighbors": {
+          "known_accepted_only_accuracy": 0.6264841057066255,
+          "known_accuracy_rejections_wrong": 0.5739473684210523,
+          "known_closed_accuracy": 0.5944736842105258,
+          "known_coverage": 0.9161403508771928,
+          "novelty_auroc": 0.34108820662768086,
+          "unknown_false_accept_rate": 0.9833333333333331
+        },
+        "max_probability": {
+          "known_accepted_only_accuracy": 0.6181606519208378,
+          "known_accuracy_rejections_wrong": 0.5589473684210523,
+          "known_closed_accuracy": 0.5944736842105258,
+          "known_coverage": 0.9042105263157896,
+          "novelty_auroc": 0.4055540935672523,
+          "unknown_false_accept_rate": 0.9777777777777774
+        },
+        "within_class_mahalanobis": {
+          "known_accepted_only_accuracy": 0.6088267543859646,
+          "known_accuracy_rejections_wrong": 0.5844736842105258,
+          "known_closed_accuracy": 0.5944736842105258,
+          "known_coverage": 0.9599999999999999,
+          "novelty_auroc": 0.4711388888888891,
+          "unknown_false_accept_rate": 0.9666666666666665
+        }
+      },
+      "projection_audit": {
+        "covariance": "LedoitWolf pooled within-class train residuals; assume_centered=True",
+        "covariance_max_eigenvalue": 789.4176004592473,
+        "covariance_min_eigenvalue": 15.40414310656309,
+        "covariance_rank": 32,
+        "covariance_shrinkage": 0.05209058768569513,
+        "explained_variance_ratio_sum": 0.6402648724811346,
+        "input_width": 5120,
+        "nearest_train_vectors": 5,
+        "pca_iterated_power": 7,
+        "pca_oversamples": 10,
+        "pca_power_normalizer": "QR",
+        "pca_seed": 42,
+        "pca_solver": "randomized",
+        "pca_whiten": false,
+        "projection_dimension": 32,
+        "scaler": "unweighted training StandardScaler",
+        "training_rows": 255
+      },
+      "remaining_train_clips": 255,
+      "remaining_train_groups": 21,
+      "remaining_training_digest": "d7cd2e19a390a5dcc3d4769500365e2aadedc92951cfa1be7e2a74a344cf79f1",
+      "thresholds": {
+        "cosine_neighbors": 0.5260289511044022,
+        "max_probability": 0.5563330352306366,
+        "within_class_mahalanobis": 37.19487965618099
+      },
+      "transform_seconds": 0.11773679126054049,
+      "unknown_dev_clips": 40,
+      "unknown_dev_groups": 3,
+      "unknown_train_rows_removed": 72,
+      "withheld": "pt-BR-rio_janeiro"
+    },
+    {
+      "baseline_metrics_and_intervals_reproduced": true,
+      "bootstrap": {
+        "intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.7401992409867172,
+              "low": 0.32185886402753877,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.6772727272727269,
+              "low": 0.28176435406698563,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.7047049441786282,
+              "low": 0.30622009569377995,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9545454545454544,
+              "low": 0.8429784688995215,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.5343236642743219,
+              "low": 0.33476874003189794,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 0.7500000000000002,
+              "valid_draws": 1000
+            }
+          },
+          "max_probability": {
+            "known_accepted_only_accuracy": {
+              "high": 0.6879258301591568,
+              "low": 0.26982406159890215,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.6377531897926634,
+              "low": 0.25139354066985664,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.7047049441786282,
+              "low": 0.30622009569377995,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9679425837320574,
+              "low": 0.8454545454545456,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.663496112440191,
+              "low": 0.5495216307814991,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 0.9500000000000004,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.6970968093697136,
+              "low": 0.319510860580637,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.6316586921850078,
+              "low": 0.2832914673046251,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.7047049441786282,
+              "low": 0.30622009569377995,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9419577352472088,
+              "low": 0.8694517543859648,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.6549132775119615,
+              "low": 0.38617185007974464,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.9500000000000004,
+              "low": 0.75,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "paired_difference": "new_minus_max_probability",
+        "paired_intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.10300706236722959,
+              "low": 0.01231583672852842,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.13030303030303025,
+              "low": -0.03476874003189789,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.08787878787878756,
+              "low": -0.11196172248803815,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": -0.04612370414673064,
+              "low": -0.2939393939393936,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.0,
+              "low": -0.20000000000000018,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.09403139801244859,
+              "low": -0.030202707432196788,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.09700757575757579,
+              "low": -0.05912878787878803,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.06973484848484857,
+              "low": -0.09242424242424252,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.08409240430622021,
+              "low": -0.24549192583732063,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.0,
+              "low": -0.25,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "resamples": 1000,
+        "seed": 42,
+        "shared_draws_for_all_selectors": true,
+        "stratified_by_original_reference_class": true,
+        "transforms_heads_thresholds_refitted": false,
+        "unit": "contributor_group"
+      },
+      "known_class_order": [
+        "pt-BR-interior_sp",
+        "pt-BR-minas_gerais",
+        "pt-BR-nordeste",
+        "pt-BR-rio_janeiro"
+      ],
+      "known_dev_clips": 118,
+      "known_dev_groups": 11,
+      "method": "D11",
+      "metrics": {
+        "cosine_neighbors": {
+          "known_accepted_only_accuracy": 0.5277236492471209,
+          "known_accuracy_rejections_wrong": 0.47511961722488,
+          "known_closed_accuracy": 0.5000797448165867,
+          "known_coverage": 0.9003189792663476,
+          "novelty_auroc": 0.4311303827751197,
+          "unknown_false_accept_rate": 0.8750000000000001
+        },
+        "max_probability": {
+          "known_accepted_only_accuracy": 0.47519763704282825,
+          "known_accuracy_rejections_wrong": 0.43620414673046226,
+          "known_closed_accuracy": 0.5000797448165867,
+          "known_coverage": 0.9179425837320575,
+          "novelty_auroc": 0.6054326156299843,
+          "unknown_false_accept_rate": 0.9750000000000002
+        },
+        "within_class_mahalanobis": {
+          "known_accepted_only_accuracy": 0.49911520084940697,
+          "known_accuracy_rejections_wrong": 0.449840510366826,
+          "known_closed_accuracy": 0.5000797448165867,
+          "known_coverage": 0.9012759170653908,
+          "novelty_auroc": 0.5142603668261564,
+          "unknown_false_accept_rate": 0.8500000000000002
+        }
+      },
+      "projection_audit": {
+        "covariance": "LedoitWolf pooled within-class train residuals; assume_centered=True",
+        "covariance_max_eigenvalue": 157.9000990014029,
+        "covariance_min_eigenvalue": 7.410826981566131,
+        "covariance_rank": 32,
+        "covariance_shrinkage": 0.08319376006787914,
+        "explained_variance_ratio_sum": 0.48202250318658124,
+        "input_width": 1536,
+        "nearest_train_vectors": 5,
+        "pca_iterated_power": 7,
+        "pca_oversamples": 10,
+        "pca_power_normalizer": "QR",
+        "pca_seed": 42,
+        "pca_solver": "randomized",
+        "pca_whiten": false,
+        "projection_dimension": 32,
+        "scaler": "unweighted training StandardScaler",
+        "training_rows": 285
+      },
+      "remaining_train_clips": 285,
+      "remaining_train_groups": 26,
+      "remaining_training_digest": "dc2f0975aa7a58239b0524620a05cba55af003831b5971fa2670111070c9e2b5",
+      "thresholds": {
+        "cosine_neighbors": 0.5100385771823205,
+        "max_probability": 0.5758979320526123,
+        "within_class_mahalanobis": 24.299883926974303
+      },
+      "transform_seconds": 0.041386292316019535,
+      "unknown_dev_clips": 24,
+      "unknown_dev_groups": 2,
+      "unknown_train_rows_removed": 42,
+      "withheld": "pt-BR-sao_paulo"
+    },
+    {
+      "baseline_metrics_and_intervals_reproduced": true,
+      "bootstrap": {
+        "intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.6820284347991001,
+              "low": 0.2848195305164321,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.6674641148325356,
+              "low": 0.2613835725677831,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.6813397129186602,
+              "low": 0.2696590909090909,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9904366028708135,
+              "low": 0.8863576555023921,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.6885944976076556,
+              "low": 0.3569971092503988,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0,
+              "low": 0.9000000000000004,
+              "valid_draws": 1000
+            }
+          },
+          "max_probability": {
+            "known_accepted_only_accuracy": {
+              "high": 0.6861535337824648,
+              "low": 0.24747208931419454,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.6436543062200955,
+              "low": 0.22270334928229668,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.6813397129186602,
+              "low": 0.2696590909090909,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.9722488038277514,
+              "low": 0.8363636363636363,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.847666467304625,
+              "low": 0.6324689992025518,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.8000000000000002,
+              "low": 0.5,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.6818700159489633,
+              "low": 0.2595834672953953,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.6722488038277512,
+              "low": 0.25453349282296656,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.6813397129186602,
+              "low": 0.2696590909090909,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 1.0,
+              "low": 0.9681818181818184,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.947746212121212,
+              "low": 0.44560207336523144,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 1.0000000000000004,
+              "low": 0.75,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "paired_difference": "new_minus_max_probability",
+        "paired_intervals": {
+          "cosine_neighbors": {
+            "known_accepted_only_accuracy": {
+              "high": 0.045953310889821825,
+              "low": -0.019201110064175575,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.06586921850079752,
+              "low": 0.0047846889952153915,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.13717703349282248,
+              "low": -0.05104266347687391,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": -0.12270833333333331,
+              "low": -0.36190141547049437,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.5,
+              "low": 0.1000000000000002,
+              "valid_draws": 1000
+            }
+          },
+          "within_class_mahalanobis": {
+            "known_accepted_only_accuracy": {
+              "high": 0.01944629149076411,
+              "low": -0.025077789421581644,
+              "valid_draws": 1000
+            },
+            "known_accuracy_rejections_wrong": {
+              "high": 0.07117025518341319,
+              "low": 0.004507575757575736,
+              "valid_draws": 1000
+            },
+            "known_closed_accuracy": {
+              "high": 0.0,
+              "low": 0.0,
+              "valid_draws": 1000
+            },
+            "known_coverage": {
+              "high": 0.15598086124401922,
+              "low": 0.009090909090909038,
+              "valid_draws": 1000
+            },
+            "novelty_auroc": {
+              "high": 0.15462519936204133,
+              "low": -0.2767448165869217,
+              "valid_draws": 1000
+            },
+            "unknown_false_accept_rate": {
+              "high": 0.25,
+              "low": 0.2000000000000003,
+              "valid_draws": 1000
+            }
+          }
+        },
+        "resamples": 1000,
+        "seed": 42,
+        "shared_draws_for_all_selectors": true,
+        "stratified_by_original_reference_class": true,
+        "transforms_heads_thresholds_refitted": false,
+        "unit": "contributor_group"
+      },
+      "known_class_order": [
+        "pt-BR-interior_sp",
+        "pt-BR-minas_gerais",
+        "pt-BR-nordeste",
+        "pt-BR-rio_janeiro"
+      ],
+      "known_dev_clips": 118,
+      "known_dev_groups": 11,
+      "method": "D27",
+      "metrics": {
+        "cosine_neighbors": {
+          "known_accepted_only_accuracy": 0.4777628032345012,
+          "known_accuracy_rejections_wrong": 0.45231259968102044,
+          "known_closed_accuracy": 0.46164274322169024,
+          "known_coverage": 0.946730462519936,
+          "novelty_auroc": 0.5017683413078151,
+          "unknown_false_accept_rate": 0.9500000000000002
+        },
+        "max_probability": {
+          "known_accepted_only_accuracy": 0.4591890468667717,
+          "known_accuracy_rejections_wrong": 0.41722488038277483,
+          "known_closed_accuracy": 0.46164274322169024,
+          "known_coverage": 0.9086124401913874,
+          "novelty_auroc": 0.7488696172248805,
+          "unknown_false_accept_rate": 0.6500000000000001
+        },
+        "within_class_mahalanobis": {
+          "known_accepted_only_accuracy": 0.4588083111003311,
+          "known_accuracy_rejections_wrong": 0.4525518341307812,
+          "known_closed_accuracy": 0.46164274322169024,
+          "known_coverage": 0.9863636363636364,
+          "novelty_auroc": 0.6981798245614036,
+          "unknown_false_accept_rate": 0.8750000000000002
+        }
+      },
+      "projection_audit": {
+        "covariance": "LedoitWolf pooled within-class train residuals; assume_centered=True",
+        "covariance_max_eigenvalue": 730.3561519304676,
+        "covariance_min_eigenvalue": 15.642927849834242,
+        "covariance_rank": 32,
+        "covariance_shrinkage": 0.054234206301389226,
+        "explained_variance_ratio_sum": 0.6103009754650868,
+        "input_width": 5120,
+        "nearest_train_vectors": 5,
+        "pca_iterated_power": 7,
+        "pca_oversamples": 10,
+        "pca_power_normalizer": "QR",
+        "pca_seed": 42,
+        "pca_solver": "randomized",
+        "pca_whiten": false,
+        "projection_dimension": 32,
+        "scaler": "unweighted training StandardScaler",
+        "training_rows": 285
+      },
+      "remaining_train_clips": 285,
+      "remaining_train_groups": 26,
+      "remaining_training_digest": "dc2f0975aa7a58239b0524620a05cba55af003831b5971fa2670111070c9e2b5",
+      "thresholds": {
+        "cosine_neighbors": 0.5459721400357326,
+        "max_probability": 0.5350164473056793,
+        "within_class_mahalanobis": 40.20423463523792
+      },
+      "transform_seconds": 0.12504325062036514,
+      "unknown_dev_clips": 24,
+      "unknown_dev_groups": 2,
+      "unknown_train_rows_removed": 42,
+      "withheld": "pt-BR-sao_paulo"
+    }
+  ],
+  "new_primary_detector_ids": 0,
+  "protocol_sha256": "e4f2db8900250e5fcb59be52896c0d44aca901d1b267aca0d551c19c3e495dea",
+  "recipe": {
+    "all_new_transforms_fit": "known training rows only",
+    "bootstrap": 1000,
+    "duration": 10,
+    "known_coverage_target": 0.9,
+    "neighbors": 5,
+    "pca_components": 32,
+    "probabilities": "exact frozen original confidence-study CSV; heads not refitted",
+    "seed": 42,
+    "selectors": [
+      "max_probability",
+      "within_class_mahalanobis",
+      "cosine_neighbors"
+    ],
+    "unlabeled_pool_used": false
+  },
+  "schema": "regional-train-distance-novelty-v1",
+  "source_sha256": "8ced83351b4f9a42cf4f20ce10ded406b030b26b3b9c946ad54a64e29be9f984",
+  "started_at": "2026-12-01T19:42:59.722675+00:00",
+  "status": "completed",
+  "test_audio_accessed": false,
+  "wall_seconds": 40.630319708026946
+}
