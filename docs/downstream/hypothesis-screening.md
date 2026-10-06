@@ -43,3 +43,40 @@ After each pair, merge ASR then phones into the matching canonical benchmark usi
 Existing `results/infrastructure/feature-costs.json` explicitly marks ASR recognition/decoding time unmeasured. Its Whisper encoder timing and the native Metal probes are not Torch decoder throughput measurements. National requests total 30.81 input minutes; regional requests total 43.43 minutes, before reuse of their overlap. A full-run ETA therefore requires an actual ten-clip Torch ASR measurement under the final code/device; add load time separately, multiply measured per-clip inference by cache misses, and reserve headroom for longer decoded outputs and thermal variation. Phone CTC requires its own timed gate. Do not spend the remaining research window on an unbounded greedy-decoding assumption.
 
 Four persisted mock controls verify reference/label-independent cache reuse, retention/counting of real empty predictions, model/segment cache separation, checksum and sealed-split guards, rejection of mutable revisions, tamper rejection and balanced model open/close lifecycle. These are infrastructure controls only; no ASR WER, phone error rate, dialect score or new speech-model throughput was measured by preparation.
+
+
+## Completed extraction campaign
+
+All four full jobs completed under an exclusive model allocation, sequentially and with the same source identities throughout generation. The national requests contain 300 training and 79 development clips; regional requests contain 416 training and 142 development clips. The ten-clip timing gate used only training audio. No sealed test audio was requested.
+
+| Job | Rows | Cache hits | Newly decoded | Decoder inference | Annotation wall | Peak process RSS |
+|---|---:|---:|---:|---:|---:|---:|
+| National Whisper-small | 379 | 10 | 369 | 645.166 s | 651.004 s | 2.028 GB |
+| Regional Whisper-small | 558 | 46 | 512 | 879.450 s | 886.442 s | 2.026 GB |
+| National phone CTC | 379 | 10 | 369 | 193.738 s | 199.020 s | 2.746 GB |
+| Regional phone CTC | 558 | 46 | 512 | 248.980 s | 254.845 s | 2.634 GB |
+
+All four jobs reported **zero empty hypotheses**. Annotation wall includes loop preprocessing, cache checks and lazy loading but begins after initial Hub identity resolution; `/usr/bin/time -l` process measurements separately include Python startup/exit. RSS is process memory, not isolated GPU memory. Each regional job reused all 46 overlapping clip predictions. Each national job reused its ten final timing-gate predictions. The full jobs therefore decoded 881 new clips per model; the validated ten-clip gate supplies the other ten of 891 unique requests. These are throughput measurements, not WER, phone-error rate, or dialect-accuracy results.
+
+The first ASR gate retained a Transformers missing-mask warning and is preserved separately. The processor-mask correction was committed before the second gate and full campaign. The same ten training clips then took 16.728 s ASR inference, with 0.907 s load, no empty strings and no mask warning. Final ASR decoder source SHA256 is `5892a28d7da1f2f4304998ca7ed80a35f483bcf7f800ce0380617e7eed88f55a`. CTC's gate took 7.388 s inference, zero empty strings, with the first download included in its 30.303 s load measurement; subsequent loads were under one second. Phone decoder source SHA256 is `0835b5a3fbc34fe54776e7b879c9516311f24e39c5107ded0578b93a97a57edd`.
+
+Private complete outputs are `.artifacts/hypotheses/{national,regional}-{whisper-small,phone-ctc}/manifest.hypotheses.jsonl`. Every original input field and row order was checked unchanged; exactly the machine hypothesis and its provenance were added. All 46 shared clip predictions and generator identities match exactly between national and regional outputs for both models. No feature-source edit or encoder-cache invalidation was necessary. Model processes have exited and released their compute allocation.
+
+Metadata-only evidence is committed in `results/infrastructure/{national,regional}-{whisper-small,phone-ctc}-hypotheses.json`, `torch-whisper-small-gate-{initial,masked}.json`, `phone-ctc-gate.json`, and `screening-hypothesis-campaign-audit.json`. Model/code hashes, versions, request/output digests and timing scopes make later regenerated hypotheses distinguishable; raw strings and references remain local. Coordinator merges and D21/D22/D23/D25/D26 screening fits are the next evaluation stage, not results claimed by this extraction campaign.
+
+The core preservation check can be repeated locally without loading a model:
+
+```python
+from ptdialect.io import read_jsonl
+for cohort in ("national", "regional"):
+    original = read_jsonl(f".artifacts/data/screening-requests-{cohort}.jsonl")
+    for suffix, field in (("whisper-small", "asr_text"), ("phone-ctc", "phones")):
+        output = read_jsonl(f".artifacts/hypotheses/{cohort}-{suffix}/manifest.hypotheses.jsonl")
+        assert len(original) == len(output)
+        assert [r["id"] for r in original] == [r["id"] for r in output]
+        for before, after in zip(original, output):
+            assert all(after[key] == value for key, value in before.items())
+            assert set(after) - set(before) == {field, field + "_provenance"}
+            assert after["split"] in {"train", "dev"}
+            assert isinstance(after[field], str) and after[field].strip()
+```

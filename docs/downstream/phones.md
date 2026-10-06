@@ -10,4 +10,4 @@ The output manifest preserves existing references for later scoring and therefor
 
 The existing D23 feature consumes genuine `phones` strings and fits its n-gram vocabulary on training rows only. Missing/empty recognizer hypotheses block affected records; do not replace them with transcript-to-phone conversion. Language-specific normalization or lexicon mapping would be a separate declared experiment.
 
-Validation so far is limited to Python compilation and loading/decoding the tokenizer without a phonemizer. No new acoustic model run or Portuguese phone-quality result is claimed by adding this module. A substantial model job must be allocated before real inference.
+The allocated CPU extraction campaign has now completed genuine phone inference for both screening request sets, with no empty outputs. Timing, source identities and private-artifact checksums are recorded in the [screening campaign](hypothesis-screening.md#completed-extraction-campaign). This establishes extraction feasibility; phone-error rate and dialect classification quality are separate, unmeasured here.
