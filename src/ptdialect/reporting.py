@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from .io import utcnow, write_json
+from .io import digest,utcnow, write_json
 
 
 def _load(pattern):
@@ -23,6 +23,28 @@ def _save(fig, name):
     fig.savefig(root / f"{name}.svg", bbox_inches="tight")
     fig.savefig(root / f"{name}.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
+
+
+def active_plot_cohort(records, reference=None):
+    """One detector, representation and population per acquisition comparison."""
+    cohorts=collections.defaultdict(list)
+    for row in records:
+        if row.get('status')!='completed' or not row.get('rounds'):continue
+        if reference and (row.get('labels')!=reference['labels'] or
+                          row.get('benchmark_identity')!=reference.get('benchmark_identity')):continue
+        key=(row.get('benchmark_identity'),row.get('evaluation_digest'),tuple(row.get('labels',[])),
+             row.get('feature'),row.get('detector_method'),row.get('pool_seconds'),
+             row.get('training_candidate_digest'),len(row['rounds']),
+             digest(row.get('feature_audit',{}).get('feature_identities',[])))
+        cohorts[key].append(row)
+    if not cohorts:return []
+    preferred=[rows for rows in cohorts.values() if reference and reference.get('method_id')=='D27'
+               and rows[0].get('detector_method')=='D27']
+    chosen=max(preferred or list(cohorts.values()),key=lambda rows:len({(r['strategy'],r['seed']) for r in rows}))
+    # Repeated executions do not create independent training seeds.
+    unique={}
+    for row in sorted(chosen,key=lambda r:r.get('created_at','')):unique[(row['strategy'],row['seed'])]=row
+    return list(unique.values())
 
 
 def report():
@@ -118,8 +140,7 @@ def report():
             axes[0].bar(labels, [ll[x]["speakers"] for x in labels]); axes[0].set(title="Available grouped speakers", ylabel="Speakers")
             axes[1].bar(labels, [ll[x]["minutes_10s_condition"] for x in labels]); axes[1].set(title="Usable capped audio", ylabel="Minutes (first 10 seconds per clip)")
             _save(fig, "benchmark-coverage")
-    aa = [r for r in active if r.get("status") == "completed" and r.get("rounds")
-          and (not ordered or r.get("labels") == ordered[0]["labels"])]
+    aa = active_plot_cohort(active,ordered[0] if ordered else None)
     if aa:
         fig, ax = plt.subplots(figsize=(8, 5))
         for strategy in sorted({r["strategy"] for r in aa}):
@@ -128,7 +149,9 @@ def report():
             xs = np.asarray([[x["labeled_seconds"] / 60 for x in r["rounds"]] for r in rr])
             ax.plot(xs.mean(axis=0), ys.mean(axis=0), "o-", label=strategy)
             ax.fill_between(xs.mean(axis=0), ys.min(axis=0), ys.max(axis=0), alpha=.1)
-        ax.set(xlabel="Revealed labeled audio minutes", ylabel="Validation macro-F1", title="Simulated active learning; bands are seed ranges")
+        description=aa[0].get('detector_method') or f"linear {aa[0]['feature']}"
+        ax.set(xlabel="Revealed labeled audio minutes", ylabel="Validation macro-F1",
+               title=f"Simulated active learning ({description}); bands are seed ranges")
         ax.legend(); _save(fig, "active-learning")
     lines = ["# Campaign 001: current evidence", "", f"Generated {utcnow()}.", "",
              "Dialect detection is primary; transcription and English translation are subsequent tasks.", "",
