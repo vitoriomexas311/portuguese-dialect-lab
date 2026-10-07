@@ -158,11 +158,12 @@ class MLXTranslationAdapter:
             rows = json.loads((output/'translations.json').read_text())
             if len(rows) != len(items) or [r.get('index') for r in rows] != list(range(len(items))):
                 raise MLXMTError('Complete translation output count/order differs from the ASR input batch')
-            if any(not isinstance(r.get('translation'),str) or r.get('finish_reason') not in {'stop','empty_source'} for r in rows):
+            if any(not isinstance(r.get('translation'),str) or r.get('finish_reason') not in {'stop','length','empty_source'} for r in rows):
                 raise MLXMTError('Invalid/incomplete generated strings; cannot score a full quality batch')
             if any(not isinstance(r.get('generated_tokens'), int) or not 0 <= r['generated_tokens'] <= 256
-                   or (items[i].strip() and not r['translation'].strip()) for i,r in enumerate(rows)):
-                raise MLXMTError('Generated token/empty-output contract differs from the fixed experiment')
+                   or (r['finish_reason'] == 'length' and r['generated_tokens'] != 256)
+                   or r.get('reached_token_cap') != (r['finish_reason'] == 'length') for r in rows):
+                raise MLXMTError('Generated token/stop metadata differs from the fixed experiment')
             return {'translations':[r['translation'] for r in rows], 'metadata':metadata}
 
     def translate(self,text):

@@ -205,22 +205,28 @@ def run_job(spec, *, tokenizer_factory=local_tokenizer, backend_factory=MLXBacke
         else:
             report.update(load_seconds=0, device_proof=None)
         inference = 0.0
+        empty_generated, empty_inputs, capped = 0, 0, 0
         for index, tokens in enumerate(prepared):
             tic = time.monotonic()
             prediction = backend.generate(tokens) if tokens is not None else dict(translation='', raw_translation='', generated_tokens=0, finish_reason='empty_source', mlx_peak_memory_bytes=0)
             if (not isinstance(prediction.get('translation'), str) or not isinstance(prediction.get('generated_tokens'), int)
                     or not 0 <= prediction['generated_tokens'] <= MAX_NEW_TOKENS):
                 raise ValueError('Generator violated its output string/token contract')
+            valid_stop = prediction.get('finish_reason') in ({'stop','length'} if tokens is not None else {'empty_source'})
+            if not valid_stop or (prediction.get('finish_reason') == 'length' and prediction['generated_tokens'] != MAX_NEW_TOKENS):
+                raise ValueError('Generator omitted or contradicted its bounded stopping metadata')
+            at_cap = prediction['finish_reason'] == 'length'
+            is_empty_generated = tokens is not None and not prediction['translation'].strip()
+            capped += at_cap; empty_generated += is_empty_generated; empty_inputs += tokens is None
             elapsed = time.monotonic()-tic; inference += elapsed
             rows.append(dict(prediction, index=index, input_tokens=len(tokens) if tokens is not None else 0,
-                             inference_seconds=elapsed))
-            report.update(completed=len(rows), inference_seconds=inference)
+                             inference_seconds=elapsed, reached_token_cap=at_cap,
+                             empty_generated=is_empty_generated, empty_source=tokens is None))
+            report.update(completed=len(rows), inference_seconds=inference,
+                          reached_token_cap_count=capped, empty_generated_count=empty_generated,
+                          empty_source_count=empty_inputs, all_outputs_naturally_stopped=capped == 0)
             write_json(output/'translations.partial.json', rows)
             write_json(report_path, report)
-            if prediction['finish_reason'] not in {'stop', 'empty_source'}:
-                raise RuntimeError('Translation hit its token cap or lacked a valid stopping reason; partial output retained')
-            if tokens is not None and not prediction['translation'].strip():
-                raise RuntimeError('Nonempty source produced empty translation; incomplete output retained')
         write_json(output/'translations.json', rows)
         report.update(status='completed', metal_execution_verified=backend is not None,
                       gpu_proof_scope='successful full batch generation on explicitly selected MLX GPU stream' if backend else 'no model required for all-empty ASR inputs')

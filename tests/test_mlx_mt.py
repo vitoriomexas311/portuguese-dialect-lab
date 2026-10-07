@@ -76,11 +76,35 @@ class WorkerControls(unittest.TestCase):
         report=self.run_job();self.assertEqual(report['status'],'failed')
         self.assertIn('no truncation',report['error']);self.bf.assert_not_called()
 
-    def test_output_cap_retains_partial_evidence_without_complete_output(self):
+    def test_bounded_token_cap_is_retained_for_scoring_with_explicit_flags(self):
         self.backend.generate=Mock(return_value=dict(translation='partial',raw_translation='partial',generated_tokens=256,finish_reason='length'))
+        report=self.run_job();self.assertEqual(report['status'],'completed')
+        self.assertEqual(report['reached_token_cap_count'],2)
+        self.assertFalse(report['all_outputs_naturally_stopped'])
+        rows=json.loads((self.root/'output/translations.json').read_text())
+        self.assertTrue(all(r['translation']=='partial' and r['reached_token_cap'] for r in rows))
+        self.assertTrue(self.backend.closed)
+
+    def test_empty_generated_eos_is_bad_output_not_infrastructure_failure(self):
+        self.backend.generate=Mock(return_value=dict(translation='',raw_translation='',generated_tokens=1,finish_reason='stop'))
+        report=self.run_job();self.assertEqual(report['status'],'completed')
+        self.assertEqual(report['empty_generated_count'],2)
+        self.assertEqual(self.backend.generate.call_count,2)
+        rows=json.loads((self.root/'output/translations.json').read_text())
+        self.assertEqual([r['translation'] for r in rows],['',''])
+
+    def test_unknown_stopping_metadata_is_partial_infrastructure_failure(self):
+        self.backend.generate=Mock(return_value=dict(translation='unknown',raw_translation='unknown',generated_tokens=1,finish_reason=None))
         report=self.run_job();self.assertEqual(report['status'],'failed')
-        self.assertTrue((self.root/'output/translations.partial.json').exists())
-        self.assertFalse((self.root/'output/translations.json').exists());self.assertTrue(self.backend.closed)
+        self.assertFalse((self.root/'output/translations.json').exists())
+
+    def test_empty_asr_inputs_do_not_load_or_ask_the_model_for_input(self):
+        worker.write_json(self.input,{'asr_hypotheses':['','  ']})
+        report=self.run_job();self.assertEqual(report['status'],'completed')
+        self.tf.assert_not_called();self.bf.assert_not_called()
+        self.assertEqual(report['empty_source_count'],2)
+        rows=json.loads((self.root/'output/translations.json').read_text())
+        self.assertEqual([r['translation'] for r in rows],['',''])
 
     def test_actual_backend_requests_a_new_kv_and_bounded_greedy_stream_each_item(self):
         backend=worker.MLXBackend.__new__(worker.MLXBackend)
