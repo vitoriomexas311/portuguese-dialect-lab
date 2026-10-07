@@ -1,6 +1,7 @@
 """Allocated fixed D36 national screening; all speech-model/audio paths must remain unused."""
 import argparse
 from collections import Counter
+from contextlib import nullcontext
 import hashlib
 import json
 from pathlib import Path
@@ -16,17 +17,24 @@ from ptdialect.runner import experiment
 
 def worker(evidence):
     calls=Counter()
+    bypasses=[]
     def blocked(name):
         def fail(*args,**kwargs):
             calls[name]+=1
             raise RuntimeError('Allocated D36 cache-only guard forbids '+name)
         return fail
+    def cached_read_lock(*args,**kwargs):
+        # Allowed only while all extraction endpoints below are denied.
+        bypasses.append(1)
+        return nullcontext()
     with patch.object(features,'_FrozenEncoder',side_effect=blocked('_FrozenEncoder')), \
          patch.object(features,'_audio',side_effect=blocked('_audio')), \
-         patch.object(mlx_features,'_execute',side_effect=blocked('mlx_execute')):
+         patch.object(mlx_features,'_execute',side_effect=blocked('mlx_execute')), \
+         patch.object(features,'_model_lock',side_effect=cached_read_lock):
         result,path=experiment('.artifacts/data/benchmark.jsonl','D36',seed=42,train_limit=150,eval_limit=50,
             labeled_fraction=.8,duration=10,split='dev',fit_seconds=60)
     report=dict(result_path=str(path),result_status=result['status'],forbidden_calls=dict(calls),
+        scoped_read_only_lock_bypasses=len(bypasses),
         strict_cache_only=True,models_and_audio_loading_forbidden=True,source_code_commit=revision())
     write_json(evidence,report)
     return result['status']=='completed' and not calls
