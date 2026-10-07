@@ -116,7 +116,8 @@ def report():
             axes[0].bar(labels, [ll[x]["speakers"] for x in labels]); axes[0].set(title="Available grouped speakers", ylabel="Speakers")
             axes[1].bar(labels, [ll[x]["minutes_10s_condition"] for x in labels]); axes[1].set(title="Usable capped audio", ylabel="Minutes (first 10 seconds per clip)")
             _save(fig, "benchmark-coverage")
-    aa = [r for r in active if r["status"] == "completed" and (not ordered or r["labels"] == ordered[0]["labels"])]
+    aa = [r for r in active if r.get("status") == "completed" and r.get("rounds")
+          and (not ordered or r.get("labels") == ordered[0]["labels"])]
     if aa:
         fig, ax = plt.subplots(figsize=(8, 5))
         for strategy in sorted({r["strategy"] for r in aa}):
@@ -131,7 +132,10 @@ def report():
              "Dialect detection is primary; transcription and English translation are subsequent tasks.", "",
              f"Completed primary configurations: **{sum(r['status'] == 'completed' for r in table if r['method_id'] in PRIMARY_METHOD_IDS)} / {len(PRIMARY_METHOD_IDS)}**. "
              f"Completed supplemental configurations: **{sum(r['status'] == 'completed' for r in table if r['method_id'] not in PRIMARY_METHOD_IDS)} / {len(METHODS)-len(PRIMARY_METHOD_IDS)}**. Attempted runs: {len(runs)}.", "",
-             "| ID | Method | Status | Comparable validation macro-F1 |", "|---|---|---|---:|"]
+             "Completion counts span separate task-specific cohorts: source-adaptation and hierarchy methods require their own audited data. They are not thirty measurements on one common task.", "",
+             "The score column below uses one exact matched development cohort. Consult [all matched cohort reports](COHORTS.md) for the national, regional, broad-region, hierarchy and domain comparisons.", "",
+             f"Displayed labels: `{', '.join(ordered[0]['labels']) if ordered else 'none'}`. No final-test score enters this table.", "",
+             "| ID | Method | Status across tasks | Comparable validation macro-F1 |", "|---|---|---|---:|"]
     for row in table:
         score = row["comparable_dev_macro_f1"]
         display = f"{score:.4f}" if score is not None else "unmeasured"
