@@ -156,18 +156,17 @@ def _experiment(manifest, method_id, output_root="results/experiments", seed=42,
                       training_speakers=len({r["speaker_id"] for r in labeled}),
                       feature=_feature_for(METHODS[method_id]))
         features.MAX_SECONDS = int(duration)
-        feature_events = Path(".artifacts/features/events.jsonl")
-        event_offset = feature_events.stat().st_size if feature_events.exists() else 0
+        from .feature_event_capture import capture_feature_events
         t = time.monotonic()
-        matrix, ids = build_features(inference_records(records), result["feature"], Path(".artifacts/features"))
+        with capture_feature_events(Path(".artifacts/features"), run_id) as event_capture:
+            try:
+                matrix, ids = build_features(inference_records(records), result["feature"], Path(".artifacts/features"))
+            finally:
+                result.update(event_capture.snapshot())
         if ids != [r["id"] for r in records]:
             raise DataError("Feature IDs do not align with manifest")
         result["feature_seconds"] = time.monotonic() - t
-        identities = []
-        if feature_events.exists():
-            with feature_events.open() as event_stream:
-                event_stream.seek(event_offset)
-                identities = [json.loads(line)["identity"] for line in event_stream if line.strip()]
+        identities = [event["identity"] for event in result["feature_events"]]
         feature_revisions = {i["model_id"]: i["revision"] for i in identities if "model_id" in i}
         if method_id == "D38":
             validate_components(identities)
@@ -226,7 +225,13 @@ def _experiment(manifest, method_id, output_root="results/experiments", seed=42,
         if split == "test":
             from .calibration import fit_temperature, apply_temperature, choose_abstention_threshold
             calibration_rows = [r for r in all_records if r["split"] == "dev" and r["label"] in eligible]
-            C, cids = build_features(inference_records(calibration_rows), result["feature"], Path(".artifacts/features"))
+            with capture_feature_events(Path(".artifacts/features"), run_id + "-calibration") as calibration_capture:
+                try:
+                    C, cids = build_features(inference_records(calibration_rows), result["feature"], Path(".artifacts/features"))
+                finally:
+                    calibration_events = calibration_capture.snapshot()
+                    result["calibration_feature_events"] = calibration_events["feature_events"]
+                    result["calibration_feature_event_log"] = calibration_events["feature_event_log"]
             if cids != [r["id"] for r in calibration_rows]:
                 raise DataError("Calibration features are misaligned")
             raw_calibration = estimator.predict_proba(C)

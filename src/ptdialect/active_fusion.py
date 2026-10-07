@@ -3,7 +3,6 @@ from __future__ import annotations
 from contextlib import nullcontext
 import hashlib
 import importlib.metadata
-import json
 import os
 from pathlib import Path
 from unittest.mock import patch
@@ -11,6 +10,7 @@ import numpy as np
 from sklearn.preprocessing import StandardScaler
 from . import features
 from .io import digest
+from .feature_event_capture import capture_feature_events
 
 
 class ActiveCacheUnavailable(features.FeatureUnavailable):
@@ -26,8 +26,6 @@ def cached_multi_features(records,cache_dir,build):
         raise ActiveCacheUnavailable('D27 AL protocol requires the existing10s feature condition',audit)
     if any(set(record)-{'id','path','duration','start','end','asr_text','phones'} for record in records):
         raise ActiveCacheUnavailable('D27 AL feature records must exclude labels/references/descriptive metadata',audit)
-    event_path=Path(cache_dir)/'events.jsonl'
-    offset=event_path.stat().st_size if event_path.exists() else 0
     def blocked(name):
         def fail(*args,**kwargs):
             audit['forbidden_calls'][name]=audit['forbidden_calls'].get(name,0)+1
@@ -37,22 +35,22 @@ def cached_multi_features(records,cache_dir,build):
         audit['read_only_lock_bypasses']+=1
         return nullcontext()
     try:
-        with patch.object(features,'_FrozenEncoder',side_effect=blocked('_FrozenEncoder')), \
-             patch.object(features,'_audio',side_effect=blocked('_audio')), \
-             patch.object(mlx_features,'_execute',side_effect=blocked('mlx_execute')), \
-             patch.object(features,'_model_lock',side_effect=cached_read):
-            matrix,ids=build(records,'multi_encoder',cache_dir)
+        with capture_feature_events(cache_dir,'active-D27') as event_capture:
+            try:
+                with patch.object(features,'_FrozenEncoder',side_effect=blocked('_FrozenEncoder')), \
+                     patch.object(features,'_audio',side_effect=blocked('_audio')), \
+                     patch.object(mlx_features,'_execute',side_effect=blocked('mlx_execute')), \
+                     patch.object(features,'_model_lock',side_effect=cached_read):
+                    matrix,ids=build(records,'multi_encoder',cache_dir)
+            finally:
+                audit.update(event_capture.snapshot())
         if np.shape(matrix)!=(len(records),5120) or not np.isfinite(matrix).all():
             raise ValueError('D27 AL requires finite5120-wide frozen encoder features')
         events=[]
-        if event_path.exists():
-            with event_path.open() as stream:
-                stream.seek(offset)
-                for line in stream:
-                    if not line.strip():continue
-                    event=json.loads(line);identity=event.get('identity',{});name=identity.get('feature')
-                    if name in ('xlsr','wavlm','whisper') and identity.get('model_id')==features.MODELS[name] and event.get('rows')==len(records):
-                        events.append(event)
+        for event in audit['feature_events']:
+            identity=event.get('identity',{});name=identity.get('feature')
+            if name in ('xlsr','wavlm','whisper') and identity.get('model_id')==features.MODELS[name] and event.get('rows')==len(records):
+                events.append(event)
         by_name={event['identity']['feature']:event for event in events}
         if set(by_name)!= {'xlsr','wavlm','whisper'} or any(event.get('computed')!=0 or event.get('cache_hits')!=len(records) for event in by_name.values()):
             raise ValueError('D27 AL needs complete actual all-hit events for all three frozen encoders')
@@ -63,8 +61,7 @@ def cached_multi_features(records,cache_dir,build):
                 or identity.get('max_seconds')!=10 or identity.get('sample_rate')!=16000):
                 raise ValueError('D27 AL feature events need immutable model pins, source hashes and package versions')
         audit.update(feature_identities=[by_name[name]['identity'] for name in ('xlsr','wavlm','whisper')],
-            feature_events=events,feature_events_digest=digest(events),event_stream_start_byte=offset,
-            event_stream_end_byte=event_path.stat().st_size,
+            feature_events=events,feature_events_digest=digest(events),
             model_definition=dict(method_id='D27',factory='ptdialect.methods.make_estimator',heads=3,C=1,max_iter=400,
                 class_weight='balanced',fusion='equal_probability_mean',head_scaling='each head fits labeled training block only'),
             geometry='separate StandardScaler fitted only to labeled concatenated features; used for distance/BADGE projection',
@@ -73,7 +70,7 @@ def cached_multi_features(records,cache_dir,build):
             fitting_versions={name:importlib.metadata.version(name) for name in ('numpy','scipy','scikit-learn')},
             head_thread_environment={name:os.environ.get(name) for name in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS')},
             implementation_sources={name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest() for name in
-                                    ('active.py','active_fusion.py','methods.py','estimators.py')})
+                                    ('active.py','active_fusion.py','feature_event_capture.py','methods.py','estimators.py')})
         return matrix,ids,audit
     except Exception as exc:
         audit['error']=f'{type(exc).__name__}: {exc}'
