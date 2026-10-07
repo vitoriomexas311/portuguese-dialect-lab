@@ -80,16 +80,18 @@ def report():
         names = [r["method_id"] + " " + r["method_name"] for r in ordered]
         scores = [r["metrics"]["speaker_balanced_macro_f1"] for r in ordered]
         ax.barh(names[::-1], scores[::-1], color="#245d88")
-        ax.set(xlim=(0, 1), xlabel="Speaker-balanced macro-F1 (validation)", title="Comparable detector screening; supported labels only")
+        ax.set(xlim=(0, 1), xlabel="Speaker-balanced macro-F1 (validation)",
+               title=f"Matched {ordered[0].get('benchmark_track','unspecified')} development; {len(ordered[0]['labels'])} supplied labels")
         _save(fig, "detector-screening")
         best = ordered[0]
         matrix = np.asarray(best["metrics"]["confusion_matrix"])
         matrix /= np.maximum(matrix.sum(axis=1, keepdims=True), 1e-9)
-        fig, ax = plt.subplots(figsize=(5, 4))
+        fig, ax = plt.subplots(figsize=(8, 6))
         im = ax.imshow(matrix, vmin=0, vmax=1, cmap="Blues")
         ax.set(xticks=range(len(best["labels"])), yticks=range(len(best["labels"])),
                xticklabels=best["labels"], yticklabels=best["labels"], xlabel="Predicted", ylabel="Reference",
                title=f"{best['method_id']}: validation confusion")
+        plt.setp(ax.get_xticklabels(), rotation=35, ha="right", rotation_mode="anchor")
         fig.colorbar(im, ax=ax)
         for (i, j), value in np.ndenumerate(matrix):
             ax.text(j, i, f"{value:.2f}", ha="center", va="center", color="white" if value > .6 else "black")

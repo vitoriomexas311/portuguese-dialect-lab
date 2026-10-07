@@ -9,6 +9,8 @@ from .stage_medium import MODEL_ID, PIN
 
 
 def main():
+    import argparse
+    argparse.ArgumentParser(description=__doc__).parse_args()
     from . import features, mlx_features
     from .ecapa_study import cohort_rows
     from .model_variants import scoped_feature_models, helper_sha256
