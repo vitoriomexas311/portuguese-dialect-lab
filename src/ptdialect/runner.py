@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import json
 import os
 import random
@@ -239,6 +240,7 @@ def _experiment(manifest, method_id, output_root="results/experiments", seed=42,
                           calibration_note="Temperature and abstention threshold reuse dev speakers; acceptance accuracy is empirical, not guaranteed.")
         joblib.dump(artifact, model_path)
         result["model_artifact"] = str(model_path)
+        result["model_artifact_sha256"] = hashlib.sha256(model_path.read_bytes()).hexdigest()
         t = time.monotonic()
         probabilities = np.asarray(estimator.predict_proba(E), dtype=float)
         result["predict_seconds"] = time.monotonic() - t
