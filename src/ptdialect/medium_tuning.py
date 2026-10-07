@@ -19,6 +19,22 @@ def main():
     screening = json.loads(Path('results/infrastructure/whisper-medium-screening.json').read_text())
     if screening['status'] != 'completed':
         raise ValueError('Both larger-encoder development screens must finish first')
+    baselines={}
+    for mode in ('fine','national'):
+        _,_,_,_,expected=cohort_rows(mode)
+        matches=[]
+        for path in sorted(Path('results/experiments/D11').glob('*.json')):
+            row=json.loads(path.read_text())
+            if (row.get('status')=='completed' and row.get('evaluation_split')=='dev'
+                    and row.get('feature_model_overrides')=={'whisper':MODEL_ID}
+                    and row.get('estimator_parameters',{})=={}
+                    and all(row.get(key)==value for key,value in expected.items())
+                    and len(row.get('feature_identities',[]))==1
+                    and row['feature_identities'][0].get('model_id')==MODEL_ID
+                    and row['feature_identities'][0].get('revision')==PIN):matches.append(str(path))
+        if not matches:
+            raise ValueError('A complete unambiguous default-medium baseline is required: '+mode)
+        baselines[mode]=matches[-1]
     output = Path('results/tuning/medium-follow-up.json')
     if output.exists():
         raise FileExistsError('Preserve earlier follow-up evidence')
@@ -26,6 +42,7 @@ def main():
         wrapper_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         feature_model_overrides={'whisper': MODEL_ID}, feature_revisions={MODEL_ID: PIN},
         feature_override_helper_sha256=helper_sha256(), grid=list(C_GRID),
+        unambiguous_default_baselines=baselines,
         policy='Three-fold TRAIN-group C selection; only the selected C gets one outer-DEV measurement; no tests',
         forbidden_calls={}, jobs=[])
     write_json(output, report)
