@@ -140,6 +140,23 @@ class ParentControls(unittest.TestCase):
                     adapter.translate_batch(['one','two'])
             self.assertEqual(adapter.last_metadata['worker']['completed'],1)
 
+    def test_committed_implementation_pin_failure_precedes_artifact_or_worker_load(self):
+        recipe={'kind':'isolated-Qwen3-MT-development-experiment','system_prompt':worker.SYSTEM_PROMPT,
+                'source_sha256':{name:'wrong' for name in ('mlx_mt.py','mlx_mt_worker.py','mlx_mt_study.py')}}
+        with patch.object(mlx_mt,'read_committed_json',return_value=recipe),patch.object(worker,'verify_files') as weights, \
+             patch.object(mlx_mt,'_run_bounded') as process:
+            with self.assertRaisesRegex(mlx_mt.MLXMTError,'source differs'):
+                mlx_mt.MLXTranslationAdapter()
+            weights.assert_not_called();process.assert_not_called()
+
+    def test_observed_rss_excess_kills_owned_group_before_returning_output(self):
+        process=Mock(pid=123);process.poll.return_value=None;process.wait.return_value=-9
+        with patch.object(mlx_mt.subprocess,'Popen',return_value=process),patch.object(mlx_mt.time,'monotonic',side_effect=[0,0,1]), \
+             patch.object(mlx_mt,'_group_rss_bytes',return_value=11),patch.object(mlx_mt.os,'killpg') as kill:
+            report=mlx_mt._run_bounded(['mock'],None,None,environment={},timeout_seconds=300,rss_limit_bytes=10)
+        self.assertEqual(report['status'],'memory_limit_exceeded');kill.assert_called_once()
+        self.assertEqual(report['observed_process_group_peak_rss_bytes'],11)
+
     def test_timeout_kills_owned_process_group(self):
         process=Mock(pid=123);process.poll.return_value=None;process.wait.return_value=-9
         with patch.object(mlx_mt.subprocess,'Popen',return_value=process),patch.object(mlx_mt.time,'monotonic',side_effect=[0,301,302]), \
