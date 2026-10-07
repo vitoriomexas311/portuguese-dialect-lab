@@ -1,0 +1,2123 @@
+{
+  "outputs": [
+    {
+      "area_under_learning_curve": 0.8814192343604107,
+      "evaluation_digest": "1274aa1f587200aa83e55abceb8e6951242753df052a7abc8bd915e389cd209a",
+      "feature": "fixture",
+      "initial_seed_digest": "2e8346fd9f3bbace71d77b8f8f2d7228af5489cdadc278f2c9bbcd203bdc06f2",
+      "labels": [
+        "A",
+        "B"
+      ],
+      "notes": [
+        "Existing verified corpus labels revealed only after selection.",
+        "Initial seed deliberately contains each class; this uses an oracle-assisted research setup.",
+        "Queries reveal whole speaker groups and charge all retained audio from that speaker once.",
+        "Duration targets are approximate because speaker groups are indivisible; actual budgets are plotted.",
+        "BADGE uses fixed 128-d random projection and at most 100 k-means++ centers per acquisition."
+      ],
+      "pool_seconds": 80.0,
+      "rounds": [
+        {
+          "labeled_clips": 8,
+          "labeled_seconds": 8.0,
+          "labeled_speakers": 4,
+          "metrics": {
+            "accuracy": 0.8125,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.8571428571428571,
+                "coverage": 0.875,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.8461538461538461,
+                "coverage": 0.8125,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 0.8333333333333334,
+                "coverage": 0.75,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 0.6666666666666666,
+                "coverage": 0.375,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.1875,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.8125,
+            "brier": 0.3099456392397045,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.5,
+                3.5
+              ]
+            ],
+            "ece_10_bins": 0.20952991023659706,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 0.875
+            },
+            "speaker_balanced_macro_f1": 0.8117647058823529,
+            "speakers": 8
+          },
+          "round": 0
+        },
+        {
+          "labeled_clips": 16,
+          "labeled_seconds": 16.0,
+          "labeled_speakers": 8,
+          "metrics": {
+            "accuracy": 0.875,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.8666666666666667,
+                "coverage": 0.9375,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.8571428571428571,
+                "coverage": 0.875,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 0.9166666666666666,
+                "coverage": 0.75,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 0.8333333333333334,
+                "coverage": 0.375,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.3125,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.875,
+            "brier": 0.24232252203658838,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.0,
+                4.0
+              ]
+            ],
+            "ece_10_bins": 0.18702316284179688,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 1.0
+            },
+            "speaker_balanced_macro_f1": 0.873015873015873,
+            "speakers": 8
+          },
+          "round": 1
+        },
+        {
+          "labeled_clips": 24,
+          "labeled_seconds": 24.0,
+          "labeled_speakers": 12,
+          "metrics": {
+            "accuracy": 0.9375,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.9375,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.9375,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.9333333333333333,
+                "coverage": 0.9375,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.9230769230769231,
+                "coverage": 0.8125,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.5,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.5,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.25,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.9375,
+            "brier": 0.1658309529578166,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.5,
+                0.5
+              ],
+              [
+                0.0,
+                4.0
+              ]
+            ],
+            "ece_10_bins": 0.1124846301972866,
+            "per_class_recall": {
+              "A": 0.875,
+              "B": 1.0
+            },
+            "speaker_balanced_macro_f1": 0.9372549019607843,
+            "speakers": 8
+          },
+          "round": 2
+        },
+        {
+          "labeled_clips": 32,
+          "labeled_seconds": 32.0,
+          "labeled_speakers": 16,
+          "metrics": {
+            "accuracy": 0.875,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.9333333333333333,
+                "coverage": 0.9375,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.625,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.4375,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.3125,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.875,
+            "brier": 0.15935282130756456,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.0,
+                4.0
+              ]
+            ],
+            "ece_10_bins": 0.09757373854517941,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 1.0
+            },
+            "speaker_balanced_macro_f1": 0.873015873015873,
+            "speakers": 8
+          },
+          "round": 3
+        },
+        {
+          "labeled_clips": 40,
+          "labeled_seconds": 40.0,
+          "labeled_speakers": 20,
+          "metrics": {
+            "accuracy": 0.875,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.9285714285714286,
+                "coverage": 0.875,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.6875,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.5,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.3125,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.875,
+            "brier": 0.16187288147495074,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.0,
+                4.0
+              ]
+            ],
+            "ece_10_bins": 0.07675978168845177,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 1.0
+            },
+            "speaker_balanced_macro_f1": 0.873015873015873,
+            "speakers": 8
+          },
+          "round": 4
+        }
+      ],
+      "seed": 17,
+      "status": "completed",
+      "strategy": "badge"
+    },
+    {
+      "area_under_learning_curve": 0.8819152661064424,
+      "evaluation_digest": "1274aa1f587200aa83e55abceb8e6951242753df052a7abc8bd915e389cd209a",
+      "feature": "fixture",
+      "initial_seed_digest": "2e8346fd9f3bbace71d77b8f8f2d7228af5489cdadc278f2c9bbcd203bdc06f2",
+      "labels": [
+        "A",
+        "B"
+      ],
+      "notes": [
+        "Existing verified corpus labels revealed only after selection.",
+        "Initial seed deliberately contains each class; this uses an oracle-assisted research setup.",
+        "Queries reveal whole speaker groups and charge all retained audio from that speaker once.",
+        "Duration targets are approximate because speaker groups are indivisible; actual budgets are plotted.",
+        "BADGE uses fixed 128-d random projection and at most 100 k-means++ centers per acquisition."
+      ],
+      "pool_seconds": 80.0,
+      "rounds": [
+        {
+          "labeled_clips": 8,
+          "labeled_seconds": 8.0,
+          "labeled_speakers": 4,
+          "metrics": {
+            "accuracy": 0.8125,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.8571428571428571,
+                "coverage": 0.875,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.8461538461538461,
+                "coverage": 0.8125,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 0.8333333333333334,
+                "coverage": 0.75,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 0.6666666666666666,
+                "coverage": 0.375,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.1875,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.8125,
+            "brier": 0.3099456392397045,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.5,
+                3.5
+              ]
+            ],
+            "ece_10_bins": 0.20952991023659706,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 0.875
+            },
+            "speaker_balanced_macro_f1": 0.8117647058823529,
+            "speakers": 8
+          },
+          "round": 0
+        },
+        {
+          "labeled_clips": 16,
+          "labeled_seconds": 16.0,
+          "labeled_speakers": 8,
+          "metrics": {
+            "accuracy": 0.875,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.9230769230769231,
+                "coverage": 0.8125,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.6875,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.4375,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.3125,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.1875,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.875,
+            "brier": 0.19052332438869024,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.0,
+                4.0
+              ]
+            ],
+            "ece_10_bins": 0.123717050999403,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 1.0
+            },
+            "speaker_balanced_macro_f1": 0.873015873015873,
+            "speakers": 8
+          },
+          "round": 1
+        },
+        {
+          "labeled_clips": 24,
+          "labeled_seconds": 24.0,
+          "labeled_speakers": 12,
+          "metrics": {
+            "accuracy": 0.875,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.9333333333333333,
+                "coverage": 0.9375,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.8125,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.5,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.3125,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.1875,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.875,
+            "brier": 0.14559772084909914,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.5,
+                0.5
+              ],
+              [
+                0.5,
+                3.5
+              ]
+            ],
+            "ece_10_bins": 0.15630197897553438,
+            "per_class_recall": {
+              "A": 0.875,
+              "B": 0.875
+            },
+            "speaker_balanced_macro_f1": 0.875,
+            "speakers": 8
+          },
+          "round": 2
+        },
+        {
+          "labeled_clips": 32,
+          "labeled_seconds": 32.0,
+          "labeled_speakers": 16,
+          "metrics": {
+            "accuracy": 0.9375,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.9375,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.9375,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.9285714285714286,
+                "coverage": 0.875,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.8125,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.6875,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.4375,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.25,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.9375,
+            "brier": 0.1314904702651289,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.5,
+                0.5
+              ],
+              [
+                0.0,
+                4.0
+              ]
+            ],
+            "ece_10_bins": 0.1836370974779129,
+            "per_class_recall": {
+              "A": 0.875,
+              "B": 1.0
+            },
+            "speaker_balanced_macro_f1": 0.9372549019607843,
+            "speakers": 8
+          },
+          "round": 3
+        },
+        {
+          "labeled_clips": 40,
+          "labeled_seconds": 40.0,
+          "labeled_speakers": 20,
+          "metrics": {
+            "accuracy": 0.875,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.9333333333333333,
+                "coverage": 0.9375,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.8125,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.625,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.4375,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.375,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.875,
+            "brier": 0.13242461195272104,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.0,
+                4.0
+              ]
+            ],
+            "ece_10_bins": 0.13276201486587524,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 1.0
+            },
+            "speaker_balanced_macro_f1": 0.873015873015873,
+            "speakers": 8
+          },
+          "round": 4
+        }
+      ],
+      "seed": 17,
+      "status": "completed",
+      "strategy": "committee"
+    },
+    {
+      "area_under_learning_curve": 0.8819152661064424,
+      "evaluation_digest": "1274aa1f587200aa83e55abceb8e6951242753df052a7abc8bd915e389cd209a",
+      "feature": "fixture",
+      "initial_seed_digest": "2e8346fd9f3bbace71d77b8f8f2d7228af5489cdadc278f2c9bbcd203bdc06f2",
+      "labels": [
+        "A",
+        "B"
+      ],
+      "notes": [
+        "Existing verified corpus labels revealed only after selection.",
+        "Initial seed deliberately contains each class; this uses an oracle-assisted research setup.",
+        "Queries reveal whole speaker groups and charge all retained audio from that speaker once.",
+        "Duration targets are approximate because speaker groups are indivisible; actual budgets are plotted.",
+        "BADGE uses fixed 128-d random projection and at most 100 k-means++ centers per acquisition."
+      ],
+      "pool_seconds": 80.0,
+      "rounds": [
+        {
+          "labeled_clips": 8,
+          "labeled_seconds": 8.0,
+          "labeled_speakers": 4,
+          "metrics": {
+            "accuracy": 0.8125,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.8571428571428571,
+                "coverage": 0.875,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.8461538461538461,
+                "coverage": 0.8125,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 0.8333333333333334,
+                "coverage": 0.75,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 0.6666666666666666,
+                "coverage": 0.375,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.1875,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.8125,
+            "brier": 0.3099456392397045,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.5,
+                3.5
+              ]
+            ],
+            "ece_10_bins": 0.20952991023659706,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 0.875
+            },
+            "speaker_balanced_macro_f1": 0.8117647058823529,
+            "speakers": 8
+          },
+          "round": 0
+        },
+        {
+          "labeled_clips": 16,
+          "labeled_seconds": 16.0,
+          "labeled_speakers": 8,
+          "metrics": {
+            "accuracy": 0.875,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.9230769230769231,
+                "coverage": 0.8125,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.9166666666666666,
+                "coverage": 0.75,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.3125,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.1875,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.0625,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.875,
+            "brier": 0.23743758411728083,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.0,
+                4.0
+              ]
+            ],
+            "ece_10_bins": 0.12087447196245191,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 1.0
+            },
+            "speaker_balanced_macro_f1": 0.873015873015873,
+            "speakers": 8
+          },
+          "round": 1
+        },
+        {
+          "labeled_clips": 24,
+          "labeled_seconds": 24.0,
+          "labeled_speakers": 12,
+          "metrics": {
+            "accuracy": 0.875,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.9333333333333333,
+                "coverage": 0.9375,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.625,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.4375,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.25,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.1875,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.875,
+            "brier": 0.19401232615236186,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.5,
+                0.5
+              ],
+              [
+                0.5,
+                3.5
+              ]
+            ],
+            "ece_10_bins": 0.16645827516913417,
+            "per_class_recall": {
+              "A": 0.875,
+              "B": 0.875
+            },
+            "speaker_balanced_macro_f1": 0.875,
+            "speakers": 8
+          },
+          "round": 2
+        },
+        {
+          "labeled_clips": 32,
+          "labeled_seconds": 32.0,
+          "labeled_speakers": 16,
+          "metrics": {
+            "accuracy": 0.9375,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.9375,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.9375,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.9285714285714286,
+                "coverage": 0.875,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.75,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.5625,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.1875,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.1875,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.9375,
+            "brier": 0.15864747117088912,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.5,
+                0.5
+              ],
+              [
+                0.0,
+                4.0
+              ]
+            ],
+            "ece_10_bins": 0.1795794665813446,
+            "per_class_recall": {
+              "A": 0.875,
+              "B": 1.0
+            },
+            "speaker_balanced_macro_f1": 0.9372549019607843,
+            "speakers": 8
+          },
+          "round": 3
+        },
+        {
+          "labeled_clips": 40,
+          "labeled_seconds": 40.0,
+          "labeled_speakers": 20,
+          "metrics": {
+            "accuracy": 0.875,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.9333333333333333,
+                "coverage": 0.9375,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.8125,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.625,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.25,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.1875,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.875,
+            "brier": 0.14812637031489767,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.0,
+                4.0
+              ]
+            ],
+            "ece_10_bins": 0.16489841789007187,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 1.0
+            },
+            "speaker_balanced_macro_f1": 0.873015873015873,
+            "speakers": 8
+          },
+          "round": 4
+        }
+      ],
+      "seed": 17,
+      "status": "completed",
+      "strategy": "coreset"
+    },
+    {
+      "area_under_learning_curve": 0.8178969293520377,
+      "evaluation_digest": "1274aa1f587200aa83e55abceb8e6951242753df052a7abc8bd915e389cd209a",
+      "feature": "fixture",
+      "initial_seed_digest": "2e8346fd9f3bbace71d77b8f8f2d7228af5489cdadc278f2c9bbcd203bdc06f2",
+      "labels": [
+        "A",
+        "B"
+      ],
+      "notes": [
+        "Existing verified corpus labels revealed only after selection.",
+        "Initial seed deliberately contains each class; this uses an oracle-assisted research setup.",
+        "Queries reveal whole speaker groups and charge all retained audio from that speaker once.",
+        "Duration targets are approximate because speaker groups are indivisible; actual budgets are plotted.",
+        "BADGE uses fixed 128-d random projection and at most 100 k-means++ centers per acquisition."
+      ],
+      "pool_seconds": 80.0,
+      "rounds": [
+        {
+          "labeled_clips": 8,
+          "labeled_seconds": 8.0,
+          "labeled_speakers": 4,
+          "metrics": {
+            "accuracy": 0.8125,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.8571428571428571,
+                "coverage": 0.875,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.8461538461538461,
+                "coverage": 0.8125,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 0.8333333333333334,
+                "coverage": 0.75,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 0.6666666666666666,
+                "coverage": 0.375,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.1875,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.8125,
+            "brier": 0.3099456392397045,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.5,
+                3.5
+              ]
+            ],
+            "ece_10_bins": 0.20952991023659706,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 0.875
+            },
+            "speaker_balanced_macro_f1": 0.8117647058823529,
+            "speakers": 8
+          },
+          "round": 0
+        },
+        {
+          "labeled_clips": 16,
+          "labeled_seconds": 16.0,
+          "labeled_speakers": 8,
+          "metrics": {
+            "accuracy": 0.8125,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.8571428571428571,
+                "coverage": 0.875,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 0.9090909090909091,
+                "coverage": 0.6875,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 0.8888888888888888,
+                "coverage": 0.5625,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.25,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.8125,
+            "brier": 0.2745360233685011,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.5,
+                3.5
+              ]
+            ],
+            "ece_10_bins": 0.0923704952001572,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 0.875
+            },
+            "speaker_balanced_macro_f1": 0.8117647058823529,
+            "speakers": 8
+          },
+          "round": 1
+        },
+        {
+          "labeled_clips": 24,
+          "labeled_seconds": 24.0,
+          "labeled_speakers": 12,
+          "metrics": {
+            "accuracy": 0.8125,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.9230769230769231,
+                "coverage": 0.8125,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 0.9230769230769231,
+                "coverage": 0.8125,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.4375,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.25,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.8125,
+            "brier": 0.23425945705724052,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.5,
+                3.5
+              ]
+            ],
+            "ece_10_bins": 0.09074364230036734,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 0.875
+            },
+            "speaker_balanced_macro_f1": 0.8117647058823529,
+            "speakers": 8
+          },
+          "round": 2
+        },
+        {
+          "labeled_clips": 32,
+          "labeled_seconds": 32.0,
+          "labeled_speakers": 16,
+          "metrics": {
+            "accuracy": 0.8125,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.9230769230769231,
+                "coverage": 0.8125,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.9230769230769231,
+                "coverage": 0.8125,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 0.9230769230769231,
+                "coverage": 0.8125,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.5,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.3125,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.8125,
+            "brier": 0.1986710073397414,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                2.5,
+                1.5
+              ],
+              [
+                0.0,
+                4.0
+              ]
+            ],
+            "ece_10_bins": 0.07483509555459023,
+            "per_class_recall": {
+              "A": 0.625,
+              "B": 1.0
+            },
+            "speaker_balanced_macro_f1": 0.8056680161943319,
+            "speakers": 8
+          },
+          "round": 3
+        },
+        {
+          "labeled_clips": 40,
+          "labeled_seconds": 40.0,
+          "labeled_speakers": 20,
+          "metrics": {
+            "accuracy": 0.875,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.9333333333333333,
+                "coverage": 0.9375,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 0.9166666666666666,
+                "coverage": 0.75,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.5,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.1875,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.875,
+            "brier": 0.1703792801416389,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.0,
+                4.0
+              ]
+            ],
+            "ece_10_bins": 0.12794078141450882,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 1.0
+            },
+            "speaker_balanced_macro_f1": 0.873015873015873,
+            "speakers": 8
+          },
+          "round": 4
+        }
+      ],
+      "seed": 17,
+      "status": "completed",
+      "strategy": "entropy"
+    },
+    {
+      "area_under_learning_curve": 0.8178969293520377,
+      "evaluation_digest": "1274aa1f587200aa83e55abceb8e6951242753df052a7abc8bd915e389cd209a",
+      "feature": "fixture",
+      "initial_seed_digest": "2e8346fd9f3bbace71d77b8f8f2d7228af5489cdadc278f2c9bbcd203bdc06f2",
+      "labels": [
+        "A",
+        "B"
+      ],
+      "notes": [
+        "Existing verified corpus labels revealed only after selection.",
+        "Initial seed deliberately contains each class; this uses an oracle-assisted research setup.",
+        "Queries reveal whole speaker groups and charge all retained audio from that speaker once.",
+        "Duration targets are approximate because speaker groups are indivisible; actual budgets are plotted.",
+        "BADGE uses fixed 128-d random projection and at most 100 k-means++ centers per acquisition."
+      ],
+      "pool_seconds": 80.0,
+      "rounds": [
+        {
+          "labeled_clips": 8,
+          "labeled_seconds": 8.0,
+          "labeled_speakers": 4,
+          "metrics": {
+            "accuracy": 0.8125,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.8571428571428571,
+                "coverage": 0.875,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.8461538461538461,
+                "coverage": 0.8125,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 0.8333333333333334,
+                "coverage": 0.75,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 0.6666666666666666,
+                "coverage": 0.375,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.1875,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.8125,
+            "brier": 0.3099456392397045,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.5,
+                3.5
+              ]
+            ],
+            "ece_10_bins": 0.20952991023659706,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 0.875
+            },
+            "speaker_balanced_macro_f1": 0.8117647058823529,
+            "speakers": 8
+          },
+          "round": 0
+        },
+        {
+          "labeled_clips": 16,
+          "labeled_seconds": 16.0,
+          "labeled_speakers": 8,
+          "metrics": {
+            "accuracy": 0.8125,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.8571428571428571,
+                "coverage": 0.875,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 0.9090909090909091,
+                "coverage": 0.6875,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 0.8888888888888888,
+                "coverage": 0.5625,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.25,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.8125,
+            "brier": 0.2745360233685011,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.5,
+                3.5
+              ]
+            ],
+            "ece_10_bins": 0.0923704952001572,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 0.875
+            },
+            "speaker_balanced_macro_f1": 0.8117647058823529,
+            "speakers": 8
+          },
+          "round": 1
+        },
+        {
+          "labeled_clips": 24,
+          "labeled_seconds": 24.0,
+          "labeled_speakers": 12,
+          "metrics": {
+            "accuracy": 0.8125,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.9230769230769231,
+                "coverage": 0.8125,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 0.9230769230769231,
+                "coverage": 0.8125,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.4375,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.25,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.8125,
+            "brier": 0.23425945705724052,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.5,
+                3.5
+              ]
+            ],
+            "ece_10_bins": 0.09074364230036734,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 0.875
+            },
+            "speaker_balanced_macro_f1": 0.8117647058823529,
+            "speakers": 8
+          },
+          "round": 2
+        },
+        {
+          "labeled_clips": 32,
+          "labeled_seconds": 32.0,
+          "labeled_speakers": 16,
+          "metrics": {
+            "accuracy": 0.8125,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.9230769230769231,
+                "coverage": 0.8125,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.9230769230769231,
+                "coverage": 0.8125,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 0.9230769230769231,
+                "coverage": 0.8125,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.5,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.3125,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.8125,
+            "brier": 0.1986710073397414,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                2.5,
+                1.5
+              ],
+              [
+                0.0,
+                4.0
+              ]
+            ],
+            "ece_10_bins": 0.07483509555459023,
+            "per_class_recall": {
+              "A": 0.625,
+              "B": 1.0
+            },
+            "speaker_balanced_macro_f1": 0.8056680161943319,
+            "speakers": 8
+          },
+          "round": 3
+        },
+        {
+          "labeled_clips": 40,
+          "labeled_seconds": 40.0,
+          "labeled_speakers": 20,
+          "metrics": {
+            "accuracy": 0.875,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.9333333333333333,
+                "coverage": 0.9375,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 0.9166666666666666,
+                "coverage": 0.75,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.5,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.1875,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.875,
+            "brier": 0.1703792801416389,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.0,
+                4.0
+              ]
+            ],
+            "ece_10_bins": 0.12794078141450882,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 1.0
+            },
+            "speaker_balanced_macro_f1": 0.873015873015873,
+            "speakers": 8
+          },
+          "round": 4
+        }
+      ],
+      "seed": 17,
+      "status": "completed",
+      "strategy": "margin"
+    },
+    {
+      "area_under_learning_curve": 0.8042279411764705,
+      "evaluation_digest": "1274aa1f587200aa83e55abceb8e6951242753df052a7abc8bd915e389cd209a",
+      "feature": "fixture",
+      "initial_seed_digest": "2e8346fd9f3bbace71d77b8f8f2d7228af5489cdadc278f2c9bbcd203bdc06f2",
+      "labels": [
+        "A",
+        "B"
+      ],
+      "notes": [
+        "Existing verified corpus labels revealed only after selection.",
+        "Initial seed deliberately contains each class; this uses an oracle-assisted research setup.",
+        "Queries reveal whole speaker groups and charge all retained audio from that speaker once.",
+        "Duration targets are approximate because speaker groups are indivisible; actual budgets are plotted.",
+        "BADGE uses fixed 128-d random projection and at most 100 k-means++ centers per acquisition."
+      ],
+      "pool_seconds": 80.0,
+      "rounds": [
+        {
+          "labeled_clips": 8,
+          "labeled_seconds": 8.0,
+          "labeled_speakers": 4,
+          "metrics": {
+            "accuracy": 0.8125,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.8571428571428571,
+                "coverage": 0.875,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.8461538461538461,
+                "coverage": 0.8125,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 0.8333333333333334,
+                "coverage": 0.75,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 0.6666666666666666,
+                "coverage": 0.375,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.1875,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.8125,
+            "brier": 0.3099456392397045,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.5,
+                3.5
+              ]
+            ],
+            "ece_10_bins": 0.20952991023659706,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 0.875
+            },
+            "speaker_balanced_macro_f1": 0.8117647058823529,
+            "speakers": 8
+          },
+          "round": 0
+        },
+        {
+          "labeled_clips": 16,
+          "labeled_seconds": 16.0,
+          "labeled_speakers": 8,
+          "metrics": {
+            "accuracy": 0.8125,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.9230769230769231,
+                "coverage": 0.8125,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.6875,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.5,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.3125,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.25,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.8125,
+            "brier": 0.2139180831069899,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.5,
+                3.5
+              ]
+            ],
+            "ece_10_bins": 0.15562902763485909,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 0.875
+            },
+            "speaker_balanced_macro_f1": 0.8117647058823529,
+            "speakers": 8
+          },
+          "round": 1
+        },
+        {
+          "labeled_clips": 24,
+          "labeled_seconds": 24.0,
+          "labeled_speakers": 12,
+          "metrics": {
+            "accuracy": 0.75,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.75,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.75,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.75,
+                "coverage": 1.0,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.9090909090909091,
+                "coverage": 0.6875,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.5625,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.375,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.3125,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.75,
+            "brier": 0.2666209872853559,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                1.0,
+                3.0
+              ]
+            ],
+            "ece_10_bins": 0.14972933381795883,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 0.75
+            },
+            "speaker_balanced_macro_f1": 0.75,
+            "speakers": 8
+          },
+          "round": 2
+        },
+        {
+          "labeled_clips": 32,
+          "labeled_seconds": 32.0,
+          "labeled_speakers": 16,
+          "metrics": {
+            "accuracy": 0.8125,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.8125,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.8571428571428571,
+                "coverage": 0.875,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.9166666666666666,
+                "coverage": 0.75,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.625,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.375,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.3125,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.8125,
+            "brier": 0.24220374486199844,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.0,
+                1.0
+              ],
+              [
+                0.5,
+                3.5
+              ]
+            ],
+            "ece_10_bins": 0.10288848355412482,
+            "per_class_recall": {
+              "A": 0.75,
+              "B": 0.875
+            },
+            "speaker_balanced_macro_f1": 0.8117647058823529,
+            "speakers": 8
+          },
+          "round": 3
+        },
+        {
+          "labeled_clips": 40,
+          "labeled_seconds": 40.0,
+          "labeled_speakers": 20,
+          "metrics": {
+            "accuracy": 0.875,
+            "accuracy_coverage": [
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0
+              },
+              {
+                "accuracy": 0.875,
+                "coverage": 1.0,
+                "threshold": 0.5
+              },
+              {
+                "accuracy": 0.9285714285714286,
+                "coverage": 0.875,
+                "threshold": 0.6
+              },
+              {
+                "accuracy": 0.9166666666666666,
+                "coverage": 0.75,
+                "threshold": 0.7
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.6875,
+                "threshold": 0.8
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.375,
+                "threshold": 0.9
+              },
+              {
+                "accuracy": 1.0,
+                "coverage": 0.1875,
+                "threshold": 0.95
+              }
+            ],
+            "balanced_accuracy": 0.875,
+            "brier": 0.17549013334121066,
+            "clips": 16,
+            "confusion_matrix": [
+              [
+                3.5,
+                0.5
+              ],
+              [
+                0.5,
+                3.5
+              ]
+            ],
+            "ece_10_bins": 0.16387460380792618,
+            "per_class_recall": {
+              "A": 0.875,
+              "B": 0.875
+            },
+            "speaker_balanced_macro_f1": 0.875,
+            "speakers": 8
+          },
+          "round": 4
+        }
+      ],
+      "seed": 17,
+      "status": "completed",
+      "strategy": "random"
+    }
+  ],
+  "scope": "Synthetic legacy None/default AL behavior from unchanged source before D27 extension; not corpus quality evidence"
+}
