@@ -1,0 +1,19 @@
+{
+  "code_commit": "562f677f61774e12e17b58e55fbf4bcc5644f29d",
+  "command": [
+    "/Users/backupmac/Documents/Codex/portuguese-dialect-lab/.venv/bin/python",
+    "-c",
+    "from collections import Counter\nfrom unittest.mock import patch\nfrom ptdialect import features,mlx_features\nfrom ptdialect.io import revision,write_json\nfrom ptdialect.runner import experiment\ncalls=Counter()\ndef blocked(name):\n def fail(*args,**kwargs):\n  calls[name]+=1\n  raise RuntimeError(\"Strict cache-only allocation forbids \"+name)\n return fail\nwith patch.object(features,\"_FrozenEncoder\",side_effect=blocked(\"_FrozenEncoder\")),patch.object(features,\"_audio\",side_effect=blocked(\"_audio\")),patch.object(mlx_features,\"_execute\",side_effect=blocked(\"mlx_execute\")):\n result,path=experiment(\".artifacts/data/benchmark-regional.jsonl\",\"D38\",seed=42,train_limit=150,eval_limit=50,labeled_fraction=.8,duration=10,split=\"dev\",allow_exploratory=True)\nwrite_json(\"results/infrastructure/d38-regional-cache-only.json\",dict(code_commit=revision(),result_path=str(path),result_status=result[\"status\"],forbidden_calls=dict(calls),strict_cache_only=True,models_and_audio_loading_forbidden=True))\nif result[\"status\"]!=\"completed\" or calls:raise SystemExit(2)\n"
+  ],
+  "finished_at": "2026-12-01T20:36:17.100248+00:00",
+  "guard": {
+    "exit_code": 0,
+    "guard_status": "completed",
+    "memory_limit_bytes": 10737418240,
+    "sampled_descendant_peak_rss_bytes": 440336384,
+    "sampling_interval_seconds": 0.2,
+    "timeout_seconds": 1800,
+    "watchdog_seconds": 3.06754554156214
+  },
+  "scope": "Allocated strict-cache-only regional dev refit; no encoders/audio loading"
+}
