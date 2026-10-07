@@ -1,4 +1,4 @@
-"""Experimental MLX MT on saved machine ASR and the frozen dev-only50 reference view."""
+"""Experimental MLX MT on saved machine ASR and the frozen dev-only 50 reference view."""
 from __future__ import annotations
 
 import argparse
@@ -26,7 +26,7 @@ def prepare_inputs(asr_evidence, dev_manifest, plan_file):
     reference = read_jsonl(expected_path)
     validate_isolation(reference)
     if len(reference) != 50 or any(r.get('split') != 'dev' or not r.get('english_provenance') or not r.get('english') for r in reference):
-        raise ValueError('Require all50 verified-human English development references and no sealed rows')
+        raise ValueError('Require all 50 verified-human English development references and no sealed rows')
     if benchmark_identity(reference) != cohort['benchmark_identity'] or study_identity(reference) != cohort['study_identity']:
         raise ValueError('Development references differ from the predeclared pilot')
     chosen = balanced_subset([r for r in reference if 3 <= r['duration'] <= 10],50)
@@ -38,7 +38,7 @@ def prepare_inputs(asr_evidence, dev_manifest, plan_file):
         raise ValueError('Require completed committed generic development ASR evidence')
     # Compare public cohort identities before opening any private prediction file.
     if any(evidence.get(k) != cohort[k] for k in ('benchmark_identity','study_identity','evaluation_digest','clips')):
-        raise ValueError('Saved ASR is outside the approved dev-only50 cohort')
+        raise ValueError('Saved ASR is outside the approved dev-only 50 cohort')
     source_path = Path(evidence['private_output']).resolve()/'predictions.jsonl'
     if not source_path.is_relative_to((Path.cwd()/'.artifacts').resolve()):
         raise ValueError('ASR predictions must be trusted local private artifacts')
@@ -92,7 +92,7 @@ def run(asr_evidence, dev_manifest, output, *, plan_file='configs/native-transla
                       reached_token_cap_count=completed.get('reached_token_cap_count'),
                       empty_generated_count=completed.get('empty_generated_count'),
                       empty_source_count=completed.get('empty_source_count'),
-                      interpretation='All50 bounded outputs scored, including empty and token-capped hypotheses; no retry/drop/reference repair')
+                      interpretation='All 50 bounded outputs scored, including empty and token-capped hypotheses; no retry/drop/reference repair')
     except Exception as exc:
         result.update(status='failed',error_type=type(exc).__name__,error=str(exc))
         if adapter is not None and getattr(adapter,'last_metadata',None) is not None:

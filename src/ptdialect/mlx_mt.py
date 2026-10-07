@@ -58,7 +58,7 @@ def _run_bounded(command, stdout, stderr, *, environment, timeout_seconds, rss_l
         status = 'failed'
     return {'status': status, 'process_exit_code': code, 'subprocess_wall_seconds': time.monotonic()-started,
             'observed_process_group_peak_rss_bytes': peak,
-            'rss_scope': 'ps process-group RSS sampled every0.2s; abort above bound; not isolated GPU memory or an OS hard cap'}
+            'rss_scope': 'ps process-group RSS sampled every 0.2 s; abort above bound; not isolated GPU memory or an OS hard cap'}
 
 
 class MLXTranslationAdapter:
@@ -67,9 +67,21 @@ class MLXTranslationAdapter:
 
     def __init__(self, *, model_evidence='results/infrastructure/qwen3-mt-staged.json',
                  environment_evidence='results/infrastructure/mlx-mt-environment.json',
+                 experiment='configs/qwen3-mt-experiment.v1.json',
                  evidence_root='.artifacts/mlx-mt', timeout_seconds=300):
         if isinstance(timeout_seconds, bool) or not isinstance(timeout_seconds, int) or not 1 <= timeout_seconds <= 3600:
-            raise ValueError('Explicit batch wall budget must be an integer from1 to3600seconds; probe default300')
+            raise ValueError('Explicit batch wall budget must be an integer from 1 to 3600 seconds; probe default 300')
+        recipe = read_committed_json(experiment)
+        source_names = {'mlx_mt.py','mlx_mt_worker.py','mlx_mt_study.py'}
+        if (recipe.get('kind') != 'isolated-Qwen3-MT-development-experiment'
+                or set(recipe.get('source_sha256',{})) != source_names
+                or recipe.get('system_prompt') != worker.SYSTEM_PROMPT):
+            raise MLXMTError('Require the committed fixed MT experiment recipe')
+        if any(worker.sha(Path(__file__).parent/name) != value for name,value in recipe['source_sha256'].items()):
+            raise MLXMTError('MT source differs from the committed experiment pins')
+        if (worker.sha(model_evidence) != recipe['model_evidence_sha256']
+                or worker.sha(environment_evidence) != recipe['environment_evidence_sha256']):
+            raise MLXMTError('Model/runtime metadata differs from the committed experiment pins')
         self.model_report = read_committed_json(model_evidence)
         self.environment_report = read_committed_json(environment_evidence)
         self.model_path = Path(self.model_report['path']).resolve()
@@ -91,6 +103,7 @@ class MLXTranslationAdapter:
         self._lock, self._closed = threading.Lock(), False
         self.last_metadata = None
         self.identity = {'backend': 'isolated MLX-LM text translation', 'model': model,
+                         'experiment_sha256':worker.sha(experiment), 'experiment_source_sha256':recipe['source_sha256'],
                          'backend_revision_kind': self.environment_report['revision_kind'],
                          'environment_identity': self.environment_report,
                          'worker_sha256': worker.sha(worker.__file__), 'wrapper_sha256': worker.sha(__file__),
