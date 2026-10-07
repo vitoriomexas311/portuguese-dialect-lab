@@ -1,0 +1,1366 @@
+{
+  "all_runs": [
+    {
+      "adaptation": "registered/default recipe",
+      "code_commit": "b3b6a3320b81575d543dd8385980273b486014c1",
+      "confidence_status": "uncalibrated",
+      "cost": {
+        "classifier_rtf": 2.950526549599485e-06,
+        "components": [
+          "mfcc"
+        ],
+        "estimated_compute_rtf": 0.0007173547191403864,
+        "estimated_rtf": 0.0007144041925907869,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "e6fba364d41298399c2f58140f1bfdbab0b0fdc3aa955c59885096ee6b984a08",
+            "event_line": 38,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "mfcc",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "measured inference seconds divided by processed audio seconds"
+      },
+      "error": null,
+      "evidence_digest": "c526ddb57683b5b589364dfda0e82a9b1b93fcc0a133922508b153433e336952",
+      "evidence_path": "experiments/D02/D02-dev-s42-20261201T200848313877+0000.json",
+      "feature": "mfcc",
+      "feature_model_overrides": {},
+      "macro_f1": 0.7156386269134283,
+      "method_id": "D02",
+      "method_name": "MFCC RBF SVM",
+      "metrics": {
+        "accuracy": 0.7192424242424242,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.7192424242424242,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.7192424242424242,
+            "coverage": 1.0,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.7498785818358423,
+            "coverage": 0.9359090909090912,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.8067585939017285,
+            "coverage": 0.780151515151515,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 0.7994880546075086,
+            "coverage": 0.7103030303030302,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": 0.823841059602649,
+            "coverage": 0.5719696969696969,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": 0.8440238345601121,
+            "coverage": 0.43227272727272725,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.7192424242424243,
+        "brier": 0.39626051104857885,
+        "clips": 82,
+        "confusion_matrix": [
+          [
+            3.0333333333333306,
+            1.9666666666666666
+          ],
+          [
+            0.840909090909091,
+            4.159090909090909
+          ]
+        ],
+        "ece_10_bins": 0.1632187755113924,
+        "per_class_recall": {
+          "pt-BR-sao_paulo_state_self_report": 0.6066666666666666,
+          "pt-BR-south_self_report": 0.8318181818181821
+        },
+        "speaker_balanced_macro_f1": 0.7156386269134283,
+        "speakers": 10
+      },
+      "parameters": {},
+      "run_id": "D02-dev-s42-20261201T200848313877+0000",
+      "selected_method_point": true,
+      "status": "completed"
+    },
+    {
+      "adaptation": "registered/default recipe",
+      "code_commit": "a5468967507c2833a89100e375e30227c14d9b9e",
+      "confidence_status": "uncalibrated",
+      "cost": {
+        "classifier_rtf": 9.62505887269995e-07,
+        "components": [
+          "wavlm"
+        ],
+        "estimated_compute_rtf": 0.04769957458981891,
+        "estimated_rtf": 0.04769861208393164,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+            "event_line": 46,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "wavlm",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "microsoft/wavlm-base-plus",
+              "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "measured inference seconds divided by processed audio seconds"
+      },
+      "error": null,
+      "evidence_digest": "a06f7a3b30f8561f51c91b47eaee493eca2eba3b57a767a9329a5e8edfc33537",
+      "evidence_path": "experiments/D09/D09-dev-s42-20261201T200852928938+0000.json",
+      "feature": "wavlm",
+      "feature_model_overrides": {},
+      "macro_f1": 0.6783971801493883,
+      "method_id": "D09",
+      "method_name": "WavLM linear probe",
+      "metrics": {
+        "accuracy": 0.678939393939394,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.678939393939394,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.678939393939394,
+            "coverage": 1.0,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.7145808228610773,
+            "coverage": 0.8801515151515156,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.6954647676161918,
+            "coverage": 0.8084848484848486,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 0.7050785698018674,
+            "coverage": 0.6653030303030303,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": 0.6940234486702888,
+            "coverage": 0.5298484848484849,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": 0.6738779463997419,
+            "coverage": 0.4692424242424241,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.678939393939394,
+        "brier": 0.5278594710388018,
+        "clips": 82,
+        "confusion_matrix": [
+          [
+            3.5999999999999974,
+            1.4000000000000001
+          ],
+          [
+            1.81060606060606,
+            3.189393939393939
+          ]
+        ],
+        "ece_10_bins": 0.22242915317867729,
+        "per_class_recall": {
+          "pt-BR-sao_paulo_state_self_report": 0.72,
+          "pt-BR-south_self_report": 0.637878787878788
+        },
+        "speaker_balanced_macro_f1": 0.6783971801493883,
+        "speakers": 10
+      },
+      "parameters": {},
+      "run_id": "D09-dev-s42-20261201T200852928938+0000",
+      "selected_method_point": true,
+      "status": "completed"
+    },
+    {
+      "adaptation": "registered/default recipe",
+      "code_commit": "ad06cee14db3f32025a718cb7ae0d614d23d4cca",
+      "confidence_status": "uncalibrated",
+      "cost": {
+        "classifier_rtf": 1.0369726537551267e-06,
+        "components": [
+          "whisper"
+        ],
+        "estimated_compute_rtf": 0.19637295180491132,
+        "estimated_rtf": 0.19637191483225758,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "2402a4243b5972910c6e6dc24248a1bb1d392fa5017ddbb87c1263d445012236",
+            "event_line": 48,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "whisper",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "openai/whisper-small",
+              "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "measured inference seconds divided by processed audio seconds"
+      },
+      "error": null,
+      "evidence_digest": "d20792ebb20f5440921dfc4f93fa0653ca461f3ba04ead47f6acc27f69248115",
+      "evidence_path": "experiments/D11/D11-dev-s42-20261201T201008622050+0000.json",
+      "feature": "whisper",
+      "feature_model_overrides": {},
+      "macro_f1": 0.6327676347287341,
+      "method_id": "D11",
+      "method_name": "Whisper encoder linear probe",
+      "metrics": {
+        "accuracy": 0.636969696969697,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.636969696969697,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.636969696969697,
+            "coverage": 1.0,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.6623601701591298,
+            "coverage": 0.9616666666666671,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.6437489310757653,
+            "coverage": 0.8859090909090911,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 0.7343623070674249,
+            "coverage": 0.746060606060606,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": 0.7428164331512704,
+            "coverage": 0.6380303030303031,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": 0.7571669477234404,
+            "coverage": 0.4492424242424241,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.6369696969696971,
+        "brier": 0.539866154150113,
+        "clips": 82,
+        "confusion_matrix": [
+          [
+            2.6499999999999977,
+            2.3499999999999996
+          ],
+          [
+            1.2803030303030303,
+            3.7196969696969697
+          ]
+        ],
+        "ece_10_bins": 0.2821927100058757,
+        "per_class_recall": {
+          "pt-BR-sao_paulo_state_self_report": 0.5299999999999999,
+          "pt-BR-south_self_report": 0.7439393939393942
+        },
+        "speaker_balanced_macro_f1": 0.6327676347287341,
+        "speakers": 10
+      },
+      "parameters": {},
+      "run_id": "D11-dev-s42-20261201T201008622050+0000",
+      "selected_method_point": true,
+      "status": "completed"
+    },
+    {
+      "adaptation": "registered/default recipe",
+      "code_commit": "e5bb4da5d2a414fa06885c28fff1b906336df57f",
+      "confidence_status": "uncalibrated",
+      "cost": {
+        "classifier_rtf": 1.4720215283909855e-06,
+        "components": [
+          "xlsr"
+        ],
+        "estimated_compute_rtf": 0.10561195347302453,
+        "estimated_rtf": 0.10561048145149614,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "999cc996896fb1846f02fd377344e0a8bbd4a56e5c12aa08854518db6c708290",
+            "event_line": 49,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "xlsr",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "facebook/wav2vec2-xls-r-300m",
+              "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "measured inference seconds divided by processed audio seconds"
+      },
+      "error": null,
+      "evidence_digest": "1324861e9dd1cc69bd9fe8e8d7b8049c5378d91fc0056c87572c08ab8595ee68",
+      "evidence_path": "experiments/D12/D12-dev-s42-20261201T201552805336+0000.json",
+      "feature": "xlsr",
+      "feature_model_overrides": {},
+      "macro_f1": 0.6973273023171414,
+      "method_id": "D12",
+      "method_name": "XLS-R statistical pooling",
+      "metrics": {
+        "accuracy": 0.701060606060606,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.701060606060606,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.701060606060606,
+            "coverage": 1.0,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.6807560137457043,
+            "coverage": 0.8818181818181821,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.7689949638712502,
+            "coverage": 0.691969696969697,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 0.7472694945389892,
+            "coverage": 0.5965151515151514,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": 0.7577854671280279,
+            "coverage": 0.4816666666666666,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": 0.7510373443983401,
+            "coverage": 0.40166666666666667,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.7010606060606062,
+        "brier": 0.4865903882900623,
+        "clips": 82,
+        "confusion_matrix": [
+          [
+            2.9499999999999975,
+            2.05
+          ],
+          [
+            0.9393939393939396,
+            4.0606060606060606
+          ]
+        ],
+        "ece_10_bins": 0.2385087308377929,
+        "per_class_recall": {
+          "pt-BR-sao_paulo_state_self_report": 0.59,
+          "pt-BR-south_self_report": 0.8121212121212124
+        },
+        "speaker_balanced_macro_f1": 0.6973273023171414,
+        "speakers": 10
+      },
+      "parameters": {},
+      "run_id": "D12-dev-s42-20261201T201552805336+0000",
+      "selected_method_point": true,
+      "status": "completed"
+    },
+    {
+      "adaptation": "registered/default recipe",
+      "code_commit": "1008f327207ca79409e360263411a99f1816bd06",
+      "confidence_status": "uncalibrated",
+      "cost": {
+        "classifier_rtf": 3.945428911987099e-06,
+        "components": [
+          "xlsr",
+          "wavlm",
+          "whisper"
+        ],
+        "estimated_compute_rtf": 0.3496849537965973,
+        "estimated_rtf": 0.34968100836768534,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "999cc996896fb1846f02fd377344e0a8bbd4a56e5c12aa08854518db6c708290",
+            "event_line": 49,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "xlsr",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "facebook/wav2vec2-xls-r-300m",
+              "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+            "event_line": 46,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "wavlm",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "microsoft/wavlm-base-plus",
+              "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "2402a4243b5972910c6e6dc24248a1bb1d392fa5017ddbb87c1263d445012236",
+            "event_line": 48,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "whisper",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "openai/whisper-small",
+              "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"
+      },
+      "error": null,
+      "evidence_digest": "7c647e4de7b246b8bf9816f6e02935f728bdd79af0d70efda896e69834c388bf",
+      "evidence_path": "experiments/D27/D27-dev-s42-20261201T201630743735+0000.json",
+      "feature": "multi_encoder",
+      "feature_model_overrides": {},
+      "macro_f1": 0.7786359520090019,
+      "method_id": "D27",
+      "method_name": "Late multi-encoder fusion",
+      "metrics": {
+        "accuracy": 0.7786363636363636,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.7786363636363636,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.7786363636363636,
+            "coverage": 1.0,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.7558890577507599,
+            "coverage": 0.7975757575757576,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.7478591817316841,
+            "coverage": 0.636969696969697,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 0.7744360902255639,
+            "coverage": 0.44333333333333336,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": 0.7352587244283996,
+            "coverage": 0.37772727272727274,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": 0.6606683804627249,
+            "coverage": 0.2946969696969697,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.7786363636363638,
+        "brier": 0.43075206809830124,
+        "clips": 82,
+        "confusion_matrix": [
+          [
+            3.8999999999999972,
+            1.1
+          ],
+          [
+            1.1136363636363638,
+            3.8863636363636367
+          ]
+        ],
+        "ece_10_bins": 0.19718931312813898,
+        "per_class_recall": {
+          "pt-BR-sao_paulo_state_self_report": 0.78,
+          "pt-BR-south_self_report": 0.7772727272727276
+        },
+        "speaker_balanced_macro_f1": 0.7786359520090019,
+        "speakers": 10
+      },
+      "parameters": {},
+      "run_id": "D27-dev-s42-20261201T201630743735+0000",
+      "selected_method_point": true,
+      "status": "completed"
+    },
+    {
+      "adaptation": "adaptive follow-up",
+      "code_commit": "896cc563aa04e9d48fa929b1ce79d73a16595f31",
+      "confidence_status": "uncalibrated",
+      "cost": {
+        "classifier_rtf": 1.17012667911708e-06,
+        "components": [
+          "wavlm"
+        ],
+        "estimated_compute_rtf": 0.04769978221061076,
+        "estimated_rtf": 0.04769861208393164,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+            "event_line": 46,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "wavlm",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "microsoft/wavlm-base-plus",
+              "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "measured inference seconds divided by processed audio seconds"
+      },
+      "error": null,
+      "evidence_digest": "8e2883aae8da63e4573301fb0326248e3c1ea73121c30c36fcb0b01c4abdf259",
+      "evidence_path": "experiments/D32/D32-dev-s42-20261201T201633359085+0000.json",
+      "feature": "wavlm",
+      "feature_model_overrides": {},
+      "macro_f1": 0.6422188383332945,
+      "method_id": "D32",
+      "method_name": "WavLM shrinkage LDA",
+      "metrics": {
+        "accuracy": 0.6422727272727273,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.6422727272727273,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.6422727272727273,
+            "coverage": 1.0,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.6476699770817418,
+            "coverage": 0.9916666666666666,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.6476699770817418,
+            "coverage": 0.9916666666666666,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 0.6476699770817418,
+            "coverage": 0.9916666666666666,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": 0.6266796179375099,
+            "coverage": 0.9359090909090912,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": 0.6294952161002968,
+            "coverage": 0.9184848484848486,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.6422727272727273,
+        "brier": 0.6984044838114112,
+        "clips": 82,
+        "confusion_matrix": [
+          [
+            3.1499999999999972,
+            1.85
+          ],
+          [
+            1.7272727272727266,
+            3.272727272727273
+          ]
+        ],
+        "ece_10_bins": 0.35955876774860174,
+        "per_class_recall": {
+          "pt-BR-sao_paulo_state_self_report": 0.6299999999999999,
+          "pt-BR-south_self_report": 0.6545454545454548
+        },
+        "speaker_balanced_macro_f1": 0.6422188383332945,
+        "speakers": 10
+      },
+      "parameters": {},
+      "run_id": "D32-dev-s42-20261201T201633359085+0000",
+      "selected_method_point": true,
+      "status": "completed"
+    },
+    {
+      "adaptation": "adaptive follow-up",
+      "code_commit": "69553bdc1940a8737b137e1045cce123d42f11ba",
+      "confidence_status": "uncalibrated",
+      "cost": {
+        "classifier_rtf": 2.1847015832593052e-05,
+        "components": [
+          "wavlm"
+        ],
+        "estimated_compute_rtf": 0.04772045909976423,
+        "estimated_rtf": 0.04769861208393164,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+            "event_line": 46,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "wavlm",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "microsoft/wavlm-base-plus",
+              "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "measured inference seconds divided by processed audio seconds"
+      },
+      "error": null,
+      "evidence_digest": "75d1b481d03df55ab57225af2606a3f707d840ca748f0517e834e197432ed36f",
+      "evidence_path": "experiments/D33/D33-dev-s42-20261201T201636453561+0000.json",
+      "feature": "wavlm",
+      "feature_model_overrides": {},
+      "macro_f1": 0.7058617550248618,
+      "method_id": "D33",
+      "method_name": "WavLM RBF SVM",
+      "metrics": {
+        "accuracy": 0.7083333333333333,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.7083333333333333,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.7083333333333333,
+            "coverage": 1.0,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.7179355281207134,
+            "coverage": 0.8836363636363636,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.702970297029703,
+            "coverage": 0.7498484848484848,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 0.7304413239719159,
+            "coverage": 0.6042424242424242,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": 0.7380675203725262,
+            "coverage": 0.3904545454545455,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": 0.7478753541076487,
+            "coverage": 0.26742424242424245,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.7083333333333335,
+        "brier": 0.46082035135091887,
+        "clips": 82,
+        "confusion_matrix": [
+          [
+            3.999999999999997,
+            1.0
+          ],
+          [
+            1.916666666666666,
+            3.0833333333333335
+          ]
+        ],
+        "ece_10_bins": 0.16493337408283407,
+        "per_class_recall": {
+          "pt-BR-sao_paulo_state_self_report": 0.7999999999999999,
+          "pt-BR-south_self_report": 0.6166666666666669
+        },
+        "speaker_balanced_macro_f1": 0.7058617550248618,
+        "speakers": 10
+      },
+      "parameters": {},
+      "run_id": "D33-dev-s42-20261201T201636453561+0000",
+      "selected_method_point": true,
+      "status": "completed"
+    },
+    {
+      "adaptation": "adaptive follow-up",
+      "code_commit": "a23419b24e2a25b3b02773f3459e0b3eaed3bd19",
+      "confidence_status": "uncalibrated",
+      "cost": {
+        "classifier_rtf": 3.6595906247248416e-06,
+        "components": [
+          "xlsr",
+          "wavlm",
+          "whisper"
+        ],
+        "estimated_compute_rtf": 0.34968466795831005,
+        "estimated_rtf": 0.34968100836768534,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "999cc996896fb1846f02fd377344e0a8bbd4a56e5c12aa08854518db6c708290",
+            "event_line": 49,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "xlsr",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "facebook/wav2vec2-xls-r-300m",
+              "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+            "event_line": 46,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "wavlm",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "microsoft/wavlm-base-plus",
+              "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "2402a4243b5972910c6e6dc24248a1bb1d392fa5017ddbb87c1263d445012236",
+            "event_line": 48,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "whisper",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "openai/whisper-small",
+              "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"
+      },
+      "error": null,
+      "evidence_digest": "390fdec6ff91f8ccd0535da776e53b27a9b748c20d90ebe739a3426974ada9cb",
+      "evidence_path": "experiments/D34/D34-dev-s42-20261201T201638694924+0000.json",
+      "feature": "multi_encoder",
+      "feature_model_overrides": {},
+      "macro_f1": 0.5778397320276132,
+      "method_id": "D34",
+      "method_name": "Speaker-grouped learned encoder stacking",
+      "metrics": {
+        "accuracy": 0.5813636363636363,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.5813636363636363,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.5813636363636363,
+            "coverage": 1.0,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.6763787721123831,
+            "coverage": 0.4368181818181817,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.5283911671924291,
+            "coverage": 0.1921212121212121,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 0.35196687370600416,
+            "coverage": 0.07318181818181818,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": null,
+            "coverage": 0.0,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": null,
+            "coverage": 0.0,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.5813636363636365,
+        "brier": 0.4884110206979712,
+        "clips": 82,
+        "confusion_matrix": [
+          [
+            2.4499999999999984,
+            2.55
+          ],
+          [
+            1.636363636363636,
+            3.3636363636363638
+          ]
+        ],
+        "ece_10_bins": 0.11580686115191335,
+        "per_class_recall": {
+          "pt-BR-sao_paulo_state_self_report": 0.49000000000000005,
+          "pt-BR-south_self_report": 0.672727272727273
+        },
+        "speaker_balanced_macro_f1": 0.5778397320276132,
+        "speakers": 10
+      },
+      "parameters": {},
+      "run_id": "D34-dev-s42-20261201T201638694924+0000",
+      "selected_method_point": true,
+      "status": "completed"
+    },
+    {
+      "adaptation": "adaptive follow-up",
+      "code_commit": "0312bb0822b571093a2b02b6615816fa34dad16a",
+      "confidence_status": "uncalibrated",
+      "cost": {
+        "classifier_rtf": 2.199866533827483e-06,
+        "components": [
+          "qwen_encoder"
+        ],
+        "estimated_compute_rtf": 0.009688042699519854,
+        "estimated_rtf": 0.009685842832986027,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 342,
+            "event_digest": "d22f7fe5c97f4ede164aec4461c3eee20be6d534a5347c1d67de20cc293e8f66",
+            "event_line": 106,
+            "identity": {
+              "device": "mlx-metal",
+              "dtype": "float16 encoder;float32 pooling/cache",
+              "feature": "qwen_encoder",
+              "feature_width": 2048,
+              "frontend": "audited community native128mel400FFT160hop;natural-frame-length",
+              "implementation_sha256": "a98c9b1f13864492272768b6aee2d907af1bf2eeaa938aa422e39b3c2f671871",
+              "implementation_sources": {
+                "feature_dispatch.py": "d565d8f8e1c4a18de694d4371c6de7bf94dbc51f904411cbe3be7e216b0b4542",
+                "mlx_features.py": "35afa7fddc2f35ca26df25d524ad35d9971dd99d61b77141009984d8e481cac2",
+                "mlx_runtime.py": "0175d689513dd84731835b126bbdb52bbc380546ae86fd404c2325a979b77187"
+              },
+              "max_seconds": 10.0,
+              "model_files_digest": "c1afc6940f69ede1a11c674326144c04b549669b0fbf8a4a9e47fe5f1299c6ce",
+              "model_id": "Qwen/Qwen3-ASR-0.6B",
+              "pooling": "mean and population std over only output_lens valid projected audio_tower states",
+              "revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+              "runtime_descriptor": {
+                "platform": "macOS-14.8.4-arm64-arm-64bit",
+                "python": "3.11.18 (main, Nov 24 2026, 16:50:12) [Clang 23.1.3 ]",
+                "source_files": [
+                  {
+                    "bytes": 10756,
+                    "path": "mlx_qwen3_asr-0.4.4.dist-info/licenses/LICENSE",
+                    "sha256": "b1bf3235db81e05ddee37f4734454807b3a6b2c72b68b2cf1cd6af6cc30baee0"
+                  },
+                  {
+                    "bytes": 541,
+                    "path": "mlx_qwen3_asr/__init__.py",
+                    "sha256": "ab5a4f7c92f29e2ee429b60a75982d1b2096d6ed9aef6d80e0671c4b00c3290b"
+                  },
+                  {
+                    "bytes": 172,
+                    "path": "mlx_qwen3_asr/__main__.py",
+                    "sha256": "d03203978daf18b8201c8bd9347f714394ff797b39a8ec288348ab15ab6c174c"
+                  },
+                  {
+                    "bytes": 22,
+                    "path": "mlx_qwen3_asr/_version.py",
+                    "sha256": "e86fe0897e9472ec1ea3bc393a27eda1799b34ba2a894feca1726853c6a22e66"
+                  },
+                  {
+                    "bytes": 275834,
+                    "path": "mlx_qwen3_asr/assets/korean_dict_jieba.dict",
+                    "sha256": "cc157a9ab78f92bf11ed98a69b285768d6627cf5cd57a581e6c06693effce37d"
+                  },
+                  {
+                    "bytes": 103180,
+                    "path": "mlx_qwen3_asr/assets/mel_filters.npz",
+                    "sha256": "084872864fd3534f82076964b27ae0af92cf8ead8585200232b3c66a3703d1cf"
+                  },
+                  {
+                    "bytes": 2406,
+                    "path": "mlx_qwen3_asr/attention.py",
+                    "sha256": "18f9c200a22c53e0bbd54ee7989d9b4a8181a397a60158d25e5b657cfad7ce5f"
+                  },
+                  {
+                    "bytes": 17417,
+                    "path": "mlx_qwen3_asr/audio.py",
+                    "sha256": "0e8be26ab99d14f26bdbb91f888583d940306f28abd76cdc13b6e99c4f9f2be6"
+                  },
+                  {
+                    "bytes": 1637,
+                    "path": "mlx_qwen3_asr/cache_utils.py",
+                    "sha256": "c237bc7c23f40e622c5bd338650820556ecb40295eb156f0a42a69d846839922"
+                  },
+                  {
+                    "bytes": 3155,
+                    "path": "mlx_qwen3_asr/chunking.py",
+                    "sha256": "b414495f8ceb5797b7ad4e32d07d017687e84bd5321ae0c56f500b4cf412d9a7"
+                  },
+                  {
+                    "bytes": 30787,
+                    "path": "mlx_qwen3_asr/cli.py",
+                    "sha256": "d154ae1058301bc62a3a1e9673af4a20cf200808800040b22c137528991e08ac"
+                  },
+                  {
+                    "bytes": 8021,
+                    "path": "mlx_qwen3_asr/config.py",
+                    "sha256": "d6ec7d76c488caf508ae56f184384e85db65d9925708efc9c302c0a88fb4ef0c"
+                  },
+                  {
+                    "bytes": 3317,
+                    "path": "mlx_qwen3_asr/convert.py",
+                    "sha256": "ae14f0fdd17a96c6cadc27fb53bbb0cece9640d6a0a7630a2f64277174918994"
+                  },
+                  {
+                    "bytes": 17389,
+                    "path": "mlx_qwen3_asr/decoder.py",
+                    "sha256": "3dc7fdc9d605736c333bc142eda62227666d0150fe25386350418a08055c66cd"
+                  },
+                  {
+                    "bytes": 21131,
+                    "path": "mlx_qwen3_asr/diarization.py",
+                    "sha256": "ef6843d196907b2d8e8f3e20f6bf6caf1e666ab5a9899bc102eadabf1df96a70"
+                  },
+                  {
+                    "bytes": 22801,
+                    "path": "mlx_qwen3_asr/encoder.py",
+                    "sha256": "23944d9c6cd446e9dff1c28bb38a7e7deccd7f9fa1f3fff94e39545212b0db93"
+                  },
+                  {
+                    "bytes": 14474,
+                    "path": "mlx_qwen3_asr/forced_aligner.py",
+                    "sha256": "04c6add8512eb7ff29aa5943b94bcd8879c25aeaf5699488301e8efaa7d8ca2b"
+                  },
+                  {
+                    "bytes": 19061,
+                    "path": "mlx_qwen3_asr/generate.py",
+                    "sha256": "b317a31ed9312f469c2883eaf1810c61b9a08d47332450d21afd24853909d016"
+                  },
+                  {
+                    "bytes": 13200,
+                    "path": "mlx_qwen3_asr/load_models.py",
+                    "sha256": "3dfdefaf5ea1c71943245ef7363977e5a04745f3010528b461e6f78949007449"
+                  },
+                  {
+                    "bytes": 14801,
+                    "path": "mlx_qwen3_asr/model.py",
+                    "sha256": "3d17f166e228c94b1df6fe68f64284c73013cd06bb7a6bb04e013fe4d94cfd43"
+                  },
+                  {
+                    "bytes": 6146,
+                    "path": "mlx_qwen3_asr/mrope.py",
+                    "sha256": "1c0956f77999f9e8a278543564d125c57be03c5a6a867bb6ed7479517ff8f2fe"
+                  },
+                  {
+                    "bytes": 0,
+                    "path": "mlx_qwen3_asr/py.typed",
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                    "bytes": 30398,
+                    "path": "mlx_qwen3_asr/server.py",
+                    "sha256": "7256b696b9ee6824f0cd6e65454cf53ff70389dd1077592793d2bd4a4a9a92ff"
+                  },
+                  {
+                    "bytes": 8511,
+                    "path": "mlx_qwen3_asr/session.py",
+                    "sha256": "0656c2659945cdd1bb07ee242fb26eb05769931d7ed1fa3a6971897703a81f71"
+                  },
+                  {
+                    "bytes": 39085,
+                    "path": "mlx_qwen3_asr/streaming.py",
+                    "sha256": "1425faacc7450e2ce5f183d4aa21bd560602aa5d196022d11ef957b8f76ff6f4"
+                  },
+                  {
+                    "bytes": 21158,
+                    "path": "mlx_qwen3_asr/tokenizer.py",
+                    "sha256": "68ff4e357a7142fc47343f488fef392b796eb5017fe7b07742959effc9fd31fa"
+                  },
+                  {
+                    "bytes": 28518,
+                    "path": "mlx_qwen3_asr/transcribe.py",
+                    "sha256": "5468f0c1dcf9bb4c5055f4a88c964e4872a18d572cd80f8740b4dbb88bb93162"
+                  },
+                  {
+                    "bytes": 12030,
+                    "path": "mlx_qwen3_asr/writers.py",
+                    "sha256": "d3d4c8de4af3bfed5f6e8976af9bc18b5712a86f62cccab013603556458bc045"
+                  }
+                ],
+                "source_tree_sha256": "3314a4e18d71916d2b8e5d9a81c50e31035ea858fb0231e3aa9ed481d3b08ad4",
+                "versions": {
+                  "PyYAML": "6.0.4",
+                  "anyio": "4.16.0",
+                  "cffi": "2.1.1",
+                  "click": "8.5.1",
+                  "filelock": "4.3.2",
+                  "fsspec": "2026.9.0",
+                  "h11": "0.16.0",
+                  "hf-xet": "1.8.0",
+                  "httpcore2": "2.17.0",
+                  "httpx2": "2.17.0",
+                  "huggingface_hub": "2.5.0",
+                  "idna": "3.20",
+                  "mlx": "0.32.5",
+                  "mlx-metal": "0.32.5",
+                  "mlx-qwen3-asr": "0.4.4",
+                  "numpy": "2.4.6",
+                  "packaging": "26.4",
+                  "pycparser": "3.12",
+                  "regex": "2026.11.30",
+                  "soundfile": "0.14.0",
+                  "tqdm": "4.70.1",
+                  "truststore": "0.10.5",
+                  "typing_extensions": "4.16.0"
+                }
+              },
+              "runtime_platform": "macOS-14.8.4-arm64-arm-64bit",
+              "runtime_python": "3.11.18 (main, Nov 24 2026, 16:50:12) [Clang 23.1.3 ]",
+              "runtime_source_tree_sha256": "3314a4e18d71916d2b8e5d9a81c50e31035ea858fb0231e3aa9ed481d3b08ad4",
+              "sample_rate": 16000,
+              "schema": "qwen-mlx-features-v1",
+              "versions": {
+                "PyYAML": "6.0.4",
+                "anyio": "4.16.0",
+                "cffi": "2.1.1",
+                "click": "8.5.1",
+                "filelock": "4.3.2",
+                "fsspec": "2026.9.0",
+                "h11": "0.16.0",
+                "hf-xet": "1.8.0",
+                "httpcore2": "2.17.0",
+                "httpx2": "2.17.0",
+                "huggingface_hub": "2.5.0",
+                "idna": "3.20",
+                "mlx": "0.32.5",
+                "mlx-metal": "0.32.5",
+                "mlx-qwen3-asr": "0.4.4",
+                "numpy": "2.4.6",
+                "packaging": "26.4",
+                "pycparser": "3.12",
+                "regex": "2026.11.30",
+                "soundfile": "0.14.0",
+                "tqdm": "4.70.1",
+                "truststore": "0.10.5",
+                "typing_extensions": "4.16.0"
+              },
+              "waveform_preprocessing_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "waveform_versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              },
+              "weight_sha256": "79d6cbd4c98c7bbffe9db2edac07f56cd6637d0d5944b27f6c2b8353840323ea"
+            }
+          }
+        ],
+        "reason": "measured inference seconds divided by processed audio seconds"
+      },
+      "error": null,
+      "evidence_digest": "7dae4fa56efe0c7a12a3f07f878acd9ce56a1a7d5ffb6577312b5f1b3c043fd9",
+      "evidence_path": "experiments/D37/D37-dev-s42-20261201T201641205169+0000.json",
+      "feature": "qwen_encoder",
+      "feature_model_overrides": {},
+      "macro_f1": 0.5807021733938385,
+      "method_id": "D37",
+      "method_name": "Qwen3-ASR audio-tower linear probe",
+      "metrics": {
+        "accuracy": 0.5969696969696969,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.5969696969696969,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.5969696969696969,
+            "coverage": 1.0,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.5935828877005348,
+            "coverage": 0.9916666666666666,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.5459411239964316,
+            "coverage": 0.8492424242424246,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 0.5624365482233503,
+            "coverage": 0.7462121212121211,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": 0.617246944892783,
+            "coverage": 0.6571212121212122,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": 0.5901639344262296,
+            "coverage": 0.5915151515151515,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.5969696969696974,
+        "brier": 0.7088518685187872,
+        "clips": 82,
+        "confusion_matrix": [
+          [
+            2.000000000000001,
+            3.0
+          ],
+          [
+            1.0303030303030305,
+            3.9696969696969697
+          ]
+        ],
+        "ece_10_bins": 0.3664765750819986,
+        "per_class_recall": {
+          "pt-BR-sao_paulo_state_self_report": 0.40000000000000047,
+          "pt-BR-south_self_report": 0.7939393939393943
+        },
+        "speaker_balanced_macro_f1": 0.5807021733938385,
+        "speakers": 10
+      },
+      "parameters": {},
+      "run_id": "D37-dev-s42-20261201T201641205169+0000",
+      "selected_method_point": true,
+      "status": "completed"
+    }
+  ],
+  "benchmark_identities": [
+    "407dadf31e9cc1f3b855caec64c4baf7757238b24960adc2f7a47d34485f8026"
+  ],
+  "code_commit": "795097261f8c66938a732d71623ccf4c5968216b",
+  "cohort": {
+    "benchmark_track": "primary",
+    "condition_seconds": 10,
+    "evaluation_digest": "de37f431d6ad441a864dd9887e9086699d1544f55d91d9f5ecf994d75bd16571",
+    "labeled_fraction": 0.8,
+    "labels": [
+      "pt-BR-sao_paulo_state_self_report",
+      "pt-BR-south_self_report"
+    ],
+    "seed": 42,
+    "training_digest": "01ba469283c1604ce5d5bbf38ca1dc21068be963278eba3453c9eb44b26d639c"
+  },
+  "cohort_key": "709f143c479d6da7",
+  "coverage": {
+    "evaluation_clips": [
+      82
+    ],
+    "evaluation_speakers": [
+      10
+    ],
+    "evaluation_speakers_by_label": {
+      "pt-BR-sao_paulo_state_self_report": 5,
+      "pt-BR-south_self_report": 5
+    },
+    "label_levels": [
+      "broad_regional_self_report"
+    ],
+    "training_speakers": [
+      21
+    ]
+  },
+  "generated_at": "2026-12-01T20:42:51.126177+00:00",
+  "selected_run_ids": [
+    "D02-dev-s42-20261201T200848313877+0000",
+    "D09-dev-s42-20261201T200852928938+0000",
+    "D11-dev-s42-20261201T201008622050+0000",
+    "D12-dev-s42-20261201T201552805336+0000",
+    "D27-dev-s42-20261201T201630743735+0000",
+    "D32-dev-s42-20261201T201633359085+0000",
+    "D33-dev-s42-20261201T201636453561+0000",
+    "D34-dev-s42-20261201T201638694924+0000",
+    "D37-dev-s42-20261201T201641205169+0000"
+  ],
+  "selection_policy": "highest saved validation score within each method; adaptive maxima, not independent assessment",
+  "source_cost_table_digest": "bcf70ad12c29e691ac2ba44a7fce4e827c851eaa34d4802aaee6e8afc90926c5"
+}
