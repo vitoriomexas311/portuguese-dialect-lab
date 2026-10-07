@@ -1,6 +1,9 @@
 """Cost evidence must exclude cache/smoke and propagate unknown stages."""
 import unittest
-from ptdialect.costs import build_cost_table, feature_cost
+import json
+from pathlib import Path
+import tempfile
+from ptdialect.costs import build_cost_table, feature_cost,collect_embedded_events
 
 
 def event(name, computed=200, seconds=20, audio=100):
@@ -49,6 +52,7 @@ class CostTests(unittest.TestCase):
         self.assertEqual(len(table["feature_variants"]["whisper"]), 2)
         self.assertEqual(feature_cost("whisper", table, [small["identity"]])["estimated_rtf"], .2)
         self.assertEqual(feature_cost("whisper", table, [medium["identity"]])["estimated_rtf"], .9)
+        self.assertFalse(feature_cost('whisper',table)['known'])
         large = {**medium["identity"], "model_id": "openai/whisper-large-v3"}
         self.assertFalse(feature_cost("whisper", table, [large])["known"])
         self.assertFalse(feature_cost("whisper", table, [small["identity"], medium["identity"]])["known"])
@@ -89,6 +93,19 @@ class CostTests(unittest.TestCase):
         cost = feature_cost("multi_encoder_qwen", build_cost_table(events), [e["identity"] for e in events])
         self.assertTrue(cost["known"])
         self.assertAlmostEqual(cost["estimated_rtf"], .35)
+
+    def test_owned_events_merge_once_and_preserve_legacy_log_objects(self):
+        original=event('whisper');extra=event('wavlm')
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            (root/'a.json').write_text(json.dumps({'feature_events':[original,extra]}))
+            (root/'b.json').write_text(json.dumps({'calibration_feature_events':[extra]}))
+            merged,source=collect_embedded_events([original],root)
+            self.assertEqual(merged,[original,extra]);self.assertEqual(source['deduplicated_embedded_events'],2)
+            self.assertNotIn('source',original)
+            self.assertEqual(source['owned_result_event_sources'][str(root/'a.json')][0]['merged_event_line'],2)
+            (root/'c.json').write_text(json.dumps({'feature_events':[{'broken':True}]}))
+            with self.assertRaisesRegex(ValueError,'Malformed'):collect_embedded_events([original],root)
 
 
 if __name__ == "__main__":

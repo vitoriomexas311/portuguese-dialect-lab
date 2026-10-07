@@ -106,6 +106,9 @@ def feature_cost(name, table, identities=None):
                 "components": list(COMPOSITES[name]), "provenance": [p for part in parts for p in part["provenance"]],
                 "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"}
     measured = table.get("features", {}).get(name)
+    if identities is None and len(table.get('feature_variants',{}).get(name,{}))>1:
+        return {'known':False,'estimated_rtf':None,'components':[name],'provenance':[],
+                'reason':'Several checkpoint/source/device identities exist; exact run identities are required'}
     if identities is not None:
         targets = [identity for identity in identities if identity.get("feature") == name]
         if not targets or len({digest(identity) for identity in targets}) != 1:
@@ -125,14 +128,38 @@ def feature_cost(name, table, identities=None):
             "reason": "measured inference seconds divided by processed audio seconds"}
 
 
+def collect_embedded_events(events, results_root):
+    """Merge owned public events once; never edit the original event objects."""
+    merged=list(events);seen={digest(event) for event in merged};sources={};duplicates=0
+    for path in sorted(Path(results_root).rglob('*.json')):
+        record=json.loads(path.read_text())
+        if not isinstance(record,dict):continue
+        for field in ('feature_events','calibration_feature_events'):
+            embedded=record.get(field)
+            if embedded is None:continue
+            if not isinstance(embedded,list):
+                raise ValueError('Embedded feature events must be a list: '+str(path))
+            for event in embedded:
+                if not isinstance(event,dict) or not isinstance(event.get('identity'),dict):
+                    raise ValueError('Malformed embedded feature event: '+str(path))
+                key=digest(event)
+                if key in seen:duplicates+=1;continue
+                seen.add(key);merged.append(event)
+                sources.setdefault(str(path),[]).append({'field':field,'merged_event_line':len(merged)})
+    return merged,{'owned_result_event_sources':sources,'deduplicated_embedded_events':duplicates,
+                   'event_line_interpretation':'1-based merged sequence: legacy JSONL first, then unique owned events in sorted result-file order'}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--events", default=".artifacts/features/events.jsonl")
     parser.add_argument("--output", default="results/infrastructure/feature-costs.json")
+    parser.add_argument('--results',default='results',help='Saved owned event records; raw JSONL remains unchanged')
     args = parser.parse_args()
     data = Path(args.events).read_bytes()
     events = [json.loads(line) for line in data.decode().splitlines() if line.strip()]
-    table = build_cost_table(events, {"path": args.events, "sha256": hashlib.sha256(data).hexdigest()})
+    events,owned=collect_embedded_events(events,args.results)
+    table = build_cost_table(events, {"path": args.events, "sha256": hashlib.sha256(data).hexdigest(),**owned})
     write_json(args.output, table)
     print(json.dumps({name: item["estimated_rtf"] for name, item in table["features"].items()}, indent=2))
 
