@@ -2,7 +2,7 @@
 
 The primary campaign has thirty preregistered **configurations across methodological families**, not thirty unrelated foundation models. Repeated seeds, regularization sweeps, failed jobs, and unrun configurations do not increase the completed-method count. The executable registry is `ptdialect.methods.METHODS`; a machine-readable snapshot is in `configs/methods.json`. `PRIMARY_METHOD_IDS` fixes D01–D30, while `SUPPLEMENTAL_METHOD_IDS` identifies subsequent additions. An unavailable primary method does not become completed because a supplemental method ran.
 
-The [per-method implementation reference](registry/README.md) gives individual D01–D36 recipes, inputs, fitted parameters, hypotheses, limitations, primary sources, rights and reproduction commands.
+The [per-method implementation reference](registry/README.md) gives individual D01–D38 recipes, inputs, fitted parameters, hypotheses, limitations, primary sources, rights and reproduction commands.
 
 ## Shared estimator contract
 
@@ -72,6 +72,16 @@ Logistic heads default to C=1 (text-only C=2), balanced class weights, and at mo
 The exact [weight card](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) identifies Apache-2.0 and VoxCeleb speaker training. Speaker embeddings can encode individual identity and recording channel; strict unseen-speaker evaluation is essential. A speaker-verification EER from that card is not Portuguese dialect accuracy. Because source recordings can correlate with geography, a strong in-corpus result requires source-held-out corroboration before broad geographic claims.
 
 **D32–D34 — adaptive follow-ups.** After observing D09's strong development result, declare a WavLM shrinkage-LDA head, a WavLM nonlinear RBF-SVM head, and learned multi-encoder stacking with speaker-grouped out-of-fold meta training. These are separate supplemental configurations, not retrospectively added to the original preregistration. See [full recipes, references and validation controls](adaptive-followups.md). Encoder caches and primary IDs remain unchanged.
+
+**D35–D38 — later adaptive comparisons.** [D35](registry/D35.md) tests bounded
+Whisper encoder LoRA adaptation. [D36](registry/D36.md) changes the three-head
+fusion training objective to equalize contributor-group and label weights.
+[D37](registry/D37.md) probes the frozen Qwen3-ASR audio tower through an isolated
+MLX worker. [D38](registry/D38.md) averages four independently fitted encoder
+heads equally. Each has its own actual development evidence, source/resource
+audit and negative outcomes. The four-head result improves the national
+development point score but worsens the five-region score relative to D27;
+it is not a uniformly better detector or independent worldwide validation.
 
 ## Evidence, source bias and selection
 
