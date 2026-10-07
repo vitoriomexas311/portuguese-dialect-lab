@@ -1,0 +1,689 @@
+{
+  "analysis_code_commit": "2780823e100b64dd72bd7d5084183ab812f50c1f",
+  "analysis_source_sha256": "644aba64c54a223b7a955dd11cad2f8a8e739d3688f8dd3622447445b35ba4b1",
+  "cautions": [
+    "Original strict current-input verification failure remains unchanged.",
+    "Observed input and optimizer sensitivity do not establish a threading/processor/kernel cause.",
+    "Legacy cache identity did not record CPU thread count; no encoder thread probe was performed.",
+    "A head replay on identical legacy tensors is a correctness audit, not new independent validation or a replacement score."
+  ],
+  "components": [
+    {
+      "cache_provenance": {
+        "current_eval": {
+          "keys_digest": "139d904f8893806ba97d2ff24e801d5fac5f396175ea93d739ac8d1217fecfa8",
+          "rows": 79
+        },
+        "current_train": {
+          "keys_digest": "5d52b6663dc09a23feb566e9602ba9d2de5a590a9f17f62d9948469ea1f5a9c3",
+          "rows": 236
+        },
+        "legacy_eval": {
+          "keys_digest": "5d7369c376be6a3cc51001d92f5f7895dafc1245c6aded3785d89bdf92b52382",
+          "rows": 79
+        },
+        "legacy_train": {
+          "keys_digest": "e384ee7fa82a6c5854e6493d43a61903076f94c3ad20f9e67fcd6fa60f878ec4",
+          "rows": 236
+        }
+      },
+      "feature": "xlsr",
+      "fitted_head_differences": {
+        "differing_parameters": [],
+        "estimator": {
+          "coef_": {
+            "exactly_equal_rows": 0,
+            "maximum": 0.001906067132949829,
+            "mean": 0.00026675359103078833,
+            "rms": 0.00035459401031717194
+          },
+          "intercept_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.02096562087535858,
+            "mean": 0.02096562087535858,
+            "rms": 0.02096562087535858
+          }
+        },
+        "iterations": [
+          [
+            48
+          ],
+          [
+            51
+          ]
+        ],
+        "samples": [
+          236,
+          236
+        ],
+        "scaler": {
+          "mean_": {
+            "exactly_equal_rows": null,
+            "maximum": 5.440186645611078e-07,
+            "mean": 3.1977867636475516e-08,
+            "rms": 5.492430976230106e-08
+          },
+          "scale_": {
+            "exactly_equal_rows": null,
+            "maximum": 2.602891590181011e-07,
+            "mean": 1.4359241305281402e-08,
+            "rms": 2.4135691196108786e-08
+          },
+          "var_": {
+            "exactly_equal_rows": null,
+            "maximum": 5.1343357650515675e-08,
+            "mean": 5.394744278061186e-10,
+            "rms": 2.3101190091263986e-09
+          }
+        }
+      },
+      "identity_differences": {
+        "implementation_sha256": {
+          "current": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+          "legacy": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149"
+        }
+      },
+      "legacy_head_input_only_probability_drift": {
+        "exactly_equal_rows": 79,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      },
+      "legacy_scaler_minimum_scale": 1.1655781328903045e-06,
+      "raw_evaluation_tensor_difference": {
+        "exactly_equal_rows": 79,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      },
+      "raw_training_tensor_difference": {
+        "exactly_equal_rows": 163,
+        "maximum": 6.198883056640625e-06,
+        "mean": 7.043813871712853e-08,
+        "rms": 2.264076077877646e-07
+      },
+      "refit_head_probability_drift_on_identical_current_inputs": {
+        "exactly_equal_rows": 0,
+        "maximum": 0.02515590190887451,
+        "mean": 0.003949770786990237,
+        "rms": 0.006912958234349806
+      },
+      "standardized_eval_difference_with_legacy_scaler": {
+        "exactly_equal_rows": 79,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      }
+    },
+    {
+      "cache_provenance": {
+        "current_eval": {
+          "keys_digest": "27f1a3bae202861fa01e5d7a88b9a0abd317f45b338dfdc1de94a29381182072",
+          "rows": 79
+        },
+        "current_train": {
+          "keys_digest": "973c5e4be7070c5c81453983051dbcd07c83e7411335124e20bef92531defd6a",
+          "rows": 236
+        },
+        "legacy_eval": {
+          "keys_digest": "d9a1627063f96b8d7f672e869b737a2f9c6f6ff183f6c54f8c6c1880020d287e",
+          "rows": 79
+        },
+        "legacy_train": {
+          "keys_digest": "9fca2bdbe5b6440228bbb6cd57be585f4a3ca831f533a675abc4d2c8fb74094b",
+          "rows": 236
+        }
+      },
+      "feature": "wavlm",
+      "fitted_head_differences": {
+        "differing_parameters": [],
+        "estimator": {
+          "coef_": {
+            "exactly_equal_rows": 0,
+            "maximum": 1.7134472727775574e-05,
+            "mean": 3.407719231537006e-06,
+            "rms": 4.354032190996662e-06
+          },
+          "intercept_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0003345012664794922,
+            "mean": 0.0003345012664794922,
+            "rms": 0.0003345012664794922
+          }
+        },
+        "iterations": [
+          [
+            36
+          ],
+          [
+            36
+          ]
+        ],
+        "samples": [
+          236,
+          236
+        ],
+        "scaler": {
+          "mean_": {
+            "exactly_equal_rows": null,
+            "maximum": 5.581621387307223e-08,
+            "mean": 3.959221198465139e-09,
+            "rms": 6.031844883332169e-09
+          },
+          "scale_": {
+            "exactly_equal_rows": null,
+            "maximum": 3.832883767318496e-08,
+            "mean": 3.848573897601998e-09,
+            "rms": 5.494886758687862e-09
+          },
+          "var_": {
+            "exactly_equal_rows": null,
+            "maximum": 9.350412440850553e-09,
+            "mean": 2.379605176166671e-10,
+            "rms": 7.12882843603901e-10
+          }
+        }
+      },
+      "identity_differences": {
+        "implementation_sha256": {
+          "current": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+          "legacy": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149"
+        }
+      },
+      "legacy_head_input_only_probability_drift": {
+        "exactly_equal_rows": 11,
+        "maximum": 6.616115570068359e-06,
+        "mean": 5.070089020125435e-07,
+        "rms": 1.1055339475307545e-06
+      },
+      "legacy_scaler_minimum_scale": 0.00462127618907461,
+      "raw_evaluation_tensor_difference": {
+        "exactly_equal_rows": 0,
+        "maximum": 8.165836334228516e-06,
+        "mean": 5.80351299113242e-08,
+        "rms": 1.4387288999866373e-07
+      },
+      "raw_training_tensor_difference": {
+        "exactly_equal_rows": 42,
+        "maximum": 5.185604095458984e-06,
+        "mean": 3.8167574166600334e-08,
+        "rms": 7.611927988256884e-08
+      },
+      "refit_head_probability_drift_on_identical_current_inputs": {
+        "exactly_equal_rows": 0,
+        "maximum": 0.00045356154441833496,
+        "mean": 3.192212495235576e-05,
+        "rms": 7.627842687164329e-05
+      },
+      "standardized_eval_difference_with_legacy_scaler": {
+        "exactly_equal_rows": 0,
+        "maximum": 0.0002396106719970703,
+        "mean": 3.4525240855748817e-06,
+        "rms": 7.144166661755852e-06
+      }
+    },
+    {
+      "cache_provenance": {
+        "current_eval": {
+          "keys_digest": "1864151e609a945146bd87903aa117096cbca542bbf9a4312ebdab01099a1000",
+          "rows": 79
+        },
+        "current_train": {
+          "keys_digest": "bcdce00575007ef48b3b77cfd95bcb88b96226e82419c6ad853a1eca2b050a36",
+          "rows": 236
+        },
+        "legacy_eval": {
+          "keys_digest": "e36318feec2cc2c31e29820e7daa382b167f8be6e1a6ee745a2deac3cf0f8721",
+          "rows": 79
+        },
+        "legacy_train": {
+          "keys_digest": "558e79314f1f6dfe0f39db7aa62ca0e3e4e26ee2b3234190dc05911ecedcfcfb",
+          "rows": 236
+        }
+      },
+      "feature": "whisper",
+      "fitted_head_differences": {
+        "differing_parameters": [],
+        "estimator": {
+          "coef_": {
+            "exactly_equal_rows": 1,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "intercept_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          }
+        },
+        "iterations": [
+          [
+            24
+          ],
+          [
+            24
+          ]
+        ],
+        "samples": [
+          236,
+          236
+        ],
+        "scaler": {
+          "mean_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "scale_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "var_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          }
+        }
+      },
+      "identity_differences": {
+        "implementation_sha256": {
+          "current": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+          "legacy": "00c2d90aacb6421b190433e942cad34fc5f9cbb837de27083f434a408541a149"
+        }
+      },
+      "legacy_head_input_only_probability_drift": {
+        "exactly_equal_rows": 79,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      },
+      "legacy_scaler_minimum_scale": 0.06864180311525117,
+      "raw_evaluation_tensor_difference": {
+        "exactly_equal_rows": 79,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      },
+      "raw_training_tensor_difference": {
+        "exactly_equal_rows": 236,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      },
+      "refit_head_probability_drift_on_identical_current_inputs": {
+        "exactly_equal_rows": 79,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      },
+      "standardized_eval_difference_with_legacy_scaler": {
+        "exactly_equal_rows": 79,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      }
+    },
+    {
+      "cache_provenance": {
+        "current_eval": {
+          "keys_digest": "896df371db8dc611305ff996ee4f9db236427ef1ac9389d45470ecddea4ca5b8",
+          "rows": 79
+        },
+        "current_train": {
+          "keys_digest": "400c6e1dd31df721882178c408b7bfaf022f7ce787a0ab2a73079f16931b63f3",
+          "rows": 236
+        },
+        "legacy_eval": {
+          "keys_digest": "896df371db8dc611305ff996ee4f9db236427ef1ac9389d45470ecddea4ca5b8",
+          "rows": 79
+        },
+        "legacy_train": {
+          "keys_digest": "400c6e1dd31df721882178c408b7bfaf022f7ce787a0ab2a73079f16931b63f3",
+          "rows": 236
+        }
+      },
+      "feature": "qwen_encoder",
+      "fitted_head_differences": {
+        "differing_parameters": [],
+        "estimator": {
+          "coef_": {
+            "exactly_equal_rows": 1,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "intercept_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          }
+        },
+        "iterations": [
+          [
+            21
+          ],
+          [
+            21
+          ]
+        ],
+        "samples": [
+          236,
+          236
+        ],
+        "scaler": {
+          "mean_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "scale_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "var_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          }
+        }
+      },
+      "identity_differences": {},
+      "legacy_head_input_only_probability_drift": {
+        "exactly_equal_rows": 79,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      },
+      "legacy_scaler_minimum_scale": 0.000553518826257162,
+      "raw_evaluation_tensor_difference": {
+        "exactly_equal_rows": 79,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      },
+      "raw_training_tensor_difference": {
+        "exactly_equal_rows": 236,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      },
+      "refit_head_probability_drift_on_identical_current_inputs": {
+        "exactly_equal_rows": 79,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      },
+      "standardized_eval_difference_with_legacy_scaler": {
+        "exactly_equal_rows": 79,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "rms": 0.0
+      }
+    }
+  ],
+  "current_saved_predictions_reproduced_by_current_heads": {
+    "exactly_equal_rows": 6,
+    "maximum": 5.960464477539063e-08,
+    "mean": 1.0943880041291845e-08,
+    "rms": 1.8044568358163523e-08
+  },
+  "evaluation_clips": 79,
+  "generated_at": "2026-12-01T20:34:38.447761+00:00",
+  "identical_legacy_tensor_replay": {
+    "argmax_mismatches": 0,
+    "per_head": [
+      {
+        "differing_parameters": [],
+        "estimator": {
+          "coef_": {
+            "exactly_equal_rows": 1,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "intercept_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          }
+        },
+        "iterations": [
+          [
+            48
+          ],
+          [
+            48
+          ]
+        ],
+        "samples": [
+          236,
+          236
+        ],
+        "scaler": {
+          "mean_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "scale_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "var_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          }
+        }
+      },
+      {
+        "differing_parameters": [],
+        "estimator": {
+          "coef_": {
+            "exactly_equal_rows": 1,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "intercept_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          }
+        },
+        "iterations": [
+          [
+            36
+          ],
+          [
+            36
+          ]
+        ],
+        "samples": [
+          236,
+          236
+        ],
+        "scaler": {
+          "mean_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "scale_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "var_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          }
+        }
+      },
+      {
+        "differing_parameters": [],
+        "estimator": {
+          "coef_": {
+            "exactly_equal_rows": 1,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "intercept_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          }
+        },
+        "iterations": [
+          [
+            24
+          ],
+          [
+            24
+          ]
+        ],
+        "samples": [
+          236,
+          236
+        ],
+        "scaler": {
+          "mean_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "scale_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "var_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          }
+        }
+      },
+      {
+        "differing_parameters": [],
+        "estimator": {
+          "coef_": {
+            "exactly_equal_rows": 1,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "intercept_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          }
+        },
+        "iterations": [
+          [
+            21
+          ],
+          [
+            21
+          ]
+        ],
+        "samples": [
+          236,
+          236
+        ],
+        "scaler": {
+          "mean_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "scale_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          },
+          "var_": {
+            "exactly_equal_rows": null,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "rms": 0.0
+          }
+        }
+      }
+    ],
+    "probability_difference_from_prior_vote": {
+      "exactly_equal_rows": 4,
+      "maximum": 6.298068910837173e-08,
+      "mean": 1.250128556510482e-08,
+      "rms": 1.8862836381734686e-08
+    },
+    "probability_difference_from_recorded_vote": {
+      "exactly_equal_rows": 3,
+      "maximum": 4.470348358154297e-08,
+      "mean": 1.0892242292362724e-08,
+      "rms": 1.612143688634996e-08
+    }
+  },
+  "labels": [
+    "pt-BR",
+    "pt-PT"
+  ],
+  "original_saved_predictions_reproduced_by_original_heads": {
+    "exactly_equal_rows": 5,
+    "maximum": 4.470348358154297e-08,
+    "mean": 9.782024214554083e-09,
+    "rms": 1.4810817485567468e-08
+  },
+  "scope": "Reads exact saved tensors and trusted classifier heads only; one explicitly authorized train-only legacy-tensor head replay; no audio/encoder/test access or parameter search",
+  "source_runs": [
+    {
+      "code_commit": "767a4ff49663883297b1b85488c6150c3b363e63",
+      "path": "results/experiments/D27/D27-dev-s42-20261201T174247145689+0000.json",
+      "run_id": "D27-dev-s42-20261201T174247145689+0000",
+      "sha256": "4624a7c1996b531badd549dd8326feadd4b09efa6602ba526a880cd8aa88cef3"
+    },
+    {
+      "code_commit": "343f987573995b67e13e3eca41465fa34b75a7af",
+      "path": "results/experiments/D37/D37-dev-s42-20261201T195124001838+0000.json",
+      "run_id": "D37-dev-s42-20261201T195124001838+0000",
+      "sha256": "e9a1525e65f8c6b8f20d529a468ad08103eb3c6951e56387b878b26b8155acd2"
+    },
+    {
+      "code_commit": "f74eb259794633f7edc0d802ea55357f93cc1419",
+      "path": "results/experiments/D38/D38-dev-s42-20261201T202055302422+0000.json",
+      "run_id": "D38-dev-s42-20261201T202055302422+0000",
+      "sha256": "09ed910daf716ecf0d88bf6cf475921f971bf1672195a91272f40564fae9a75e"
+    }
+  ],
+  "status": "completed_correctness_audit",
+  "training_clips": 236
+}
