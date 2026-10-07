@@ -60,6 +60,7 @@ def recipe_from_source(selection, method, run_id, source, index):
     overrides=selection.get('selected_feature_model_overrides',{}).get(method,{})
     pins=selection.get('selected_feature_revisions',{}).get(method,{})
     helper=selection.get('selected_feature_override_helper_sha256',{}).get(method)
+    routing=selection.get('selected_feature_routing',{}).get(method)
     if method=='D35': raise ValueError('D35 needs its explicit allocated adapter protocol; no head surrogate')
     if set(parameters)-{'C'} or any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or v<=0 for v in parameters.values()):
         raise ValueError('Only exact frozen positive C parameter is supported')
@@ -73,11 +74,12 @@ def recipe_from_source(selection, method, run_id, source, index):
             or source.get('evaluation_split')!='dev' or source.get('seed')!=42 or source.get('condition_seconds')!=10
             or source.get('labeled_fraction')!=.8 or source.get('benchmark_identity')!=selection['benchmark_identity']
             or source.get('estimator_parameters',{})!=parameters or source.get('feature_model_overrides',{})!=overrides
-            or expected_pins!=pins or source.get('feature_override_helper_sha256')!=helper):
+            or expected_pins!=pins or source.get('feature_override_helper_sha256')!=helper
+            or (method=='D38' and (not routing or source.get('feature_routing')!=routing))):
         raise ValueError('Selected source run differs from frozen recipe')
     key={'method_id':method,'estimator_parameters':parameters,'feature_model_overrides':overrides,'feature_revisions':pins}
     return {'recipe_id':f'{index}-{method}-{digest(key)[:10]}',**key,'feature':source['feature'],
-            'feature_override_helper_sha256':helper,'source_run_id':run_id,
+            'feature_override_helper_sha256':helper,'feature_routing':routing,'source_run_id':run_id,
             'source_feature_identities':source.get('feature_identities',[]),
             'source_classifier_rtf':(source['predict_seconds']/source['evaluation_audio_seconds'] if
                                      all(isinstance(source.get(k),(int,float)) and math.isfinite(source[k]) and source[k]>0
@@ -178,6 +180,10 @@ def execution_scope(recipe, allow_encoder, allocated_model, allocation_tag):
     from .model_variants import helper_sha256
     if recipe['feature_override_helper_sha256'] and recipe['feature_override_helper_sha256']!=helper_sha256():
         raise ValueError('Frozen model-override helper changed')
+    if recipe.get('method_id')=='D38':
+        from .extended_features import routing_provenance
+        if routing_provenance(recipe['feature'])!=recipe.get('feature_routing'):
+            raise ValueError('Frozen four-encoder routing/estimator source changed')
     old=dict(features.MODEL_REVISIONS)
     try:
         features.MODEL_REVISIONS.clear();features.MODEL_REVISIONS.update(recipe['feature_revisions'])
@@ -202,7 +208,8 @@ def validate_result(value,recipe,budget,row):
             or row.get('evaluation_digest')!=expected['dev']['ordered_id_digest']
             or row.get('labels')!=value['labels'] or row.get('estimator_parameters',{})!=recipe['estimator_parameters']
             or row.get('feature_model_overrides',{})!=recipe['feature_model_overrides'] or pins!=recipe['feature_revisions']
-            or row.get('benchmark_identity')!=value['benchmark_identity']):
+            or row.get('benchmark_identity')!=value['benchmark_identity']
+            or (recipe['method_id']=='D38' and row.get('feature_routing')!=recipe.get('feature_routing'))):
         raise ValueError('Full-label result differs from frozen recipe/population/pins')
     return True
 
@@ -309,6 +316,7 @@ def freeze(plan_file, *, cost_file='results/infrastructure/feature-costs.json', 
         record.update(schema='full-label-compatible-test-freeze-v1',created_at=utcnow(),code_commit=revision(),finalists=[mid],validation_winner=mid,
                       selected_estimator_parameters={mid:chosen['estimator_parameters']},selected_feature_model_overrides={mid:chosen['feature_model_overrides']},
                       selected_feature_override_helper_sha256={mid:chosen['feature_override_helper_sha256']},selected_feature_revisions={mid:chosen['feature_revisions']},
+                      selected_feature_routing={mid:chosen.get('feature_routing')},
                       selection_run_ids=[Path(next(r['evidence'] for r in candidates if r['recipe_id']==chosen['recipe_id'] and r['budget']==budget)).stem],
                       test_recipe={'seeds':[17,42,73],'duration_seconds':[3,10],'labeled_fraction':budget,'maximum_per_label_train':10000,'maximum_per_label_test':10000,'bootstrap_speaker_resamples':1000},
                       original_selection_sha256=value['selection_sha256'],full_development_plan_sha256=sha(plan_file),

@@ -60,6 +60,18 @@ class FullLabelTests(unittest.TestCase):
         self.assertIs(choose_candidate([partial,full]),full)
         exact=c(.9,.1,0,1.);self.assertIs(choose_candidate([exact,partial]),partial)
 
+    def test_four_encoder_source_requires_exact_frozen_routing(self):
+        selection,source=self.source_fixture()
+        for field in ('selected_estimator_parameters','selected_feature_model_overrides','selected_feature_revisions','selected_feature_override_helper_sha256'):
+            selection[field]['D38']=selection[field].pop('D11')
+        selection['selected_feature_model_overrides']['D38']={}
+        source.update(method_id='D38',feature_model_overrides={},feature_routing={'source':'pinned'})
+        selection['selected_feature_routing']={'D38':{'source':'pinned'}}
+        recipe=recipe_from_source(selection,'D38','source',source,0)
+        self.assertEqual(recipe['feature_routing'],source['feature_routing'])
+        source['feature_routing']={'source':'changed'}
+        with self.assertRaisesRegex(ValueError,'differs'):recipe_from_source(selection,'D38','source',source,0)
+
     def test_cache_only_and_allocation_guards_restore_pins(self):
         from ptdialect import features,mlx_features
         before=dict(features.MODEL_REVISIONS)
@@ -98,15 +110,17 @@ class FullLabelTests(unittest.TestCase):
     def test_separate_budget_freezes_preserve_primary_bytes(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);plan_path=root/'plan.json';write_json(plan_path,{'fixture':True})
-            original_path=root/'original.json';original={'benchmark_identity':'bench','benchmark_track':'primary','manifest_digest':'manifest','finalists':['D01','D02','D03']};write_json(original_path,original);original_bytes=original_path.read_bytes()
+            original_path=root/'original.json';original={'benchmark_identity':'bench','benchmark_track':'primary','manifest_digest':'manifest','finalists':['D38','D02','D03']};write_json(original_path,original);original_bytes=original_path.read_bytes()
             value={'selection_file':str(original_path),'selection_sha256':sha(original_path),'labels':['a','b'],'benchmark_identity':'bench','recipes':[],
                    'variants':{str(b):{'labeled':{'ordered_id_digest':f'train{b}'},'dev':{'ordered_id_digest':'dev'}} for b in (.8,1.)}}
             jobs=[]
             for index,method in enumerate(original['finalists']):
                 _,recipe,_=self.result_fixture(method=method);recipe.update(recipe_id=method,source_classifier_rtf=.01,shortlist_order=index,feature_override_helper_sha256=None)
+                if method=='D38':recipe['feature_routing']={'source':'pinned'}
                 value['recipes'].append(recipe)
                 for budget in (.8,1.):
-                    _,_,row=self.result_fixture(budget,method);row.update(feature='mfcc',predict_seconds=.1,metrics={'speaker_balanced_macro_f1':.8 if method=='D01' and budget==1. else .6})
+                    _,_,row=self.result_fixture(budget,method);row.update(feature='mfcc',predict_seconds=.1,metrics={'speaker_balanced_macro_f1':.8 if method=='D38' and budget==1. else .6})
+                    if method=='D38':row['feature_routing']=recipe['feature_routing']
                     path=root/f'{method}-{budget}.json';write_json(path,row);jobs.append(dict(recipe_id=method,budget=budget,status='completed',evidence=str(path)))
             write_json(root/'development-runs.json',{'plan_sha256':sha(plan_path),'jobs':jobs});cost=root/'costs.json';write_json(cost,{})
             with patch('ptdialect.full_label_study.validate_plan',return_value=value),patch('ptdialect.full_label_study.read_committed_json',side_effect=lambda p:json.loads(Path(p).read_text())),patch('ptdialect.costs.feature_cost',return_value={'known':False,'estimated_rtf':None}):
@@ -115,7 +129,7 @@ class FullLabelTests(unittest.TestCase):
             self.assertEqual(result['selected']['budget'],1.)
             freezes=[json.loads(Path(p).read_text()) for p in result['both_budget_test_freezes']]
             self.assertEqual([f['test_recipe']['labeled_fraction'] for f in freezes],[.8,1.])
-            self.assertTrue(all(f['finalists']==['D01'] and f['test_recipe']['seeds']==[17,42,73] and f['test_recipe']['duration_seconds']==[3,10] for f in freezes))
+            self.assertTrue(all(f['finalists']==['D38'] and f['selected_feature_routing']['D38']=={'source':'pinned'} and f['test_recipe']['seeds']==[17,42,73] and f['test_recipe']['duration_seconds']==[3,10] for f in freezes))
             self.assertFalse(result['test_execution_in_this_helper'])
 
 
