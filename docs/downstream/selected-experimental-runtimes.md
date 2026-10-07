@@ -19,9 +19,10 @@ per chunk, so its runtime differs from the persistent-model study batch.
 An English `mlx_text_mt` policy uses the already pinned instruction-MT adapter.
 Its contract binds the complete checkpoint-file digest, environment, fixed
 system prompt, decoder and wrapper sources. Observed load/validation seconds
-are excluded from identity. The full list of Portuguese chunk texts goes to
-one isolated batch, preserving order and all empty/capped outputs. The report
-records batch time; it does not invent individual chunk timings. ASR exits
+are excluded from identity. Portuguese chunk texts go to fixed serial batches
+of at most50 items, preserving order and all empty/capped outputs. Each batch
+loads the model once; the report records all batch metadata and aggregate time
+without inventing individual chunk timings. ASR exits
 before the text worker begins, and missing/drifting identity fails the pipeline.
 
 The existing frozen-policy loader still requires completed development

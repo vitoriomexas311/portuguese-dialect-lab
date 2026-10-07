@@ -180,6 +180,35 @@ class InferenceControls(unittest.TestCase):
                 self.assertEqual(result['status'],'failed')
                 self.assertIn('output count',result['error'])
 
+    def test_more_than_fifty_chunk_texts_use_bounded_ordered_mt_batches(self):
+        from test_pipeline_policy import candidate
+        policy=dict(global_asr=candidate(),dialect_conditioning={'validated':False},
+                    english={'type':'mlx_text_mt'},_verified_development_runs=['synthetic-dev'])
+        path=self.root/'mock-long-policy.json';path.write_text('{}')
+        sizes=[];owner=self
+        class Adapter:
+            identity={'backend':'MOCK:isolated-MT'}
+            translated=0
+            closed=False
+            def translate_batch(self,texts):
+                owner.assertLessEqual(len(texts),50)
+                owner.assertEqual(texts,['mock Portuguese hypothesis']*len(texts));sizes.append(len(texts))
+                result=[f'English {self.translated+i}' for i in range(len(texts))]
+                self.translated+=len(texts)
+                return {'translations':result,'metadata':{'synthetic':True}}
+            def close(self):self.closed=True
+        mt=Adapter();original_chunks=module.iter_audio_chunks
+        # Shorter synthetic chunk schedule exercises65 texts with real65s audio
+        # without creating a26-minute source file or running a neural decoder.
+        with patch('ptdialect.pipeline_policy.load_policy',return_value=policy), \
+             patch('ptdialect.selected_runtime.create_speech_adapter',side_effect=lambda spec:self.speech(spec['model'])), \
+             patch('ptdialect.selected_runtime.create_selected_mt',return_value=mt), \
+             patch.object(module,'iter_audio_chunks',side_effect=lambda audio,*args:original_chunks(audio,1)):
+            result=self.infer('long-batches.json',pipeline_policy=path)
+        self.assertEqual(result['status'],'completed');self.assertEqual(sizes,[50,15]);self.assertTrue(mt.closed)
+        self.assertEqual([c['english'] for c in result['chunks']],[f'English {i}' for i in range(65)])
+        self.assertEqual(result['audio_duration'],65)
+
     def test_training_hypothesis_checkpoint_ignores_final_asr_override(self):
         revision = 'a' * 40
         model_id = module.ASR_MODELS['whisper-turbo']

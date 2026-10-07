@@ -437,13 +437,18 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
             mt=create_selected_mt(selected_english)
             try:
                 t=time.monotonic()
-                batch=mt.translate_batch([chunk['portuguese'] for chunk in report['chunks']])
-                translations=batch['translations']
-                if len(translations)!=len(report['chunks']):
-                    raise ValueError('Selected text-MT output count differs from the full audio chunks')
+                translations=[];batches=[]
+                texts=[chunk['portuguese'] for chunk in report['chunks']]
+                for offset in range(0,len(texts),50):
+                    source=texts[offset:offset+50]
+                    batch=mt.translate_batch(source)
+                    if len(batch['translations'])!=len(source):
+                        raise ValueError('Selected text-MT output count differs from the full audio chunks')
+                    translations.extend(batch['translations'])
+                    batches.append({'offset':offset,'chunks':len(source),'metadata':batch['metadata']})
                 report['translation']={'type':'mlx_text_mt',**mt.identity,
-                    'batch_seconds':time.monotonic()-t,'batch_metadata':batch['metadata'],
-                    'timing_scope':'One model lifetime for the full chunk-text batch; per-chunk time unmeasured'}
+                    'batch_seconds':time.monotonic()-t,'batches':batches,
+                    'timing_scope':'Serial batches of at most50 chunk texts, one model lifetime each; per-chunk time unmeasured'}
                 for chunk,text in zip(report['chunks'],translations):
                     chunk['english']=text;chunk['translation_seconds']=None
                 _save(output,report)
