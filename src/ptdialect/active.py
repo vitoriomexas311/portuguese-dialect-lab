@@ -27,7 +27,7 @@ def _fit(X, y, seed):
     return scaler, model
 
 
-def _score_order(strategy, X, labeled, pool, y_revealed, probabilities, rng, seed):
+def _score_order(strategy, X, labeled, pool, y_revealed, probabilities, rng, seed, committee_probabilities=None):
     """Only revealed labels enter this selector; no oracle or evaluation labels."""
     if strategy == "random":
         return rng.permutation(len(pool))
@@ -47,12 +47,17 @@ def _score_order(strategy, X, labeled, pool, y_revealed, probabilities, rng, see
             distances = np.minimum(distances, ((X[pool] - X[pool[i]]) ** 2).sum(axis=1))
         return np.asarray(order)
     elif strategy == "committee":
-        predictions = []
-        for member in range(3):
-            model = LogisticRegression(C=(.1, 1, 10)[member], max_iter=1000, class_weight="balanced", random_state=seed + member)
-            model.fit(X[labeled], y_revealed)
-            predictions.append(model.predict_proba(X[pool]))
-        pp = np.asarray(predictions)
+        if committee_probabilities is None:
+            predictions = []
+            for member in range(3):
+                model = LogisticRegression(C=(.1, 1, 10)[member], max_iter=1000, class_weight="balanced", random_state=seed + member)
+                model.fit(X[labeled], y_revealed)
+                predictions.append(model.predict_proba(X[pool]))
+            pp = np.asarray(predictions)
+        else:
+            pp = np.asarray(committee_probabilities)
+            if pp.shape != (3, len(pool), probabilities.shape[1]) or not np.allclose(pp.mean(axis=0), probabilities, atol=1e-6):
+                raise ValueError("Acquisition committee must reproduce actual D27 ensemble probabilities")
         scores = (-xlogy(pp.mean(axis=0), pp.mean(axis=0)).sum(axis=1)
                   + xlogy(pp, pp).sum(axis=2).mean(axis=0))
     elif strategy == "badge":
@@ -95,7 +100,10 @@ def _duration_batch(order, pool, records, seconds):
     return chosen
 
 
-def simulate(manifest, feature="xlsr_mean", train_limit=150, eval_limit=50, seeds=(17, 42, 73), allow_exploratory=False):
+def simulate(manifest, feature="xlsr_mean", train_limit=150, eval_limit=50, seeds=(17, 42, 73), allow_exploratory=False,
+             detector_method=None):
+    if detector_method not in {None, "D27"} or detector_method == "D27" and feature != "multi_encoder":
+        raise ValueError("Optional detector_method D27 requires feature=multi_encoder; default legacy detector is unchanged")
     rows = read_jsonl(manifest)
     validate_isolation(rows)
     labels = sorted(k for k, v in summary(rows).items() if v["primary_eligible"])
@@ -105,7 +113,20 @@ def simulate(manifest, feature="xlsr_mean", train_limit=150, eval_limit=50, seed
         raise ValueError("Two eligible labels required for the explicitly selected benchmark track")
     train = balanced_subset([r for r in rows if r["split"] == "train" and r["label"] in labels], train_limit)
     dev = balanced_subset([r for r in rows if r["split"] == "dev" and r["label"] in labels], eval_limit)
-    matrix, ids = build_features(inference_records(train + dev), feature, Path(".artifacts/features"))
+    feature_audit = None
+    if detector_method is None:
+        matrix, ids = build_features(inference_records(train + dev), feature, Path(".artifacts/features"))
+    else:
+        from .active_fusion import cached_multi_features, ActiveCacheUnavailable
+        try:
+            matrix, ids, feature_audit = cached_multi_features(inference_records(train + dev), Path(".artifacts/features"), build_features)
+        except ActiveCacheUnavailable as exc:
+            failed_root = Path("results/active") / f"{benchmark_identity(rows)[:12]}-{feature}-D27"
+            stamp = utcnow().replace(":", "").replace("-", "").replace(".", "")
+            write_json(failed_root / f"cache-preflight-failed-{stamp}.json", {
+                "status": "blocked_cache_only", "detector_method": "D27", "simulation": True,
+                "code_commit": revision(), "feature_audit": exc.audit, "error": str(exc)})
+            raise
     if ids != [r["id"] for r in train + dev]:
         raise ValueError("Feature rows are not aligned with active-learning manifest")
     X, E = matrix[:len(train)], matrix[len(train):]
@@ -117,6 +138,8 @@ def simulate(manifest, feature="xlsr_mean", train_limit=150, eval_limit=50, seed
     total_seconds = durations.sum()
     identity = benchmark_identity(rows)
     output_root = Path("results/active") / f"{identity[:12]}-{feature}"
+    if detector_method == "D27":
+        output_root = output_root.with_name(output_root.name + "-D27")
     run_stamp = utcnow().replace(":", "").replace("-", "").replace(".", "")
     metadata = [{"speaker_id": r["speaker_id"], "duration": r["duration"]} for r in train]
     for seed in seeds:
@@ -143,22 +166,45 @@ def simulate(manifest, feature="xlsr_mean", train_limit=150, eval_limit=50, seed
                                 "Queries reveal whole speaker groups and charge all retained audio from that speaker once.",
                                 "Duration targets are approximate because speaker groups are indivisible; actual budgets are plotted.",
                                 "BADGE uses fixed 128-d random projection and at most 100 k-means++ centers per acquisition."]}
+            if detector_method == "D27":
+                result.update(detector_method="D27", feature_audit=feature_audit,
+                    training_candidate_digest=digest([r["id"] for r in train]),
+                    decision_unit="Original clip prediction; whole-speaker label queries with all retained audio charged")
+                result["notes"] += [
+                    "D27 fits three independently scaled balanced C1 linear heads; acquisition uses their actual equal probability vote.",
+                    "Distance/BADGE geometry uses a separately train-fitted concatenated scaler; BADGE is an ensemble-posterior proxy, not an exact multi-head gradient.",
+                    "Committee is disagreement among the actual three encoder heads, unlike the legacy regularization committee.",
+                    "All feature extraction paths were denied; immutable cached reads bypass the model lock only inside those denial guards."]
             destination = output_root / f"{strategy}-s{seed}-{run_stamp}.json"
             try:
                 for round_no in range(5):
-                    scaler, model = _fit(X[selected], oracle[selected], seed)
-                    probabilities = model.predict_proba(scaler.transform(E))
+                    if detector_method is None:
+                        scaler, model = _fit(X[selected], oracle[selected], seed)
+                        probabilities = model.predict_proba(scaler.transform(E))
+                    else:
+                        from .active_fusion import fit_d27
+                        scaler, model = fit_d27(X[selected], oracle[selected], len(labels), seed)
+                        probabilities = model.predict_proba(E)
                     result["rounds"].append({"round": round_no, "labeled_seconds": float(durations[selected].sum()),
                                              "labeled_clips": len(selected), "labeled_speakers": len({train[i]["speaker_id"] for i in selected}),
                                              "metrics": detection_metrics(truth, probabilities, [r["speaker_id"] for r in dev], labels),
                                              "elapsed_seconds": time.monotonic() - started})
+                    if detector_method == "D27":
+                        result["rounds"][-1]["revealed_training_digest"] = digest([train[i]["id"] for i in selected])
                     write_json(destination, result)
                     if round_no == 4:
                         break
                     pool = np.asarray([i for i in range(len(train)) if i not in selected])
                     transformed = scaler.transform(X)
-                    probability = model.predict_proba(transformed[pool])
-                    order = _score_order(strategy, transformed, selected, pool, oracle[selected], probability, rng, seed)
+                    if detector_method is None:
+                        probability = model.predict_proba(transformed[pool])
+                        order = _score_order(strategy, transformed, selected, pool, oracle[selected], probability, rng, seed)
+                    else:
+                        from .active_fusion import component_probabilities
+                        probability = model.predict_proba(X[pool])
+                        committee = component_probabilities(model, X[pool]) if strategy == "committee" else None
+                        order = _score_order(strategy, transformed, selected, pool, oracle[selected], probability, rng, seed,
+                                             committee_probabilities=committee)
                     target = (.2 + .1 * round_no) * total_seconds
                     new = _duration_batch(order, pool, metadata, max(0, target - durations[selected].sum()))
                     selected.extend(new)

@@ -39,6 +39,7 @@ def main():
     active.add_argument("--train-limit", type=int, default=150)
     active.add_argument("--eval-limit", type=int, default=50)
     active.add_argument("--allow-exploratory", action="store_true")
+    active.add_argument("--detector-method", choices=("D27",), help="Actual three-head AL detector; requires --feature multi_encoder and existing caches")
     freeze = sub.add_parser("freeze")
     freeze.add_argument("manifest")
     freeze.add_argument("--selection-file", default="results/selection.json")
