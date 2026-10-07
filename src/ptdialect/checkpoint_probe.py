@@ -32,7 +32,7 @@ def _worker(manifest, output, cache):
     report = dict(status='probe_running', started_at=utcnow(), code_commit=revision(),
         implementation_sha256=sha256(__file__), model_id=MODEL_ID, revision=PIN,
         feature_override_helper_sha256=helper_sha256(), manifest_sha256=sha256(manifest),
-        selected_training_ids=[r['id'] for r in selected], selected_training_digest=digest([r['id'] for r in selected]),
+        selected_training_id_hashes=[digest(r['id'])[:20] for r in selected], selected_training_digest=digest([r['id'] for r in selected]),
         cohort_train_dev_rows=len(cohort), cohort_train_dev_duration_capped=sum(min(float(r['duration']), 10) for r in cohort),
         sampling='Two longest duration-capped training clips, then stable ID; no quality scores and no dev/test audio',
         scope='Resource pilot, not a dialect benchmark or >=100-row deployment-cost estimate')
@@ -51,7 +51,7 @@ def _worker(manifest, output, cache):
         report.update(feature_identity=identity, feature_cache_keys=keys, feature_width=2048)
         write_json(output, report)
         matrix, ids = features.build_features(sanitized, 'whisper', cache)
-        if matrix.shape != (2, 2048) or not np.isfinite(matrix).all() or ids != report['selected_training_ids']:
+        if matrix.shape != (2, 2048) or not np.isfinite(matrix).all() or ids != [r['id'] for r in selected]:
             raise ValueError('Probe feature dimensions/IDs invalid')
     event = json.loads((Path(cache) / 'events.jsonl').read_text().splitlines()[-1])
     if event['computed'] != 2 or event['processed_audio_seconds'] <= 0:
