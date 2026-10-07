@@ -148,6 +148,38 @@ class InferenceControls(unittest.TestCase):
         self.assertEqual(result['conditioning']['status'], 'generic_after_abstention')
         self.assertEqual(result['detection']['calibration']['status'], 'stored_temperature_applied')
 
+    def test_selected_batch_mt_covers_all_chunks_and_closes_after_incomplete_output(self):
+        from test_pipeline_policy import candidate
+        policy=dict(global_asr=candidate(),dialect_conditioning={'validated':False},
+                    english={'type':'mlx_text_mt'},_verified_development_runs=['synthetic-dev'])
+        path=self.root/'mock-policy.json';path.write_text('{}')
+        owner=self
+        for count in (3,2):
+            def factory(spec):
+                owner.assertIsNone(owner.active,'MT started before speech exited')
+                owner.active='translation';owner.events.append(('batch_mt_open',))
+                class Adapter:
+                    identity={'backend':'MOCK:isolated-MT'}
+                    def translate_batch(self,texts):
+                        owner.assertEqual(texts,['mock Portuguese hypothesis']*3)
+                        return {'translations':[f'English {i}' for i in range(count)],'metadata':{'synthetic':True}}
+                    def close(self):
+                        owner.active=None;owner.events.append(('batch_mt_close',))
+                return Adapter()
+            with patch('ptdialect.pipeline_policy.load_policy',return_value=policy), \
+                 patch('ptdialect.selected_runtime.create_speech_adapter',side_effect=lambda spec:self.speech(spec['model'])), \
+                 patch('ptdialect.selected_runtime.create_selected_mt',side_effect=factory):
+                result=self.infer(f'batch-{count}.json',pipeline_policy=path)
+            self.assertIsNone(self.active)
+            self.assertEqual(self.events[-1],('batch_mt_close',))
+            if count==3:
+                self.assertEqual(result['status'],'completed')
+                self.assertEqual([c['english'] for c in result['chunks']],['English 0','English 1','English 2'])
+                self.assertTrue(all(c['translation_seconds'] is None for c in result['chunks']))
+            else:
+                self.assertEqual(result['status'],'failed')
+                self.assertIn('output count',result['error'])
+
     def test_training_hypothesis_checkpoint_ignores_final_asr_override(self):
         revision = 'a' * 40
         model_id = module.ASR_MODELS['whisper-turbo']

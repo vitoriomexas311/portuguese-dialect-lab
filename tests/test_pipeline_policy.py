@@ -64,5 +64,16 @@ class PolicyControls(unittest.TestCase):
         self.policy['english'] = dict(type='direct_speech', candidate=candidate(model='large-v3-turbo', task='translate'))
         with self.assertRaises(ValueError): self.load()
 
+    def test_experimental_mlx_candidates_have_typed_source_hashes_and_no_dialect_prompt(self):
+        from ptdialect.selected_runtime import asr_pins,mt_pins,MT_MODEL
+        asr_identity=dict(model_id='Qwen/Qwen3-ASR-0.6B',model_revision='a'*40,
+                          weight_sha256='b'*64,source_tree_sha256='c'*64)
+        self.policy['global_asr']=dict(backend='mlx-qwen3-asr',model='qwen3-asr-0.6b',task='transcribe',device='mlx-metal',pins=asr_pins(asr_identity))
+        self.policy['english']=dict(type='mlx_text_mt',model_id=MT_MODEL,
+            pins=mt_pins(dict(model=dict(repository=MT_MODEL,revision='d'*40,files=[]),system_prompt='fixed')))
+        self.assertEqual(self.load()['global_asr']['backend'],'mlx-qwen3-asr')
+        self.policy['dialect_conditioning']=dict(validated=True,validation_evidence=['dev.json'],prompts={'PT':'unsupported hint'})
+        with self.assertRaisesRegex(ValueError,'prompt mechanism'):self.load()
+
 
 if __name__ == '__main__': unittest.main()

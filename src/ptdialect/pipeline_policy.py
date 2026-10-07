@@ -13,6 +13,14 @@ def _revision(value):
 
 
 def _candidate(value, task):
+    if isinstance(value,dict) and value.get('backend')=='mlx-qwen3-asr':
+        from .selected_runtime import ASR_MODEL, validate_typed_pins
+        if value.get('model')!=ASR_MODEL or task!='transcribe' or value.get('task','transcribe')!=task or value.get('device')!='mlx-metal':
+            raise ValueError('Selected Qwen supports explicit generic Portuguese Metal ASR only')
+        pins=validate_typed_pins(value.get('pins'),kind='asr')
+        if pins['model_id']!='Qwen/Qwen3-ASR-0.6B':
+            raise ValueError('Unexpected selected Qwen ASR checkpoint')
+        return value
     if not isinstance(value, dict) or value.get('backend') not in {'whisper.cpp', 'nemo'}:
         raise ValueError('Policy requires an explicit supported native candidate')
     if value.get('task', 'transcribe') != task:
@@ -76,6 +84,11 @@ def load_policy(path):
         name = english.get('name')
         if name not in TRANSLATION_MODELS or english.get('model_id') != TRANSLATION_MODELS[name] or not _revision(english.get('revision')):
             raise ValueError('Text translation identity is unsupported or unpinned')
+    elif english.get('type') == 'mlx_text_mt':
+        from .selected_runtime import MT_MODEL, validate_typed_pins
+        pins=validate_typed_pins(english.get('pins'),kind='mt')
+        if english.get('model_id')!=MT_MODEL or pins['model_id']!=MT_MODEL:
+            raise ValueError('Unsupported selected instruction-MT checkpoint')
     elif english.get('type') == 'direct_speech':
         _candidate(english.get('candidate'), 'translate')
     else:
@@ -99,7 +112,8 @@ def select_asr(policy, label):
             candidate = routes[label]; used = candidate != policy['global_asr']
         if prompts.get(label):
             prompt = prompts[label]; used = True
-    return candidate, prompt, {'status': 'development-selected-native-policy',
+    return candidate, prompt, {'status': ('development-selected-native-policy' if candidate['backend'] in {'whisper.cpp','nemo'}
+                                         else 'development-selected-runtime-policy'),
                               'conditioning_validated': used,
                               'unknown_fallback': label is None,
                               'selection_evidence': policy['_verified_development_runs']}

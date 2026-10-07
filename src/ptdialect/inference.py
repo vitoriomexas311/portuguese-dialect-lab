@@ -398,8 +398,8 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
                 else:
                     if speech is None:
                         if native_candidate is not None:
-                            from .native_adapters import create_native_adapter
-                            speech = create_native_adapter(native_candidate)
+                            from .selected_runtime import create_speech_adapter
+                            speech = create_speech_adapter(native_candidate)
                         else:
                             speech = ASRAdapter(chosen_asr, device=device, revision=policy.get("model_revision"))
                         report["asr"] = {"name": chosen_asr, **speech.identity, "load_seconds": speech.load_seconds,
@@ -409,6 +409,8 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
                 report["chunks"].append({"start": start, "end": end, "portuguese": text,
                                          "asr_skipped_numerical_silence": silent,
                                          "asr_seconds": time.monotonic() - t})
+                if not silent and getattr(speech,'last_call_metadata',None) is not None:
+                    report['chunks'][-1]['asr_runtime_metadata']=speech.last_call_metadata
                 _save(output, report)
             if speech is None:
                 report["asr"] = {"name": chosen_asr, "status": "not_loaded_all_chunks_numerically_silent"}
@@ -429,6 +431,23 @@ def run(audio_path: str | Path, detector_path: str | Path, output_path: str | Pa
                     _save(output, report)
             finally:
                 st.close()
+        elif selected_english is not None and selected_english['type']=='mlx_text_mt':
+            from .selected_runtime import create_selected_mt
+            report['stage']='translating';_save(output,report)
+            mt=create_selected_mt(selected_english)
+            try:
+                t=time.monotonic()
+                batch=mt.translate_batch([chunk['portuguese'] for chunk in report['chunks']])
+                translations=batch['translations']
+                if len(translations)!=len(report['chunks']):
+                    raise ValueError('Selected text-MT output count differs from the full audio chunks')
+                report['translation']={'type':'mlx_text_mt',**mt.identity,
+                    'batch_seconds':time.monotonic()-t,'batch_metadata':batch['metadata'],
+                    'timing_scope':'One model lifetime for the full chunk-text batch; per-chunk time unmeasured'}
+                for chunk,text in zip(report['chunks'],translations):
+                    chunk['english']=text;chunk['translation_seconds']=None
+                _save(output,report)
+            finally:mt.close()
         elif translator or selected_english is not None:
             report["stage"] = "translating"
             mt_name = selected_english['name'] if selected_english is not None else translator
@@ -462,7 +481,7 @@ def main():
     parser.add_argument("--translator", choices=TRANSLATION_MODELS)
     parser.add_argument("--threshold", type=float, help="Override abstention threshold; explicitly unvalidated")
     parser.add_argument("--allow-unpinned", action="store_true", help="Explicitly allow unversioned detector dependencies with warnings")
-    parser.add_argument('--pipeline-policy', type=Path, help='Frozen development-selected native ASR and English translation configuration')
+    parser.add_argument('--pipeline-policy', type=Path, help='Frozen development-selected ASR and English translation configuration')
     args = parser.parse_args()
     output = args.output or Path(".artifacts/inference") / f"{args.audiofile.stem}-{uuid.uuid4().hex[:10]}.json"
     result = run(args.audiofile, args.detector, output, asr_name=args.asr,
