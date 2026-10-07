@@ -1,0 +1,44 @@
+{
+  "cohorts": {
+    "fine5": {
+      "audio_only_prediction_map": null,
+      "detector_artifact_sha256": null,
+      "evaluation_digest": "72556a174eafc14759a24edf417a24465f55d1a3d52b2e46fedf8dfd2e97be1e",
+      "frozen_detector_artifact": null,
+      "model_runtime_pins": null,
+      "prediction_map_sha256": null,
+      "prompt_map": "configs/native-prompts-fine5.v1.json",
+      "prompt_map_sha256": "1a89062c0e7df53615dc26c4d743a27820487af191d62bf0a7cf8e3c8cf2e4ee",
+      "selected_generic_evidence": null,
+      "selected_whisper_model": null
+    },
+    "national": {
+      "audio_only_prediction_map": null,
+      "detector_artifact_sha256": null,
+      "evaluation_digest": "5e84f46016c4b05a168fa054dd3537bc803b12a56b7c844c8e45f9f1ebcd7a7d",
+      "frozen_detector_artifact": null,
+      "model_runtime_pins": null,
+      "prediction_map_sha256": null,
+      "prompt_map": "configs/native-prompts-national.v1.json",
+      "prompt_map_sha256": "9ada045c25fc3c920efe51a7c62280e56b694f3b7fcc311b59b4bbc1ae9ff3f5",
+      "selected_generic_evidence": null,
+      "selected_whisper_model": null
+    }
+  },
+  "conditions": [
+    "generic",
+    "predicted",
+    "oracle",
+    "wrong"
+  ],
+  "dialect_semantics": "plain natural-language prompts for the supported corpus labels, not native dialect tokens or30-dialect coverage",
+  "execution": "create a new committed fully populated queue before decoding; this template cannot run",
+  "execution_status": "blocked_pending_generic_results_and_detector_provenance",
+  "generic": "reuse exact selected generic baseline only when model/cohort/decode match",
+  "kind": "nonexecutable-conditioning-template",
+  "missing_prediction": "error, never oracle fallback",
+  "oracle_and_wrong": "reference-assisted diagnostic controls, not deployable inputs; wrong uses fixed cyclic sorted label order",
+  "predicted": "must originate later from frozen chosen detector on label/reference-blind inference features; never copy labels into the map",
+  "sealed_test_access": false,
+  "unsupported_or_abstained_prediction": "generic ASR fallback"
+}

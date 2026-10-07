@@ -1,0 +1,100 @@
+{
+  "alignment": "require same clip IDs/speakers/labels/PT refs/English provenance; never compare different sampled cohorts",
+  "bootstrap": {
+    "interval": "pointwise paired percentile95%",
+    "resamples": 1000,
+    "seed": 42,
+    "strata": "reference-label set",
+    "unit": "speaker"
+  },
+  "comparison_source_sha256": "031ccdfc8eb9fa3262506831b05a088e234af49483a34447452f5c2d298871c0",
+  "execution_status": "not_run",
+  "failed_candidates": "retain explicit failed/unavailable status; never fabricate a zero score or replace the candidate",
+  "kind": "predeclared-matched-native-development-comparisons",
+  "limitations": [
+    "No multiple-comparison or adaptive-selection correction claimed",
+    "Do not pool these partially overlapping corpora as independent utterances",
+    "Five-region development has only2\u20133 speakers per class"
+  ],
+  "native_queue_sha256": "6bb02c8e30fb417f9be4f59b0a9f0f7d3a8d7a5e8fa24a9b14b63d19ec9fd021",
+  "pairs": [
+    {
+      "a_job": "fine5-large-v3",
+      "b_job": "fine5-medium",
+      "cohort": "fine5",
+      "evaluation_digest": "72556a174eafc14759a24edf417a24465f55d1a3d52b2e46fedf8dfd2e97be1e"
+    },
+    {
+      "a_job": "fine5-large-v3",
+      "b_job": "fine5-parakeet",
+      "cohort": "fine5",
+      "evaluation_digest": "72556a174eafc14759a24edf417a24465f55d1a3d52b2e46fedf8dfd2e97be1e"
+    },
+    {
+      "a_job": "fine5-large-v3",
+      "b_job": "fine5-small",
+      "cohort": "fine5",
+      "evaluation_digest": "72556a174eafc14759a24edf417a24465f55d1a3d52b2e46fedf8dfd2e97be1e"
+    },
+    {
+      "a_job": "fine5-medium",
+      "b_job": "fine5-parakeet",
+      "cohort": "fine5",
+      "evaluation_digest": "72556a174eafc14759a24edf417a24465f55d1a3d52b2e46fedf8dfd2e97be1e"
+    },
+    {
+      "a_job": "fine5-medium",
+      "b_job": "fine5-small",
+      "cohort": "fine5",
+      "evaluation_digest": "72556a174eafc14759a24edf417a24465f55d1a3d52b2e46fedf8dfd2e97be1e"
+    },
+    {
+      "a_job": "fine5-parakeet",
+      "b_job": "fine5-small",
+      "cohort": "fine5",
+      "evaluation_digest": "72556a174eafc14759a24edf417a24465f55d1a3d52b2e46fedf8dfd2e97be1e"
+    },
+    {
+      "a_job": "national-large-v3",
+      "b_job": "national-medium",
+      "cohort": "national",
+      "evaluation_digest": "5e84f46016c4b05a168fa054dd3537bc803b12a56b7c844c8e45f9f1ebcd7a7d"
+    },
+    {
+      "a_job": "national-large-v3",
+      "b_job": "national-parakeet",
+      "cohort": "national",
+      "evaluation_digest": "5e84f46016c4b05a168fa054dd3537bc803b12a56b7c844c8e45f9f1ebcd7a7d"
+    },
+    {
+      "a_job": "national-large-v3",
+      "b_job": "national-small",
+      "cohort": "national",
+      "evaluation_digest": "5e84f46016c4b05a168fa054dd3537bc803b12a56b7c844c8e45f9f1ebcd7a7d"
+    },
+    {
+      "a_job": "national-medium",
+      "b_job": "national-parakeet",
+      "cohort": "national",
+      "evaluation_digest": "5e84f46016c4b05a168fa054dd3537bc803b12a56b7c844c8e45f9f1ebcd7a7d"
+    },
+    {
+      "a_job": "national-medium",
+      "b_job": "national-small",
+      "cohort": "national",
+      "evaluation_digest": "5e84f46016c4b05a168fa054dd3537bc803b12a56b7c844c8e45f9f1ebcd7a7d"
+    },
+    {
+      "a_job": "national-parakeet",
+      "b_job": "national-small",
+      "cohort": "national",
+      "evaluation_digest": "5e84f46016c4b05a168fa054dd3537bc803b12a56b7c844c8e45f9f1ebcd7a7d"
+    }
+  ],
+  "primary_metric": "speaker_then_label_macro_normalized_wer",
+  "secondary_metrics": [
+    "corpus_normalized_wer",
+    "corpus_normalized_cer"
+  ],
+  "selection": "choose the generic Whisper candidate within each development cohort using the predeclared primary metric; freeze model/pins before prompt ablations"
+}

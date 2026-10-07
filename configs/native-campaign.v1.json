@@ -1,0 +1,49 @@
+{
+  "commit_policy": "metadata-only owned results committed after every attempt before another model starts",
+  "created_at": "2026-12-01T20:54:29.428582+00:00",
+  "generic": {
+    "job_ids": [
+      "national-small",
+      "fine5-small",
+      "national-medium",
+      "fine5-medium",
+      "national-large-v3",
+      "fine5-large-v3",
+      "national-parakeet",
+      "fine5-parakeet"
+    ],
+    "native_batch_timeout_seconds": 3600,
+    "outer_timeout_seconds": 3700,
+    "rss_abort_bytes": 10737418240
+  },
+  "inference_run": false,
+  "kind": "resumable-native-quality-campaign",
+  "native_plan": "configs/native-asr-dev.v1.json",
+  "native_plan_sha256": "6bb02c8e30fb417f9be4f59b0a9f0f7d3a8d7a5e8fa24a9b14b63d19ec9fd021",
+  "prepared_code_commit": "672ea3458ccb5bdca96c54b367fb1beb54b4d385",
+  "probe": {
+    "beam_size": 5,
+    "device": "metal",
+    "model": "large-v3",
+    "native_timeout_seconds": 180,
+    "outer_timeout_seconds": 180,
+    "quality_metrics": "not_run; training infrastructure only",
+    "rss_abort_bytes": 10737418240,
+    "task": "transcribe",
+    "threads": 4
+  },
+  "probe_clip": {
+    "audio_sha256": "5a50922455f04b0c93759ffc0e8dac5c344efa620be28911b05711a1e59e5013",
+    "duration": 7.776,
+    "id_hash": "3a09981f5d5bcc3cd28d4d68bfc8f7e2b239e92e79621aeb7baa5e6c5471098f",
+    "selection": "first eligible ID sorted lexically, without quality inspection",
+    "split": "train"
+  },
+  "probe_manifest": ".artifacts/data/benchmark.jsonl",
+  "probe_manifest_sha256": "84ad87366680233a0a6aae1f228171875013270aa88ee6411672a12d0cbf1200",
+  "retry_policy": "explicit retry of last failed/interrupted attempt; all old evidence retained",
+  "source_sha256": {
+    "native_campaign.py": "043ea44aac5b007d64721941c1fa4eb09d74cc9424334fd716248e597c5dbd7b",
+    "native_campaign_watchdog.py": "094425a9e915c2a438e7f91de7995a5738053a67a6c082329286f0db37cd2241"
+  }
+}
