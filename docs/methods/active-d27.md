@@ -66,6 +66,10 @@ all-hit events for all three current model identities, finite 5,120-wide
 features, a ten-second/16 kHz condition, immutable model pins and source hashes.
 Any blocked preflight writes an explicit failure record and no learning curve.
 
+The new branch uses [per-run event ownership](feature-event-ownership.md),
+so a concurrent process's global event writes cannot enter its preflight
+audit. It never merges its owned events into the shared log.
+
 Each new result records actual feature events/identities, source hashes,
 package versions, fitting thread environment, candidate/evaluation digests,
 and per-round revealed-training digests. Files go to the separate
