@@ -55,6 +55,41 @@ class CostTests(unittest.TestCase):
         legacy = {"features": {"whisper": table["features"]["whisper"]}}
         self.assertFalse(feature_cost("whisper", legacy, [small["identity"]])["known"])
 
+    def test_mlx_cost_requires_completed_real_metal_worker_evidence(self):
+        gpu = event("qwen_encoder", seconds=1)
+        gpu["identity"]["device"] = "mlx-metal"
+        self.assertFalse(feature_cost("qwen_encoder", build_cost_table([gpu]))["known"])
+        gpu.update(status="completed", worker_status="completed", metal_peak_allocated_bytes=1000,
+                   worker_guard={"exit_code": 0, "reason": None})
+        cost = feature_cost("qwen_encoder", build_cost_table([gpu]), [gpu["identity"]])
+        self.assertAlmostEqual(cost["estimated_rtf"], .01)
+        failed = dict(gpu, worker_guard={"exit_code": 0, "reason": "memory_limit"})
+        self.assertFalse(feature_cost("qwen_encoder", build_cost_table([failed]))["known"])
+        empty = dict(gpu, metal_peak_allocated_bytes=0)
+        self.assertFalse(feature_cost("qwen_encoder", build_cost_table([empty]))["known"])
+
+    def test_device_identity_cannot_borrow_another_device_cost(self):
+        gpu = event("qwen_encoder", seconds=1)
+        gpu["identity"]["device"] = "mlx-metal"
+        gpu.update(status="completed", worker_status="completed", metal_peak_allocated_bytes=1000,
+                   worker_guard={"exit_code": 0, "reason": None})
+        table = build_cost_table([gpu])
+        cpu_identity = dict(gpu["identity"], device="cpu")
+        self.assertFalse(feature_cost("qwen_encoder", table, [cpu_identity])["known"])
+        gpu["computed"] = 2
+        self.assertFalse(feature_cost("qwen_encoder", build_cost_table([gpu]))["known"])
+
+    def test_four_encoder_serial_estimate_requires_all_exact_component_measurements(self):
+        events = [event("xlsr", seconds=10), event("wavlm", seconds=4), event("whisper", seconds=20)]
+        gpu = event("qwen_encoder", seconds=1)
+        gpu["identity"]["device"] = "mlx-metal"
+        gpu.update(status="completed", worker_status="completed", metal_peak_allocated_bytes=1000,
+                   worker_guard={"exit_code": 0, "reason": None})
+        events.append(gpu)
+        cost = feature_cost("multi_encoder_qwen", build_cost_table(events), [e["identity"] for e in events])
+        self.assertTrue(cost["known"])
+        self.assertAlmostEqual(cost["estimated_rtf"], .35)
+
 
 if __name__ == "__main__":
     unittest.main()

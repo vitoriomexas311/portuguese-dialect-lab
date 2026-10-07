@@ -24,7 +24,7 @@ def _positive(value):
 
 
 def build_cost_table(events, source=None):
-    """Select largest qualifying CPU/10s uncached sample per exact identity.
+    """Select largest qualifying 10s uncached sample per exact identity/device.
 
     A small smoke or cache-hit event cannot silently become a deployment cost.
     Source events are embedded so the ignored local JSONL need not be published.
@@ -36,8 +36,14 @@ def build_cost_table(events, source=None):
         reason = None
         if event.get("synthetic") or event.get("smoke"):
             reason = "explicit_synthetic_or_smoke"
-        elif identity.get("device") != "cpu" or identity.get("max_seconds") != 10:
+        elif identity.get("device") not in {"cpu", "mlx-metal"} or identity.get("max_seconds") != 10:
             reason = "different_device_or_duration_condition"
+        elif identity.get("device") == "mlx-metal" and not (
+                event.get("status") == "completed" and event.get("worker_status") == "completed"
+                and _positive(event.get("metal_peak_allocated_bytes"))
+                and event.get("worker_guard", {}).get("exit_code") == 0
+                and event.get("worker_guard", {}).get("reason") is None):
+            reason = "unverified_or_failed_mlx_metal_execution"
         elif not _positive(event.get("computed")) or event["computed"] < MIN_COMPUTED:
             reason = "cache_hits_only_or_fewer_than_100_computed_rows"
         elif not _positive(event.get("processed_audio_seconds")) or not _positive(event.get("inference_seconds")):
@@ -65,7 +71,7 @@ def build_cost_table(events, source=None):
         if name not in largest or sample_key > largest[name]:
             largest[name] = sample_key; features[name] = measured
     table = {"generated_at": utcnow(), "code_commit": revision(), "source": source,
-             "device_condition": "cpu", "maximum_audio_seconds_condition": 10,
+             "device_condition": "exact-identity CPU or verified MLX Metal; never substitute devices", "maximum_audio_seconds_condition": 10,
              "selection_policy": "per exact feature identity: largest computed row count >=100, then audio duration, then latest event line; legacy features alias chooses largest event across identities",
              "raw_event_count": len(events), "excluded_event_counts": dict(rejected), "features": features,
              "feature_variants": variants,
@@ -73,6 +79,7 @@ def build_cost_table(events, source=None):
              "limitations": ["Audio file read/decoding/resampling, model loading, cache serialization and classifier time are excluded.",
                              "Timed encoder call includes preprocessing/pooling performed inside that call and its first inference.",
                              "No controlled warmup, CPU isolation, thread-count or latency-distribution benchmark was recorded.",
+                             "MLX Metal entries require a completed guarded worker and positive Metal allocation; synchronized worker inference includes frontend/pooling but excludes model loading and temporary waveform I/O. CPU and GPU are distinct runtime conditions.",
                              "Composite sums assume serial constituent inference on comparable audio; shared decoding optimizations are unmeasured.",
                              "Unknown ASR/phone recognition costs stay unknown; cached strings have no justified zero-cost audio frontend."]}
     table["derived_features"] = {name: feature_cost(name, table) for name in (*COMPOSITES, *UNKNOWN_STAGES)}
@@ -111,7 +118,7 @@ def feature_cost(name, table, identities=None):
             measured = candidate
     if measured is None:
         return {"known": False, "estimated_rtf": None, "components": [name], "provenance": [],
-                "reason": "no qualifying uncached CPU/10-second measurement"}
+                "reason": "no qualifying uncached exact-device/10-second measurement"}
     return {"known": True, "estimated_rtf": measured["estimated_rtf"], "components": [name],
             "provenance": [{"event_line": measured["event_line"], "event_digest": measured["event_digest"],
                             "computed_rows": measured["computed_rows"], "identity": measured["identity"]}],
