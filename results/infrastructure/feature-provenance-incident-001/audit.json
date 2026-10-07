@@ -1,0 +1,88 @@
+{
+  "cause": "Runner read every shared global feature event after its start offset; a concurrent cache-only D36 run appended unrelated component events.",
+  "code_commit": "e86bff42b3591c9e45dd9f585c29b3dbaca753a8",
+  "foreign_identities": [
+    {
+      "device": "cpu",
+      "dtype": "float32",
+      "feature": "xlsr",
+      "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+      "max_seconds": 10,
+      "model_id": "facebook/wav2vec2-xls-r-300m",
+      "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+      "sample_rate": 16000,
+      "schema": "features-v1",
+      "versions": {
+        "librosa": "0.11.0",
+        "numpy": "2.4.6",
+        "soundfile": "0.14.0",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      }
+    },
+    {
+      "device": "cpu",
+      "dtype": "float32",
+      "feature": "wavlm",
+      "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+      "max_seconds": 10,
+      "model_id": "microsoft/wavlm-base-plus",
+      "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+      "sample_rate": 16000,
+      "schema": "features-v1",
+      "versions": {
+        "librosa": "0.11.0",
+        "numpy": "2.4.6",
+        "soundfile": "0.14.0",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      }
+    },
+    {
+      "device": "cpu",
+      "dtype": "float32",
+      "feature": "whisper",
+      "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+      "max_seconds": 10,
+      "model_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "sample_rate": 16000,
+      "schema": "features-v1",
+      "versions": {
+        "librosa": "0.11.0",
+        "numpy": "2.4.6",
+        "soundfile": "0.14.0",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      }
+    }
+  ],
+  "interpretation": "Numerical medium feature extraction/head evaluation occurred, but provenance is ineligible for selection until an isolated cached replay. No score or weight is repaired.",
+  "measured_macro_f1": 0.2555759486747501,
+  "model_artifact_mutated": false,
+  "original_artifact_sha256": "4c5de911e5bb212ff7928a4e693fae156671e6a2495d40d96dd7b2d34852bcd9",
+  "original_result": "results/infrastructure/feature-provenance-incident-001/original-completed-result.json",
+  "original_result_sha256": "f60884a5d8a1a9f29e341502754f7683150b91535d131473ce9beebe2fb345ad",
+  "own_identity": {
+    "device": "cpu",
+    "dtype": "float32",
+    "feature": "whisper",
+    "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+    "max_seconds": 10,
+    "model_id": "openai/whisper-medium",
+    "revision": "abdf7c39ab9d0397620ccaea8974cc764cd0953e",
+    "sample_rate": 16000,
+    "schema": "features-v1",
+    "versions": {
+      "librosa": "0.11.0",
+      "numpy": "2.4.6",
+      "soundfile": "0.14.0",
+      "torch": "2.15.0",
+      "transformers": "4.57.6"
+    }
+  },
+  "recorded_at": "2026-12-01T21:09:56.739580+00:00",
+  "remedy": "Per-process owned feature-event capture without changing frozen extractor/cache identities; rerun the same C1 classifier from existing medium vectors.",
+  "source_result": "results/experiments/D11/D11-dev-s42-20261201T204018955509+0000.json",
+  "status": "quarantined_pending_cached_replay"
+}
