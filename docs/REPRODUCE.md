@@ -1,6 +1,6 @@
 # Reproduce the local research
 
-Use the active `codex/research-001` branch. The observed environment is macOS ARM64 with Python 3.11.18, Apple M1, 16 GB RAM. Exact installed packages are in `requirements.lock.txt`; separate operating systems may need different binary wheels. CPU is the validated backend; the installed Torch/MPS combination crashed natively. No paid services are required.
+Use the active `codex/research-001` branch. The observed environment is macOS ARM64 with Python 3.11.18, Apple M1, 16 GB RAM. Exact core packages are in `requirements.lock.txt`; separate operating systems may need different binary wheels. Torch uses CPU because the installed Torch/MPS combination crashed natively. The separately pinned native and MLX runtimes have their own actual Metal evidence. No paid services are required.
 
 ```sh
 python3.11 -m venv .venv
@@ -9,6 +9,22 @@ python3.11 -m venv .venv
 ```
 
 Tests check scientific invariants and interface behavior, not dialect accuracy. Model downloads are public, pinned at the actual experiment's recorded revision. Do not count infrastructure smoke results as task performance.
+
+At commit `f433bd4`, a detached clean checkout and newly created core environment
+installed all 65 locked distributions plus the editable project from the local
+wheel cache, with no network or model downloads. All **208 controls passed**.
+The [recorded reproduction evidence](../results/infrastructure/clean-core-reproduction-f433bd4.json)
+distinguishes that same-machine check from an external-machine or corpus
+redownload reproduction. Later commits require their own focused verification.
+
+Optional runtimes are separate. ECAPA uses `requirements-ecapa.txt` with the
+[original-package constraints and offline model gate](methods/ecapa-run-protocol.md).
+The Qwen encoder/ASR environment uses `requirements-mlx-asr.lock.txt`; do not add
+packages to it after feature identities are recorded. The instruction-model MT
+candidate has a [separate environment audit and runtime recipe](downstream/mlx-mt-runtime.md).
+Native [Whisper](downstream/whisper-cpp.md) and
+[Parakeet](downstream/parakeet-native.md) binaries, dependent libraries, source
+revisions and weight hashes are validated independently of Python wheels.
 
 ## Acquire and prepare
 

@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "recorded_at": "2026-12-01T20:47:40.774145+00:00",
+  "code_commit": "f433bd4",
+  "scope": "Detached clean source checkout and new isolated core virtualenv; offline wheel-cache install, no model/data copied or downloaded",
+  "commands": [
+    "uv pip sync --offline --python NEW_ENV/bin/python requirements.lock.txt",
+    "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 NEW_ENV/bin/python -m unittest discover -s tests -v"
+  ],
+  "install_log_sha256": "644faf8efe482b21ed273bc15cd681cb478844cbdb0cc56a6c16b8151470b032",
+  "test_log_sha256": "2bb3bc8480a749c47507e31d1db151be571d043ca6e24874aa437c39687b8d24",
+  "test_count": 208,
+  "test_suite_seconds": 28.637,
+  "locked_distributions": 65,
+  "exact_distribution_matches": 65,
+  "editable_project_version": "0.1.0",
+  "neural_quality_measured": false,
+  "limitations": [
+    "Same machine and cached distribution wheels; not a fresh external-machine or source-data redownload reproduction.",
+    "Fresh imports included cold Numba compilation; test-suite timer excludes import/discovery time.",
+    "The main medium screening worker ran concurrently; this verifies correctness rather than isolated speed.",
+    "Synthetic temporary test records can mention test splits; no real heldout-quality evaluation was run."
+  ]
+}

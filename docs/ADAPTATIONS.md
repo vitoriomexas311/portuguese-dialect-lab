@@ -6,7 +6,7 @@ The first primary corpus is Common Voice 17 with 87 contributor groups for two n
 
 Initial original-distribution VoxForge acquisition did not meet European Portuguese speaker support. Historical Common Voice use proceeded only after primary-source CC0/release/provenance review; audio stays local. Later Common Voice releases are related data, not independent external validation. Original benchmark splits remain frozen even when new sources are acquired.
 
-Apple MPS crashed natively on an infrastructure probe. All scored experiments use CPU; feature identity records device and package versions. Actual CPU probes supported serial frozen-encoder comparisons well within the campaign budget. No paid compute was provisioned.
+Apple MPS crashed natively on an infrastructure probe. Initial scored experiments used CPU; feature identity records device and package versions. Actual CPU probes supported serial frozen-encoder comparisons well within the campaign budget. Later native/MLX allocations are recorded separately below. No paid compute was provisioned.
 
 ## Configuration distinctions
 
@@ -40,3 +40,38 @@ oracle-assisted class coverage uses 9.8–21.9% of pool audio across seeds, rath
 than a uniform 10%, because supplied speaker groups are indivisible. Within
 each seed all strategies share the same initial labels. See the
 [cohort-specific curves and budget disclosure](../results/active/70f80f1e17e5-whisper/REPORT.md).
+
+## 20:48 UTC: follow-ups, runtime and metric distinctions
+
+All thirty primary configurations now have a measured development outcome on
+an appropriate audited task. Domain objectives require crossed source/label
+training cells; the hierarchy uses a separate mixed-resolution population.
+These are thirty configurations across tasks, rather than thirty methods all
+evaluated on one common regional cohort. Eight supplemental configurations
+D31–D38 are tracked separately. Hyperparameter/checkpoint changes add no method.
+
+Actual guarded Qwen audio-encoder extraction runs used the isolated MLX Metal
+environment. Three older encoder components remain CPU, so the D38 four-head
+fusion has mixed, explicitly recorded runtime provenance. Its identical-input
+replay reproduces the prescribed vote; the initial national strict numerical
+mismatch remains a failure of that comparison. Newly extracted training vectors
+differ by roughly 1e-6 and the fitted probabilities by up to .00633. No argmax
+changed. The underlying thread/kernel cause was not established. See the
+[complete audit](../results/infrastructure/d38-refit-audit/README.md).
+
+After the original screen, a passed training-only resource gate justified a
+serial Whisper-medium checkpoint comparison on the same fine and national
+development cohorts. This extends the detection phase with one-hour per-job
+watchdogs rather than starting a test or claiming a new model family. The
+separate full-label and TRAIN-only augmentation comparisons were specified
+before their outcomes. All adaptive choices must finish before any real
+detector test record is created.
+
+The original primary-metric intention penalizes abstention. Implementation
+screening used closed-set argmax macro-F1 for ranking; that historical selection
+rule is retained and disclosed. Final reporting will present both the
+closed-set score and the separate deployed-policy score/coverage, with every
+rejection counted as incorrect for overall accuracy and a false negative for
+its reference class. A high accuracy among a small accepted subset cannot be
+presented as overall recognition accuracy. See the
+[explicit metric definitions](methods/deployed-metrics.md).
