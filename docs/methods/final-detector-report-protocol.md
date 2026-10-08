@@ -1,0 +1,25 @@
+# Final detector evidence reporting without test-based reselection
+
+This reporter is declared before actual canonical detector test reporting. It reads only committed canonical `results/experiments/D*/D*-test-*.json`, explicitly supplied committed primary/deployment/augmentation selection objects, optional committed training-population plans and finalist checkpoint metadata. It does not open source manifests, private ID indexes, audio, model artifacts, English/reference files or prediction generators. Fixtures are literal synthetic records, not scored experiments. No real-test generator/report run is part of this preparation.
+
+Resolve each selection/choice to its exact committed test-freeze object and retain its file SHA-256. Preserve the declared `validation_winner`; never choose, sort methods, promote a checkpoint or change deployment policy from test metrics. Group by exact freeze+benchmark identity+duration+method+frozen parameters/checkpoints/pins/routing/helper+training recipe. Label budget, original/augmented data identity, caps and eligibility track stay separate. Actual seed-specific training digests remain visible; changing .8 masks across seeds is training-design stability, not new test populations.
+
+Validate every completed record against its freeze: split/test, seed/duration, method, benchmark, budget, selected parameters/overrides/revisions/routing, labels and canonical artifact checksum. Within a fixed group, require identical test ordered-ID digest, labels and feature identities across seeds; if hashed prediction IDs are present, validate uniqueness/count/group support and equal membership without recalculating model quality. Inconsistent metadata fails the report instead of silently creating another population. Repeated completed attempts in the same seed cell may deduplicate only when their scientific payload agrees; conflicting attempts fail, rather than selecting a higher score. Record failed/timed-out/blocked attempts separately; never use partial metrics.
+
+Show seed42's saved calibrated closed-set and fixed-threshold deployed metrics: macro-F1, overall account-weighted accuracy, coverage and accepted-only accuracy. Every abstention is wrong in all-reference deployment accuracy/F1. Reuse only existing1000-account-cluster percentile intervals, separately identified from stability. Missing calibration/deployed metrics or intervals remain null/unmeasured, not zero. Confusion plots use the frozen validation winner's seed42 deployment matrix with its explicit abstain column, never the method with the highest test score. Missing deployed matrices show unavailability instead of inventing zero abstentions.
+
+For each exact group, list all seeds17/42/73. Only after all three complete, report mean/min/max of saved scores as **seed stability on shared test data**, without an independent SE, pooled CI or population-level replication claim. If any seed is missing/failed, the three-seed summary is incomplete; do not replace it with a one-seed mean. Keep missing, failed and recorded unavailable conditions distinct. A30-second condition is unavailable only with an explicit committed finalist-checkpoint reason/max natural duration; an unrequested condition is not a failed or zero-score experiment. No padding/concatenation evidence is invented.
+
+Identify duplicate actual recipe/data/seed signatures reused under different freezes and exact artifact checksums reused across groups; flag shared test-ID populations even when training budgets/data versions differ. Keep the groups visible but disclose that these are not independent replications. Do not sum their support or merge national/regional/augmented cohorts. If provenance plans are supplied, show original screening cap/population versus full-training/full-dev populations and each augmentation's training growth. Without such committed plan metadata, state that cap/population comparison is unavailable rather than opening dataset files or assuming matched populations.
+
+Export JSON/CSV source tables and standalone PNG/SVG panels per freeze/duration: paired seed42 closed/deployed results, fixed-winner confusion with abstain column, and seed sensitivity. Titles/captions show track, budget/data identity, contributor support, calibration limits and shared-population caveats. Plotting transforms a saved confusion matrix for row-normalized display only; it does not rescore predictions. Inspect actual generated figures after real test evidence exists. No new method, uncertainty estimate, quality score, calibration or selection is created here.
+
+Example future command, only after committed freezes and canonical test outputs exist:
+
+```sh
+PYTHONPATH=src .venv/bin/python -m ptdialect.final_detector_report \
+  --selections results/selection-national.json results/selection-regional.json \
+  --plans results/full-label/NATIONAL_HASH/plan.json results/full-label/REGIONAL_HASH/plan.json \
+  --checkpoints results/checkpoints/finalists-selection-national.json \
+  --output results/final-detectors
+```
