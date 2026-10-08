@@ -1,0 +1,45 @@
+{
+  "code_commit": "134583a5fe1f162d684aba6a51e4dea53ce25fa5",
+  "feature_model_overrides": {
+    "whisper": "openai/whisper-medium"
+  },
+  "feature_override_helper_sha256": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+  "feature_revisions": {
+    "openai/whisper-medium": "abdf7c39ab9d0397620ccaea8974cc764cd0953e"
+  },
+  "finished_at": "2026-12-01T21:23:20.237136+00:00",
+  "forbidden_calls": {},
+  "grid": [
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "jobs": [
+    {
+      "development_evidence": "results/experiments/D11/D11-dev-s42-20261201T212319537876+0000.json",
+      "development_status": "completed",
+      "mode": "fine",
+      "selected_C": 0.01,
+      "tuning_evidence": "results/tuning/medium-fine.json",
+      "tuning_status": "completed"
+    },
+    {
+      "development_evidence": "results/experiments/D11/D11-dev-s42-20261201T212320097483+0000.json",
+      "development_status": "completed",
+      "mode": "national",
+      "selected_C": 0.1,
+      "tuning_evidence": "results/tuning/medium-national.json",
+      "tuning_status": "completed"
+    }
+  ],
+  "policy": "Three-fold TRAIN-group C selection; only the selected C gets one outer-DEV measurement; no tests",
+  "started_at": "2026-12-01T21:23:18.106805+00:00",
+  "status": "completed",
+  "unambiguous_default_baselines": {
+    "fine": "results/experiments/D11/D11-dev-s42-20261201T211236159244+0000.json",
+    "national": "results/experiments/D11/D11-dev-s42-20261201T210624302818+0000.json"
+  },
+  "wrapper_sha256": "71140d36d2d76a90848d2ba78760d231f7bf91ecb5bce5de585bb81366e3311c"
+}
