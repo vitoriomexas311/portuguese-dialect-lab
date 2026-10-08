@@ -1,0 +1,114 @@
+{
+  "benchmark_identity": "70f80f1e17e5e25b31f23c13de17b8663cb1e7d1b0c30e112730767e551f9a57",
+  "benchmark_track": "exploratory",
+  "code_commit": "5825099c780d557c0365eeaa89a71db52c3d394e",
+  "created_at": "2026-12-01T21:31:02.200722+00:00",
+  "finalists": [
+    "D27",
+    "D36",
+    "D38"
+  ],
+  "manifest_digest": "a5a1e2dd0ea6ff010cc1e3e598bd545ca36552c3de98a1232008365a14933c15",
+  "near_tie_estimated_frontend_plus_classifier_rtf": {
+    "D27": 0.34968425595642044
+  },
+  "notes": [
+    "Test performance cannot change this campaign's selected recipe.",
+    "Near ties within 0.005 validation macro-F1 favor uncached frontend cost plus classifier inference estimate; cached extraction time is excluded.",
+    "Unknown frontend cost cannot win a speed tie. Estimates exclude model loading and shared audio I/O; see feature-cost evidence."
+  ],
+  "selected_estimator_parameters": {
+    "D27": {},
+    "D36": {},
+    "D38": {}
+  },
+  "selected_feature_model_overrides": {
+    "D27": {},
+    "D36": {},
+    "D38": {}
+  },
+  "selected_feature_override_helper_sha256": {
+    "D27": null,
+    "D36": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+    "D38": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770"
+  },
+  "selected_feature_revisions": {
+    "D27": {
+      "facebook/wav2vec2-xls-r-300m": "1a640f32ac3e39899438a2931f9924c02f080a54",
+      "microsoft/wavlm-base-plus": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+      "openai/whisper-small": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "D36": {
+      "facebook/wav2vec2-xls-r-300m": "1a640f32ac3e39899438a2931f9924c02f080a54",
+      "microsoft/wavlm-base-plus": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+      "openai/whisper-small": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "D38": {
+      "Qwen/Qwen3-ASR-0.6B": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+      "facebook/wav2vec2-xls-r-300m": "1a640f32ac3e39899438a2931f9924c02f080a54",
+      "microsoft/wavlm-base-plus": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+      "openai/whisper-small": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    }
+  },
+  "selected_feature_routing": {
+    "D27": null,
+    "D36": null,
+    "D38": {
+      "components": [
+        "xlsr",
+        "wavlm",
+        "whisper",
+        "qwen_encoder"
+      ],
+      "estimator_source_sha256": "9774684429261a954286ba322a8954609dc298df865f9cede8054d7fefe1f91a",
+      "feature": "multi_encoder_qwen",
+      "model_ids": {
+        "qwen_encoder": "Qwen/Qwen3-ASR-0.6B",
+        "wavlm": "microsoft/wavlm-base-plus",
+        "whisper": "openai/whisper-small",
+        "xlsr": "facebook/wav2vec2-xls-r-300m"
+      },
+      "outer_router_sha256": "d737ec2f6c8863464d39be436720a93517b47805d55321c8d5c6751e3c3df694",
+      "supported_whole_duration_seconds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "widths": [
+        2048,
+        1536,
+        1536,
+        2048
+      ]
+    }
+  },
+  "selection_run_ids": [
+    "D27-dev-s42-20261201T182806859006+0000",
+    "D36-dev-s42-20261201T192158589547+0000",
+    "D38-dev-s42-20261201T203615454056+0000"
+  ],
+  "test_recipe": {
+    "bootstrap_speaker_resamples": 1000,
+    "duration_seconds": [
+      3,
+      10,
+      30
+    ],
+    "labeled_fraction": 0.8,
+    "maximum_per_label_test": 10000,
+    "maximum_per_label_train": 10000,
+    "seeds": [
+      17,
+      42,
+      73
+    ]
+  },
+  "validation_winner": "D27"
+}

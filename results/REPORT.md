@@ -1,6 +1,6 @@
 # Campaign 001: current evidence
 
-Generated 2026-12-01T21:28:01.351509+00:00.
+Generated 2026-12-01T21:31:03.196089+00:00.
 
 Dialect detection is primary; transcription and English translation are subsequent tasks.
 
