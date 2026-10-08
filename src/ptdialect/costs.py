@@ -135,6 +135,9 @@ def collect_embedded_events(events, results_root):
         record=json.loads(path.read_text())
         if not isinstance(record,dict):continue
         for field in ('feature_events','calibration_feature_events'):
+            marker='feature_event_log' if field=='feature_events' else 'calibration_feature_event_log'
+            if not isinstance(record.get(marker),dict) or record[marker].get('schema')!=1:
+                continue  # Plot source tables can use the same field name for summaries.
             embedded=record.get(field)
             if embedded is None:continue
             if not isinstance(embedded,list):

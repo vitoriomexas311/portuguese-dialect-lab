@@ -98,13 +98,14 @@ class CostTests(unittest.TestCase):
         original=event('whisper');extra=event('wavlm')
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)
-            (root/'a.json').write_text(json.dumps({'feature_events':[original,extra]}))
-            (root/'b.json').write_text(json.dumps({'calibration_feature_events':[extra]}))
+            (root/'a.json').write_text(json.dumps({'feature_events':[original,extra],'feature_event_log':{'schema':1}}))
+            (root/'b.json').write_text(json.dumps({'calibration_feature_events':[extra],'calibration_feature_event_log':{'schema':1}}))
+            (root/'summary.json').write_text(json.dumps({'feature_events':[{'event':extra}]}))
             merged,source=collect_embedded_events([original],root)
             self.assertEqual(merged,[original,extra]);self.assertEqual(source['deduplicated_embedded_events'],2)
             self.assertNotIn('source',original)
             self.assertEqual(source['owned_result_event_sources'][str(root/'a.json')][0]['merged_event_line'],2)
-            (root/'c.json').write_text(json.dumps({'feature_events':[{'broken':True}]}))
+            (root/'c.json').write_text(json.dumps({'feature_events':[{'broken':True}],'feature_event_log':{'schema':1}}))
             with self.assertRaisesRegex(ValueError,'Malformed'):collect_embedded_events([original],root)
 
 
