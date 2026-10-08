@@ -87,3 +87,14 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m ptdialect.cli activ
 For the separately reported exploratory regional cohort, substitute
 `.artifacts/data/benchmark-regional.jsonl` and add `--allow-exploratory`.
 There are no corpus results from this extension at protocol publication.
+
+The allocated execution controller is `python -m ptdialect.active_d27_study
+--mode national|fine --evidence <new-json-path>`. It requires one-thread CPU
+and offline environment variables, pins the three revisions from the committed
+original national D38 screening record, and forbids latest-revision lookup.
+Each cohort runs in a child process with a 600-second/10-GiB external guard.
+The controller checks all 18 result records against the legacy initial groups,
+evaluation IDs, labels and audio pool; all three encoder events must contain
+only cache hits. It preserves and explicitly finalizes any owned `running`
+record if the worker terminates. It never calls the global report generator
+or appends owned feature events back to the global log.
