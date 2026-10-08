@@ -50,6 +50,15 @@ class FullLabelTests(unittest.TestCase):
         source.pop('predict_seconds')
         self.assertIsNone(recipe_from_source(selection,'D11','source',source,0)['source_classifier_rtf'])
 
+    def test_legacy_source_is_bound_by_exact_full_manifest_not_an_unrecorded_identity(self):
+        selection,source=self.source_fixture();source.pop('benchmark_identity')
+        with self.assertRaises(ValueError):recipe_from_source(selection,'D11','source',source,0)
+        selection['manifest_digest']='d'*64;source['manifest_digest']='d'*64
+        result=recipe_from_source(selection,'D11','source',source,0)
+        self.assertEqual(result['source_identity_binding'],'exact_original_manifest_digest_legacy_missing_portable_identity')
+        source['manifest_digest']='e'*64
+        with self.assertRaises(ValueError):recipe_from_source(selection,'D11','source',source,0)
+
     def test_original_near_tie_cost_rule_unknown_and_budget_exact_ties(self):
         def c(score,cost,order=0,budget=.8):return dict(score=score,estimated_inference_rtf=cost,shortlist_order=order,budget=budget)
         high=c(.9,None);cheap=c(.897,.1,1)

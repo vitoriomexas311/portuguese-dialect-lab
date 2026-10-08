@@ -70,9 +70,14 @@ def recipe_from_source(selection, method, run_id, source, index):
     if any(not isinstance(pin,str) or len(pin)!=40 or any(c not in '0123456789abcdef' for c in pin) for pin in pins.values()):
         raise ValueError('Frozen model revisions must be immutable40-character SHAs')
     expected_pins={i['model_id']:i['revision'] for i in source.get('feature_identities',[]) if 'model_id' in i}
+    portable=source.get('benchmark_identity')
+    legacy_digest=selection.get('manifest_digest')
+    legacy_bound=(portable is None and isinstance(legacy_digest,str) and len(legacy_digest)==64
+                  and source.get('manifest_digest')==legacy_digest)
+    identity_bound=portable==selection['benchmark_identity'] or legacy_bound
     if (source['run_id']!=run_id or source['method_id']!=method or source.get('status')!='completed'
             or source.get('evaluation_split')!='dev' or source.get('seed')!=42 or source.get('condition_seconds')!=10
-            or source.get('labeled_fraction')!=.8 or source.get('benchmark_identity')!=selection['benchmark_identity']
+            or source.get('labeled_fraction')!=.8 or not identity_bound
             or source.get('estimator_parameters',{})!=parameters or source.get('feature_model_overrides',{})!=overrides
             or expected_pins!=pins or source.get('feature_override_helper_sha256')!=helper
             or (method=='D38' and (not routing or source.get('feature_routing')!=routing))):
@@ -80,6 +85,8 @@ def recipe_from_source(selection, method, run_id, source, index):
     key={'method_id':method,'estimator_parameters':parameters,'feature_model_overrides':overrides,'feature_revisions':pins}
     return {'recipe_id':f'{index}-{method}-{digest(key)[:10]}',**key,'feature':source['feature'],
             'feature_override_helper_sha256':helper,'feature_routing':routing,'source_run_id':run_id,
+            'source_identity_binding':('exact_original_manifest_digest_legacy_missing_portable_identity' if legacy_bound
+                                       else 'portable_benchmark_identity'),
             'source_feature_identities':source.get('feature_identities',[]),
             'source_classifier_rtf':(source['predict_seconds']/source['evaluation_audio_seconds'] if
                                      all(isinstance(source.get(k),(int,float)) and math.isfinite(source[k]) and source[k]>0
