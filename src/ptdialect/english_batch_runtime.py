@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import importlib.metadata
+import json
+import os
 from pathlib import Path
+import subprocess
 import time
 
 from . import cpp_runtime, nemo_runtime, qwen_asr, selected_runtime
@@ -11,6 +14,21 @@ from .io import digest
 from .native_adapters import create_native_adapter
 from .pipeline_policy import _candidate
 from .native_quality_queue import sha
+
+
+def verify_mlx_environment(identity):
+    """Verify the live isolated wheel tree using stdlib only, before opening test refs."""
+    expected=identity['environment_identity']
+    python=Path(expected['environment'])/'bin/python'
+    worker=Path(__file__).with_name('mlx_mt_worker.py').resolve()
+    code=("import importlib.util,json,sys;"
+          "s=importlib.util.spec_from_file_location('mt_pin_guard',sys.argv[1]);"
+          "m=importlib.util.module_from_spec(s);s.loader.exec_module(m);"
+          "m.validate_environment(json.loads(sys.stdin.read()));print('environment_verified')")
+    env=dict(os.environ,HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',PYTHONNOUSERSITE='1')
+    result=subprocess.run([str(python),'-I','-c',code,str(worker)],input=json.dumps(expected),
+                          text=True,capture_output=True,check=True,timeout=60,env=env)
+    if result.stdout.strip()!='environment_verified':raise ValueError('Selected live MLX MT environment was not verified')
 
 
 def canonical_recipe(value):
@@ -75,7 +93,9 @@ def english_snapshot(spec):
         adapter=selected_runtime.create_selected_mt(spec)
         try:
             identity={k:v for k,v in adapter.identity.items() if k not in {'validation_seconds','load_seconds'}}
-            return {'kind':'mlx_text_mt','spec':spec,'identity':identity,'pins':selected_runtime.mt_pins(adapter.identity)}
+            verify_mlx_environment(identity)
+            return {'kind':'mlx_text_mt','spec':spec,'identity':identity,'pins':selected_runtime.mt_pins(adapter.identity),
+                    'live_environment_guard':'all pinned distribution RECORD contents verified with stdlib before neural load'}
         finally:adapter.close()
     return {'kind':'text_mt','spec':spec,'source_sha256':sha(Path(__file__).with_name('downstream.py')),
             'decode':{'num_beams':4,'do_sample':False,'max_new_tokens':256,'maximum_source_tokens':512},

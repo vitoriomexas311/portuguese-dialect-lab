@@ -58,6 +58,16 @@ class BatchControls(unittest.TestCase):
                 batch.english_batch(rows,['machine']*100,{'type':'mlx_text_mt'},expected,'private')
         adapter.close.assert_called_once()
 
+    def test_live_mt_preflight_uses_isolated_stdlib_guard_not_generation(self):
+        identity={'environment_identity':{'environment':'/private/mlx-mt','packages':[]}}
+        with patch.object(batch.subprocess,'run',return_value=Mock(stdout='environment_verified\n')) as process:
+            batch.verify_mlx_environment(identity)
+        args=process.call_args.args[0]
+        self.assertEqual(args[0],'/private/mlx-mt/bin/python');self.assertIn('-I',args)
+        self.assertIn('validate_environment',args[3]);self.assertNotIn('run_job(',args[3])
+        self.assertEqual(process.call_args.kwargs['timeout'],60)
+        self.assertEqual(process.call_args.kwargs['env']['HF_HUB_OFFLINE'],'1')
+
     def test_unknown_or_conditioned_recipe_is_rejected_before_runtime(self):
         with self.assertRaisesRegex(ValueError,'prompt-NONE'):
             batch.canonical_recipe({'prompt':'oracle dialect'})
