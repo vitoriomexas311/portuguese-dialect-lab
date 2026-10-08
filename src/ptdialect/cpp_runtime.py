@@ -91,17 +91,21 @@ def _prepare_audio(source: Path, destination: Path) -> float:
     with sf.SoundFile(source) as audio, sf.SoundFile(destination, "w", samplerate=16000, channels=1,
                                                    subtype="PCM_16", format="WAV") as out:
         rate = audio.samplerate
-        if not len(audio):
-            raise ValueError("Empty input audio")
-        duration = len(audio) / rate
-        while audio.tell() < len(audio):
-            y = audio.read(frames=rate * 30, dtype="float32", always_2d=True).mean(axis=1)
+        decoded_frames = 0
+        while True:
+            frames = audio.read(frames=rate * 30, dtype="float32", always_2d=True)
+            if frames.shape[0] == 0:
+                break  # Compressed files can advertise more frames than they decode.
+            decoded_frames += frames.shape[0]
+            y = frames.mean(axis=1)
             if not np.isfinite(y).all():
                 raise ValueError("Non-finite input audio")
             if rate != 16000:
                 y = librosa.resample(y, orig_sr=rate, target_sr=16000)
             out.write(y)
-    return duration
+        if decoded_frames == 0:
+            raise ValueError("Empty decoded input audio")
+    return decoded_frames / rate
 
 
 def _run_native(command: list[str], stdout, stderr, timeout: int) -> int:
