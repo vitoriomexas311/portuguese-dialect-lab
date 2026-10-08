@@ -153,6 +153,9 @@ def verified_dev_reports(paths,data):
         recipe=batch.canonical_recipe(r['recipe'])
         if recipe!=r['recipe']:raise ValueError('DEV recipe was not canonical/generic')
         metric=r.get('translation_metrics',{})
+        if (metric.get('n')!=50 or not isinstance(metric.get('bleu_signature'),str) or not metric['bleu_signature']
+                or not isinstance(metric.get('chrf_signature'),str) or not metric['chrf_signature']):
+            raise ValueError('DEV metrics must score all50 rows and preserve exact scorer signatures')
         for key in ('chrf_plus_plus','sacrebleu'):
             if isinstance(metric.get(key),bool) or not isinstance(metric.get(key),(int,float)) or not math.isfinite(metric[key]) or not 0<=metric[key]<=100:
                 raise ValueError('DEV human-reference metrics are missing/nonfinite')
@@ -282,6 +285,8 @@ def evaluate_test(selection_file,output):
         # No whole-cohort quality is computed until every frozen comparison output is complete.
         for key in keys:
             results[key]['translation_metrics']=score_predictions(predictions[key],english_references_human=True)['translation']
+            if results[key]['translation_metrics'].get('n')!=100:
+                raise ValueError('English scorer did not retain the entire frozen100 cohort')
         paired={key:compare([dict(r,task='translate') for r in predictions[keys[0]]],
                             [dict(r,task='translate') for r in predictions[key]],resamples=1000,seed=42) for key in keys[1:]}
         result.update(status='completed',quality_evaluated=True,clips=100,cohort=descriptor(rows),asr_runtime=asr,

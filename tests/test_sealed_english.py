@@ -48,7 +48,7 @@ class SealedControls(unittest.TestCase):
             report={'schema':'actual-english-dev-v1','status':'completed','split':'dev','quality_evaluated':True,
                     'human_english_provenance_enabled':True,'english_reference_rows':50,'sealed_test_rows_accessed':0,
                     'cohort':study.descriptor(self.dev),'source_sha256':study.sources(),'metric_versions':study.versions(),
-                    'recipe':value,'runtime_snapshots':runtime(value),'translation_metrics':{'chrf_plus_plus':chrf,'sacrebleu':5},
+                    'recipe':value,'runtime_snapshots':runtime(value),'translation_metrics':{'chrf_plus_plus':chrf,'sacrebleu':5,'n':50,'bleu_signature':'synthetic','chrf_signature':'synthetic'},
                     'wall_seconds':1}
             study.write_json(path,report);self.paths.append(str(path))
         self.factory_patches=[patch.object(study,'custody',return_value=self.data),
@@ -72,6 +72,12 @@ class SealedControls(unittest.TestCase):
     def test_not_run_quality_cannot_freeze(self):
         p=Path(self.paths[0]);r=json.loads(p.read_text());r.update(status='not_run',quality_evaluated=False);study.write_json(p,r)
         with self.assertRaisesRegex(ValueError,'actual complete'):
+            self.frozen()
+
+    def test_partial_metric_count_cannot_freeze_a50_row_cohort(self):
+        path=Path(self.paths[0]);report=json.loads(path.read_text());report['translation_metrics']['n']=49
+        study.write_json(path,report)
+        with self.assertRaisesRegex(ValueError,'all50'):
             self.frozen()
 
     def test_frozen_top_level_policy_must_match_selected_actual_runtime(self):
@@ -125,7 +131,7 @@ class SealedControls(unittest.TestCase):
         with patch.object(study,'gate',return_value=selection),patch.object(study,'test_rows',return_value=self.test), \
              patch.object(study,'verify_audio'),patch.object(study.batch,'speech_batch',side_effect=speech) as asr, \
              patch.object(study.batch,'english_batch',side_effect=english) as mt, \
-             patch.object(study,'score_predictions',return_value={'translation':{'chrf_plus_plus':0,'sacrebleu':0}}), \
+             patch.object(study,'score_predictions',return_value={'translation':{'chrf_plus_plus':0,'sacrebleu':0,'n':100}}), \
              patch.object(study,'asr_metrics',return_value={'fixture':True}),patch.object(study,'compare',return_value={'paired':True}) as compare, \
              patch.object(study,'english_intervals',return_value={'resamples':1000}):
             result=study.evaluate_test('results/selection.json','results/test.json')
