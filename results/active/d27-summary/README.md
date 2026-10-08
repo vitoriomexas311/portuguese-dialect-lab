@@ -48,7 +48,7 @@ audio pool, committed model pins and feature-source hash. Source/runtime
 identity and all three fitting-package versions are embedded in each run.
 No hyperparameter or acquisition-weight search followed these outcomes.
 
-Evidence: [national external guard](../../../infrastructure/active-d27-national.json),
-[regional external guard](../../../infrastructure/active-d27-fine.json),
+Evidence: [national external guard](../../infrastructure/active-d27-national.json),
+[regional external guard](../../infrastructure/active-d27-fine.json),
 [source-hashed report index](index.json), and the
-[declared protocol](../../../../docs/methods/active-d27.md).
+[declared protocol](../../../docs/methods/active-d27.md).
