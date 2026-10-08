@@ -1,10 +1,10 @@
 # Campaign 001: current evidence
 
-Generated 2026-12-01T20:41:46.356748+00:00.
+Generated 2026-12-01T21:28:01.351509+00:00.
 
 Dialect detection is primary; transcription and English translation are subsequent tasks.
 
-Completed primary configurations: **30 / 30**. Completed supplemental configurations: **8 / 8**. Attempted runs: 91.
+Completed primary configurations: **30 / 30**. Completed supplemental configurations: **8 / 8**. Attempted runs: 97.
 
 Completion counts span separate task-specific cohorts: source-adaptation and hierarchy methods require their own audited data. They are not thirty measurements on one common task.
 

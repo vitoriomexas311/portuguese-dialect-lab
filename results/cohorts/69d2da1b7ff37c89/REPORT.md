@@ -30,6 +30,7 @@ The highest observed validation configuration within each method supplies its po
 | D34 Speaker-grouped learned encoder stacking | 0.946484 | adaptive follow-up | 0.336941 | [D34-dev-s42-20261201T174906167833+0000](../../experiments/D34/D34-dev-s42-20261201T174906167833+0000.json) |
 | D11 Whisper encoder linear probe | 0.943249 | registered/default recipe | 0.189994 | [D11-dev-s42-20261201T172532816753+0000](../../experiments/D11/D11-dev-s42-20261201T172532816753+0000.json) |
 | D37 Qwen3-ASR audio-tower linear probe | 0.938519 | adaptive follow-up | 0.011515 | [D37-dev-s42-20261201T195124001838+0000](../../experiments/D37/D37-dev-s42-20261201T195124001838+0000.json) |
+| D36 Speaker-balanced multi-encoder fusion | 0.906172 | adaptive follow-up | 0.349685 | [D36-dev-s42-20261201T205301721615+0000](../../experiments/D36/D36-dev-s42-20261201T205301721615+0000.json) |
 | D27 Late multi-encoder fusion | 0.898640 | registered/default recipe | 0.336941 | [D27-dev-s42-20261201T174247145689+0000](../../experiments/D27/D27-dev-s42-20261201T174247145689+0000.json) |
 | D09 WavLM linear probe | 0.857752 | registered/default recipe | unknown | [D09-dev-s42-20261201T172224768160+0000](../../experiments/D09/D09-dev-s42-20261201T172224768160+0000.json) |
 | D32 WavLM shrinkage LDA | 0.818398 | adaptive follow-up | 0.040980 | [D32-dev-s42-20261201T174904695846+0000](../../experiments/D32/D32-dev-s42-20261201T174904695846+0000.json) |
@@ -78,6 +79,8 @@ Confidence curves default to uncalibrated unless an explicit saved status identi
 | D09 | completed | 0.758111 | parameter override {"C": 0.01} | [D09-dev-s42-20261201T174904013778+0000](../../experiments/D09/D09-dev-s42-20261201T174904013778+0000.json) |
 | D10 | completed | 0.638148 | registered/default recipe | [D10-dev-s42-20261201T172400716805+0000](../../experiments/D10/D10-dev-s42-20261201T172400716805+0000.json) |
 | D11 | completed | 0.943249 | registered/default recipe | [D11-dev-s42-20261201T172532816753+0000](../../experiments/D11/D11-dev-s42-20261201T172532816753+0000.json) |
+| D11 | completed | 0.910268 | checkpoint variant {"whisper": "openai/whisper-medium"} | [D11-dev-s42-20261201T210624302818+0000](../../experiments/D11/D11-dev-s42-20261201T210624302818+0000.json) |
+| D11 | completed | 0.910268 | parameter override {"C": 0.1}; checkpoint variant {"whisper": "openai/whisper-medium"} | [D11-dev-s42-20261201T212320097483+0000](../../experiments/D11/D11-dev-s42-20261201T212320097483+0000.json) |
 | D12 | completed | 0.673931 | registered/default recipe | [D12-dev-s42-20261201T173203775649+0000](../../experiments/D12/D12-dev-s42-20261201T173203775649+0000.json) |
 | D13 | completed | 0.630309 | registered/default recipe | [D13-dev-s42-20261201T173526992846+0000](../../experiments/D13/D13-dev-s42-20261201T173526992846+0000.json) |
 | D14 | completed | 0.491354 | registered/default recipe | [D14-dev-s42-20261201T173904369581+0000](../../experiments/D14/D14-dev-s42-20261201T173904369581+0000.json) |
@@ -102,5 +105,6 @@ Confidence curves default to uncalibrated unless an explicit saved status identi
 | D33 | completed | 0.655609 | adaptive follow-up; parameter override {"C": 1} | [D33-dev-s42-20261201T174905869796+0000](../../experiments/D33/D33-dev-s42-20261201T174905869796+0000.json) |
 | D34 | completed | 0.946484 | adaptive follow-up | [D34-dev-s42-20261201T174906167833+0000](../../experiments/D34/D34-dev-s42-20261201T174906167833+0000.json) |
 | D36 | failed | unmeasured | adaptive follow-up | [D36-dev-s42-20261201T192159749820+0000](../../experiments/D36/D36-dev-s42-20261201T192159749820+0000.json) |
+| D36 | completed | 0.906172 | adaptive follow-up | [D36-dev-s42-20261201T205301721615+0000](../../experiments/D36/D36-dev-s42-20261201T205301721615+0000.json) |
 | D37 | completed | 0.938519 | adaptive follow-up | [D37-dev-s42-20261201T195124001838+0000](../../experiments/D37/D37-dev-s42-20261201T195124001838+0000.json) |
 | D38 | completed | 0.980483 | adaptive follow-up | [D38-dev-s42-20261201T202055302422+0000](../../experiments/D38/D38-dev-s42-20261201T202055302422+0000.json) |

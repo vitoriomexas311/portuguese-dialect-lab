@@ -1234,6 +1234,236 @@
       "status": "completed"
     },
     {
+      "adaptation": "checkpoint variant {\"whisper\": \"openai/whisper-medium\"}",
+      "code_commit": "af5623bb3e8903e75252964690013a3ccb75250e",
+      "confidence_status": "uncalibrated",
+      "cost": {
+        "classifier_rtf": 1.2180065220341608e-06,
+        "components": [
+          "whisper"
+        ],
+        "estimated_compute_rtf": 0.6025308954288837,
+        "estimated_rtf": 0.6025296774223616,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 556,
+            "event_digest": "ec4535b2525f80d507b1fe1cf7023983683620cbec85f54f792d1009c3998b8d",
+            "event_line": 119,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "whisper",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "openai/whisper-medium",
+              "revision": "abdf7c39ab9d0397620ccaea8974cc764cd0953e",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "measured inference seconds divided by processed audio seconds"
+      },
+      "error": null,
+      "evidence_digest": "89fd5d5ab08737ad5e133f5f7e530a6dbaa71dc703cfc52c888a17fb50a472fa",
+      "evidence_path": "experiments/D11/D11-dev-s42-20261201T210624302818+0000.json",
+      "feature": "whisper",
+      "feature_model_overrides": {
+        "whisper": "openai/whisper-medium"
+      },
+      "macro_f1": 0.9102683302482655,
+      "method_id": "D11",
+      "method_name": "Whisper encoder linear probe",
+      "metrics": {
+        "accuracy": 0.9243827160493827,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.9243827160493827,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.9243827160493827,
+            "coverage": 1.0,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.9294339030892269,
+            "coverage": 0.984104938271605,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.9292341563138858,
+            "coverage": 0.9813271604938271,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 0.9285260482846251,
+            "coverage": 0.9716049382716049,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": 0.9842188321935823,
+            "coverage": 0.8800925925925925,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": 0.9832152182021634,
+            "coverage": 0.8274691358024692,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.8912037037037037,
+        "brier": 0.11276618077231701,
+        "clips": 79,
+        "confusion_matrix": [
+          [
+            11.888888888888884,
+            0.1111111111111111
+          ],
+          [
+            1.25,
+            4.7499999999999964
+          ]
+        ],
+        "ece_10_bins": 0.048292169361202696,
+        "per_class_recall": {
+          "pt-BR": 0.9907407407407408,
+          "pt-PT": 0.7916666666666665
+        },
+        "speaker_balanced_macro_f1": 0.9102683302482655,
+        "speakers": 18
+      },
+      "parameters": {},
+      "run_id": "D11-dev-s42-20261201T210624302818+0000",
+      "selected_method_point": false,
+      "status": "completed"
+    },
+    {
+      "adaptation": "parameter override {\"C\": 0.1}; checkpoint variant {\"whisper\": \"openai/whisper-medium\"}",
+      "code_commit": "134583a5fe1f162d684aba6a51e4dea53ce25fa5",
+      "confidence_status": "uncalibrated",
+      "cost": {
+        "classifier_rtf": 1.371663072251663e-06,
+        "components": [
+          "whisper"
+        ],
+        "estimated_compute_rtf": 0.6025310490854339,
+        "estimated_rtf": 0.6025296774223616,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 556,
+            "event_digest": "ec4535b2525f80d507b1fe1cf7023983683620cbec85f54f792d1009c3998b8d",
+            "event_line": 119,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "whisper",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "openai/whisper-medium",
+              "revision": "abdf7c39ab9d0397620ccaea8974cc764cd0953e",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "measured inference seconds divided by processed audio seconds"
+      },
+      "error": null,
+      "evidence_digest": "5c31432fbc7e0d6d442c17d436fd96048bdfb9dcc1357dc18fc6d263704e3ee7",
+      "evidence_path": "experiments/D11/D11-dev-s42-20261201T212320097483+0000.json",
+      "feature": "whisper",
+      "feature_model_overrides": {
+        "whisper": "openai/whisper-medium"
+      },
+      "macro_f1": 0.9102683302482655,
+      "method_id": "D11",
+      "method_name": "Whisper encoder linear probe",
+      "metrics": {
+        "accuracy": 0.9243827160493827,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.9243827160493827,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.9243827160493827,
+            "coverage": 1.0,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.9292341563138858,
+            "coverage": 0.9813271604938271,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.9290332755085948,
+            "coverage": 0.9785493827160493,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 0.9842684845306765,
+            "coverage": 0.8828703703703702,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": 0.9830731615572691,
+            "coverage": 0.8205246913580247,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": 1.0,
+            "coverage": 0.7228395061728395,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.8912037037037037,
+        "brier": 0.10968618105903209,
+        "clips": 79,
+        "confusion_matrix": [
+          [
+            11.888888888888884,
+            0.1111111111111111
+          ],
+          [
+            1.25,
+            4.7499999999999964
+          ]
+        ],
+        "ece_10_bins": 0.04864134136357423,
+        "per_class_recall": {
+          "pt-BR": 0.9907407407407408,
+          "pt-PT": 0.7916666666666665
+        },
+        "speaker_balanced_macro_f1": 0.9102683302482655,
+        "speakers": 18
+      },
+      "parameters": {
+        "C": 0.1
+      },
+      "run_id": "D11-dev-s42-20261201T212320097483+0000",
+      "selected_method_point": false,
+      "status": "completed"
+    },
+    {
       "adaptation": "registered/default recipe",
       "code_commit": "9d962ca3832a97c5e6d8488f17a52482a74a4448",
       "confidence_status": "uncalibrated",
@@ -3438,6 +3668,166 @@
     },
     {
       "adaptation": "adaptive follow-up",
+      "code_commit": "72f299920cf444a953587cc71b3b5677fdf839ac",
+      "confidence_status": "uncalibrated",
+      "cost": {
+        "classifier_rtf": 4.313304722392821e-06,
+        "components": [
+          "xlsr",
+          "wavlm",
+          "whisper"
+        ],
+        "estimated_compute_rtf": 0.34968532167240773,
+        "estimated_rtf": 0.34968100836768534,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "999cc996896fb1846f02fd377344e0a8bbd4a56e5c12aa08854518db6c708290",
+            "event_line": 49,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "xlsr",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "facebook/wav2vec2-xls-r-300m",
+              "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+            "event_line": 46,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "wavlm",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "microsoft/wavlm-base-plus",
+              "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "2402a4243b5972910c6e6dc24248a1bb1d392fa5017ddbb87c1263d445012236",
+            "event_line": 48,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "whisper",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "openai/whisper-small",
+              "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"
+      },
+      "error": null,
+      "evidence_digest": "4ff115346b2878c95f54c901eb6a77bd3badf053a8941d0bc9b0eb4bb5ab1c0d",
+      "evidence_path": "experiments/D36/D36-dev-s42-20261201T205301721615+0000.json",
+      "feature": "multi_encoder",
+      "feature_model_overrides": {},
+      "macro_f1": 0.9061720468733103,
+      "method_id": "D36",
+      "method_name": "Speaker-balanced multi-encoder fusion",
+      "metrics": {
+        "accuracy": 0.920216049382716,
+        "accuracy_coverage": [
+          {
+            "accuracy": 0.920216049382716,
+            "coverage": 1.0,
+            "threshold": 0
+          },
+          {
+            "accuracy": 0.920216049382716,
+            "coverage": 1.0,
+            "threshold": 0.5
+          },
+          {
+            "accuracy": 0.9318630678077683,
+            "coverage": 0.9376543209876544,
+            "threshold": 0.6
+          },
+          {
+            "accuracy": 0.9964021587047771,
+            "coverage": 0.772067901234568,
+            "threshold": 0.7
+          },
+          {
+            "accuracy": 1.0,
+            "coverage": 0.5043209876543212,
+            "threshold": 0.8
+          },
+          {
+            "accuracy": 1.0,
+            "coverage": 0.3516975308641974,
+            "threshold": 0.9
+          },
+          {
+            "accuracy": 1.0,
+            "coverage": 0.2929012345679012,
+            "threshold": 0.95
+          }
+        ],
+        "balanced_accuracy": 0.8901620370370371,
+        "brier": 0.15244293224300418,
+        "clips": 79,
+        "confusion_matrix": [
+          [
+            11.763888888888884,
+            0.2361111111111111
+          ],
+          [
+            1.2000000000000002,
+            4.799999999999997
+          ]
+        ],
+        "ece_10_bins": 0.10873891711235033,
+        "per_class_recall": {
+          "pt-BR": 0.9803240740740741,
+          "pt-PT": 0.8
+        },
+        "speaker_balanced_macro_f1": 0.9061720468733103,
+        "speakers": 18
+      },
+      "parameters": {},
+      "run_id": "D36-dev-s42-20261201T205301721615+0000",
+      "selected_method_point": true,
+      "status": "completed"
+    },
+    {
+      "adaptation": "adaptive follow-up",
       "code_commit": "343f987573995b67e13e3eca41465fa34b75a7af",
       "confidence_status": "uncalibrated",
       "cost": {
@@ -4162,7 +4552,7 @@
   "benchmark_identities": [
     "ea2045fc66ba4107faaaff6a95a124950a110031d62fde17cc8b3bce37156f98"
   ],
-  "code_commit": "795097261f8c66938a732d71623ccf4c5968216b",
+  "code_commit": "9218dab5aab3664acb22ed3e8013f895b5316d51",
   "cohort": {
     "benchmark_track": "primary",
     "condition_seconds": 10,
@@ -4194,7 +4584,7 @@
       41
     ]
   },
-  "generated_at": "2026-12-01T20:42:49.828810+00:00",
+  "generated_at": "2026-12-01T21:27:56.335960+00:00",
   "selected_run_ids": [
     "D01-dev-s42-20261201T171701854882+0000",
     "D02-dev-s42-20261201T174904495426+0000",
@@ -4226,9 +4616,10 @@
     "D32-dev-s42-20261201T174904695846+0000",
     "D33-dev-s42-20261201T174905869796+0000",
     "D34-dev-s42-20261201T174906167833+0000",
+    "D36-dev-s42-20261201T205301721615+0000",
     "D37-dev-s42-20261201T195124001838+0000",
     "D38-dev-s42-20261201T202055302422+0000"
   ],
   "selection_policy": "highest saved validation score within each method; adaptive maxima, not independent assessment",
-  "source_cost_table_digest": "bcf70ad12c29e691ac2ba44a7fce4e827c851eaa34d4802aaee6e8afc90926c5"
+  "source_cost_table_digest": "2c78e912fc999607b6f6dc78c5a35d7bc85a88f4d0ac7cca715564784c04d229"
 }

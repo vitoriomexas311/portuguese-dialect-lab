@@ -78,6 +78,9 @@ Confidence curves default to uncalibrated unless an explicit saved status identi
 | D09 | completed | 0.380710 | registered/default recipe | [D09-dev-s42-20261201T180100160322+0000](../../experiments/D09/D09-dev-s42-20261201T180100160322+0000.json) |
 | D10 | completed | 0.356160 | registered/default recipe | [D10-dev-s42-20261201T180312675492+0000](../../experiments/D10/D10-dev-s42-20261201T180312675492+0000.json) |
 | D11 | completed | 0.394262 | registered/default recipe | [D11-dev-s42-20261201T180514951002+0000](../../experiments/D11/D11-dev-s42-20261201T180514951002+0000.json) |
+| D11 | invalid_provenance | unmeasured | checkpoint variant {"whisper": "openai/whisper-medium"} | [D11-dev-s42-20261201T204018955509+0000](../../experiments/D11/D11-dev-s42-20261201T204018955509+0000.json) |
+| D11 | completed | 0.255576 | checkpoint variant {"whisper": "openai/whisper-medium"} | [D11-dev-s42-20261201T211236159244+0000](../../experiments/D11/D11-dev-s42-20261201T211236159244+0000.json) |
+| D11 | completed | 0.327262 | parameter override {"C": 0.01}; checkpoint variant {"whisper": "openai/whisper-medium"} | [D11-dev-s42-20261201T212319537876+0000](../../experiments/D11/D11-dev-s42-20261201T212319537876+0000.json) |
 | D12 | completed | 0.316649 | registered/default recipe | [D12-dev-s42-20261201T181354240508+0000](../../experiments/D12/D12-dev-s42-20261201T181354240508+0000.json) |
 | D13 | completed | 0.269682 | registered/default recipe | [D13-dev-s42-20261201T181837367285+0000](../../experiments/D13/D13-dev-s42-20261201T181837367285+0000.json) |
 | D14 | completed | 0.357162 | registered/default recipe | [D14-dev-s42-20261201T182322393117+0000](../../experiments/D14/D14-dev-s42-20261201T182322393117+0000.json) |
