@@ -453,7 +453,12 @@ def freeze_policy(plan_file, map_evidence, predicted_prompt_job, routing_evidenc
         raise ValueError('Actual prompt prediction bytes changed')
     generic=read_jsonl(plan['generic_evidence'][plan['global_model']]['predictions'])
     prompt_rows=prompt_policy_rows(generic,prompted,predictions,set(plan['wrong_label_order']))
-    routed,_=routing_study.replay({m:read_jsonl(v['predictions']) for m,v in plan['generic_evidence'].items()},
+    replay_rows={m:read_jsonl(v['predictions']) for m,v in plan['generic_evidence'].items()}
+    # Match routing_replay's deterministic ID order, including per-clip edit
+    # arrays; comparing aggregate WER alone would hide changed hypotheses.
+    generic,_=align(generic,generic)
+    for model in replay_rows: _,replay_rows[model]=align(generic,replay_rows[model])
+    routed,_=routing_study.replay(replay_rows,
                                  plan['global_model'],plan['routes'],predictions,'predicted')
     scores={name:asr_study.asr_metrics(rows) for name,rows in
             (('generic',generic),('predicted_prompt',prompt_rows),('predicted_route',routed))}
