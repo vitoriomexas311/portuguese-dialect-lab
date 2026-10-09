@@ -36,7 +36,8 @@ def main():
             selection=read_committed_json(case['selection'])
             if duration not in selection['test_recipe']['duration_seconds']:continue
             key=case['name']+'/'+str(duration)
-            if any(j['key']==key and j['status']=='completed' for j in state['jobs']):continue
+            if any(j['key']==key and j['status']=='completed' and
+                   (not j.get('unavailable') or duration>10) for j in state['jobs']):continue
             if time.time()>=stop:
                 state.update(status='stopped_reporting_reserve',updated_at=utcnow());write_json(evidence,state);return
             private=Path('.artifacts/frozen-detector-campaign')/case['name']/str(duration)

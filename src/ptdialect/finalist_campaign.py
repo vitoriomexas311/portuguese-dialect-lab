@@ -53,12 +53,18 @@ def run(manifest, selection_file, *, durations=(3, 10, 30), job_seconds=1800, co
         raise ValueError('Existing finalist checkpoint belongs to another exact freeze')
     state.pop('finished_at',None);state.pop('stopped_reason',None)
     test_durations = [float(r["duration"]) for r in records if r["split"] == "test"]
+    # Short clips are valid for the prespecified up-to3/up-to10 cap. Historical
+    # exact-length skips are retained as superseded metadata, never test scores.
+    mistaken=[u for u in state['unavailable_conditions'] if u['requested_seconds']<=10 and test_durations]
+    if mistaken:
+        state.setdefault('superseded_unavailable_conditions',[]).extend(mistaken)
+        state['unavailable_conditions']=[u for u in state['unavailable_conditions'] if u not in mistaken]
     env = dict(os.environ, PTDIALECT_DEVICE="cpu", OMP_NUM_THREADS="4", OPENBLAS_NUM_THREADS="1",
                MKL_NUM_THREADS='1',VECLIB_MAXIMUM_THREADS='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',
                TOKENIZERS_PARALLELISM="false")
     logs = Path(".artifacts/logs"); logs.mkdir(parents=True, exist_ok=True)
     for duration in durations:
-        if not test_durations or max(test_durations) < duration:
+        if not test_durations or (duration>10 and max(test_durations) < duration):
             unavailable={"requested_seconds": duration,
                 "maximum_test_clip_seconds": max(test_durations, default=0),
                 "reason": "No natural test clip reaches this duration; do not pad or concatenate to invent evidence"}

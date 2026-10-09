@@ -82,6 +82,18 @@ class FinalistCampaignTests(unittest.TestCase):
             self.assertEqual(len(third['jobs']),1);self.assertEqual(len(third['unavailable_conditions']),1)
             self.assertEqual(first['started_at'],second['started_at'])
 
+    def test_up_to_ten_condition_accepts_shorter_natural_test_clips(self):
+        with repository():
+            rows=[dict(id='x',label='A',speaker_id='s',recording_id='s',split='test',duration=8)]
+            write_jsonl('manifest.jsonl',rows)
+            selection=dict(benchmark_identity=benchmark_identity(rows),finalists=['D11'],
+                test_recipe=dict(seeds=[42],duration_seconds=[10]))
+            commit_selection(selection)
+            with patch('ptdialect.finalist_campaign.completed_match',return_value='already-verified.json'):
+                result=run('manifest.jsonl','results/freeze.json',durations=[10],commit=False)
+            self.assertEqual(len(result['jobs']),1)
+            self.assertEqual(result['unavailable_conditions'],[])
+
     def test_same_basename_different_frozen_selections_get_distinct_checkpoints(self):
         with repository():
             rows=[dict(id='x',label='A',speaker_id='s',recording_id='s',split='test',duration=8)]
