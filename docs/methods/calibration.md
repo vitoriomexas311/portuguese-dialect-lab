@@ -44,6 +44,15 @@ If no candidate meets all constraints, metadata reports `feasible=False`, `thres
 
 Final reporting should show frozen-threshold test coverage, accepted accuracy with uncertainty, and an overall score that counts abstentions as errors. Keep closed-set F1 separate. Accepting no examples has zero coverage and undefined accepted accuracy; it cannot be called a high-accuracy recognizer.
 
+Before the first canonical test, runner artifacts and public evidence also
+record `calibration_identity`: ordered development-clip digest, ordered
+contributor digest, sorted unique-contributor digest, row/group counts and
+benchmark identity. The order is the complete eligible DEV slice of the
+canonical manifest, rather than the capped ASR development sample. An
+augmented TRAIN-only manifest preserves that DEV order and content. This binds
+the stored temperature/threshold to its actual development population without
+publishing raw identifiers; test labels never define these digests.
+
 ## Evidence and verification
 
 [Guo et al., *On Calibration of Modern Neural Networks*, ICML 2017](https://proceedings.mlr.press/v70/guo17a.html) studies temperature scaling as a post-processing calibration method. This campaign adds speaker weighting, bounded log-temperature optimization and a small identity penalty. Those are explicit research design choices, not a claim to reproduce all experimental settings or guarantees from that paper. New sources and unseen varieties can invalidate empirical development calibration.

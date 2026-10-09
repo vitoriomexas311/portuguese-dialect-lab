@@ -225,6 +225,15 @@ def _experiment(manifest, method_id, output_root="results/experiments", seed=42,
         if split == "test":
             from .calibration import fit_temperature, apply_temperature, choose_abstention_threshold
             calibration_rows = [r for r in all_records if r["split"] == "dev" and r["label"] in eligible]
+            calibration_identity={
+                'ordered_id_digest':digest([r['id'] for r in calibration_rows]),
+                'ordered_speaker_digest':digest([r['speaker_id'] for r in calibration_rows]),
+                'speaker_set_digest':digest(sorted({r['speaker_id'] for r in calibration_rows})),
+                'clips':len(calibration_rows),'speakers':len({r['speaker_id'] for r in calibration_rows}),
+                'benchmark_identity':result['benchmark_identity'],
+                'split':'dev','scope':'All eligible development rows; no test labels fit calibration'}
+            artifact['calibration_identity']=calibration_identity
+            result['calibration_identity']=calibration_identity
             with capture_feature_events(Path(".artifacts/features"), run_id + "-calibration") as calibration_capture:
                 try:
                     C, cids = build_features(inference_records(calibration_rows), result["feature"], Path(".artifacts/features"))
