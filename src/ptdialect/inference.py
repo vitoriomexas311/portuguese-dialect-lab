@@ -78,18 +78,22 @@ def iter_audio_chunks(path: str | Path, seconds: float = 30):
     with sf.SoundFile(path) as stream:
         rate = stream.samplerate
         frames = max(1, int(round(seconds * rate)))
-        if not len(stream):
-            raise ValueError("Audio file contains no frames")
-        while stream.tell() < len(stream):
-            start = stream.tell() / rate
+        decoded=0
+        while True:
             block = stream.read(frames=frames, dtype="float32", always_2d=True)
-            end = stream.tell() / rate
+            if not len(block):
+                break  # MP3 headers can advertise padding beyond the decoder's EOF.
+            start=decoded/rate
+            decoded+=len(block)
+            end=decoded/rate
             y = block.mean(axis=1)
             if not np.isfinite(y).all():
                 raise ValueError("Audio contains non-finite samples")
             if rate != SAMPLE_RATE:
                 y = librosa.resample(y, orig_sr=rate, target_sr=SAMPLE_RATE)
             yield start, end, np.asarray(y, dtype=np.float32)
+        if not decoded:
+            raise ValueError("Audio file contains no decoded frames")
 
 
 def load_detector(path: str | Path) -> tuple[dict, str]:
