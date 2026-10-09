@@ -1,0 +1,724 @@
+{
+  "both_budget_test_freezes": [
+    "results/full-label/933fc651b696419b/deployment-test-budget-0.8.json",
+    "results/full-label/933fc651b696419b/deployment-test-budget-1.0.json"
+  ],
+  "candidates": [
+    {
+      "actual_predict_seconds": 0.0016155410557985306,
+      "annotation_cost_proxy": {
+        "clips": 246,
+        "condition_audio_seconds": 1179.18,
+        "groups": 21,
+        "ordered_group_digest": "bfd36d85a55d92ad7a1192704edf1dc5af308b35ad073453f5044fce9cb45d1b",
+        "ordered_id_digest": "ed2623fc5e6e002ba6c963c36d312794bdf514d7d630caa89771860a072ecc24",
+        "original_audio_seconds": 1179.18,
+        "per_label": {
+          "pt-BR-sao_paulo_state_self_report": {
+            "clips": 150,
+            "condition_audio_seconds": 704.3759999999999,
+            "groups": 11,
+            "ordered_group_digest": "3f1660535a26fd91cb7e5c658d6ac2d1e951070e3bb038b6ea6512cdd7e353e2",
+            "ordered_id_digest": "20abc7955df67a4bc2f816b95d14951f4d4ae1a3c60f035aa9a26408d641e810",
+            "original_audio_seconds": 704.3759999999999
+          },
+          "pt-BR-south_self_report": {
+            "clips": 96,
+            "condition_audio_seconds": 474.80400000000003,
+            "groups": 10,
+            "ordered_group_digest": "88d4eafd317f02ffa71b1f915dea572f642a39397fa9de3d21602dbbcb5ce005",
+            "ordered_id_digest": "d536e3fb7543aab93384af45e159e62972b61277573ca17985aa9a2089b07c07",
+            "original_audio_seconds": 474.80400000000003
+          }
+        }
+      },
+      "budget": 0.8,
+      "cost": {
+        "components": [
+          "xlsr",
+          "wavlm",
+          "whisper"
+        ],
+        "estimated_rtf": 0.34968100836768534,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "999cc996896fb1846f02fd377344e0a8bbd4a56e5c12aa08854518db6c708290",
+            "event_line": 49,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "xlsr",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "facebook/wav2vec2-xls-r-300m",
+              "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+            "event_line": 46,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "wavlm",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "microsoft/wavlm-base-plus",
+              "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "2402a4243b5972910c6e6dc24248a1bb1d392fa5017ddbb87c1263d445012236",
+            "event_line": 48,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "whisper",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "openai/whisper-small",
+              "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"
+      },
+      "estimated_inference_rtf": 0.3496849537965973,
+      "evidence": "results/full-label/933fc651b696419b/experiments/0-D27-17dec81372/0.8/D27/D27-dev-s42-20261201T214132958610+0000.json",
+      "evidence_sha256": "d51c414266e9819d54b2ad9a7146752202e5ed2964839cb3eb2a92dbe63c0620",
+      "fixed_source_head_rtf": 3.945428911987099e-06,
+      "recipe_id": "0-D27-17dec81372",
+      "score": 0.7788615878503521,
+      "shortlist_order": 0
+    },
+    {
+      "actual_predict_seconds": 0.001505209133028984,
+      "annotation_cost_proxy": {
+        "clips": 272,
+        "condition_audio_seconds": 1324.26,
+        "groups": 27,
+        "ordered_group_digest": "f8ccace803f26b471dd0dd1e13f89eca0eac0d240600016e83e447987bdbfb7e",
+        "ordered_id_digest": "ed7789df355e21a98718d42e8be93d864493a6e51d726f325db5ce8f5a344309",
+        "original_audio_seconds": 1324.26,
+        "per_label": {
+          "pt-BR-sao_paulo_state_self_report": {
+            "clips": 162,
+            "condition_audio_seconds": 762.3359999999996,
+            "groups": 14,
+            "ordered_group_digest": "fef9a05cdbe7f57c5ad4bc23bb7b0178d36806edbc1ab81adbec059049c0ea0c",
+            "ordered_id_digest": "e60494ba8a0273d9df1496f9f627046e87d98e3a324d40e79b8d62d146f6237e",
+            "original_audio_seconds": 762.3359999999996
+          },
+          "pt-BR-south_self_report": {
+            "clips": 110,
+            "condition_audio_seconds": 561.9240000000001,
+            "groups": 13,
+            "ordered_group_digest": "3d8acd7af91ae35ffad0a030123e708597df593814f2e441dd3c83a7c6541fa9",
+            "ordered_id_digest": "a8695f6e6520025c69bf6f565663ff055e090f04e84e89ad3ea74c50647e14ed",
+            "original_audio_seconds": 561.9240000000001
+          }
+        }
+      },
+      "budget": 1.0,
+      "cost": {
+        "components": [
+          "xlsr",
+          "wavlm",
+          "whisper"
+        ],
+        "estimated_rtf": 0.34968100836768534,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "999cc996896fb1846f02fd377344e0a8bbd4a56e5c12aa08854518db6c708290",
+            "event_line": 49,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "xlsr",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "facebook/wav2vec2-xls-r-300m",
+              "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+            "event_line": 46,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "wavlm",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "microsoft/wavlm-base-plus",
+              "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "2402a4243b5972910c6e6dc24248a1bb1d392fa5017ddbb87c1263d445012236",
+            "event_line": 48,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "whisper",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "openai/whisper-small",
+              "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"
+      },
+      "estimated_inference_rtf": 0.3496849537965973,
+      "evidence": "results/full-label/933fc651b696419b/experiments/0-D27-17dec81372/1.0/D27/D27-dev-s42-20261201T214244400534+0000.json",
+      "evidence_sha256": "616b158c0ca212f872dd34c04d9c5450a78a9a082ba0d3124aaf2df2c8841746",
+      "fixed_source_head_rtf": 3.945428911987099e-06,
+      "recipe_id": "0-D27-17dec81372",
+      "score": 0.7806103067372312,
+      "shortlist_order": 0
+    },
+    {
+      "actual_predict_seconds": 0.0017788326367735863,
+      "annotation_cost_proxy": {
+        "clips": 246,
+        "condition_audio_seconds": 1179.18,
+        "groups": 21,
+        "ordered_group_digest": "bfd36d85a55d92ad7a1192704edf1dc5af308b35ad073453f5044fce9cb45d1b",
+        "ordered_id_digest": "ed2623fc5e6e002ba6c963c36d312794bdf514d7d630caa89771860a072ecc24",
+        "original_audio_seconds": 1179.18,
+        "per_label": {
+          "pt-BR-sao_paulo_state_self_report": {
+            "clips": 150,
+            "condition_audio_seconds": 704.3759999999999,
+            "groups": 11,
+            "ordered_group_digest": "3f1660535a26fd91cb7e5c658d6ac2d1e951070e3bb038b6ea6512cdd7e353e2",
+            "ordered_id_digest": "20abc7955df67a4bc2f816b95d14951f4d4ae1a3c60f035aa9a26408d641e810",
+            "original_audio_seconds": 704.3759999999999
+          },
+          "pt-BR-south_self_report": {
+            "clips": 96,
+            "condition_audio_seconds": 474.80400000000003,
+            "groups": 10,
+            "ordered_group_digest": "88d4eafd317f02ffa71b1f915dea572f642a39397fa9de3d21602dbbcb5ce005",
+            "ordered_id_digest": "d536e3fb7543aab93384af45e159e62972b61277573ca17985aa9a2089b07c07",
+            "original_audio_seconds": 474.80400000000003
+          }
+        }
+      },
+      "budget": 0.8,
+      "cost": {
+        "components": [
+          "mfcc"
+        ],
+        "estimated_rtf": 0.0007144041925907869,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "e6fba364d41298399c2f58140f1bfdbab0b0fdc3aa955c59885096ee6b984a08",
+            "event_line": 38,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "mfcc",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "measured inference seconds divided by processed audio seconds"
+      },
+      "estimated_inference_rtf": 0.0007173547191403864,
+      "evidence": "results/full-label/933fc651b696419b/experiments/1-D02-b4460029dd/0.8/D02/D02-dev-s42-20261201T214246822372+0000.json",
+      "evidence_sha256": "803cb071ee7599b1ab4a48973c23a83f1be9a07386f55cbdc1d212f49d6c843c",
+      "fixed_source_head_rtf": 2.950526549599485e-06,
+      "recipe_id": "1-D02-b4460029dd",
+      "score": 0.7005349992709655,
+      "shortlist_order": 1
+    },
+    {
+      "actual_predict_seconds": 0.0018961252644658089,
+      "annotation_cost_proxy": {
+        "clips": 272,
+        "condition_audio_seconds": 1324.26,
+        "groups": 27,
+        "ordered_group_digest": "f8ccace803f26b471dd0dd1e13f89eca0eac0d240600016e83e447987bdbfb7e",
+        "ordered_id_digest": "ed7789df355e21a98718d42e8be93d864493a6e51d726f325db5ce8f5a344309",
+        "original_audio_seconds": 1324.26,
+        "per_label": {
+          "pt-BR-sao_paulo_state_self_report": {
+            "clips": 162,
+            "condition_audio_seconds": 762.3359999999996,
+            "groups": 14,
+            "ordered_group_digest": "fef9a05cdbe7f57c5ad4bc23bb7b0178d36806edbc1ab81adbec059049c0ea0c",
+            "ordered_id_digest": "e60494ba8a0273d9df1496f9f627046e87d98e3a324d40e79b8d62d146f6237e",
+            "original_audio_seconds": 762.3359999999996
+          },
+          "pt-BR-south_self_report": {
+            "clips": 110,
+            "condition_audio_seconds": 561.9240000000001,
+            "groups": 13,
+            "ordered_group_digest": "3d8acd7af91ae35ffad0a030123e708597df593814f2e441dd3c83a7c6541fa9",
+            "ordered_id_digest": "a8695f6e6520025c69bf6f565663ff055e090f04e84e89ad3ea74c50647e14ed",
+            "original_audio_seconds": 561.9240000000001
+          }
+        }
+      },
+      "budget": 1.0,
+      "cost": {
+        "components": [
+          "mfcc"
+        ],
+        "estimated_rtf": 0.0007144041925907869,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "e6fba364d41298399c2f58140f1bfdbab0b0fdc3aa955c59885096ee6b984a08",
+            "event_line": 38,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "mfcc",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "measured inference seconds divided by processed audio seconds"
+      },
+      "estimated_inference_rtf": 0.0007173547191403864,
+      "evidence": "results/full-label/933fc651b696419b/experiments/1-D02-b4460029dd/1.0/D02/D02-dev-s42-20261201T214249989866+0000.json",
+      "evidence_sha256": "f881494d3f0000dd8bf685a06400f5cd1b9b1885de07eba62d72bd8a208a458d",
+      "fixed_source_head_rtf": 2.950526549599485e-06,
+      "recipe_id": "1-D02-b4460029dd",
+      "score": 0.6832848527049945,
+      "shortlist_order": 1
+    },
+    {
+      "actual_predict_seconds": 0.013740208931267262,
+      "annotation_cost_proxy": {
+        "clips": 246,
+        "condition_audio_seconds": 1179.18,
+        "groups": 21,
+        "ordered_group_digest": "bfd36d85a55d92ad7a1192704edf1dc5af308b35ad073453f5044fce9cb45d1b",
+        "ordered_id_digest": "ed2623fc5e6e002ba6c963c36d312794bdf514d7d630caa89771860a072ecc24",
+        "original_audio_seconds": 1179.18,
+        "per_label": {
+          "pt-BR-sao_paulo_state_self_report": {
+            "clips": 150,
+            "condition_audio_seconds": 704.3759999999999,
+            "groups": 11,
+            "ordered_group_digest": "3f1660535a26fd91cb7e5c658d6ac2d1e951070e3bb038b6ea6512cdd7e353e2",
+            "ordered_id_digest": "20abc7955df67a4bc2f816b95d14951f4d4ae1a3c60f035aa9a26408d641e810",
+            "original_audio_seconds": 704.3759999999999
+          },
+          "pt-BR-south_self_report": {
+            "clips": 96,
+            "condition_audio_seconds": 474.80400000000003,
+            "groups": 10,
+            "ordered_group_digest": "88d4eafd317f02ffa71b1f915dea572f642a39397fa9de3d21602dbbcb5ce005",
+            "ordered_id_digest": "d536e3fb7543aab93384af45e159e62972b61277573ca17985aa9a2089b07c07",
+            "original_audio_seconds": 474.80400000000003
+          }
+        }
+      },
+      "budget": 0.8,
+      "cost": {
+        "components": [
+          "wavlm"
+        ],
+        "estimated_rtf": 0.04769861208393164,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+            "event_line": 46,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "wavlm",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "microsoft/wavlm-base-plus",
+              "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "measured inference seconds divided by processed audio seconds"
+      },
+      "estimated_inference_rtf": 0.04772045909976423,
+      "evidence": "results/full-label/933fc651b696419b/experiments/2-D33-680546dbd5/0.8/D33/D33-dev-s42-20261201T214252255559+0000.json",
+      "evidence_sha256": "f28120224db51636486e3c512f1e28879191d6e54c3df8178b6b840624ffb08e",
+      "fixed_source_head_rtf": 2.1847015832593052e-05,
+      "recipe_id": "2-D33-680546dbd5",
+      "score": 0.6999415774099322,
+      "shortlist_order": 2
+    },
+    {
+      "actual_predict_seconds": 0.015210707671940327,
+      "annotation_cost_proxy": {
+        "clips": 272,
+        "condition_audio_seconds": 1324.26,
+        "groups": 27,
+        "ordered_group_digest": "f8ccace803f26b471dd0dd1e13f89eca0eac0d240600016e83e447987bdbfb7e",
+        "ordered_id_digest": "ed7789df355e21a98718d42e8be93d864493a6e51d726f325db5ce8f5a344309",
+        "original_audio_seconds": 1324.26,
+        "per_label": {
+          "pt-BR-sao_paulo_state_self_report": {
+            "clips": 162,
+            "condition_audio_seconds": 762.3359999999996,
+            "groups": 14,
+            "ordered_group_digest": "fef9a05cdbe7f57c5ad4bc23bb7b0178d36806edbc1ab81adbec059049c0ea0c",
+            "ordered_id_digest": "e60494ba8a0273d9df1496f9f627046e87d98e3a324d40e79b8d62d146f6237e",
+            "original_audio_seconds": 762.3359999999996
+          },
+          "pt-BR-south_self_report": {
+            "clips": 110,
+            "condition_audio_seconds": 561.9240000000001,
+            "groups": 13,
+            "ordered_group_digest": "3d8acd7af91ae35ffad0a030123e708597df593814f2e441dd3c83a7c6541fa9",
+            "ordered_id_digest": "a8695f6e6520025c69bf6f565663ff055e090f04e84e89ad3ea74c50647e14ed",
+            "original_audio_seconds": 561.9240000000001
+          }
+        }
+      },
+      "budget": 1.0,
+      "cost": {
+        "components": [
+          "wavlm"
+        ],
+        "estimated_rtf": 0.04769861208393164,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+            "event_line": 46,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "wavlm",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "microsoft/wavlm-base-plus",
+              "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "measured inference seconds divided by processed audio seconds"
+      },
+      "estimated_inference_rtf": 0.04772045909976423,
+      "evidence": "results/full-label/933fc651b696419b/experiments/2-D33-680546dbd5/1.0/D33/D33-dev-s42-20261201T214254802376+0000.json",
+      "evidence_sha256": "f00cdd48dcba6582ba1d286f25c315456171f7833d715f5739af9f9d69206a4d",
+      "fixed_source_head_rtf": 2.1847015832593052e-05,
+      "recipe_id": "2-D33-680546dbd5",
+      "score": 0.7659827251687102,
+      "shortlist_order": 2
+    }
+  ],
+  "code_commit": "02437568ab286f8d2a9708be5f3ff4325afbf1b0",
+  "cost_file_sha256": "da2ac9eeb000d12a60711c07cc624dda41ed871e12bee53b60a3a88c539f9476",
+  "created_at": "2026-12-01T21:43:54.635428+00:00",
+  "original_selection_file": "results/selections/broad2-primary.v1.json",
+  "original_selection_sha256": "933fc651b696419b02ebe788f5fa13b1481d6febeba34a02ea506a1b3ad6bb39",
+  "plan_sha256": "1ad789501e0009f31146a511c18bac64feeece9e39d4cd76e0eef5af2b84e293",
+  "rule": "Original <.005 macro-F1 near-tie rule; qualified inference cost wins, unknown cannot win speed tie; all unknown highest F1. Same-cost highest F1, exact tie original shortlist order then smaller budget.",
+  "schema": "full-label-deployment-choice-v1",
+  "selected": {
+    "actual_predict_seconds": 0.001505209133028984,
+    "annotation_cost_proxy": {
+      "clips": 272,
+      "condition_audio_seconds": 1324.26,
+      "groups": 27,
+      "ordered_group_digest": "f8ccace803f26b471dd0dd1e13f89eca0eac0d240600016e83e447987bdbfb7e",
+      "ordered_id_digest": "ed7789df355e21a98718d42e8be93d864493a6e51d726f325db5ce8f5a344309",
+      "original_audio_seconds": 1324.26,
+      "per_label": {
+        "pt-BR-sao_paulo_state_self_report": {
+          "clips": 162,
+          "condition_audio_seconds": 762.3359999999996,
+          "groups": 14,
+          "ordered_group_digest": "fef9a05cdbe7f57c5ad4bc23bb7b0178d36806edbc1ab81adbec059049c0ea0c",
+          "ordered_id_digest": "e60494ba8a0273d9df1496f9f627046e87d98e3a324d40e79b8d62d146f6237e",
+          "original_audio_seconds": 762.3359999999996
+        },
+        "pt-BR-south_self_report": {
+          "clips": 110,
+          "condition_audio_seconds": 561.9240000000001,
+          "groups": 13,
+          "ordered_group_digest": "3d8acd7af91ae35ffad0a030123e708597df593814f2e441dd3c83a7c6541fa9",
+          "ordered_id_digest": "a8695f6e6520025c69bf6f565663ff055e090f04e84e89ad3ea74c50647e14ed",
+          "original_audio_seconds": 561.9240000000001
+        }
+      }
+    },
+    "budget": 1.0,
+    "cost": {
+      "components": [
+        "xlsr",
+        "wavlm",
+        "whisper"
+      ],
+      "estimated_rtf": 0.34968100836768534,
+      "known": true,
+      "provenance": [
+        {
+          "computed_rows": 558,
+          "event_digest": "999cc996896fb1846f02fd377344e0a8bbd4a56e5c12aa08854518db6c708290",
+          "event_line": 49,
+          "identity": {
+            "device": "cpu",
+            "dtype": "float32",
+            "feature": "xlsr",
+            "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+            "max_seconds": 10,
+            "model_id": "facebook/wav2vec2-xls-r-300m",
+            "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+            "sample_rate": 16000,
+            "schema": "features-v1",
+            "versions": {
+              "librosa": "0.11.0",
+              "numpy": "2.4.6",
+              "soundfile": "0.14.0",
+              "torch": "2.15.0",
+              "transformers": "4.57.6"
+            }
+          }
+        },
+        {
+          "computed_rows": 558,
+          "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+          "event_line": 46,
+          "identity": {
+            "device": "cpu",
+            "dtype": "float32",
+            "feature": "wavlm",
+            "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+            "max_seconds": 10,
+            "model_id": "microsoft/wavlm-base-plus",
+            "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+            "sample_rate": 16000,
+            "schema": "features-v1",
+            "versions": {
+              "librosa": "0.11.0",
+              "numpy": "2.4.6",
+              "soundfile": "0.14.0",
+              "torch": "2.15.0",
+              "transformers": "4.57.6"
+            }
+          }
+        },
+        {
+          "computed_rows": 558,
+          "event_digest": "2402a4243b5972910c6e6dc24248a1bb1d392fa5017ddbb87c1263d445012236",
+          "event_line": 48,
+          "identity": {
+            "device": "cpu",
+            "dtype": "float32",
+            "feature": "whisper",
+            "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+            "max_seconds": 10,
+            "model_id": "openai/whisper-small",
+            "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+            "sample_rate": 16000,
+            "schema": "features-v1",
+            "versions": {
+              "librosa": "0.11.0",
+              "numpy": "2.4.6",
+              "soundfile": "0.14.0",
+              "torch": "2.15.0",
+              "transformers": "4.57.6"
+            }
+          }
+        }
+      ],
+      "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"
+    },
+    "estimated_inference_rtf": 0.3496849537965973,
+    "evidence": "results/full-label/933fc651b696419b/experiments/0-D27-17dec81372/1.0/D27/D27-dev-s42-20261201T214244400534+0000.json",
+    "evidence_sha256": "616b158c0ca212f872dd34c04d9c5450a78a9a082ba0d3124aaf2df2c8841746",
+    "fixed_source_head_rtf": 3.945428911987099e-06,
+    "recipe_id": "0-D27-17dec81372",
+    "score": 0.7806103067372312,
+    "shortlist_order": 0
+  },
+  "selected_recipe": {
+    "estimator_parameters": {},
+    "feature": "multi_encoder",
+    "feature_model_overrides": {},
+    "feature_override_helper_sha256": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+    "feature_revisions": {
+      "facebook/wav2vec2-xls-r-300m": "1a640f32ac3e39899438a2931f9924c02f080a54",
+      "microsoft/wavlm-base-plus": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+      "openai/whisper-small": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "feature_routing": null,
+    "method_id": "D27",
+    "recipe_id": "0-D27-17dec81372",
+    "shortlist_order": 0,
+    "source_classifier_rtf": 3.945428911987099e-06,
+    "source_feature_identities": [
+      {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "xlsr",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 10,
+        "model_id": "facebook/wav2vec2-xls-r-300m",
+        "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "wavlm",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 10,
+        "model_id": "microsoft/wavlm-base-plus",
+        "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "whisper",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 10,
+        "model_id": "openai/whisper-small",
+        "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      }
+    ],
+    "source_identity_binding": "portable_benchmark_identity",
+    "source_path": "results/experiments/D27/D27-dev-s42-20261201T201630743735+0000.json",
+    "source_run_id": "D27-dev-s42-20261201T201630743735+0000",
+    "source_sha256": "4136f1d15b48fc773d16ce189756824423a1af17357398043d313ffb0e705a54"
+  },
+  "test_audio_accessed": false,
+  "test_execution_in_this_helper": false
+}
