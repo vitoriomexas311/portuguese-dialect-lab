@@ -1,0 +1,404 @@
+{
+  "benchmark_identity": "407dadf31e9cc1f3b855caec64c4baf7757238b24960adc2f7a47d34485f8026",
+  "benchmark_track": "primary",
+  "code_commit": "8ac037d11071fe5fcebe98f6662506f66d9c9956",
+  "cost_note": "Existing labels; clip/group/audio totals are annotation proxies, not measured human time or expenditure.",
+  "created_at": "2026-12-01T21:32:10.766625+00:00",
+  "labels": [
+    "pt-BR-sao_paulo_state_self_report",
+    "pt-BR-south_self_report"
+  ],
+  "manifest": ".artifacts/data/benchmark-regional22.jsonl",
+  "manifest_digest": "c2a075a7e0509073ba00d2f78a0798c19a82bfff5008cf93f3cc14cd48b49b73",
+  "private_ids_file": ".artifacts/full-label/933fc651b696419b02ebe788f5fa13b1481d6febeba34a02ea506a1b3ad6bb39/ids.json",
+  "private_ids_sha256": "ee266df812e23f2931bd18dc05c27c3ccdf065362a074f60fd114fbf4494970d",
+  "protocol_sha256": "8691e0aba16f45f14afc87b83c82b38badb0b1fcc79ade175d9f96d0b5a1cd7c",
+  "recipe": {
+    "bootstrap": 0,
+    "duration": 10,
+    "eval_limit": 10000,
+    "fit_seconds": 300,
+    "labeled_fractions": [
+      0.8,
+      1.0
+    ],
+    "seed": 42,
+    "split": "dev",
+    "train_limit": 10000
+  },
+  "recipes": [
+    {
+      "estimator_parameters": {},
+      "feature": "multi_encoder",
+      "feature_model_overrides": {},
+      "feature_override_helper_sha256": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+      "feature_revisions": {
+        "facebook/wav2vec2-xls-r-300m": "1a640f32ac3e39899438a2931f9924c02f080a54",
+        "microsoft/wavlm-base-plus": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+        "openai/whisper-small": "973afd24965f72e36ca33b3055d56a652f456b4d"
+      },
+      "feature_routing": null,
+      "method_id": "D27",
+      "recipe_id": "0-D27-17dec81372",
+      "shortlist_order": 0,
+      "source_classifier_rtf": 3.945428911987099e-06,
+      "source_feature_identities": [
+        {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "xlsr",
+          "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+          "max_seconds": 10,
+          "model_id": "facebook/wav2vec2-xls-r-300m",
+          "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        },
+        {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "wavlm",
+          "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+          "max_seconds": 10,
+          "model_id": "microsoft/wavlm-base-plus",
+          "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        },
+        {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "whisper",
+          "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+          "max_seconds": 10,
+          "model_id": "openai/whisper-small",
+          "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        }
+      ],
+      "source_identity_binding": "portable_benchmark_identity",
+      "source_path": "results/experiments/D27/D27-dev-s42-20261201T201630743735+0000.json",
+      "source_run_id": "D27-dev-s42-20261201T201630743735+0000",
+      "source_sha256": "4136f1d15b48fc773d16ce189756824423a1af17357398043d313ffb0e705a54"
+    },
+    {
+      "estimator_parameters": {},
+      "feature": "mfcc",
+      "feature_model_overrides": {},
+      "feature_override_helper_sha256": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+      "feature_revisions": {},
+      "feature_routing": null,
+      "method_id": "D02",
+      "recipe_id": "1-D02-b4460029dd",
+      "shortlist_order": 1,
+      "source_classifier_rtf": 2.950526549599485e-06,
+      "source_feature_identities": [
+        {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "mfcc",
+          "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+          "max_seconds": 10,
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        }
+      ],
+      "source_identity_binding": "portable_benchmark_identity",
+      "source_path": "results/experiments/D02/D02-dev-s42-20261201T200848313877+0000.json",
+      "source_run_id": "D02-dev-s42-20261201T200848313877+0000",
+      "source_sha256": "c15f1d9f988b7be39c2799f4cbb83f811bb091ab2264935902d3d62199e68952"
+    },
+    {
+      "estimator_parameters": {},
+      "feature": "wavlm",
+      "feature_model_overrides": {},
+      "feature_override_helper_sha256": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+      "feature_revisions": {
+        "microsoft/wavlm-base-plus": "4c66d4806a428f2e922ccfa1a962776e232d487b"
+      },
+      "feature_routing": null,
+      "method_id": "D33",
+      "recipe_id": "2-D33-680546dbd5",
+      "shortlist_order": 2,
+      "source_classifier_rtf": 2.1847015832593052e-05,
+      "source_feature_identities": [
+        {
+          "device": "cpu",
+          "dtype": "float32",
+          "feature": "wavlm",
+          "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+          "max_seconds": 10,
+          "model_id": "microsoft/wavlm-base-plus",
+          "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+          "sample_rate": 16000,
+          "schema": "features-v1",
+          "versions": {
+            "librosa": "0.11.0",
+            "numpy": "2.4.6",
+            "soundfile": "0.14.0",
+            "torch": "2.15.0",
+            "transformers": "4.57.6"
+          }
+        }
+      ],
+      "source_identity_binding": "portable_benchmark_identity",
+      "source_path": "results/experiments/D33/D33-dev-s42-20261201T201636453561+0000.json",
+      "source_run_id": "D33-dev-s42-20261201T201636453561+0000",
+      "source_sha256": "017b456513966f267323e9f12afa441b7ab9f5fc34efaa2fed3aaec1243a7c81"
+    }
+  ],
+  "schema": "full-label-plan-v1",
+  "screening": {
+    "dev": {
+      "clips": 82,
+      "condition_audio_seconds": 443.72,
+      "groups": 10,
+      "ordered_group_digest": "0bd05949dcbfde7f4469eb16573d4619159c05a0a434d304d695fc2a49ca83e1",
+      "ordered_id_digest": "de37f431d6ad441a864dd9887e9086699d1544f55d91d9f5ecf994d75bd16571",
+      "original_audio_seconds": 444.096,
+      "per_label": {
+        "pt-BR-sao_paulo_state_self_report": {
+          "clips": 32,
+          "condition_audio_seconds": 191.188,
+          "groups": 5,
+          "ordered_group_digest": "f04d2077c0ae88004e800fdbcb25f013b9e0fe162c4adf90f8147ca2e0dba2e5",
+          "ordered_id_digest": "1e3796b78b495f530de93428629fc36e994544c2f9ccfb132c30d5e0bb4dd8dc",
+          "original_audio_seconds": 191.484
+        },
+        "pt-BR-south_self_report": {
+          "clips": 50,
+          "condition_audio_seconds": 252.53199999999993,
+          "groups": 5,
+          "ordered_group_digest": "44000e7a0598410b7bb0426d4186c1afac98a6ee73ed5617943a8cae23b6b46c",
+          "ordered_id_digest": "fa72dc9f7ee3afae51db05397ba1b482da318494a67ccb254e6d7546af16f1c3",
+          "original_audio_seconds": 252.6119999999999
+        }
+      }
+    },
+    "labeled": {
+      "clips": 234,
+      "condition_audio_seconds": 1119.4199999999998,
+      "groups": 21,
+      "ordered_group_digest": "63cebc3db226f7b7da4585c3445136f5b63276fe3cf3e1d9cf7523408be66b20",
+      "ordered_id_digest": "01ba469283c1604ce5d5bbf38ca1dc21068be963278eba3453c9eb44b26d639c",
+      "original_audio_seconds": 1119.4199999999998,
+      "per_label": {
+        "pt-BR-sao_paulo_state_self_report": {
+          "clips": 138,
+          "condition_audio_seconds": 644.616,
+          "groups": 11,
+          "ordered_group_digest": "a7ba85646c4e516a2836e34b17ff4336a172e0232a222d21e899fc79ae937cd6",
+          "ordered_id_digest": "85ebf496ce28c1ed722ee1f8977b7b2dfb6a0d212331e855e91938ac5b02f171",
+          "original_audio_seconds": 644.616
+        },
+        "pt-BR-south_self_report": {
+          "clips": 96,
+          "condition_audio_seconds": 474.80400000000003,
+          "groups": 10,
+          "ordered_group_digest": "88d4eafd317f02ffa71b1f915dea572f642a39397fa9de3d21602dbbcb5ce005",
+          "ordered_id_digest": "d536e3fb7543aab93384af45e159e62972b61277573ca17985aa9a2089b07c07",
+          "original_audio_seconds": 474.80400000000003
+        }
+      }
+    }
+  },
+  "screening_complete_attested": true,
+  "selection_file": "results/selections/broad2-primary.v1.json",
+  "selection_sha256": "933fc651b696419b02ebe788f5fa13b1481d6febeba34a02ea506a1b3ad6bb39",
+  "source_sha256": "a10b53e8749839f98a3fbfa2cb6e7c979b50e0877aeea57eddd306499be77706",
+  "test_audio_accessed": false,
+  "variants": {
+    "0.8": {
+      "dev": {
+        "clips": 114,
+        "condition_audio_seconds": 608.4640000000003,
+        "groups": 10,
+        "ordered_group_digest": "3b92b6f2dcc72d32aac18629c6348e2a189e91f5ac16271f26cb8dd6c34a97ae",
+        "ordered_id_digest": "27765059a75920c22cc8b9963c88315042c5eb85ac0e222934a10b86634149ca",
+        "original_audio_seconds": 609.1080000000003,
+        "per_label": {
+          "pt-BR-sao_paulo_state_self_report": {
+            "clips": 32,
+            "condition_audio_seconds": 191.188,
+            "groups": 5,
+            "ordered_group_digest": "f04d2077c0ae88004e800fdbcb25f013b9e0fe162c4adf90f8147ca2e0dba2e5",
+            "ordered_id_digest": "1e3796b78b495f530de93428629fc36e994544c2f9ccfb132c30d5e0bb4dd8dc",
+            "original_audio_seconds": 191.484
+          },
+          "pt-BR-south_self_report": {
+            "clips": 82,
+            "condition_audio_seconds": 417.2760000000001,
+            "groups": 5,
+            "ordered_group_digest": "2c22025182c990c1642e1eccaad064b70eb902ccf58fea146e6482a420be9c80",
+            "ordered_id_digest": "5f59b3b3bb082c04339aeee9dca1c77b9863ba8b32c2d6f5e8e3ab85aa97718d",
+            "original_audio_seconds": 417.6240000000001
+          }
+        }
+      },
+      "dev_vs_screening": {
+        "added_clips": 32,
+        "removed_clips": 0,
+        "same_ordered_ids": false
+      },
+      "labeled": {
+        "clips": 246,
+        "condition_audio_seconds": 1179.18,
+        "groups": 21,
+        "ordered_group_digest": "bfd36d85a55d92ad7a1192704edf1dc5af308b35ad073453f5044fce9cb45d1b",
+        "ordered_id_digest": "ed2623fc5e6e002ba6c963c36d312794bdf514d7d630caa89771860a072ecc24",
+        "original_audio_seconds": 1179.18,
+        "per_label": {
+          "pt-BR-sao_paulo_state_self_report": {
+            "clips": 150,
+            "condition_audio_seconds": 704.3759999999999,
+            "groups": 11,
+            "ordered_group_digest": "3f1660535a26fd91cb7e5c658d6ac2d1e951070e3bb038b6ea6512cdd7e353e2",
+            "ordered_id_digest": "20abc7955df67a4bc2f816b95d14951f4d4ae1a3c60f035aa9a26408d641e810",
+            "original_audio_seconds": 704.3759999999999
+          },
+          "pt-BR-south_self_report": {
+            "clips": 96,
+            "condition_audio_seconds": 474.80400000000003,
+            "groups": 10,
+            "ordered_group_digest": "88d4eafd317f02ffa71b1f915dea572f642a39397fa9de3d21602dbbcb5ce005",
+            "ordered_id_digest": "d536e3fb7543aab93384af45e159e62972b61277573ca17985aa9a2089b07c07",
+            "original_audio_seconds": 474.80400000000003
+          }
+        }
+      },
+      "labeled_vs_screening": {
+        "added_clips": 12,
+        "removed_clips": 0,
+        "same_ordered_ids": false
+      },
+      "pool": {
+        "clips": 26,
+        "condition_audio_seconds": 145.08,
+        "groups": 6,
+        "ordered_group_digest": "1f4e46091cc50f2db2ab9aecd40c6a9e74f28a936908949d15a98edaf7c595bb",
+        "ordered_id_digest": "35e16ec16545629e9aa3f6d7c850816d77bcc7536ea469f44e34d3134a3cc5a4",
+        "original_audio_seconds": 145.08,
+        "per_label": {
+          "pt-BR-sao_paulo_state_self_report": {
+            "clips": 12,
+            "condition_audio_seconds": 57.96000000000001,
+            "groups": 3,
+            "ordered_group_digest": "844120529099354aa8751bc41f0730f4d684abadca4b2d24445100e5e3361609",
+            "ordered_id_digest": "51e6f9b1d0a2781ee38dd7fa3e3483d56c21f4ca2977bddc5cb4c82710a1f928",
+            "original_audio_seconds": 57.96000000000001
+          },
+          "pt-BR-south_self_report": {
+            "clips": 14,
+            "condition_audio_seconds": 87.11999999999999,
+            "groups": 3,
+            "ordered_group_digest": "07a516461962b603abac7652816b72f98304f2f52cbcef86cc4a0e42487098a6",
+            "ordered_id_digest": "0af81ce75bd908219593e3be8c60460ea5bbee5a2a76607fbeeb8dda480bee29",
+            "original_audio_seconds": 87.11999999999999
+          }
+        }
+      }
+    },
+    "1.0": {
+      "dev": {
+        "clips": 114,
+        "condition_audio_seconds": 608.4640000000003,
+        "groups": 10,
+        "ordered_group_digest": "3b92b6f2dcc72d32aac18629c6348e2a189e91f5ac16271f26cb8dd6c34a97ae",
+        "ordered_id_digest": "27765059a75920c22cc8b9963c88315042c5eb85ac0e222934a10b86634149ca",
+        "original_audio_seconds": 609.1080000000003,
+        "per_label": {
+          "pt-BR-sao_paulo_state_self_report": {
+            "clips": 32,
+            "condition_audio_seconds": 191.188,
+            "groups": 5,
+            "ordered_group_digest": "f04d2077c0ae88004e800fdbcb25f013b9e0fe162c4adf90f8147ca2e0dba2e5",
+            "ordered_id_digest": "1e3796b78b495f530de93428629fc36e994544c2f9ccfb132c30d5e0bb4dd8dc",
+            "original_audio_seconds": 191.484
+          },
+          "pt-BR-south_self_report": {
+            "clips": 82,
+            "condition_audio_seconds": 417.2760000000001,
+            "groups": 5,
+            "ordered_group_digest": "2c22025182c990c1642e1eccaad064b70eb902ccf58fea146e6482a420be9c80",
+            "ordered_id_digest": "5f59b3b3bb082c04339aeee9dca1c77b9863ba8b32c2d6f5e8e3ab85aa97718d",
+            "original_audio_seconds": 417.6240000000001
+          }
+        }
+      },
+      "dev_vs_screening": {
+        "added_clips": 32,
+        "removed_clips": 0,
+        "same_ordered_ids": false
+      },
+      "labeled": {
+        "clips": 272,
+        "condition_audio_seconds": 1324.26,
+        "groups": 27,
+        "ordered_group_digest": "f8ccace803f26b471dd0dd1e13f89eca0eac0d240600016e83e447987bdbfb7e",
+        "ordered_id_digest": "ed7789df355e21a98718d42e8be93d864493a6e51d726f325db5ce8f5a344309",
+        "original_audio_seconds": 1324.26,
+        "per_label": {
+          "pt-BR-sao_paulo_state_self_report": {
+            "clips": 162,
+            "condition_audio_seconds": 762.3359999999996,
+            "groups": 14,
+            "ordered_group_digest": "fef9a05cdbe7f57c5ad4bc23bb7b0178d36806edbc1ab81adbec059049c0ea0c",
+            "ordered_id_digest": "e60494ba8a0273d9df1496f9f627046e87d98e3a324d40e79b8d62d146f6237e",
+            "original_audio_seconds": 762.3359999999996
+          },
+          "pt-BR-south_self_report": {
+            "clips": 110,
+            "condition_audio_seconds": 561.9240000000001,
+            "groups": 13,
+            "ordered_group_digest": "3d8acd7af91ae35ffad0a030123e708597df593814f2e441dd3c83a7c6541fa9",
+            "ordered_id_digest": "a8695f6e6520025c69bf6f565663ff055e090f04e84e89ad3ea74c50647e14ed",
+            "original_audio_seconds": 561.9240000000001
+          }
+        }
+      },
+      "labeled_vs_screening": {
+        "added_clips": 38,
+        "removed_clips": 0,
+        "same_ordered_ids": false
+      },
+      "pool": {
+        "clips": 0,
+        "condition_audio_seconds": 0,
+        "groups": 0,
+        "ordered_group_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "ordered_id_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "original_audio_seconds": 0,
+        "per_label": {}
+      }
+    }
+  }
+}
