@@ -45,18 +45,24 @@ def run(manifest, selection_file, *, durations=(3, 10, 30), job_seconds=1800, co
     if any(d not in recipe["duration_seconds"] for d in durations):
         raise ValueError("Duration is outside frozen recipe")
     stop_at = datetime.fromisoformat(DEADLINE).timestamp() - 90*60
-    checkpoint = Path("results/checkpoints") / f"finalists-{Path(selection_file).stem}.json"
-    state = {"started_at": utcnow(), "selection_file": str(selection_file),
-             "selection_sha256": freeze_sha, "jobs": [], "unavailable_conditions": []}
+    checkpoint = Path("results/checkpoints") / f"finalists-{Path(selection_file).stem}-{freeze_sha[:12]}.json"
+    state = json.loads(checkpoint.read_text()) if checkpoint.exists() else {
+        "started_at": utcnow(), "selection_file": str(selection_file),
+        "selection_sha256": freeze_sha, "jobs": [], "unavailable_conditions": []}
+    if state['selection_sha256']!=freeze_sha or Path(state['selection_file']).resolve()!=Path(selection_file).resolve():
+        raise ValueError('Existing finalist checkpoint belongs to another exact freeze')
+    state.pop('finished_at',None);state.pop('stopped_reason',None)
     test_durations = [float(r["duration"]) for r in records if r["split"] == "test"]
-    env = dict(os.environ, PTDIALECT_DEVICE="cpu", OMP_NUM_THREADS="4", OPENBLAS_NUM_THREADS="4",
+    env = dict(os.environ, PTDIALECT_DEVICE="cpu", OMP_NUM_THREADS="4", OPENBLAS_NUM_THREADS="1",
+               MKL_NUM_THREADS='1',VECLIB_MAXIMUM_THREADS='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',
                TOKENIZERS_PARALLELISM="false")
     logs = Path(".artifacts/logs"); logs.mkdir(parents=True, exist_ok=True)
     for duration in durations:
         if not test_durations or max(test_durations) < duration:
-            state["unavailable_conditions"].append({"requested_seconds": duration,
+            unavailable={"requested_seconds": duration,
                 "maximum_test_clip_seconds": max(test_durations, default=0),
-                "reason": "No natural test clip reaches this duration; do not pad or concatenate to invent evidence"})
+                "reason": "No natural test clip reaches this duration; do not pad or concatenate to invent evidence"}
+            if unavailable not in state['unavailable_conditions']:state['unavailable_conditions'].append(unavailable)
             write_json(checkpoint, state)
             continue
         for method in selection["finalists"]:
@@ -72,8 +78,10 @@ def run(manifest, selection_file, *, durations=(3, 10, 30), job_seconds=1800, co
                     return state
                 prior = completed_match(selection, method, seed, duration)
                 if prior:
-                    state["jobs"].append({"method_id": method, "seed": seed, "duration": duration,
-                                          "status": "reused_completed", "evidence": prior})
+                    if not any(j['method_id']==method and j['seed']==seed and j['duration']==duration
+                               and j['status'] in {'finished','reused_completed'} for j in state['jobs']):
+                        state["jobs"].append({"method_id": method, "seed": seed, "duration": duration,
+                                              "status": "reused_completed", "evidence": prior})
                     write_json(checkpoint, state)
                     continue
                 command = [sys.executable, "-m", "ptdialect.cli", "experiment", str(manifest), method,

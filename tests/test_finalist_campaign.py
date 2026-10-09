@@ -68,6 +68,32 @@ class FinalistCampaignTests(unittest.TestCase):
             self.assertEqual(state["jobs"], [])
             self.assertEqual(state["unavailable_conditions"][0]["maximum_test_clip_seconds"], 8)
 
+    def test_separate_duration_calls_preserve_jobs_and_do_not_duplicate_resumes(self):
+        with repository():
+            rows=[dict(id='x',label='A',speaker_id='s',recording_id='s',split='test',duration=10)]
+            write_jsonl('manifest.jsonl',rows)
+            selection=dict(benchmark_identity=benchmark_identity(rows),finalists=['D11'],
+                test_recipe=dict(seeds=[42],duration_seconds=[10,30]))
+            commit_selection(selection)
+            with patch('ptdialect.finalist_campaign.completed_match',return_value='already-verified.json'):
+                first=run('manifest.jsonl','results/freeze.json',durations=[10],commit=False)
+                second=run('manifest.jsonl','results/freeze.json',durations=[30],commit=False)
+                third=run('manifest.jsonl','results/freeze.json',durations=[10],commit=False)
+            self.assertEqual(len(third['jobs']),1);self.assertEqual(len(third['unavailable_conditions']),1)
+            self.assertEqual(first['started_at'],second['started_at'])
+
+    def test_same_basename_different_frozen_selections_get_distinct_checkpoints(self):
+        with repository():
+            rows=[dict(id='x',label='A',speaker_id='s',recording_id='s',split='test',duration=8)]
+            write_jsonl('manifest.jsonl',rows)
+            for directory,method in [('one','D11'),('two','D02')]:
+                path=f'{directory}/same.json'
+                write_json(path,dict(benchmark_identity=benchmark_identity(rows),finalists=[method],test_recipe=dict(seeds=[42],duration_seconds=[30])))
+                subprocess.run(['git','add',path],check=True)
+            subprocess.run(['git','-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','two distinct frozen fixtures'],check=True)
+            for directory in ('one','two'):run('manifest.jsonl',f'{directory}/same.json',durations=[30],commit=False)
+            self.assertEqual(len(list(Path('results/checkpoints').glob('finalists-same-*.json'))),2)
+
 
 if __name__ == "__main__":
     unittest.main()
