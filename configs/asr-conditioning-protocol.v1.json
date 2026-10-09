@@ -1,0 +1,33 @@
+{
+  "schema": "asr-conditioning-protocol-v1",
+  "status": "source-and-protocol-prepared-only",
+  "generic_candidates": ["large-v3", "medium", "parakeet", "qwen3-asr-0.6b", "small"],
+  "generic_requirement": "All five actual completed generic Portuguese ASR runs on identical development IDs, references, labels, grouping and durations; partial results and smoke probes cannot select.",
+  "cohorts": ["national", "fine5"],
+  "sampling": {"split": "dev", "minimum_seconds": 3, "maximum_seconds": 10, "maximum_per_label": 50, "seed": 42},
+  "primary_metric": "speaker_then_label_macro_normalized_wer",
+  "quality_tie_break": "lexical candidate name; no cached or cold-load timing tie-break",
+  "global_selection": "minimum primary metric over all five candidates",
+  "prompt_selection": "minimum primary metric among the three Whisper candidates, independently of global winner",
+  "detector": {
+    "required": "committed chosen validation selection, actual completed canonical seed42/10 held-out test evidence, hash-matching local artifact, exact stored calibration_identity",
+    "training_augmentation": "allowed only if the complete original DEV and TEST identity and split isolation remain unchanged",
+    "calibration": "full original eligible detection DEV, not the shorter ASR subset; exact ordered ID and speaker digests plus speaker-set digest",
+    "map_inputs": ["id", "path", "duration", "start", "end"],
+    "stored_policy": "apply stored temperature and abstention threshold without refitting or override",
+    "unknown": "global generic ASR",
+    "open_set_guarantee": false
+  },
+  "prompt_conditions": ["predicted", "oracle", "wrong"],
+  "wrong_control": "next label in fixed sorted supported label order, wrapping cyclically",
+  "oracle_and_wrong": "DEV-only reference-assisted diagnostic controls, never eligible for deployment selection",
+  "prompt_semantics": "plain Portuguese geographical accent hints for documented corpus categories; no native dialect tokens or 30-dialect coverage claim",
+  "routing": "reuse matched independent generic hypotheses from all five candidates; fit per-label routes on DEV; quality replay only, no switching/loading latency measured",
+  "policy_candidates": ["generic", "predicted_prompt", "predicted_route"],
+  "policy_selection": "strict minimum primary DEV metric; exact ties generic, then predicted_prompt, then predicted_route",
+  "prompt_unknown_policy": "when best Whisper differs from global winner, recompose the deployable prompt candidate from accepted prompted Whisper outputs and global generic abstentions",
+  "uncertainty": {"speaker_bootstrap_resamples": 1000, "seed": 42, "adaptive_selection_correction": false},
+  "english_scope": "This selects Portuguese ASR only. A conditional winner requires actual identical-policy CoVoST DEV50 predictions before English model selection. Generic English scores never validate a conditional cascade.",
+  "sealed_test": "No test selection or decoding in this protocol. Freeze actual DEV policy before any separate ASR test protocol; no English sealed100 access.",
+  "execution": "one model at a time, separate explicit allocation, committed plans and map provenance before prompt/replay jobs; retain failures and choose new output names"
+}

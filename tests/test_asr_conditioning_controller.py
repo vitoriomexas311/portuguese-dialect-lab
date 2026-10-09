@@ -55,6 +55,7 @@ class ConditioningControls(unittest.TestCase):
         write_jsonl(self.directory/'predictions.jsonl',self.rows)
         native={'candidates':{m:{'candidate':{'model':m}} for m in ('small','medium','large-v3','parakeet')}}
         def binding(path):
+            if str(path)==controller.PROTOCOL:return {'schema':'asr-conditioning-protocol-v1','generic_candidates':list(controller.CANDIDATES)},{'path':controller.PROTOCOL,'sha256':'protocol'}
             if str(path)=='native-plan':return native,{'path':'native-plan','sha256':'x'}
             if str(path)=='prompts':return {'A':'Português A.','B':'Português B.'},{'path':'prompts','sha256':'y'}
             return json.loads(Path(path).read_text()),{'path':str(path),'sha256':controller.sha(path)}

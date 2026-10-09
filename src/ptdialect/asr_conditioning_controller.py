@@ -19,6 +19,7 @@ from .native_quality_queue import cohort_identity, selected, sha
 
 METRIC = 'speaker_then_label_macro_normalized_wer'
 CANDIDATES = ('large-v3', 'medium', 'parakeet', 'qwen3-asr-0.6b', 'small')
+PROTOCOL = 'configs/asr-conditioning-protocol.v1.json'
 SOURCES = ('asr_conditioning_controller.py', 'asr_study.py', 'routing_study.py',
            'downstream_comparison.py', 'inference.py', 'extended_features.py',
            'features.py', 'model_variants.py', 'calibration.py', 'runner.py')
@@ -109,6 +110,9 @@ def prepare(manifest, evidence, native_plan, output, prompt_file):
     """Select only after every one of the five fixed candidates is measured."""
     fresh(output)
     plan, plan_binding = bound(native_plan)
+    protocol, protocol_binding = bound(PROTOCOL)
+    if protocol.get('schema')!='asr-conditioning-protocol-v1' or protocol.get('generic_candidates')!=list(CANDIDATES):
+        raise ValueError('Committed five-candidate protocol required')
     cohort = cohort_identity(manifest)
     records = read_jsonl(manifest); expected = selected(records)
     prompts, prompt_binding = bound(prompt_file)
@@ -151,6 +155,7 @@ def prepare(manifest, evidence, native_plan, output, prompt_file):
     result = dict(schema='asr-conditioning-plan-v1', created_at=utcnow(), code_commit=revision(),
         sources=source_pins(), manifest=str(manifest), manifest_sha256=sha(manifest), cohort=cohort,
         generic_evidence=bindings, runtime=runtime, native_plan=plan_binding, prompts=prompt_binding,
+        protocol=protocol_binding,
         global_model=global_model, prompt_model=whisper, routes=routes, split='dev',
         selection_rule='minimum speaker-then-label macro normalized WER; exact ties lexical candidate name',
         wrong_label_order=labels, model_jobs_executed=False,
@@ -165,7 +170,7 @@ def validate_plan(path):
         raise ValueError('Committed conditioning plan/source mismatch')
     if sha(plan['manifest']) != plan['manifest_sha256'] or cohort_identity(plan['manifest']) != plan['cohort']:
         raise ValueError('Conditioning DEV cohort changed')
-    verify_bound(plan['prompts']); verify_bound(plan['native_plan'])
+    verify_bound(plan['prompts']); verify_bound(plan['native_plan']); verify_bound(plan['protocol'])
     if set(plan['generic_evidence']) != set(CANDIDATES):
         raise ValueError('Five matched generic candidates required')
     for binding in plan['generic_evidence'].values():
