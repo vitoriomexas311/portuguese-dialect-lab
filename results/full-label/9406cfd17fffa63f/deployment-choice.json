@@ -1,0 +1,1558 @@
+{
+  "both_budget_test_freezes": [
+    "results/full-label/9406cfd17fffa63f/deployment-test-budget-0.8.json",
+    "results/full-label/9406cfd17fffa63f/deployment-test-budget-1.0.json"
+  ],
+  "candidates": [
+    {
+      "actual_predict_seconds": 0.002142583020031452,
+      "annotation_cost_proxy": {
+        "clips": 327,
+        "condition_audio_seconds": 1537.0840000000005,
+        "groups": 29,
+        "ordered_group_digest": "07ae6652f3b4e9a3a8b951a138afb60b3317c8e53b6b437be8ff1d8984aaec89",
+        "ordered_id_digest": "ed67d8b6c5d9f5c112c98cd1f43ddc133476a13131e88782e15014f04bc79655",
+        "original_audio_seconds": 1537.3440000000005,
+        "per_label": {
+          "pt-BR-interior_sp": {
+            "clips": 65,
+            "condition_audio_seconds": 345.6,
+            "groups": 5,
+            "ordered_group_digest": "4042493edda7a10769d2872e010ce59d5aa6c313d42186775b279c1d978d0336",
+            "ordered_id_digest": "d05dc2392a2445ba8d08720438fcc0a1c5d20ceeefe8ff199d4d1cabc23a66a3",
+            "original_audio_seconds": 345.6
+          },
+          "pt-BR-minas_gerais": {
+            "clips": 64,
+            "condition_audio_seconds": 276.8760000000001,
+            "groups": 6,
+            "ordered_group_digest": "857ff8a61077f07e3dc89bc639e8b588eedf2b2247c8cd9b3e2a6b67b52063a0",
+            "ordered_id_digest": "08ce2a5ca1dcf763227948a62d680f9e355dcc886535331e5f417dfcf05fc9a2",
+            "original_audio_seconds": 276.8760000000001
+          },
+          "pt-BR-nordeste": {
+            "clips": 84,
+            "condition_audio_seconds": 380.1960000000001,
+            "groups": 7,
+            "ordered_group_digest": "a42d011be38af087583d433afb6977238cb4d02f2f51ad01306b925b1ecc5425",
+            "ordered_id_digest": "130f118fb272f9dd560da71166b46ba3ec85b2901866af734b9badf92a16d279",
+            "original_audio_seconds": 380.1960000000001
+          },
+          "pt-BR-rio_janeiro": {
+            "clips": 72,
+            "condition_audio_seconds": 335.44,
+            "groups": 8,
+            "ordered_group_digest": "e852c9007ec30279dfdaf632207fa7f840da76220a3f0699f902fa36f0521ff0",
+            "ordered_id_digest": "19551baf58a5a8b423ce5beeb84057bfdabefde120e9e451fd4369b5b40f1369",
+            "original_audio_seconds": 335.70000000000005
+          },
+          "pt-BR-sao_paulo": {
+            "clips": 42,
+            "condition_audio_seconds": 198.972,
+            "groups": 3,
+            "ordered_group_digest": "5a3e1ef45eb8feec9f3cc0623315f19ccfbed15e98b23d89c7239284046d7925",
+            "ordered_id_digest": "ecff1c97f6fe061d81c7d2c01574dfbf951c90e2127f8d8774636ce63dc2b96c",
+            "original_audio_seconds": 198.972
+          }
+        }
+      },
+      "budget": 0.8,
+      "cost": {
+        "components": [
+          "xlsr",
+          "wavlm",
+          "whisper"
+        ],
+        "estimated_rtf": 0.34968100836768534,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "999cc996896fb1846f02fd377344e0a8bbd4a56e5c12aa08854518db6c708290",
+            "event_line": 49,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "xlsr",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "facebook/wav2vec2-xls-r-300m",
+              "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+            "event_line": 46,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "wavlm",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "microsoft/wavlm-base-plus",
+              "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "2402a4243b5972910c6e6dc24248a1bb1d392fa5017ddbb87c1263d445012236",
+            "event_line": 48,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "whisper",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "openai/whisper-small",
+              "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"
+      },
+      "estimated_inference_rtf": 0.34968425595642044,
+      "evidence": "results/full-label/9406cfd17fffa63f/experiments/0-D27-17dec81372/0.8/D27/D27-dev-s42-20261201T214049656697+0000.json",
+      "evidence_sha256": "0ddf5e4d6db25ff94724d1a426e22acf191af8d1abe43244b4759b074ab7265f",
+      "fixed_source_head_rtf": 3.2475887351265585e-06,
+      "recipe_id": "0-D27-17dec81372",
+      "score": 0.5148383458316067,
+      "shortlist_order": 0
+    },
+    {
+      "actual_predict_seconds": 0.002024292014539242,
+      "annotation_cost_proxy": {
+        "clips": 416,
+        "condition_audio_seconds": 1954.8919999999996,
+        "groups": 36,
+        "ordered_group_digest": "5aad69455a8f1b926a9a946977694463410c569220a8640b00a00be7012e8a38",
+        "ordered_id_digest": "766ba3536d79a09de63318b6e1a1364726583f44a37fa33b4cce3de6e8f7a1be",
+        "original_audio_seconds": 1955.6279999999997,
+        "per_label": {
+          "pt-BR-interior_sp": {
+            "clips": 79,
+            "condition_audio_seconds": 414.18,
+            "groups": 6,
+            "ordered_group_digest": "01f86d6eb4e6b42cf1d1ebaccb54703b61cf1b28808438ac6ff051de9f8c2000",
+            "ordered_id_digest": "8c01a39b340ee4ec8fc3315e16a7afc488ffa55e562cfc06929cacf25b194adf",
+            "original_audio_seconds": 414.18
+          },
+          "pt-BR-minas_gerais": {
+            "clips": 74,
+            "condition_audio_seconds": 330.44399999999996,
+            "groups": 7,
+            "ordered_group_digest": "75f543d1f26ef78a436e2146fefe67e6d7d87c96fb694263e216725aa3d727cb",
+            "ordered_id_digest": "a3ee12ab88156a1df05387149f9588966090b6ebb515a6ba31ebc3eab42fdf51",
+            "original_audio_seconds": 330.44399999999996
+          },
+          "pt-BR-nordeste": {
+            "clips": 105,
+            "condition_audio_seconds": 467.208,
+            "groups": 9,
+            "ordered_group_digest": "6dbe767c805303350cce0a644bf960c62f9b70eacf70e523ad2ae78c42ea78be",
+            "ordered_id_digest": "811413b27b25909116e8bf047d253d0a797dbf2a60a9429dce8577593bf6fd9c",
+            "original_audio_seconds": 467.208
+          },
+          "pt-BR-rio_janeiro": {
+            "clips": 112,
+            "condition_audio_seconds": 514.504,
+            "groups": 10,
+            "ordered_group_digest": "5b99a8f9250f077f53cd772d4538d23ed8bf35036a0dcda58ed0dfbf9711242a",
+            "ordered_id_digest": "be3ce2f4b796c298ab67749158cf4579f58404bc278ce13f39a32c51ccd6d415",
+            "original_audio_seconds": 514.764
+          },
+          "pt-BR-sao_paulo": {
+            "clips": 46,
+            "condition_audio_seconds": 228.55599999999995,
+            "groups": 4,
+            "ordered_group_digest": "42b3ee2885075792f722e56073543d7d62c70c37dc3ca3d30335b49364c54973",
+            "ordered_id_digest": "bc429cb086cd318768be29240200efe4528086c8987b685e50f2506135815050",
+            "original_audio_seconds": 229.03199999999995
+          }
+        }
+      },
+      "budget": 1.0,
+      "cost": {
+        "components": [
+          "xlsr",
+          "wavlm",
+          "whisper"
+        ],
+        "estimated_rtf": 0.34968100836768534,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "999cc996896fb1846f02fd377344e0a8bbd4a56e5c12aa08854518db6c708290",
+            "event_line": 49,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "xlsr",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "facebook/wav2vec2-xls-r-300m",
+              "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+            "event_line": 46,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "wavlm",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "microsoft/wavlm-base-plus",
+              "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "2402a4243b5972910c6e6dc24248a1bb1d392fa5017ddbb87c1263d445012236",
+            "event_line": 48,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "whisper",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "openai/whisper-small",
+              "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"
+      },
+      "estimated_inference_rtf": 0.34968425595642044,
+      "evidence": "results/full-label/9406cfd17fffa63f/experiments/0-D27-17dec81372/1.0/D27/D27-dev-s42-20261201T214052401010+0000.json",
+      "evidence_sha256": "3a1d0d39cb0cae8aea9a9c4882390ec106f199c234c8aa9b573bc586f162616b",
+      "fixed_source_head_rtf": 3.2475887351265585e-06,
+      "recipe_id": "0-D27-17dec81372",
+      "score": 0.36471505473610727,
+      "shortlist_order": 0
+    },
+    {
+      "actual_predict_seconds": 0.002315625548362732,
+      "annotation_cost_proxy": {
+        "clips": 327,
+        "condition_audio_seconds": 1537.0840000000005,
+        "groups": 29,
+        "ordered_group_digest": "07ae6652f3b4e9a3a8b951a138afb60b3317c8e53b6b437be8ff1d8984aaec89",
+        "ordered_id_digest": "ed67d8b6c5d9f5c112c98cd1f43ddc133476a13131e88782e15014f04bc79655",
+        "original_audio_seconds": 1537.3440000000005,
+        "per_label": {
+          "pt-BR-interior_sp": {
+            "clips": 65,
+            "condition_audio_seconds": 345.6,
+            "groups": 5,
+            "ordered_group_digest": "4042493edda7a10769d2872e010ce59d5aa6c313d42186775b279c1d978d0336",
+            "ordered_id_digest": "d05dc2392a2445ba8d08720438fcc0a1c5d20ceeefe8ff199d4d1cabc23a66a3",
+            "original_audio_seconds": 345.6
+          },
+          "pt-BR-minas_gerais": {
+            "clips": 64,
+            "condition_audio_seconds": 276.8760000000001,
+            "groups": 6,
+            "ordered_group_digest": "857ff8a61077f07e3dc89bc639e8b588eedf2b2247c8cd9b3e2a6b67b52063a0",
+            "ordered_id_digest": "08ce2a5ca1dcf763227948a62d680f9e355dcc886535331e5f417dfcf05fc9a2",
+            "original_audio_seconds": 276.8760000000001
+          },
+          "pt-BR-nordeste": {
+            "clips": 84,
+            "condition_audio_seconds": 380.1960000000001,
+            "groups": 7,
+            "ordered_group_digest": "a42d011be38af087583d433afb6977238cb4d02f2f51ad01306b925b1ecc5425",
+            "ordered_id_digest": "130f118fb272f9dd560da71166b46ba3ec85b2901866af734b9badf92a16d279",
+            "original_audio_seconds": 380.1960000000001
+          },
+          "pt-BR-rio_janeiro": {
+            "clips": 72,
+            "condition_audio_seconds": 335.44,
+            "groups": 8,
+            "ordered_group_digest": "e852c9007ec30279dfdaf632207fa7f840da76220a3f0699f902fa36f0521ff0",
+            "ordered_id_digest": "19551baf58a5a8b423ce5beeb84057bfdabefde120e9e451fd4369b5b40f1369",
+            "original_audio_seconds": 335.70000000000005
+          },
+          "pt-BR-sao_paulo": {
+            "clips": 42,
+            "condition_audio_seconds": 198.972,
+            "groups": 3,
+            "ordered_group_digest": "5a3e1ef45eb8feec9f3cc0623315f19ccfbed15e98b23d89c7239284046d7925",
+            "ordered_id_digest": "ecff1c97f6fe061d81c7d2c01574dfbf951c90e2127f8d8774636ce63dc2b96c",
+            "original_audio_seconds": 198.972
+          }
+        }
+      },
+      "budget": 0.8,
+      "cost": {
+        "components": [
+          "xlsr",
+          "wavlm",
+          "whisper"
+        ],
+        "estimated_rtf": 0.34968100836768534,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "999cc996896fb1846f02fd377344e0a8bbd4a56e5c12aa08854518db6c708290",
+            "event_line": 49,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "xlsr",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "facebook/wav2vec2-xls-r-300m",
+              "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+            "event_line": 46,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "wavlm",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "microsoft/wavlm-base-plus",
+              "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "2402a4243b5972910c6e6dc24248a1bb1d392fa5017ddbb87c1263d445012236",
+            "event_line": 48,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "whisper",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "openai/whisper-small",
+              "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"
+      },
+      "estimated_inference_rtf": 0.349685474992527,
+      "evidence": "results/full-label/9406cfd17fffa63f/experiments/1-D36-790f58c5f4/0.8/D36/D36-dev-s42-20261201T214055131431+0000.json",
+      "evidence_sha256": "40c2e4bf92140576c6dc7ec8338c47d1b799d62ad76de018da0434d15831881d",
+      "fixed_source_head_rtf": 4.466624841640111e-06,
+      "recipe_id": "1-D36-790f58c5f4",
+      "score": 0.5027168588692212,
+      "shortlist_order": 1
+    },
+    {
+      "actual_predict_seconds": 0.0017552077770233154,
+      "annotation_cost_proxy": {
+        "clips": 416,
+        "condition_audio_seconds": 1954.8919999999996,
+        "groups": 36,
+        "ordered_group_digest": "5aad69455a8f1b926a9a946977694463410c569220a8640b00a00be7012e8a38",
+        "ordered_id_digest": "766ba3536d79a09de63318b6e1a1364726583f44a37fa33b4cce3de6e8f7a1be",
+        "original_audio_seconds": 1955.6279999999997,
+        "per_label": {
+          "pt-BR-interior_sp": {
+            "clips": 79,
+            "condition_audio_seconds": 414.18,
+            "groups": 6,
+            "ordered_group_digest": "01f86d6eb4e6b42cf1d1ebaccb54703b61cf1b28808438ac6ff051de9f8c2000",
+            "ordered_id_digest": "8c01a39b340ee4ec8fc3315e16a7afc488ffa55e562cfc06929cacf25b194adf",
+            "original_audio_seconds": 414.18
+          },
+          "pt-BR-minas_gerais": {
+            "clips": 74,
+            "condition_audio_seconds": 330.44399999999996,
+            "groups": 7,
+            "ordered_group_digest": "75f543d1f26ef78a436e2146fefe67e6d7d87c96fb694263e216725aa3d727cb",
+            "ordered_id_digest": "a3ee12ab88156a1df05387149f9588966090b6ebb515a6ba31ebc3eab42fdf51",
+            "original_audio_seconds": 330.44399999999996
+          },
+          "pt-BR-nordeste": {
+            "clips": 105,
+            "condition_audio_seconds": 467.208,
+            "groups": 9,
+            "ordered_group_digest": "6dbe767c805303350cce0a644bf960c62f9b70eacf70e523ad2ae78c42ea78be",
+            "ordered_id_digest": "811413b27b25909116e8bf047d253d0a797dbf2a60a9429dce8577593bf6fd9c",
+            "original_audio_seconds": 467.208
+          },
+          "pt-BR-rio_janeiro": {
+            "clips": 112,
+            "condition_audio_seconds": 514.504,
+            "groups": 10,
+            "ordered_group_digest": "5b99a8f9250f077f53cd772d4538d23ed8bf35036a0dcda58ed0dfbf9711242a",
+            "ordered_id_digest": "be3ce2f4b796c298ab67749158cf4579f58404bc278ce13f39a32c51ccd6d415",
+            "original_audio_seconds": 514.764
+          },
+          "pt-BR-sao_paulo": {
+            "clips": 46,
+            "condition_audio_seconds": 228.55599999999995,
+            "groups": 4,
+            "ordered_group_digest": "42b3ee2885075792f722e56073543d7d62c70c37dc3ca3d30335b49364c54973",
+            "ordered_id_digest": "bc429cb086cd318768be29240200efe4528086c8987b685e50f2506135815050",
+            "original_audio_seconds": 229.03199999999995
+          }
+        }
+      },
+      "budget": 1.0,
+      "cost": {
+        "components": [
+          "xlsr",
+          "wavlm",
+          "whisper"
+        ],
+        "estimated_rtf": 0.34968100836768534,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "999cc996896fb1846f02fd377344e0a8bbd4a56e5c12aa08854518db6c708290",
+            "event_line": 49,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "xlsr",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "facebook/wav2vec2-xls-r-300m",
+              "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+            "event_line": 46,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "wavlm",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "microsoft/wavlm-base-plus",
+              "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "2402a4243b5972910c6e6dc24248a1bb1d392fa5017ddbb87c1263d445012236",
+            "event_line": 48,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "whisper",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "openai/whisper-small",
+              "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          }
+        ],
+        "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"
+      },
+      "estimated_inference_rtf": 0.349685474992527,
+      "evidence": "results/full-label/9406cfd17fffa63f/experiments/1-D36-790f58c5f4/1.0/D36/D36-dev-s42-20261201T214057838581+0000.json",
+      "evidence_sha256": "c1cdc4b1432f0c9689d82980b30ff8f00bf70b4dcaef6232cde6cfb4d76521d2",
+      "fixed_source_head_rtf": 4.466624841640111e-06,
+      "recipe_id": "1-D36-790f58c5f4",
+      "score": 0.43649515266250305,
+      "shortlist_order": 1
+    },
+    {
+      "actual_predict_seconds": 0.0025515416637063026,
+      "annotation_cost_proxy": {
+        "clips": 327,
+        "condition_audio_seconds": 1537.0840000000005,
+        "groups": 29,
+        "ordered_group_digest": "07ae6652f3b4e9a3a8b951a138afb60b3317c8e53b6b437be8ff1d8984aaec89",
+        "ordered_id_digest": "ed67d8b6c5d9f5c112c98cd1f43ddc133476a13131e88782e15014f04bc79655",
+        "original_audio_seconds": 1537.3440000000005,
+        "per_label": {
+          "pt-BR-interior_sp": {
+            "clips": 65,
+            "condition_audio_seconds": 345.6,
+            "groups": 5,
+            "ordered_group_digest": "4042493edda7a10769d2872e010ce59d5aa6c313d42186775b279c1d978d0336",
+            "ordered_id_digest": "d05dc2392a2445ba8d08720438fcc0a1c5d20ceeefe8ff199d4d1cabc23a66a3",
+            "original_audio_seconds": 345.6
+          },
+          "pt-BR-minas_gerais": {
+            "clips": 64,
+            "condition_audio_seconds": 276.8760000000001,
+            "groups": 6,
+            "ordered_group_digest": "857ff8a61077f07e3dc89bc639e8b588eedf2b2247c8cd9b3e2a6b67b52063a0",
+            "ordered_id_digest": "08ce2a5ca1dcf763227948a62d680f9e355dcc886535331e5f417dfcf05fc9a2",
+            "original_audio_seconds": 276.8760000000001
+          },
+          "pt-BR-nordeste": {
+            "clips": 84,
+            "condition_audio_seconds": 380.1960000000001,
+            "groups": 7,
+            "ordered_group_digest": "a42d011be38af087583d433afb6977238cb4d02f2f51ad01306b925b1ecc5425",
+            "ordered_id_digest": "130f118fb272f9dd560da71166b46ba3ec85b2901866af734b9badf92a16d279",
+            "original_audio_seconds": 380.1960000000001
+          },
+          "pt-BR-rio_janeiro": {
+            "clips": 72,
+            "condition_audio_seconds": 335.44,
+            "groups": 8,
+            "ordered_group_digest": "e852c9007ec30279dfdaf632207fa7f840da76220a3f0699f902fa36f0521ff0",
+            "ordered_id_digest": "19551baf58a5a8b423ce5beeb84057bfdabefde120e9e451fd4369b5b40f1369",
+            "original_audio_seconds": 335.70000000000005
+          },
+          "pt-BR-sao_paulo": {
+            "clips": 42,
+            "condition_audio_seconds": 198.972,
+            "groups": 3,
+            "ordered_group_digest": "5a3e1ef45eb8feec9f3cc0623315f19ccfbed15e98b23d89c7239284046d7925",
+            "ordered_id_digest": "ecff1c97f6fe061d81c7d2c01574dfbf951c90e2127f8d8774636ce63dc2b96c",
+            "original_audio_seconds": 198.972
+          }
+        }
+      },
+      "budget": 0.8,
+      "cost": {
+        "components": [
+          "xlsr",
+          "wavlm",
+          "whisper",
+          "qwen_encoder"
+        ],
+        "estimated_rtf": 0.35897834966995196,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "999cc996896fb1846f02fd377344e0a8bbd4a56e5c12aa08854518db6c708290",
+            "event_line": 49,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "xlsr",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "facebook/wav2vec2-xls-r-300m",
+              "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+            "event_line": 46,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "wavlm",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "microsoft/wavlm-base-plus",
+              "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "2402a4243b5972910c6e6dc24248a1bb1d392fa5017ddbb87c1263d445012236",
+            "event_line": 48,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "whisper",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "openai/whisper-small",
+              "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 615,
+            "event_digest": "e3a09146c216be388f8487afb08604bc66a21800d2a1c21d071b07606ccb29b8",
+            "event_line": 157,
+            "identity": {
+              "device": "mlx-metal",
+              "dtype": "float16 encoder;float32 pooling/cache",
+              "feature": "qwen_encoder",
+              "feature_width": 2048,
+              "frontend": "audited community native128mel400FFT160hop;natural-frame-length",
+              "implementation_sha256": "a98c9b1f13864492272768b6aee2d907af1bf2eeaa938aa422e39b3c2f671871",
+              "implementation_sources": {
+                "feature_dispatch.py": "d565d8f8e1c4a18de694d4371c6de7bf94dbc51f904411cbe3be7e216b0b4542",
+                "mlx_features.py": "35afa7fddc2f35ca26df25d524ad35d9971dd99d61b77141009984d8e481cac2",
+                "mlx_runtime.py": "0175d689513dd84731835b126bbdb52bbc380546ae86fd404c2325a979b77187"
+              },
+              "max_seconds": 10.0,
+              "model_files_digest": "c1afc6940f69ede1a11c674326144c04b549669b0fbf8a4a9e47fe5f1299c6ce",
+              "model_id": "Qwen/Qwen3-ASR-0.6B",
+              "pooling": "mean and population std over only output_lens valid projected audio_tower states",
+              "revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+              "runtime_descriptor": {
+                "platform": "macOS-14.8.4-arm64-arm-64bit",
+                "python": "3.11.18 (main, Nov 24 2026, 16:50:12) [Clang 23.1.3 ]",
+                "source_files": [
+                  {
+                    "bytes": 10756,
+                    "path": "mlx_qwen3_asr-0.4.4.dist-info/licenses/LICENSE",
+                    "sha256": "b1bf3235db81e05ddee37f4734454807b3a6b2c72b68b2cf1cd6af6cc30baee0"
+                  },
+                  {
+                    "bytes": 541,
+                    "path": "mlx_qwen3_asr/__init__.py",
+                    "sha256": "ab5a4f7c92f29e2ee429b60a75982d1b2096d6ed9aef6d80e0671c4b00c3290b"
+                  },
+                  {
+                    "bytes": 172,
+                    "path": "mlx_qwen3_asr/__main__.py",
+                    "sha256": "d03203978daf18b8201c8bd9347f714394ff797b39a8ec288348ab15ab6c174c"
+                  },
+                  {
+                    "bytes": 22,
+                    "path": "mlx_qwen3_asr/_version.py",
+                    "sha256": "e86fe0897e9472ec1ea3bc393a27eda1799b34ba2a894feca1726853c6a22e66"
+                  },
+                  {
+                    "bytes": 275834,
+                    "path": "mlx_qwen3_asr/assets/korean_dict_jieba.dict",
+                    "sha256": "cc157a9ab78f92bf11ed98a69b285768d6627cf5cd57a581e6c06693effce37d"
+                  },
+                  {
+                    "bytes": 103180,
+                    "path": "mlx_qwen3_asr/assets/mel_filters.npz",
+                    "sha256": "084872864fd3534f82076964b27ae0af92cf8ead8585200232b3c66a3703d1cf"
+                  },
+                  {
+                    "bytes": 2406,
+                    "path": "mlx_qwen3_asr/attention.py",
+                    "sha256": "18f9c200a22c53e0bbd54ee7989d9b4a8181a397a60158d25e5b657cfad7ce5f"
+                  },
+                  {
+                    "bytes": 17417,
+                    "path": "mlx_qwen3_asr/audio.py",
+                    "sha256": "0e8be26ab99d14f26bdbb91f888583d940306f28abd76cdc13b6e99c4f9f2be6"
+                  },
+                  {
+                    "bytes": 1637,
+                    "path": "mlx_qwen3_asr/cache_utils.py",
+                    "sha256": "c237bc7c23f40e622c5bd338650820556ecb40295eb156f0a42a69d846839922"
+                  },
+                  {
+                    "bytes": 3155,
+                    "path": "mlx_qwen3_asr/chunking.py",
+                    "sha256": "b414495f8ceb5797b7ad4e32d07d017687e84bd5321ae0c56f500b4cf412d9a7"
+                  },
+                  {
+                    "bytes": 30787,
+                    "path": "mlx_qwen3_asr/cli.py",
+                    "sha256": "d154ae1058301bc62a3a1e9673af4a20cf200808800040b22c137528991e08ac"
+                  },
+                  {
+                    "bytes": 8021,
+                    "path": "mlx_qwen3_asr/config.py",
+                    "sha256": "d6ec7d76c488caf508ae56f184384e85db65d9925708efc9c302c0a88fb4ef0c"
+                  },
+                  {
+                    "bytes": 3317,
+                    "path": "mlx_qwen3_asr/convert.py",
+                    "sha256": "ae14f0fdd17a96c6cadc27fb53bbb0cece9640d6a0a7630a2f64277174918994"
+                  },
+                  {
+                    "bytes": 17389,
+                    "path": "mlx_qwen3_asr/decoder.py",
+                    "sha256": "3dc7fdc9d605736c333bc142eda62227666d0150fe25386350418a08055c66cd"
+                  },
+                  {
+                    "bytes": 21131,
+                    "path": "mlx_qwen3_asr/diarization.py",
+                    "sha256": "ef6843d196907b2d8e8f3e20f6bf6caf1e666ab5a9899bc102eadabf1df96a70"
+                  },
+                  {
+                    "bytes": 22801,
+                    "path": "mlx_qwen3_asr/encoder.py",
+                    "sha256": "23944d9c6cd446e9dff1c28bb38a7e7deccd7f9fa1f3fff94e39545212b0db93"
+                  },
+                  {
+                    "bytes": 14474,
+                    "path": "mlx_qwen3_asr/forced_aligner.py",
+                    "sha256": "04c6add8512eb7ff29aa5943b94bcd8879c25aeaf5699488301e8efaa7d8ca2b"
+                  },
+                  {
+                    "bytes": 19061,
+                    "path": "mlx_qwen3_asr/generate.py",
+                    "sha256": "b317a31ed9312f469c2883eaf1810c61b9a08d47332450d21afd24853909d016"
+                  },
+                  {
+                    "bytes": 13200,
+                    "path": "mlx_qwen3_asr/load_models.py",
+                    "sha256": "3dfdefaf5ea1c71943245ef7363977e5a04745f3010528b461e6f78949007449"
+                  },
+                  {
+                    "bytes": 14801,
+                    "path": "mlx_qwen3_asr/model.py",
+                    "sha256": "3d17f166e228c94b1df6fe68f64284c73013cd06bb7a6bb04e013fe4d94cfd43"
+                  },
+                  {
+                    "bytes": 6146,
+                    "path": "mlx_qwen3_asr/mrope.py",
+                    "sha256": "1c0956f77999f9e8a278543564d125c57be03c5a6a867bb6ed7479517ff8f2fe"
+                  },
+                  {
+                    "bytes": 0,
+                    "path": "mlx_qwen3_asr/py.typed",
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                    "bytes": 30398,
+                    "path": "mlx_qwen3_asr/server.py",
+                    "sha256": "7256b696b9ee6824f0cd6e65454cf53ff70389dd1077592793d2bd4a4a9a92ff"
+                  },
+                  {
+                    "bytes": 8511,
+                    "path": "mlx_qwen3_asr/session.py",
+                    "sha256": "0656c2659945cdd1bb07ee242fb26eb05769931d7ed1fa3a6971897703a81f71"
+                  },
+                  {
+                    "bytes": 39085,
+                    "path": "mlx_qwen3_asr/streaming.py",
+                    "sha256": "1425faacc7450e2ce5f183d4aa21bd560602aa5d196022d11ef957b8f76ff6f4"
+                  },
+                  {
+                    "bytes": 21158,
+                    "path": "mlx_qwen3_asr/tokenizer.py",
+                    "sha256": "68ff4e357a7142fc47343f488fef392b796eb5017fe7b07742959effc9fd31fa"
+                  },
+                  {
+                    "bytes": 28518,
+                    "path": "mlx_qwen3_asr/transcribe.py",
+                    "sha256": "5468f0c1dcf9bb4c5055f4a88c964e4872a18d572cd80f8740b4dbb88bb93162"
+                  },
+                  {
+                    "bytes": 12030,
+                    "path": "mlx_qwen3_asr/writers.py",
+                    "sha256": "d3d4c8de4af3bfed5f6e8976af9bc18b5712a86f62cccab013603556458bc045"
+                  }
+                ],
+                "source_tree_sha256": "3314a4e18d71916d2b8e5d9a81c50e31035ea858fb0231e3aa9ed481d3b08ad4",
+                "versions": {
+                  "PyYAML": "6.0.4",
+                  "anyio": "4.16.0",
+                  "cffi": "2.1.1",
+                  "click": "8.5.1",
+                  "filelock": "4.3.2",
+                  "fsspec": "2026.9.0",
+                  "h11": "0.16.0",
+                  "hf-xet": "1.8.0",
+                  "httpcore2": "2.17.0",
+                  "httpx2": "2.17.0",
+                  "huggingface_hub": "2.5.0",
+                  "idna": "3.20",
+                  "mlx": "0.32.5",
+                  "mlx-metal": "0.32.5",
+                  "mlx-qwen3-asr": "0.4.4",
+                  "numpy": "2.4.6",
+                  "packaging": "26.4",
+                  "pycparser": "3.12",
+                  "regex": "2026.11.30",
+                  "soundfile": "0.14.0",
+                  "tqdm": "4.70.1",
+                  "truststore": "0.10.5",
+                  "typing_extensions": "4.16.0"
+                }
+              },
+              "runtime_platform": "macOS-14.8.4-arm64-arm-64bit",
+              "runtime_python": "3.11.18 (main, Nov 24 2026, 16:50:12) [Clang 23.1.3 ]",
+              "runtime_source_tree_sha256": "3314a4e18d71916d2b8e5d9a81c50e31035ea858fb0231e3aa9ed481d3b08ad4",
+              "sample_rate": 16000,
+              "schema": "qwen-mlx-features-v1",
+              "versions": {
+                "PyYAML": "6.0.4",
+                "anyio": "4.16.0",
+                "cffi": "2.1.1",
+                "click": "8.5.1",
+                "filelock": "4.3.2",
+                "fsspec": "2026.9.0",
+                "h11": "0.16.0",
+                "hf-xet": "1.8.0",
+                "httpcore2": "2.17.0",
+                "httpx2": "2.17.0",
+                "huggingface_hub": "2.5.0",
+                "idna": "3.20",
+                "mlx": "0.32.5",
+                "mlx-metal": "0.32.5",
+                "mlx-qwen3-asr": "0.4.4",
+                "numpy": "2.4.6",
+                "packaging": "26.4",
+                "pycparser": "3.12",
+                "regex": "2026.11.30",
+                "soundfile": "0.14.0",
+                "tqdm": "4.70.1",
+                "truststore": "0.10.5",
+                "typing_extensions": "4.16.0"
+              },
+              "waveform_preprocessing_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "waveform_versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              },
+              "weight_sha256": "79d6cbd4c98c7bbffe9db2edac07f56cd6637d0d5944b27f6c2b8353840323ea"
+            }
+          }
+        ],
+        "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"
+      },
+      "estimated_inference_rtf": 0.3589824563052742,
+      "evidence": "results/full-label/9406cfd17fffa63f/experiments/2-D38-14ae3b40ed/0.8/D38/D38-dev-s42-20261201T214100581002+0000.json",
+      "evidence_sha256": "6c59dc7ed55f2d1f92b6f06e17bbd32e68affd24de92d2bdd758d44bf35cb1d7",
+      "fixed_source_head_rtf": 4.106635322267731e-06,
+      "recipe_id": "2-D38-14ae3b40ed",
+      "score": 0.46917086520173623,
+      "shortlist_order": 2
+    },
+    {
+      "actual_predict_seconds": 0.0023237084969878197,
+      "annotation_cost_proxy": {
+        "clips": 416,
+        "condition_audio_seconds": 1954.8919999999996,
+        "groups": 36,
+        "ordered_group_digest": "5aad69455a8f1b926a9a946977694463410c569220a8640b00a00be7012e8a38",
+        "ordered_id_digest": "766ba3536d79a09de63318b6e1a1364726583f44a37fa33b4cce3de6e8f7a1be",
+        "original_audio_seconds": 1955.6279999999997,
+        "per_label": {
+          "pt-BR-interior_sp": {
+            "clips": 79,
+            "condition_audio_seconds": 414.18,
+            "groups": 6,
+            "ordered_group_digest": "01f86d6eb4e6b42cf1d1ebaccb54703b61cf1b28808438ac6ff051de9f8c2000",
+            "ordered_id_digest": "8c01a39b340ee4ec8fc3315e16a7afc488ffa55e562cfc06929cacf25b194adf",
+            "original_audio_seconds": 414.18
+          },
+          "pt-BR-minas_gerais": {
+            "clips": 74,
+            "condition_audio_seconds": 330.44399999999996,
+            "groups": 7,
+            "ordered_group_digest": "75f543d1f26ef78a436e2146fefe67e6d7d87c96fb694263e216725aa3d727cb",
+            "ordered_id_digest": "a3ee12ab88156a1df05387149f9588966090b6ebb515a6ba31ebc3eab42fdf51",
+            "original_audio_seconds": 330.44399999999996
+          },
+          "pt-BR-nordeste": {
+            "clips": 105,
+            "condition_audio_seconds": 467.208,
+            "groups": 9,
+            "ordered_group_digest": "6dbe767c805303350cce0a644bf960c62f9b70eacf70e523ad2ae78c42ea78be",
+            "ordered_id_digest": "811413b27b25909116e8bf047d253d0a797dbf2a60a9429dce8577593bf6fd9c",
+            "original_audio_seconds": 467.208
+          },
+          "pt-BR-rio_janeiro": {
+            "clips": 112,
+            "condition_audio_seconds": 514.504,
+            "groups": 10,
+            "ordered_group_digest": "5b99a8f9250f077f53cd772d4538d23ed8bf35036a0dcda58ed0dfbf9711242a",
+            "ordered_id_digest": "be3ce2f4b796c298ab67749158cf4579f58404bc278ce13f39a32c51ccd6d415",
+            "original_audio_seconds": 514.764
+          },
+          "pt-BR-sao_paulo": {
+            "clips": 46,
+            "condition_audio_seconds": 228.55599999999995,
+            "groups": 4,
+            "ordered_group_digest": "42b3ee2885075792f722e56073543d7d62c70c37dc3ca3d30335b49364c54973",
+            "ordered_id_digest": "bc429cb086cd318768be29240200efe4528086c8987b685e50f2506135815050",
+            "original_audio_seconds": 229.03199999999995
+          }
+        }
+      },
+      "budget": 1.0,
+      "cost": {
+        "components": [
+          "xlsr",
+          "wavlm",
+          "whisper",
+          "qwen_encoder"
+        ],
+        "estimated_rtf": 0.35897834966995196,
+        "known": true,
+        "provenance": [
+          {
+            "computed_rows": 558,
+            "event_digest": "999cc996896fb1846f02fd377344e0a8bbd4a56e5c12aa08854518db6c708290",
+            "event_line": 49,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "xlsr",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "facebook/wav2vec2-xls-r-300m",
+              "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+            "event_line": 46,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "wavlm",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "microsoft/wavlm-base-plus",
+              "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 558,
+            "event_digest": "2402a4243b5972910c6e6dc24248a1bb1d392fa5017ddbb87c1263d445012236",
+            "event_line": 48,
+            "identity": {
+              "device": "cpu",
+              "dtype": "float32",
+              "feature": "whisper",
+              "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "max_seconds": 10,
+              "model_id": "openai/whisper-small",
+              "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+              "sample_rate": 16000,
+              "schema": "features-v1",
+              "versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              }
+            }
+          },
+          {
+            "computed_rows": 615,
+            "event_digest": "e3a09146c216be388f8487afb08604bc66a21800d2a1c21d071b07606ccb29b8",
+            "event_line": 157,
+            "identity": {
+              "device": "mlx-metal",
+              "dtype": "float16 encoder;float32 pooling/cache",
+              "feature": "qwen_encoder",
+              "feature_width": 2048,
+              "frontend": "audited community native128mel400FFT160hop;natural-frame-length",
+              "implementation_sha256": "a98c9b1f13864492272768b6aee2d907af1bf2eeaa938aa422e39b3c2f671871",
+              "implementation_sources": {
+                "feature_dispatch.py": "d565d8f8e1c4a18de694d4371c6de7bf94dbc51f904411cbe3be7e216b0b4542",
+                "mlx_features.py": "35afa7fddc2f35ca26df25d524ad35d9971dd99d61b77141009984d8e481cac2",
+                "mlx_runtime.py": "0175d689513dd84731835b126bbdb52bbc380546ae86fd404c2325a979b77187"
+              },
+              "max_seconds": 10.0,
+              "model_files_digest": "c1afc6940f69ede1a11c674326144c04b549669b0fbf8a4a9e47fe5f1299c6ce",
+              "model_id": "Qwen/Qwen3-ASR-0.6B",
+              "pooling": "mean and population std over only output_lens valid projected audio_tower states",
+              "revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+              "runtime_descriptor": {
+                "platform": "macOS-14.8.4-arm64-arm-64bit",
+                "python": "3.11.18 (main, Nov 24 2026, 16:50:12) [Clang 23.1.3 ]",
+                "source_files": [
+                  {
+                    "bytes": 10756,
+                    "path": "mlx_qwen3_asr-0.4.4.dist-info/licenses/LICENSE",
+                    "sha256": "b1bf3235db81e05ddee37f4734454807b3a6b2c72b68b2cf1cd6af6cc30baee0"
+                  },
+                  {
+                    "bytes": 541,
+                    "path": "mlx_qwen3_asr/__init__.py",
+                    "sha256": "ab5a4f7c92f29e2ee429b60a75982d1b2096d6ed9aef6d80e0671c4b00c3290b"
+                  },
+                  {
+                    "bytes": 172,
+                    "path": "mlx_qwen3_asr/__main__.py",
+                    "sha256": "d03203978daf18b8201c8bd9347f714394ff797b39a8ec288348ab15ab6c174c"
+                  },
+                  {
+                    "bytes": 22,
+                    "path": "mlx_qwen3_asr/_version.py",
+                    "sha256": "e86fe0897e9472ec1ea3bc393a27eda1799b34ba2a894feca1726853c6a22e66"
+                  },
+                  {
+                    "bytes": 275834,
+                    "path": "mlx_qwen3_asr/assets/korean_dict_jieba.dict",
+                    "sha256": "cc157a9ab78f92bf11ed98a69b285768d6627cf5cd57a581e6c06693effce37d"
+                  },
+                  {
+                    "bytes": 103180,
+                    "path": "mlx_qwen3_asr/assets/mel_filters.npz",
+                    "sha256": "084872864fd3534f82076964b27ae0af92cf8ead8585200232b3c66a3703d1cf"
+                  },
+                  {
+                    "bytes": 2406,
+                    "path": "mlx_qwen3_asr/attention.py",
+                    "sha256": "18f9c200a22c53e0bbd54ee7989d9b4a8181a397a60158d25e5b657cfad7ce5f"
+                  },
+                  {
+                    "bytes": 17417,
+                    "path": "mlx_qwen3_asr/audio.py",
+                    "sha256": "0e8be26ab99d14f26bdbb91f888583d940306f28abd76cdc13b6e99c4f9f2be6"
+                  },
+                  {
+                    "bytes": 1637,
+                    "path": "mlx_qwen3_asr/cache_utils.py",
+                    "sha256": "c237bc7c23f40e622c5bd338650820556ecb40295eb156f0a42a69d846839922"
+                  },
+                  {
+                    "bytes": 3155,
+                    "path": "mlx_qwen3_asr/chunking.py",
+                    "sha256": "b414495f8ceb5797b7ad4e32d07d017687e84bd5321ae0c56f500b4cf412d9a7"
+                  },
+                  {
+                    "bytes": 30787,
+                    "path": "mlx_qwen3_asr/cli.py",
+                    "sha256": "d154ae1058301bc62a3a1e9673af4a20cf200808800040b22c137528991e08ac"
+                  },
+                  {
+                    "bytes": 8021,
+                    "path": "mlx_qwen3_asr/config.py",
+                    "sha256": "d6ec7d76c488caf508ae56f184384e85db65d9925708efc9c302c0a88fb4ef0c"
+                  },
+                  {
+                    "bytes": 3317,
+                    "path": "mlx_qwen3_asr/convert.py",
+                    "sha256": "ae14f0fdd17a96c6cadc27fb53bbb0cece9640d6a0a7630a2f64277174918994"
+                  },
+                  {
+                    "bytes": 17389,
+                    "path": "mlx_qwen3_asr/decoder.py",
+                    "sha256": "3dc7fdc9d605736c333bc142eda62227666d0150fe25386350418a08055c66cd"
+                  },
+                  {
+                    "bytes": 21131,
+                    "path": "mlx_qwen3_asr/diarization.py",
+                    "sha256": "ef6843d196907b2d8e8f3e20f6bf6caf1e666ab5a9899bc102eadabf1df96a70"
+                  },
+                  {
+                    "bytes": 22801,
+                    "path": "mlx_qwen3_asr/encoder.py",
+                    "sha256": "23944d9c6cd446e9dff1c28bb38a7e7deccd7f9fa1f3fff94e39545212b0db93"
+                  },
+                  {
+                    "bytes": 14474,
+                    "path": "mlx_qwen3_asr/forced_aligner.py",
+                    "sha256": "04c6add8512eb7ff29aa5943b94bcd8879c25aeaf5699488301e8efaa7d8ca2b"
+                  },
+                  {
+                    "bytes": 19061,
+                    "path": "mlx_qwen3_asr/generate.py",
+                    "sha256": "b317a31ed9312f469c2883eaf1810c61b9a08d47332450d21afd24853909d016"
+                  },
+                  {
+                    "bytes": 13200,
+                    "path": "mlx_qwen3_asr/load_models.py",
+                    "sha256": "3dfdefaf5ea1c71943245ef7363977e5a04745f3010528b461e6f78949007449"
+                  },
+                  {
+                    "bytes": 14801,
+                    "path": "mlx_qwen3_asr/model.py",
+                    "sha256": "3d17f166e228c94b1df6fe68f64284c73013cd06bb7a6bb04e013fe4d94cfd43"
+                  },
+                  {
+                    "bytes": 6146,
+                    "path": "mlx_qwen3_asr/mrope.py",
+                    "sha256": "1c0956f77999f9e8a278543564d125c57be03c5a6a867bb6ed7479517ff8f2fe"
+                  },
+                  {
+                    "bytes": 0,
+                    "path": "mlx_qwen3_asr/py.typed",
+                    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                    "bytes": 30398,
+                    "path": "mlx_qwen3_asr/server.py",
+                    "sha256": "7256b696b9ee6824f0cd6e65454cf53ff70389dd1077592793d2bd4a4a9a92ff"
+                  },
+                  {
+                    "bytes": 8511,
+                    "path": "mlx_qwen3_asr/session.py",
+                    "sha256": "0656c2659945cdd1bb07ee242fb26eb05769931d7ed1fa3a6971897703a81f71"
+                  },
+                  {
+                    "bytes": 39085,
+                    "path": "mlx_qwen3_asr/streaming.py",
+                    "sha256": "1425faacc7450e2ce5f183d4aa21bd560602aa5d196022d11ef957b8f76ff6f4"
+                  },
+                  {
+                    "bytes": 21158,
+                    "path": "mlx_qwen3_asr/tokenizer.py",
+                    "sha256": "68ff4e357a7142fc47343f488fef392b796eb5017fe7b07742959effc9fd31fa"
+                  },
+                  {
+                    "bytes": 28518,
+                    "path": "mlx_qwen3_asr/transcribe.py",
+                    "sha256": "5468f0c1dcf9bb4c5055f4a88c964e4872a18d572cd80f8740b4dbb88bb93162"
+                  },
+                  {
+                    "bytes": 12030,
+                    "path": "mlx_qwen3_asr/writers.py",
+                    "sha256": "d3d4c8de4af3bfed5f6e8976af9bc18b5712a86f62cccab013603556458bc045"
+                  }
+                ],
+                "source_tree_sha256": "3314a4e18d71916d2b8e5d9a81c50e31035ea858fb0231e3aa9ed481d3b08ad4",
+                "versions": {
+                  "PyYAML": "6.0.4",
+                  "anyio": "4.16.0",
+                  "cffi": "2.1.1",
+                  "click": "8.5.1",
+                  "filelock": "4.3.2",
+                  "fsspec": "2026.9.0",
+                  "h11": "0.16.0",
+                  "hf-xet": "1.8.0",
+                  "httpcore2": "2.17.0",
+                  "httpx2": "2.17.0",
+                  "huggingface_hub": "2.5.0",
+                  "idna": "3.20",
+                  "mlx": "0.32.5",
+                  "mlx-metal": "0.32.5",
+                  "mlx-qwen3-asr": "0.4.4",
+                  "numpy": "2.4.6",
+                  "packaging": "26.4",
+                  "pycparser": "3.12",
+                  "regex": "2026.11.30",
+                  "soundfile": "0.14.0",
+                  "tqdm": "4.70.1",
+                  "truststore": "0.10.5",
+                  "typing_extensions": "4.16.0"
+                }
+              },
+              "runtime_platform": "macOS-14.8.4-arm64-arm-64bit",
+              "runtime_python": "3.11.18 (main, Nov 24 2026, 16:50:12) [Clang 23.1.3 ]",
+              "runtime_source_tree_sha256": "3314a4e18d71916d2b8e5d9a81c50e31035ea858fb0231e3aa9ed481d3b08ad4",
+              "sample_rate": 16000,
+              "schema": "qwen-mlx-features-v1",
+              "versions": {
+                "PyYAML": "6.0.4",
+                "anyio": "4.16.0",
+                "cffi": "2.1.1",
+                "click": "8.5.1",
+                "filelock": "4.3.2",
+                "fsspec": "2026.9.0",
+                "h11": "0.16.0",
+                "hf-xet": "1.8.0",
+                "httpcore2": "2.17.0",
+                "httpx2": "2.17.0",
+                "huggingface_hub": "2.5.0",
+                "idna": "3.20",
+                "mlx": "0.32.5",
+                "mlx-metal": "0.32.5",
+                "mlx-qwen3-asr": "0.4.4",
+                "numpy": "2.4.6",
+                "packaging": "26.4",
+                "pycparser": "3.12",
+                "regex": "2026.11.30",
+                "soundfile": "0.14.0",
+                "tqdm": "4.70.1",
+                "truststore": "0.10.5",
+                "typing_extensions": "4.16.0"
+              },
+              "waveform_preprocessing_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+              "waveform_versions": {
+                "librosa": "0.11.0",
+                "numpy": "2.4.6",
+                "soundfile": "0.14.0",
+                "torch": "2.15.0",
+                "transformers": "4.57.6"
+              },
+              "weight_sha256": "79d6cbd4c98c7bbffe9db2edac07f56cd6637d0d5944b27f6c2b8353840323ea"
+            }
+          }
+        ],
+        "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"
+      },
+      "estimated_inference_rtf": 0.3589824563052742,
+      "evidence": "results/full-label/9406cfd17fffa63f/experiments/2-D38-14ae3b40ed/1.0/D38/D38-dev-s42-20261201T214128428537+0000.json",
+      "evidence_sha256": "411c0505b13751301efda77a1f707ed4ad5568f5252fb088f0b9eb7b8f007341",
+      "fixed_source_head_rtf": 4.106635322267731e-06,
+      "recipe_id": "2-D38-14ae3b40ed",
+      "score": 0.3721771777777663,
+      "shortlist_order": 2
+    }
+  ],
+  "code_commit": "de01ece7199ed5e769d1a01c27151716f2801096",
+  "cost_file_sha256": "da2ac9eeb000d12a60711c07cc624dda41ed871e12bee53b60a3a88c539f9476",
+  "created_at": "2026-12-01T21:43:54.976282+00:00",
+  "original_selection_file": "results/selections/fine5-primary.v1.json",
+  "original_selection_sha256": "9406cfd17fffa63f6ed21ac43aba0324cde044a44e5b2beee03b460a80431c81",
+  "plan_sha256": "360ab67769991a16dfc58f9558ebf2078d6fdcce6cb23e2a2285a8c79dbc6382",
+  "rule": "Original <.005 macro-F1 near-tie rule; qualified inference cost wins, unknown cannot win speed tie; all unknown highest F1. Same-cost highest F1, exact tie original shortlist order then smaller budget.",
+  "schema": "full-label-deployment-choice-v1",
+  "selected": {
+    "actual_predict_seconds": 0.002142583020031452,
+    "annotation_cost_proxy": {
+      "clips": 327,
+      "condition_audio_seconds": 1537.0840000000005,
+      "groups": 29,
+      "ordered_group_digest": "07ae6652f3b4e9a3a8b951a138afb60b3317c8e53b6b437be8ff1d8984aaec89",
+      "ordered_id_digest": "ed67d8b6c5d9f5c112c98cd1f43ddc133476a13131e88782e15014f04bc79655",
+      "original_audio_seconds": 1537.3440000000005,
+      "per_label": {
+        "pt-BR-interior_sp": {
+          "clips": 65,
+          "condition_audio_seconds": 345.6,
+          "groups": 5,
+          "ordered_group_digest": "4042493edda7a10769d2872e010ce59d5aa6c313d42186775b279c1d978d0336",
+          "ordered_id_digest": "d05dc2392a2445ba8d08720438fcc0a1c5d20ceeefe8ff199d4d1cabc23a66a3",
+          "original_audio_seconds": 345.6
+        },
+        "pt-BR-minas_gerais": {
+          "clips": 64,
+          "condition_audio_seconds": 276.8760000000001,
+          "groups": 6,
+          "ordered_group_digest": "857ff8a61077f07e3dc89bc639e8b588eedf2b2247c8cd9b3e2a6b67b52063a0",
+          "ordered_id_digest": "08ce2a5ca1dcf763227948a62d680f9e355dcc886535331e5f417dfcf05fc9a2",
+          "original_audio_seconds": 276.8760000000001
+        },
+        "pt-BR-nordeste": {
+          "clips": 84,
+          "condition_audio_seconds": 380.1960000000001,
+          "groups": 7,
+          "ordered_group_digest": "a42d011be38af087583d433afb6977238cb4d02f2f51ad01306b925b1ecc5425",
+          "ordered_id_digest": "130f118fb272f9dd560da71166b46ba3ec85b2901866af734b9badf92a16d279",
+          "original_audio_seconds": 380.1960000000001
+        },
+        "pt-BR-rio_janeiro": {
+          "clips": 72,
+          "condition_audio_seconds": 335.44,
+          "groups": 8,
+          "ordered_group_digest": "e852c9007ec30279dfdaf632207fa7f840da76220a3f0699f902fa36f0521ff0",
+          "ordered_id_digest": "19551baf58a5a8b423ce5beeb84057bfdabefde120e9e451fd4369b5b40f1369",
+          "original_audio_seconds": 335.70000000000005
+        },
+        "pt-BR-sao_paulo": {
+          "clips": 42,
+          "condition_audio_seconds": 198.972,
+          "groups": 3,
+          "ordered_group_digest": "5a3e1ef45eb8feec9f3cc0623315f19ccfbed15e98b23d89c7239284046d7925",
+          "ordered_id_digest": "ecff1c97f6fe061d81c7d2c01574dfbf951c90e2127f8d8774636ce63dc2b96c",
+          "original_audio_seconds": 198.972
+        }
+      }
+    },
+    "budget": 0.8,
+    "cost": {
+      "components": [
+        "xlsr",
+        "wavlm",
+        "whisper"
+      ],
+      "estimated_rtf": 0.34968100836768534,
+      "known": true,
+      "provenance": [
+        {
+          "computed_rows": 558,
+          "event_digest": "999cc996896fb1846f02fd377344e0a8bbd4a56e5c12aa08854518db6c708290",
+          "event_line": 49,
+          "identity": {
+            "device": "cpu",
+            "dtype": "float32",
+            "feature": "xlsr",
+            "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+            "max_seconds": 10,
+            "model_id": "facebook/wav2vec2-xls-r-300m",
+            "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+            "sample_rate": 16000,
+            "schema": "features-v1",
+            "versions": {
+              "librosa": "0.11.0",
+              "numpy": "2.4.6",
+              "soundfile": "0.14.0",
+              "torch": "2.15.0",
+              "transformers": "4.57.6"
+            }
+          }
+        },
+        {
+          "computed_rows": 558,
+          "event_digest": "cc732a4f282ad253667a0853090033c804bdc6dbed28eca5269d3da9910dfcd4",
+          "event_line": 46,
+          "identity": {
+            "device": "cpu",
+            "dtype": "float32",
+            "feature": "wavlm",
+            "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+            "max_seconds": 10,
+            "model_id": "microsoft/wavlm-base-plus",
+            "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+            "sample_rate": 16000,
+            "schema": "features-v1",
+            "versions": {
+              "librosa": "0.11.0",
+              "numpy": "2.4.6",
+              "soundfile": "0.14.0",
+              "torch": "2.15.0",
+              "transformers": "4.57.6"
+            }
+          }
+        },
+        {
+          "computed_rows": 558,
+          "event_digest": "2402a4243b5972910c6e6dc24248a1bb1d392fa5017ddbb87c1263d445012236",
+          "event_line": 48,
+          "identity": {
+            "device": "cpu",
+            "dtype": "float32",
+            "feature": "whisper",
+            "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+            "max_seconds": 10,
+            "model_id": "openai/whisper-small",
+            "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+            "sample_rate": 16000,
+            "schema": "features-v1",
+            "versions": {
+              "librosa": "0.11.0",
+              "numpy": "2.4.6",
+              "soundfile": "0.14.0",
+              "torch": "2.15.0",
+              "transformers": "4.57.6"
+            }
+          }
+        }
+      ],
+      "reason": "sum of measured serial frontend inference estimates; excludes shared I/O and model loading"
+    },
+    "estimated_inference_rtf": 0.34968425595642044,
+    "evidence": "results/full-label/9406cfd17fffa63f/experiments/0-D27-17dec81372/0.8/D27/D27-dev-s42-20261201T214049656697+0000.json",
+    "evidence_sha256": "0ddf5e4d6db25ff94724d1a426e22acf191af8d1abe43244b4759b074ab7265f",
+    "fixed_source_head_rtf": 3.2475887351265585e-06,
+    "recipe_id": "0-D27-17dec81372",
+    "score": 0.5148383458316067,
+    "shortlist_order": 0
+  },
+  "selected_recipe": {
+    "estimator_parameters": {},
+    "feature": "multi_encoder",
+    "feature_model_overrides": {},
+    "feature_override_helper_sha256": null,
+    "feature_revisions": {
+      "facebook/wav2vec2-xls-r-300m": "1a640f32ac3e39899438a2931f9924c02f080a54",
+      "microsoft/wavlm-base-plus": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+      "openai/whisper-small": "973afd24965f72e36ca33b3055d56a652f456b4d"
+    },
+    "feature_routing": null,
+    "method_id": "D27",
+    "recipe_id": "0-D27-17dec81372",
+    "shortlist_order": 0,
+    "source_classifier_rtf": 3.2475887351265585e-06,
+    "source_feature_identities": [
+      {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "xlsr",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 10,
+        "model_id": "facebook/wav2vec2-xls-r-300m",
+        "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "wavlm",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 10,
+        "model_id": "microsoft/wavlm-base-plus",
+        "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "whisper",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 10,
+        "model_id": "openai/whisper-small",
+        "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      }
+    ],
+    "source_identity_binding": "portable_benchmark_identity",
+    "source_path": "results/experiments/D27/D27-dev-s42-20261201T182806859006+0000.json",
+    "source_run_id": "D27-dev-s42-20261201T182806859006+0000",
+    "source_sha256": "873a429203bd9ff641bec5d310494415fe0df29061020eb7b1920f8ad3baa9ba"
+  },
+  "test_audio_accessed": false,
+  "test_execution_in_this_helper": false
+}
