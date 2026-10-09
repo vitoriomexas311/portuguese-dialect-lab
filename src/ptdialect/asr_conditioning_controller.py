@@ -212,7 +212,8 @@ def detector_binding(plan_file, selection_file, detector_report, canonical_manif
     artifact, artifact_sha = load_detector(report['model_artifact'])
     if artifact_sha != report.get('model_artifact_sha256'):
         raise ValueError('Detector artifact hash differs from committed evidence')
-    if artifact['labels'] != report.get('labels') or artifact['labels'] != freeze.get('labels'):
+    expected_labels=sorted({r['label'] for r in selected(canonical)})
+    if artifact['labels'] != report.get('labels') or artifact['labels'] != expected_labels:
         raise ValueError('Detector labels differ from the frozen selection')
     for key in ('training_digest', 'code_commit', 'feature', 'temperature', 'abstention_threshold', 'calibration_identity'):
         if artifact.get(key) != report.get(key):
@@ -261,7 +262,7 @@ def map_predictions(binding_file, output, evidence_output, *, allocated_model=Fa
     verify_bound(binding['selection']); verify_bound(binding['detection_test_evidence'])
     from . import features
     from .extended_features import build_features
-    from .inference import load_detector, _pinning, _probabilities, _threshold
+    from .inference import load_detector, _pinning, _probabilities, _threshold, waveform_rms, SILENCE_RMS_THRESHOLD
     from .model_variants import helper_sha256, scoped_feature_models
     artifact, actual_sha = load_detector(binding['detector_artifact'])
     if actual_sha != binding['detector_artifact_sha256']: raise ValueError('Frozen detector changed')
@@ -294,6 +295,9 @@ def map_predictions(binding_file, output, evidence_output, *, allocated_model=Fa
     try:
         features.MODEL_REVISIONS = dict(pins); features.MAX_SECONDS = 10
         with scoped_feature_models(artifact.get('feature_model_overrides', {}), 10):
+            # All ASR-study files are whole 3–10s clips. This is the same first
+            # <=10s numerical-silence gate used by end-to-end inference, not VAD.
+            audible=[waveform_rms(features._audio(r)) > SILENCE_RMS_THRESHOLD for r in clean]
             matrix, ids = build_features(clean, feature, '.artifacts/features')
     finally:
         features.MODEL_REVISIONS = previous_pins; features.MAX_SECONDS = previous_duration
@@ -302,15 +306,16 @@ def map_predictions(binding_file, output, evidence_output, *, allocated_model=Fa
         raise ValueError('Detector feature width changed')
     cutoff, status = _threshold(artifact, None)
     predictions = {}
-    for record, vector in zip(clean, matrix):
+    for record, vector, has_signal in zip(clean, matrix, audible):
         probabilities, calibration = _probabilities(artifact, np.asarray([vector]))
-        label = artifact['labels'][int(probabilities.argmax())] if probabilities.max() >= cutoff else None
+        label = artifact['labels'][int(probabilities.argmax())] if probabilities.max() >= cutoff and has_signal else None
         predictions[record['id']] = label
     write_json(output, predictions)
     evidence = dict(schema='audio-only-detector-map-v1', binding={'path': str(binding_file), 'sha256': sha(binding_file)},
         output=str(output), output_sha256=sha(output), map_digest=digest(predictions), clips=len(predictions),
         evaluation_digest=plan['cohort']['evaluation_digest'], detector_artifact_sha256=actual_sha,
         threshold=cutoff, threshold_status=status, calibration=calibration,
+        numerical_silence_clips=sum(not v for v in audible), silence_rms_threshold=SILENCE_RMS_THRESHOLD,
         abstentions=sum(v is None for v in predictions.values()), source_pins=source_pins(),
         created_at=utcnow(), code_commit=revision(),
         limitation='Reuses calibration/model-selection DEV; accepted closed-set labels do not establish worldwide dialect coverage.')
@@ -339,10 +344,40 @@ def digest_file_plan(plan, path):
     return sha(path)
 
 
+def verify_prompt_output(plan, report, predictions):
+    if (report.get('status')!='completed' or report.get('split')!='dev' or report.get('condition')!='predicted'
+            or report.get('task')!='transcribe' or report.get('translator') is not None
+            or report.get('backend')!='whisper.cpp/metal' or report.get('beam_size')!=5
+            or report.get('maximum_per_label')!=50 or report.get('clip_duration_range_seconds')!=[3,10]
+            or report.get('model')!=plan['prompt_model']
+            or any(report.get(k)!=plan['cohort'][k] for k in ('benchmark_identity','study_identity','evaluation_digest','clips'))
+            or report.get('detector_prediction_map_digest')!=digest(predictions)
+            or report.get('prompt_map_digest')!=digest(verify_bound(plan['prompts']))):
+        raise ValueError('Actual prompt study does not match the frozen recipe/map')
+    prompts=verify_bound(plan['prompts'])
+    path=Path(report['private_output'])/'predictions.jsonl';rows=read_jsonl(path)
+    generic=read_jsonl(plan['generic_evidence'][plan['global_model']]['predictions'])
+    _,ordered=align(generic,rows)
+    if (any(not isinstance(row.get('prediction'),str) or row.get('task')!='transcribe'
+            or row.get('prompt')!=prompts.get(predictions[row['id']]) for row in ordered)
+            or asr_study.asr_metrics(rows)!=report.get('asr_metrics')):
+        raise ValueError('Actual prompt texts/references/metrics differ from the detector decisions')
+    from .english_batch_runtime import native_snapshot
+    runtime=plan['runtime'][plan['prompt_model']]
+    runs=report.get('native',[])
+    if not runs:raise ValueError('Missing actual prompt runtime proof')
+    for run in runs:
+        if (run.get('status')!='completed' or run.get('process_exit_code')!=0
+                or run.get('metal_acceleration_claim') is not True
+                or native_snapshot({'model':run['model'],'runtime':run['runtime']},runtime['candidate'])!=runtime['snapshot']):
+            raise ValueError('Actual prompt runtime lacks the frozen complete Metal identity')
+    return rows,path
+
+
 def run_prompt(plan_file, map_evidence, condition, output, *, allocated_model=False):
     if not allocated_model: raise ValueError('Prompt decoding needs explicit sole-model compute allocation')
     if condition not in {'predicted', 'oracle', 'wrong'}: raise ValueError('Only the three committed DEV diagnostic jobs are allowed')
-    fresh(output); plan = validate_plan(plan_file); _, mapping = checked_map(plan, map_evidence)
+    fresh(output); plan = validate_plan(plan_file); predictions, mapping = checked_map(plan, map_evidence)
     from .english_batch_runtime import speech_snapshot
     candidate = plan['runtime'][plan['prompt_model']]['candidate']
     if speech_snapshot(candidate) != plan['runtime'][plan['prompt_model']]['snapshot']:
@@ -351,10 +386,13 @@ def run_prompt(plan_file, map_evidence, condition, output, *, allocated_model=Fa
         condition=condition, task='transcribe', translator=None, beam_size=5, backend='whisper.cpp',
         prompt_file=plan['prompts']['path'], prediction_file=mapping['output'], limit_per_label=50)
     if report.get('status') != 'completed': raise RuntimeError('Prompt study failed; retain original failure evidence')
+    prediction_path=Path(report['private_output'])/'predictions.jsonl'
+    if condition=='predicted':verify_prompt_output(plan,report,predictions)
     public = Path('results/asr') / (report['run_id'] + '.json')
     result = dict(schema='controlled-asr-prompt-job-v1', plan={'path':str(plan_file),'sha256':sha(plan_file)},
         detector_map={'path':str(map_evidence),'sha256':sha(map_evidence)}, condition=condition,
         actual_asr_report={'path':str(public),'sha256':sha(public)}, status='completed', split='dev',
+        private_predictions=str(prediction_path),private_predictions_sha256=sha(prediction_path),
         model=plan['prompt_model'], source_pins=source_pins(), code_commit=revision())
     write_json(output,result);return result
 
@@ -405,13 +443,10 @@ def freeze_policy(plan_file, map_evidence, predicted_prompt_job, routing_evidenc
     if prompt.get('condition')!='predicted' or prompt.get('model')!=plan['prompt_model']:
         raise ValueError('Only reference-blind predicted prompting can compete; oracle/wrong never select')
     report=verify_bound(prompt['actual_asr_report'])
-    if (report.get('status')!='completed' or report.get('split')!='dev' or report.get('condition')!='predicted'
-            or report.get('model')!=plan['prompt_model'] or report.get('evaluation_digest')!=plan['cohort']['evaluation_digest']
-            or report.get('detector_prediction_map_digest')!=digest(predictions)
-            or report.get('prompt_map_digest')!=digest(verify_bound(plan['prompts']))):
-        raise ValueError('Actual prompt study does not match the frozen recipe/map')
+    prompted,prompted_path=verify_prompt_output(plan,report,predictions)
+    if str(prompted_path)!=prompt['private_predictions'] or sha(prompted_path)!=prompt['private_predictions_sha256']:
+        raise ValueError('Actual prompt prediction bytes changed')
     generic=read_jsonl(plan['generic_evidence'][plan['global_model']]['predictions'])
-    prompted=read_jsonl(Path(report['private_output'])/'predictions.jsonl')
     prompt_rows=prompt_policy_rows(generic,prompted,predictions,set(plan['wrong_label_order']))
     routed,_=routing_study.replay({m:read_jsonl(v['predictions']) for m,v in plan['generic_evidence'].items()},
                                  plan['global_model'],plan['routes'],predictions,'predicted')

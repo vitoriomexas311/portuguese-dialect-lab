@@ -90,7 +90,7 @@ class ConditioningControls(unittest.TestCase):
         artifact=dict(feature='mfcc',feature_revisions={},duration=10,labels=['A','B'],feature_width=2,
             estimator=type('Estimator',(),{'predict_proba':lambda self,x:np.array([[.7,.3]])})(),
             feature_override_helper_sha256=None,feature_versions={},feature_implementation_sha256='feature-sha',
-            temperature={'T':2.},abstention_threshold={'threshold':.8})
+            temperature={'T':2.},abstention_threshold={'threshold':.65})
         binding=dict(conditioning_plan={'path':'plan','sha256':'plan-sha'},source_pins={},
             canonical_manifest='canonical',canonical_manifest_sha256='canonical-sha',
             training_manifest='train',training_manifest_sha256='train-sha',selection={},detection_test_evidence={},
@@ -108,11 +108,12 @@ class ConditioningControls(unittest.TestCase):
              patch.object(controller,'sha',side_effect=hashes),patch.object(controller,'verify_bound'),\
              patch.object(controller,'selected',return_value=self.records),patch.object(controller,'read_jsonl',return_value=self.records),\
              patch('ptdialect.inference.load_detector',return_value=(artifact,'artifact-sha')),\
-             patch.object(features,'_versions',return_value={}),patch('ptdialect.extended_features.build_features',side_effect=build):
+             patch.object(features,'_versions',return_value={}),patch.object(features,'_audio',return_value=np.ones(160)),\
+             patch('ptdialect.extended_features.build_features',side_effect=build):
             proof=controller.map_predictions('binding',output,evidence,allocated_model=True)
         self.assertTrue(all(set(r)=={'id','path','duration'} for r in observed))
         self.assertEqual(json.loads(output.read_text()),{'a':None,'b':None})
-        self.assertEqual(proof['threshold'],.8)
+        self.assertEqual(proof['threshold'],.65)
         self.assertEqual(proof['abstentions'],2)
         self.assertEqual(proof['calibration']['status'],'stored_temperature_applied')
 
@@ -149,6 +150,22 @@ class ConditioningControls(unittest.TestCase):
         reordered=controller.calibration_cohort(list(reversed(rows)),['A','B'])
         self.assertNotEqual(identity['ordered_id_digest'],reordered['ordered_id_digest'])
         self.assertEqual(identity['speaker_set_digest'],reordered['speaker_set_digest'])
+
+    def test_conditioned_prediction_metrics_and_runtime_cannot_be_fabricated_from_cpu(self):
+        prompts={'A':'Português A.','B':'Português B.'};predictions={'a':'A','b':None}
+        rows=[dict(r,prompt=prompts.get(predictions[r['id']])) for r in self.rows]
+        write_jsonl(self.directory/'predictions.jsonl',rows)
+        report=self.report();report.update(condition='predicted',private_output=str(self.directory),
+            detector_prediction_map_digest=digest(predictions),prompt_map_digest=digest(prompts))
+        plan=dict(prompt_model='small',prompts={},cohort=self.cohort,
+            generic_evidence={'small':{'predictions':str(self.directory/'generic.jsonl')}},
+            global_model='small',runtime={'small':{'candidate':{},'snapshot':'pinned'}})
+        write_jsonl(self.directory/'generic.jsonl',self.rows)
+        with patch.object(controller,'verify_bound',return_value=prompts),\
+             patch('ptdialect.english_batch_runtime.native_snapshot',return_value='pinned'):
+            report['native'][0]['metal_acceleration_claim']=False
+            with self.assertRaisesRegex(ValueError,'Metal identity'):
+                controller.verify_prompt_output(plan,report,predictions)
 
 
 if __name__=='__main__':unittest.main()
