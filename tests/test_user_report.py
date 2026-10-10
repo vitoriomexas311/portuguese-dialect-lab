@@ -1,5 +1,5 @@
 import unittest
-from ptdialect.user_report import validate_inventory,validate_coverage,outcome_slots,relative_path
+from ptdialect.user_report import validate_inventory,validate_coverage,outcome_slots,relative_path,generate
 
 class UserReportTests(unittest.TestCase):
     def test_exact_configuration_units_and_status_totals(self):
@@ -22,3 +22,7 @@ class UserReportTests(unittest.TestCase):
     def test_repository_scoped_report_inputs(self):
         for p in ['/private/audio.json','../secrets.json','.artifacts/model.json']:
             with self.assertRaises(ValueError):relative_path(p)
+
+    def test_final_inputs_rejected_before_any_source_read_without_opt_in(self):
+        with self.assertRaisesRegex(ValueError,'require --include-final-outcomes'):
+            generate(config='missing-config.json',outcomes='missing-outcome.json')
