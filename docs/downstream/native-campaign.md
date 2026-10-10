@@ -73,3 +73,21 @@ Recovery refuses while recorded descendants/controller remain live. It never dec
 The later predicted map must originate from the frozen chosen detector's label/reference-blind audio inference. No map is created by copying reference labels. Unsupported/abstained predictions use generic ASR; missing predictions are errors. Oracle and cyclic wrong labels are explicitly reference-assisted diagnostics. Generic baseline reuse must match the exact model/cohort/decode; prompt runs need fresh decoding with independent per-file state. No native dialect token or worldwide 30-dialect coverage is claimed.
 
 Eight model-free controls cover nested-session ownership/PID reuse, actual lightweight timeout cleanup, completed-job skipping, commit-before-next-model, explicit failed retries, stale interruption recovery, refusal of live descendants and preservation of unrelated staged owner edits. There is no new ASR WER, translation score, large-v3 feasibility success or model throughput result in this preparation.
+
+## v3 cleanup race correction
+
+A clean-core reproduction at `9bd0465` ran294 controls and exposed a model-free nested-session cleanup race: after timeout cleanup, the old unconditional `finally` block called `killpg` again and raised `PermissionError: EPERM`. The original failure log remains private at `.artifacts/logs/reproduction-tests-9bd0465.log`; it is not a native-model quality or Metal failure. The executed v2 probe, its7.776-second audio and successful Metal evidence remain unchanged.
+
+The corrected watchdog routes every signal through a fresh process-table ownership check. It matches recorded PID/birth pairs, follows descendants across sessions, orders owned groups deepest-first and refuses a group containing an unrelated live member. It no longer signals stale groups after monitoring failure. Permission errors are recorded with errno and a fresh state check: gone/zombie races may finish successfully only after no owned live process remains; genuinely live inaccessible processes produce `failed_cleanup_incomplete`. No permission error is silently ignored or counted as a successful kill. Process-table reads have2-second deadlines, cleanup uses a5-second retry budget, and final process wait is bounded to1 second. These are supervisory bounds rather than an OS resource sandbox; process birth identity has `ps lstart` time resolution, and there remains a small observation-to-signal race.
+
+`configs/native-campaign.v3.json` pins this new watchdog while referencing the unchanged `configs/native-asr-dev.v2.json`. It changes no CPP preprocessing, weights, build, audio, split, prompt or decode condition. The v3 preparation includes a transparent source-pin follow-up for bounded process-table reads before any v3 model execution. The successful v2 configuration/history is preserved byte-for-byte; it correctly refuses execution with the newly changed watchdog. An allocated future controller uses a fresh campaign identity:
+
+```sh
+PYTHONPATH="$PWD/src" .venv/bin/python -m ptdialect.native_campaign run \
+  configs/native-campaign.v3.json native-dev-003 --max-stages 1
+# After the real probe exits and its evidence commits, resume this same new ID
+# to run the eight remaining generic jobs serially. No model command above
+# was executed while preparing the guard fix.
+```
+
+Fourteen focused model-free controls cover the original campaign controls plus EPERM with zombie/death rechecks, live inaccessible processes, reused PIDs, unavailable process-table snapshots, bounded final wait and bounded `ps`. Repeated actual nested-session controls use only two sleeping Python processes; their evidence records the active coordinator CPU campaign as ambient load and does not claim model resource or quality validation.
