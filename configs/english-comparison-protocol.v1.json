@@ -1,0 +1,20 @@
+{
+  "schema": "english-comparison-protocol-v1",
+  "priority": "Dialect detection, then Portuguese transcription, then English translation",
+  "selection_data": "Verified human-reference CoVoST development-only50 view",
+  "sealed_evaluation": "All100 reserved contributors after an actual committed development selection; no test-based model or policy reselection",
+  "upstream_policy": "Use the frozen NATIONAL BR/PT development-selected ASR policy. Do not choose between national and fine-region policies using English or test scores.",
+  "regional_scope": "The five-region ASR study remains separate and exploratory. National-pipeline English scores do not validate a different regional conditioned/routed cascade.",
+  "english_candidates": [
+    "ASR to immutable Helsinki-NLP/opus-mt-ROMANCE-en, CPU beam4",
+    "ASR to immutable MLX Qwen3-4B-Instruct-2507-4bit, fixed translation-only prompt and greedy decoder",
+    "Direct English speech translation with the best non-turbo Whisper candidate selected on NATIONAL generic Portuguese ASR development WER"
+  ],
+  "direct_speech_choice": "Best Whisper among small, medium and large-v3 by the existing speaker-then-label macro normalized Portuguese DEV WER; exact ties lexical candidate name. No English quality enters this preliminary choice.",
+  "upstream_inputs": "Audio-only prediction and stored detector calibration; no reference labels or human Portuguese/English strings enter speech or translation models",
+  "candidate_selection": "Whole50 DEV corpus chrF++ descending, then SacreBLEU descending, then measured runtime on exact metric ties, as specified by the sealed English controller",
+  "comparators": "Freeze all three actual completed candidate recipes as selected or explicit held-out comparators before opening the100 reserved references",
+  "conditioning_gate": "If the NATIONAL ASR policy is conditioned or routed, generate the actual identical-policy CoVoST DEV50 outputs and use a separately source-bound conditional bridge. Generic cascade scores cannot validate conditional ASR.",
+  "quality_limits": "Automatic single-reference translation scores on short read speech do not prove expert-rated semantic fidelity or accuracy across30 dialects.",
+  "inference_run": false
+}
