@@ -181,16 +181,18 @@ def render(report,output):
     for recipe in report['tasks']['fine5']['recipes']:
         pair=[next(p for p in report['points'] if p['task']=='fine5' and p['recipe_id']==recipe['recipe_id'] and p['budget']==1. and p['data_choice']==d) for d in ('original','augmented')]
         axes[0].plot([0,1],[p['macro_f1'] for p in pair],'o-',label=recipe['method_id'])
-        for x,p in enumerate(pair):axes[0].annotate(f"{p['macro_f1']:.3f}",(x,p['macro_f1']),xytext=(6,6),textcoords='offset points',fontsize=9)
-    axes[0].set(xticks=[0,1],xticklabels=['Original\n416 clips / 36 groups','TRAIN append\n442 clips / 50 groups'],ylim=(0,1.03),title='Matched fine DEV: labels1.0 on both sides',ylabel='Saved speaker-balanced macro-F1');axes[0].legend(frameon=False);axes[0].grid(alpha=.2)
+        for x,p in enumerate(pair):
+            offset={('D27',0):-15,('D36',0):9,('D38',0):9,('D27',1):9,('D36',1):-15,('D38',1):9}[(recipe['method_id'],x)]
+            axes[0].annotate(f"{p['macro_f1']:.3f}",(x,p['macro_f1']),xytext=(6 if x==0 else -6,offset),ha='left' if x==0 else 'right',textcoords='offset points',fontsize=9)
+    axes[0].set(xticks=[0,1],xticklabels=['Original\n416 clips / 36 groups','TRAIN append\n442 clips / 50 groups'],ylim=(0,1.03),title='Matched fine DEV: labels 1.0 on both sides',ylabel='Saved speaker-balanced macro-F1');axes[0].legend(frameon=False);axes[0].grid(alpha=.2)
     a=report['augmentation_views']['original']['labeled'];b=report['augmentation_views']['augmented']['labeled']
     increases=[100*(b[k]/a[k]-1) for k in ('clips','groups','condition_audio_seconds')]
     axes[1].bar(['Clips','Account groups','Cropped audio'],increases,color=['#2166AC','#B35806','#4D9221'])
     raw=[f"{a['clips']}→{b['clips']}",f"{a['groups']}→{b['groups']}",f"{a['condition_audio_seconds']/60:.2f}→{b['condition_audio_seconds']/60:.2f} min"]
     for x,value in enumerate(increases):axes[1].text(x,value+1,f'{value:.1f}%\n{raw[x]}',ha='center',fontsize=9)
-    axes[1].set(ylim=(0,50),ylabel='Additional annotation-effort proxy (%)',title='Only14 accounts /26 clips /2.39 added minutes');axes[1].grid(axis='y',alpha=.2);axes[1].set_axisbelow(True)
+    axes[1].set(ylim=(0,50),ylabel='Additional annotation-effort proxy (%)',title='Only 14 accounts / 26 clips / 2.39 added minutes');axes[1].grid(axis='y',alpha=.2);axes[1].set_axisbelow(True)
     fig.suptitle('TRAIN-only append: matched full-label fine DEV evidence',fontsize=14,weight='bold',y=.98)
-    fig.text(.5,.025,'Same142 DEV clips /13 account groups • no .8 mask reshuffle • labels are supplied source self-report\nAnnotation counts are proxies, not measured labor or money; adaptive DEV reuse and sparse held-out groups limit conclusions.',ha='center',fontsize=9)
+    fig.text(.5,.025,'Same 142 DEV clips / 13 account groups • no .8 mask reshuffle • labels are supplied source self-report\nAnnotation counts are proxies, not measured labor or money; adaptive DEV reuse and sparse held-out groups limit conclusions.',ha='center',fontsize=9)
     fig.tight_layout(rect=(0,.14,1,.9));save(fig,'train-data-dev')
     fig,axes=plt.subplots(1,3,figsize=(14,6.3))
     short={'pt-BR':'Brazilian','pt-PT':'European','pt-BR-sao_paulo_state_self_report':'São Paulo state','pt-BR-south_self_report':'Southern self-report','pt-BR-interior_sp':'Interior SP','pt-BR-minas_gerais':'Mineiro','pt-BR-nordeste':'Nordestino','pt-BR-rio_janeiro':'Carioca','pt-BR-sao_paulo':'Paulistano'}
@@ -199,41 +201,43 @@ def render(report,output):
         image=axis.imshow(matrix,vmin=-1,vmax=1,cmap='RdBu',aspect='auto')
         axis.set(xticks=range(3),xticklabels=[method_name(r) for r in value['recipes']],yticks=range(len(value['labels'])),yticklabels=[short.get(label,label) for label in value['labels']],title=titles[task])
         for (i,j),val in np.ndenumerate(matrix):axis.text(j,i,f'{val:+.2f}',ha='center',va='center',color='black')
-    fig.colorbar(image,ax=axes.ravel().tolist(),label='Saved recall difference: full labels1.0 minus .8',fraction=.025,pad=.03)
     fig.suptitle('Per-label recall changes on each identical fullDEV cohort',fontsize=14,weight='bold',y=.98)
-    fig.text(.5,.025,'Recall, not per-label F1 • single seed / no significance test • fine labels have only2/3 DEV account groups each\nExact DEV digests and per-label training clips/groups/audio are in the source tables.',ha='center',fontsize=9)
-    fig.subplots_adjust(left=.09,right=.9,bottom=.17,top=.85,wspace=.65);save(fig,'per-label-dev')
+    fig.text(.5,.025,'Recall, not per-label F1 • single seed / no significance test • fine labels have only 2/3 DEV account groups each\nExact DEV digests and per-label training clips/groups/audio are in the source tables.',ha='center',fontsize=9)
+    fig.subplots_adjust(left=.09,right=.87,bottom=.17,top=.85,wspace=.85)
+    color_axis=fig.add_axes([.915,.22,.015,.58])
+    fig.colorbar(image,cax=color_axis,label='Saved recall difference: full labels 1.0 minus .8')
+    save(fig,'per-label-dev')
 
 
 def write_markdown(report,output):
     root=Path(output);final=report['recorded_final_fine_choice']['selected'];final_method=next(p['method_id'] for p in report['points'] if p['task']=='fine5' and p['recipe_id']==final['recipe_id'])
     lines=['# DEV-only training-label and data-growth evidence','',
-        'More labels did not consistently improve saved DEV scores. This report preserves the already committed choices and never uses test outcomes. The18 full-label and3 TRAIN-append results are single-seed ten-second comparisons, not21 new methods.','',
+        'More labels did not consistently improve saved DEV scores. This report preserves the already committed choices and never uses test outcomes. The 18 full-label and 3 TRAIN-append results are single-seed ten-second comparisons, not 21 new methods.','',
         '![Label budget comparisons](label-budget-dev.png)','','## Frozen DEV choices','',
         '| Cohort | Recorded choice | Label budget | Labeled clips / account groups | DEV macro-F1 |','|---|---|---:|---:|---:|']
     for task in ('national','broad2','fine5'):
         chosen=report['recorded_base_choices'][task];selected=chosen['selected'];cost=selected['annotation_cost_proxy']
         lines.append(f"| {task} | {chosen['selected_recipe']['method_id']} | {selected['budget']} | {cost['clips']} / {cost['groups']} | {selected['score']:.6f} |")
-    lines+=['',f"The final nine-variant fine choice selected {final['data_choice']} data, {final_method}, budget{final['budget']} ({final['score']:.6f}). These are recorded validation choices under the original<.005 macro-F1 qualified uncached-inference-cost near-tie rule. Unknown cost cannot win a speed tie; identical-recipe budget costs use the same fixed head-cost estimate. The reporter verifies the evidence checksum but does not rerank candidates or recompute the choice.",'',
+    lines+=['',f"The final nine-variant fine choice selected {final['data_choice']} data, {final_method}, budget {final['budget']} ({final['score']:.6f}). These are recorded validation choices under the original <.005 macro-F1 qualified uncached-inference-cost near-tie rule. Unknown cost cannot win a speed tie; identical-recipe budget costs use the same fixed head-cost estimate. The reporter verifies the evidence checksum but does not rerank candidates or recompute the choice.",'',
             '## Matched full-development points','',
-            '| Cohort | Recipe | .8 F1 | 1.0 F1 | Difference1.0−.8 | Shared DEV clips / groups |','|---|---|---:|---:|---:|---:|']
+            '| Cohort | Recipe | .8 F1 | 1.0 F1 | Difference 1.0−.8 | Shared DEV clips / groups |','|---|---|---:|---:|---:|---:|']
     for change in report['label_budget_differences']:
         points=[next(p for p in report['points'] if p['task']==change['task'] and p['recipe_id']==change['recipe_id'] and p['budget']==b and p['data_choice']=='original') for b in (.8,1.)]
         a,b=points;lines.append(f"| {a['task']} | {a['method_id']} | {a['macro_f1']:.6f} | {b['macro_f1']:.6f} | {change['macro_f1_difference']:+.6f} | {a['development']['clips']} / {a['development']['groups']} |")
     lines+=['','## Screening populations are not the fullDEV populations','']
     for task,value in report['tasks'].items():
         screen=value['screening'];full=value['variants']['0.8']
-        lines.append(f"- {task}: screening caps150/50 used {screen['labeled']['clips']} labeled train clips/{screen['labeled']['groups']}groups and {screen['dev']['clips']}DEV clips. Full caps10000/10000 use {full['labeled']['clips']} labeled train clips/{full['labeled']['groups']}groups at .8 and {full['dev']['clips']}DEV clips/{full['dev']['groups']}groups. Added/removed DEV clips: {full['dev_vs_screening']['added_clips']}/{full['dev_vs_screening']['removed_clips']}.")
-    lines+=['','National79-screen to114-fullDEV and broad82-screen to114-fullDEV changes must not be interpreted as causal gains from labels or methods. No unmatched screening quality scores are combined with these fullDEV points. Fine .8 has the same327 train/142DEV IDs as its screen. Group budgets are not exact clip/audio fractions: for example broad.8 uses246/272 available train clips while holding out six of27 training accounts.','',
-            '![Training-only data comparison](train-data-dev.png)','','## Matched TRAIN append: labels1.0 only','',
-            '| Fine recipe | Original416 F1 | Augmented442 F1 | Difference |','|---|---:|---:|---:|']
+        lines.append(f"- {task}: screening caps 150/50 used {screen['labeled']['clips']} labeled train clips/{screen['labeled']['groups']} groups and {screen['dev']['clips']} DEV clips. Full caps 10000/10000 use {full['labeled']['clips']} labeled train clips/{full['labeled']['groups']} groups at .8 and {full['dev']['clips']} DEV clips/{full['dev']['groups']} groups. Added/removed DEV clips: {full['dev_vs_screening']['added_clips']}/{full['dev_vs_screening']['removed_clips']}.")
+    lines+=['','National 79-screen to 114-fullDEV and broad 82-screen to 114-fullDEV changes must not be interpreted as causal gains from labels or methods. No unmatched screening quality scores are combined with these fullDEV points. Fine .8 has the same 327 train / 142 DEV IDs as its screen. Group budgets are not exact clip/audio fractions: for example broad .8 uses 246/272 available train clips while holding out six of 27 training accounts.','',
+            '![Training-only data comparison](train-data-dev.png)','','## Matched TRAIN append: labels 1.0 only','',
+            '| Fine recipe | Original 416 F1 | Augmented 442 F1 | Difference |','|---|---:|---:|---:|']
     for change in report['training_data_differences']:
         a=next(p for p in report['points'] if p['evidence']==change['from']['evidence']);b=next(p for p in report['points'] if p['evidence']==change['to']['evidence'])
         lines.append(f"| {a['method_id']} | {a['macro_f1']:.6f} | {b['macro_f1']:.6f} | {change['macro_f1_difference']:+.6f} |")
-    lines+=['','Only26 clips/14 task-new accounts/2.39 cropped minutes were appended. Original657 record bytes/splits and full142DEV membership were preserved. This comparison holds all labels1.0 on both sides; no .8 speaker-mask rerandomization changes which old accounts are known. The original.8 winner is a separate budget condition, not the control in the append table. All original99 test examples are shared across views; no independent test population was created.','',
+    lines+=['','Only 26 clips / 14 task-new accounts / 2.39 cropped minutes were appended. Original 657 record bytes/splits and full 142 DEV membership were preserved. This comparison holds all labels 1.0 on both sides; no .8 speaker-mask rerandomization changes which old accounts are known. The original .8 winner is a separate budget condition, not the control in the append table. All original 99 test examples are shared across views; no independent test population was created.','',
             '![Saved per-label recall changes](per-label-dev.png)','','Per-label values are saved recall, not invented per-label F1. [Per-label CSV](per-label-recall.csv) includes each label’s training clips/groups/audio and DEV support, with every source evidence SHA. [Annotation proxy CSV](annotation-proxies.csv) gives clips, account groups and original/cropped audio. These are existing-source annotation-effort proxies, not measured annotator labor, spending or genuinely new human labels.','',
             '## Limits and reproducibility','',
-            'Selection reused DEV in two adaptive stages: shortlist screening, then label-budget/data-view decisions. Fine DEV has only13 accounts (two/three per label), broad10 and national18. No formal CI, p-value, causal/generalization effect, new method count or accuracy claim for overseas/unsupported targets follows. Source labels remain self-report; account groups are not verified independent people. Related data and differing label resolution prevent pooling cohort scores. Canonical test outcomes are deliberately absent.','',
+            'Selection reused DEV in two adaptive stages: shortlist screening, then label-budget/data-view decisions. Fine DEV has only 13 accounts (two/three per label), broad 10 and national 18. No formal CI, p-value, causal/generalization effect, new method count or accuracy claim for overseas/unsupported targets follows. Source labels remain self-report; account groups are not verified independent people. Related data and differing label resolution prevent pooling cohort scores. Canonical test outcomes are deliberately absent.','',
             'Each point is backed by its committed run JSON and SHA-256 in [DEV CSV](dev-points.csv) and [complete source tables](source-tables.json). The JSON also preserves every original choice/cost qualification, recipe/pin/routing and exact training/evaluation digest. No audio, model artifact, English/reference file, private ID index or test result was read. Source paths and hashes are the reproducibility boundary.','',
             '```sh','PYTHONPATH=src .venv/bin/python -m ptdialect.development_growth_report','```']
     (root/'README.md').write_text('\n'.join(lines)+'\n')
