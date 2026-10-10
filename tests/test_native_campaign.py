@@ -16,6 +16,12 @@ def node(pid,parent,group,born='old',rss=1):
 
 
 class TreeControls(unittest.TestCase):
+    def test_process_table_read_has_bounded_timeout(self):
+        from unittest.mock import Mock
+        with patch.object(watchdog.subprocess,'run',return_value=Mock(stdout='')) as reader:
+            self.assertEqual(watchdog.snapshot(),{})
+        self.assertEqual(reader.call_args.kwargs['timeout'],2.)
+
     def test_permission_race_rechecks_and_recognizes_zombie_without_false_signal_claim(self):
         parent=node(91001,1,91001)
         zombie=dict(parent,state='Z')

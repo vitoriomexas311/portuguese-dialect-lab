@@ -11,7 +11,8 @@ from .io import write_json
 
 
 def snapshot():
-    result = subprocess.run(['ps','-axo','pid=,ppid=,pgid=,rss=,stat=,lstart='],check=True,capture_output=True,text=True)
+    result = subprocess.run(['ps','-axo','pid=,ppid=,pgid=,rss=,stat=,lstart='],
+                            check=True,capture_output=True,text=True,timeout=2.)
     rows = {}
     for line in result.stdout.splitlines():
         fields = line.split(maxsplit=5)
