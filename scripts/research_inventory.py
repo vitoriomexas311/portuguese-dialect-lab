@@ -23,7 +23,8 @@ def main():
                 experiments.append(value)
         elif path.parts[:2] == ('results', 'active'):
             value = json.loads(subprocess.check_output(['git', 'show', 'HEAD:' + path.as_posix()]))
-            if value.get('strategy') and value.get('seed') is not None and value.get('run_id'):
+            if (value.get('strategy') and value.get('seed') is not None
+                    and isinstance(value.get('rounds'), list) and value.get('simulation')):
                 active.append(value)
     completed = [r for r in experiments if r.get('status') == 'completed']
     method_ids = sorted({r['method_id'] for r in completed})
