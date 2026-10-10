@@ -16,6 +16,61 @@ def node(pid,parent,group,born='old',rss=1):
 
 
 class TreeControls(unittest.TestCase):
+    def test_permission_race_rechecks_and_recognizes_zombie_without_false_signal_claim(self):
+        parent=node(91001,1,91001)
+        zombie=dict(parent,state='Z')
+        with patch.object(watchdog,'snapshot',side_effect=[{91001:parent},{91001:parent},{91001:zombie},{91001:zombie}]),\
+             patch.object(watchdog.os,'killpg',side_effect=PermissionError(1,'race')) as kill:
+            result=watchdog.cleanup({91001:parent},timeout_seconds=.2)
+        self.assertTrue(result['complete']);self.assertFalse(result['surviving_owned_pids'])
+        self.assertEqual(result['zombie_owned_pids'],[91001])
+        self.assertEqual(result['groups_signalled'],[])
+        self.assertEqual(result['signal_errors'][0]['outcome'],'gone_or_zombie')
+        kill.assert_called_once()
+
+    def test_live_permission_denied_is_structured_incomplete_not_success(self):
+        parent=node(91001,1,91001)
+        with patch.object(watchdog,'snapshot',return_value={91001:parent}),\
+             patch.object(watchdog.os,'killpg',side_effect=PermissionError(1,'live inaccessible')):
+            result=watchdog.cleanup({91001:parent},timeout_seconds=.01)
+        self.assertFalse(result['complete']);self.assertEqual(result['surviving_owned_pids'],[91001])
+        self.assertEqual(result['signal_errors'][0]['outcome'],'still_live')
+        self.assertLess(result['wall_seconds'],1)
+
+    def test_reused_pid_between_snapshots_is_never_signalled(self):
+        parent=node(91001,1,91001);reused=dict(parent,born='different process')
+        with patch.object(watchdog,'snapshot',side_effect=[{91001:parent},{91001:reused},{91001:reused}]),\
+             patch.object(watchdog.os,'killpg') as kill:
+            result=watchdog.cleanup({91001:parent},timeout_seconds=.2)
+        kill.assert_not_called();self.assertTrue(result['complete'])
+        self.assertEqual(result['signal_errors'][0]['error'],'unsafe_group_membership')
+
+    def test_failed_snapshot_never_uses_stale_groups_for_best_effort_signal(self):
+        parent=node(91001,1,91001)
+        with patch.object(watchdog,'snapshot',side_effect=RuntimeError('no process table')),\
+             patch.object(watchdog.os,'killpg') as kill:
+            result=watchdog.cleanup({91001:parent},timeout_seconds=.01)
+        kill.assert_not_called();self.assertFalse(result['complete']);self.assertFalse(result['snapshot_verified'])
+        self.assertEqual(result['verification_errors'][0]['type'],'RuntimeError')
+
+    def test_live_unkillable_root_returns_failure_without_blind_finally_signal(self):
+        parent=node(91001,1,91001)
+        from unittest.mock import Mock
+        process=Mock(pid=91001);process.poll.return_value=None
+        process.wait.side_effect=subprocess.TimeoutExpired('sleep',1)
+        proof=dict(known={91001:parent},complete=False,groups_signalled=[],pids_signalled=[],
+            signal_errors=[{'error':'PermissionError','outcome':'still_live'}],
+            verification_errors=[],snapshot_verified=True,surviving_owned_pids=[91001],zombie_owned_pids=[])
+        with tempfile.TemporaryDirectory() as directory,\
+             patch.object(watchdog.subprocess,'Popen',return_value=process),\
+             patch.object(watchdog,'snapshot',return_value={91001:parent}),\
+             patch.object(watchdog,'cleanup',return_value=proof),patch.object(watchdog.os,'killpg') as kill:
+            result=watchdog.run(['sleep'],None,None,environment={},timeout_seconds=-1,
+                rss_limit_bytes=100,checkpoint=Path(directory)/'watch.json')
+        self.assertEqual(result['status'],'failed_cleanup_incomplete')
+        self.assertIsNone(result['process_exit_code']);self.assertEqual(result['surviving_owned_pids'],[91001])
+        kill.assert_not_called();process.wait.assert_called_once_with(timeout=1.)
+
     def test_nested_new_sessions_remain_owned_and_unrelated_reused_pids_do_not(self):
         rows={10:node(10,1,10),20:node(20,10,20),30:node(30,20,20),99:node(99,1,99)}
         known=watchdog.owned(rows,10,{})
