@@ -1,35 +1,28 @@
 # Portuguese Dialect Lab
 
-Private, local-compute research into **Portuguese dialect detection first**, Portuguese transcription second, and English translation third.
+Research into **Portuguese dialect detection first**, Portuguese transcription second and English translation third. This repository tracks actual experiments, reproducible code, literature, data rights and failures on local hardware.
 
-The active campaign is on [`codex/research-001`](https://github.com/vitoriomexas311/portuguese-dialect-lab/tree/codex/research-001). Results are evidence, not a claim of universal dialect coverage. The goal is 30 detector configurations across distinct method families, an audited worldwide target inventory, simulated active learning, and reproducible downstream comparisons within approximately 12 hours.
+The worldwide inventory has 30 operational research targets. **It does not establish detection of all 30 dialects:** no exact regional inventory target currently meets the primary data gate. Four have exploratory data; 26 remain unsupported. The national pt-BR/pt-PT benchmark and broad regional categories are separate tasks. Audio is volunteered read speech, with corpus self-report labels and contributor accounts rather than independently adjudicated dialects and verified unique people.
 
-No paid services or cloud GPUs. Raw audio and model downloads stay outside Git. Data, model, and code licenses are tracked separately.
+Start with the [research handoff and current report status](results/FINAL_REPORT.md). Final detector, transcription, dialect-conditioning and English-evaluation sections remain explicitly pending until committed actual aggregate evidence is included. Validation selection, implementation checks and staged models are distinct from final quality results.
 
-Start with the [live research report](results/REPORT.md), [methodology and literature](docs/methods/README.md), [worldwide target inventory](docs/taxonomy/INVENTORY.md), and [reproduction commands](docs/REPRODUCE.md).
+| Read next | What it answers |
+|---|---|
+| [World coverage and source matrices](results/coverage/README.md) | Which communities have usable data, and which remain unknown or unacquired? |
+| [D01–D38 methods and primary literature](docs/methods/README.md) | What differs among 30 primary and 8 supplemental configurations? |
+| [Matched development cohorts](results/COHORTS.md) | Which scores can be compared on identical populations? |
+| [Active-learning evidence](results/active/d27-summary/README.md) | Do retrospective acquisition policies improve real learning curves? |
+| [Label budgets and TRAIN-only growth](results/development-growth/README.md) | Did more supplied labels or extra accounts help matched DEV recipes? |
+| [Negative LoRA result](results/experiments/D35/README.md) | What happened when the bounded encoder adapter was actually trained? |
+| [Unseen-category diagnostic](results/open-set/README.md) | Why is closed-set confidence insufficient for unseen dialect coverage? |
+| [Overseas source audit](docs/data/OVERSEAS_COVERAGE.md) | What blocks African/Asian Portuguese benchmark acquisition? |
+| [Reproduction and environment](docs/REPRODUCE.md) | How are code, data, model identities, tests and failures reproduced? |
 
-Use the [matched cohort reports](results/COHORTS.md) for fair model comparisons,
-and the [worldwide coverage figures](results/coverage/README.md) for what the
-data actually supports. Country labels, broad regional self-reports and local
-speech-community targets remain different tasks.
-
-The [unseen-category diagnostic](results/open-set/README.md) found that high
-closed-set confidence often accepts a withheld regional category. Thresholding
-does not establish recognition of unrepresented dialects. The inference output
-therefore lists its trained labels and this scope explicitly.
-
-Research includes the [actual LoRA adaptation result](results/experiments/D35/README.md),
-[negative regional active-learning result](results/active/70f80f1e17e5-whisper/REPORT.md),
-[overseas source audit](docs/data/OVERSEAS_COVERAGE.md), and
-[machine-hypothesis generation protocol](docs/downstream/hypothesis-screening.md).
-All outcomes are retained. A staged model, successful resource gate or passing
-implementation test is distinct from measured dialect or transcription quality.
-
-The first primary benchmark evaluates **Brazilian versus European Portuguese**, with 87 supplied contributor groups. A separate five-region Brazilian benchmark uses 62 contributor groups and is explicitly exploratory. Neither benchmark establishes detection of 30 regional dialects. Audio is volunteered read speech; labels are corpus self-reports, not independent expert judgments.
-
-Synthetic checks validate implementation only. Completed, failed, blocked, and unrun experiments remain separate. Validation scores select recipes; test evaluation requires a recorded selection freeze. The campaign also investigates speaker/source bias, simulated speaker-group active learning, calibrated abstention, and whether dialect conditioning actually improves ASR.
+The active campaign is on [`codex/research-001`](https://github.com/vitoriomexas311/portuguese-dialect-lab/tree/codex/research-001), under the [declared 12-hour protocol](docs/CAMPAIGN.md). Repeated seeds, training budgets, shared test data and 72 simulated acquisition runs do not become independent methods or new human annotations. All outcomes are retained; no worldwide optimum is claimed.
 
 Upstream foundation-model pretraining membership is **unaudited**. Local
 speaker/session/hash isolation controls our own classifier/adaptation splits;
 it does not prove benchmark speech was absent from pretrained encoders, ASR
 or translation models. See the [reproduction scope](docs/REPRODUCE.md#upstream-pretraining-membership).
+
+Raw audio, models, features and restricted references stay outside Git. Data, model-weight, code and redistribution rights are tracked separately. No paid compute or production app services are part of this research.
