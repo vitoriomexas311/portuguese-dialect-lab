@@ -25,14 +25,16 @@ class TreeControls(unittest.TestCase):
     def test_permission_race_rechecks_and_recognizes_zombie_without_false_signal_claim(self):
         parent=node(91001,1,91001)
         zombie=dict(parent,state='Z')
-        with patch.object(watchdog,'snapshot',side_effect=[{91001:parent},{91001:parent},{91001:zombie},{91001:zombie}]),\
-             patch.object(watchdog.os,'killpg',side_effect=PermissionError(1,'race')) as kill:
-            result=watchdog.cleanup({91001:parent},timeout_seconds=.2)
-        self.assertTrue(result['complete']);self.assertFalse(result['surviving_owned_pids'])
-        self.assertEqual(result['zombie_owned_pids'],[91001])
-        self.assertEqual(result['groups_signalled'],[])
-        self.assertEqual(result['signal_errors'][0]['outcome'],'gone_or_zombie')
-        kill.assert_called_once()
+        for after in ({91001:zombie},{}):
+            with self.subTest(after='zombie' if after else 'gone'),\
+                 patch.object(watchdog,'snapshot',side_effect=[{91001:parent},{91001:parent},after,after]),\
+                 patch.object(watchdog.os,'killpg',side_effect=PermissionError(1,'race')) as kill:
+                result=watchdog.cleanup({91001:parent},timeout_seconds=.2)
+            self.assertTrue(result['complete']);self.assertFalse(result['surviving_owned_pids'])
+            self.assertEqual(result['zombie_owned_pids'],list(after))
+            self.assertEqual(result['groups_signalled'],[])
+            self.assertEqual(result['signal_errors'][0]['outcome'],'gone_or_zombie')
+            kill.assert_called_once()
 
     def test_live_permission_denied_is_structured_incomplete_not_success(self):
         parent=node(91001,1,91001)
