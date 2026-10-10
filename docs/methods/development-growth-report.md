@@ -1,0 +1,11 @@
+# DEV-only label-budget and TRAIN-extension reporting
+
+This generator reads the committed label-budget plan index, three full-label plans/checkpoints/choices, the augmentation plan/checkpoint/final choice and their exact committed DEV result JSONs. It never opens audio, model artifacts, datasets/private ID indexes, reference/English files or canonical test records. It does not fit models, calculate new model predictions, select a winner or recompute selection rules.
+
+Every point must match its frozen recipe, training/evaluation digest, support, parameters, checkpoint pins and routing. Both label budgets use identical fullDEV IDs within a task, while their training labels differ. Augmentation uses1.0 labels on both original/augmented training views and the identical fine fullDEV rows. Read saved macro-F1/accuracy/recall only; differences are arithmetic single-seed DEV contrasts, not formal confidence intervals, p-values or causal/generalization estimates.
+
+Export21 actual point rows (18 original budget conditions plus3 augmented runs), saved per-label recall/training-support rows, annotation-effort proxies and full JSON evidence tables. Each datum links its run path and SHA-256, and each choice links the already committed original<.005 qualified-inference-cost policy. Preserve recipe order and choice metadata rather than ranking anew. Source labels and account groups retain their original provenance; no new detector method is counted.
+
+Figures show budget contrasts in separate national/broad/fine panels, exact full-label original416 versus appended442 fine comparisons, training clip/group/audio cost proxies, and saved per-label recall differences. Screening cap150/50 populations are explicitly separated from full cap10000/10000 populations; national79-screen versus114-fullDEV and broad82-screen versus114-fullDEV cannot be reported as causal gains from more labels. Fine fullDEV has only13 account groups, and selection reuses DEV adaptively in two stages. Unknown overseas/global coverage remains.
+
+Commit generator source before execution, inspect resulting PNG/SVG figures, and keep the generated source ledger/CSV/Markdown with its source hashes. No test quality is consumed, even if canonical test jobs are running elsewhere.
