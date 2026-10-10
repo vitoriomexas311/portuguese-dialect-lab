@@ -182,7 +182,7 @@ def render(report,output):
         pair=[next(p for p in report['points'] if p['task']=='fine5' and p['recipe_id']==recipe['recipe_id'] and p['budget']==1. and p['data_choice']==d) for d in ('original','augmented')]
         axes[0].plot([0,1],[p['macro_f1'] for p in pair],'o-',label=recipe['method_id'])
         for x,p in enumerate(pair):
-            offset={('D27',0):-15,('D36',0):9,('D38',0):9,('D27',1):9,('D36',1):-15,('D38',1):9}[(recipe['method_id'],x)]
+            offset={('D27',0):-15,('D36',0):9,('D38',0):9,('D27',1):9,('D36',1):-15,('D38',1):-15}[(recipe['method_id'],x)]
             axes[0].annotate(f"{p['macro_f1']:.3f}",(x,p['macro_f1']),xytext=(6 if x==0 else -6,offset),ha='left' if x==0 else 'right',textcoords='offset points',fontsize=9)
     axes[0].set(xticks=[0,1],xticklabels=['Original\n416 clips / 36 groups','TRAIN append\n442 clips / 50 groups'],ylim=(0,1.03),title='Matched fine DEV: labels 1.0 on both sides',ylabel='Saved speaker-balanced macro-F1');axes[0].legend(frameon=False);axes[0].grid(alpha=.2)
     a=report['augmentation_views']['original']['labeled'];b=report['augmentation_views']['augmented']['labeled']
