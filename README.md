@@ -28,3 +28,8 @@ implementation test is distinct from measured dialect or transcription quality.
 The first primary benchmark evaluates **Brazilian versus European Portuguese**, with 87 supplied contributor groups. A separate five-region Brazilian benchmark uses 62 contributor groups and is explicitly exploratory. Neither benchmark establishes detection of 30 regional dialects. Audio is volunteered read speech; labels are corpus self-reports, not independent expert judgments.
 
 Synthetic checks validate implementation only. Completed, failed, blocked, and unrun experiments remain separate. Validation scores select recipes; test evaluation requires a recorded selection freeze. The campaign also investigates speaker/source bias, simulated speaker-group active learning, calibrated abstention, and whether dialect conditioning actually improves ASR.
+
+Upstream foundation-model pretraining membership is **unaudited**. Local
+speaker/session/hash isolation controls our own classifier/adaptation splits;
+it does not prove benchmark speech was absent from pretrained encoders, ASR
+or translation models. See the [reproduction scope](docs/REPRODUCE.md#upstream-pretraining-membership).

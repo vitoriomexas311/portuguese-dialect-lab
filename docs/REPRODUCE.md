@@ -17,6 +17,20 @@ The [recorded reproduction evidence](../results/infrastructure/clean-core-reprod
 distinguishes that same-machine check from an external-machine or corpus
 redownload reproduction. Later commits require their own focused verification.
 
+At `8817ed7`, a newly created isolated environment and clean source worktree
+reproduced all **65 exact locked distribution versions** and passed all
+**300 core controls**. The [new evidence](../results/infrastructure/clean-core-reproduction-8817ed7.json)
+records every version, editable import path and log hash. The editable project
+must point at the checkout being tested; reusing an older environment without
+checking that path can execute stale source. The successful offline install
+used the project's cached `uv 0.13.10`; an initial older-installer cache-index
+mismatch is retained as a setup failure. No network fallback or main/MLX
+environment changes occurred. The [earlier `9bd0465` watchdog-control failure](../results/infrastructure/clean-core-reproduction-9bd0465-failure.json)
+is preserved separately, rather than overwritten by the later passing run.
+The suite uses temporary synthetic waveforms, tiny mocked/Torch modules and
+lightweight process-cleanup fixtures. It does not load pretrained speech
+weights or evaluate real corpus quality; its timer excludes import/discovery.
+
 Optional runtimes are separate. ECAPA uses `requirements-ecapa.txt` with the
 [original-package constraints and offline model gate](methods/ecapa-run-protocol.md).
 The Qwen encoder/ASR environment uses `requirements-mlx-asr.lock.txt`; do not add
@@ -68,3 +82,15 @@ Use `--allow-exploratory` only for the separately identified regional benchmark.
 The test example succeeds only if D02 is actually in the recorded selection. Do not change a freeze after viewing test scores. The winner is selected on validation; report all frozen finalist test results without reselecting from them. Active learning queries entire supplied speaker groups and charges their retained audio; exact duration budgets differ slightly because groups are indivisible. Three matched seeds and six strategies are recorded.
 
 Downstream ASR metrics require aligned Portuguese references. English accuracy requires verified human English references. If unavailable, translation remains qualitative and unmeasured. Confidence calibration is a development-set fit, not a guarantee of real-world certainty. A functioning pipeline is not evidence that dialect conditioning improves it.
+
+## Upstream pretraining membership
+
+Our speaker/session/recording/content-hash split checks establish isolation
+between our benchmark splits and our own classifier/adaptation training.
+They do **not** establish isolation from upstream foundation-model pretraining.
+We have not audited whether benchmark recordings, contributors, prompts or
+related corpora occurred in the pretraining data of frozen encoders, ASR or
+translation models. Immutable checkpoint pins and clean local splits do not
+prove that a foundation model has never encountered the held-out material.
+Report this unaudited membership separately from the local split controls;
+do not call the resulting test population globally unseen by every model.
