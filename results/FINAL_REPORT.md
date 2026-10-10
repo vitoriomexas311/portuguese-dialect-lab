@@ -1,0 +1,137 @@
+# Portuguese Dialect Lab: research handoff
+
+Portuguese dialect detection comes first, followed by Portuguese transcription and English translation. The repository contains an audited thirty-target research inventory and measured detector/active-learning experiments. It does not establish recognition of every Portuguese dialect.
+
+Exact-target data coverage remains **0 primary-supported, 4 exploratory and 26 unsupported**. Country identification, broad regional categories and fine regional targets are separate tasks. Unknown or unacquired speakers are not measured zeros.
+
+## Final evaluation status
+
+Final outcomes are included only when the coordinator supplies committed final aggregate evidence. The default skeleton leaves every slot pending. A successful download, resource gate, implementation control or DEV selection does not complete a quality evaluation.
+
+| Evaluation | Included status | Evidence |
+|---|---|---|
+| Frozen detector tests | pending | Not included |
+| Reserved VoxForge external challenge | pending | Not included |
+| Portuguese ASR and dialect conditioning | pending | Not included |
+| English translation with independent references | pending | Not included |
+
+**Frozen detector tests:** No authorized final aggregate report included in this snapshot.
+
+**Reserved VoxForge external challenge:** No authorized final aggregate report included in this snapshot.
+
+**Portuguese ASR and dialect conditioning:** No authorized final aggregate report included in this snapshot.
+
+**English translation with independent references:** No authorized final aggregate report included in this snapshot.
+
+These statuses describe evidence included here, not live process state. No missing result is zero accuracy, and no final winner is selected from test results.
+
+## What actually completed: units and dated counts
+
+The committed [record inventory](checkpoints/research-evidence-inventory.json) was assembled from source commit `dbeda39a04d7afe18c827c5632770ba5ba3d1466`. Its counts are a dated snapshot, not an automatic census of current or running jobs.
+
+- **30 primary configurations D01–D30 and 8 supplemental configurations D31–D38** have completed evidence on their declared tasks. These are configurations across shared method families, not 38 independent foundation models or 38 complete thirty-dialect systems.
+- **72 active-learning records**, with statuses `{"completed": 72}`, represent four separate 18-run studies (two representations/detectors × two cohorts × six strategies × three seeds). They are simulated label reveals, not 72 new detector methods or live human annotation.
+- **130 experiment records** have snapshot statuses `{"blocked_data": 4, "completed": 122, "failed": 1, "invalid_provenance": 1, "smoke_passed": 1, "timed_out": 1}`. Repeated seeds, budgets, checkpoints, smoke results, provenance-invalid attempts and shared test populations do not create independent methods/replications.
+- The separate matched label-budget/data-extension report contains **21 actual DEV runs** (18 budget comparisons plus 3 training-append runs). These do not add method IDs.
+
+Historical failures remain visible even after a configuration later succeeds. Blocked data and unvalidated source alignment are distinct from failed model quality. The final detector report will supply its own exact missing/failed/unavailable cell counts after authorized assembly.
+
+## Data scope and worldwide gaps
+
+[Worldwide coverage figures and source tables](coverage/README.md) distinguish the exact-target inventory from four related benchmark tasks. No broad parent label proves its city/region descendants, and overlapping CV17/CV22 contributor pools must not be added.
+
+![Thirty-target data inventory](coverage/worldwide-inventory.png)
+
+The primary eligibility rule remains at least 20 supplied independent-group proxies per label, five development and five test groups, ten usable capped minutes and verified provenance/rights. Contributor accounts are not verified unique people. The five-label fine task is exploratory and has only 13 DEV accounts; a high national-variety score cannot repair that evidence gap.
+
+All eight African/Asian overseas targets remain unsupported by a qualifying acquired benchmark. Published interviews, media entries and text profiles are not interchangeable with usable, licensed, independently grouped speech. Portuguese-based creoles and generic learner accents cannot fill missing Portuguese community labels. The CORDIAL pilot produced only two unvalidated candidate spans and no central-southern candidates; it creates no primary dialect dataset.
+
+## Retained negative and diagnostic evidence
+
+- LoRA adaptation lowered matched fine-region DEV quality under the bounded tested recipe; this does not establish that all fine-tuning fails.
+- Regional active-learning gains were absent or small and unstable across the declared studies. Binary entropy/margin rankings can coincide; they are not independent confirmations.
+- Withheld-category diagnostics show that confident closed-set decisions can accept an unseen regional category. Distance scores did not establish universal unknown-dialect rejection.
+- More labels did not consistently improve DEV scores. The small TRAIN append improved all three matched 1.0-label controls yet did not beat the retained original 0.8 fine recipe. Changed fullDEV populations must not be compared causally with capped screening scores.
+- Source, lexical, speaker, recording-channel and read-speech effects remain plausible. Reference-text controls are oracle diagnostics and are not deployable detectors. Corpus licenses and model-weight licenses remain separate.
+
+## Reading paths
+
+### Campaign and detector methods
+
+Start with the declared goal, then inspect each recipe and the primary literature. Completion spans distinct tasks and methodological families.
+
+- [Twelve-hour preregistration and scientific gates](../docs/CAMPAIGN.md)
+- [Thirty primary configurations and eight adaptive additions](../docs/methods/README.md)
+- [All D01–D38 recipe pages](../docs/methods/registry/README.md)
+- [Method-to-literature map](../docs/methods/literature-map.md)
+- [Matched development cohort reports](COHORTS.md)
+- [Adaptive schedule and implementation decisions](../docs/ADAPTATIONS.md)
+
+### Data, taxonomy and worldwide coverage
+
+Inspect actual source annotations, grouping, rights and missing communities before interpreting any model score.
+
+- [Thirty-target hierarchy and distinctions](../docs/taxonomy/INVENTORY.md)
+- [Worldwide coverage figures and aggregate matrices](coverage/README.md)
+- [Primary source and dataset audit](../docs/data/SOURCE_AUDIT.md)
+- [Historical Common Voice CC0 basis](../docs/data/COMMON_VOICE_HISTORICAL_BASIS.md)
+- [Cross-cohort overlap and dependence](../docs/data/OVERLAP.md)
+- [African and Asian Portuguese source leads](../docs/data/OVERSEAS_COVERAGE.md)
+- [CORDIAL alignment route and actual unvalidated pilot](../docs/data/CORDIAL_PILOT.md)
+
+### Active learning and training-data efficiency
+
+Read both positive and negative retrospective label-reveal simulations. Durations and account counts are proxies, not human annotation costs.
+
+- [Original national Whisper-linear simulation](active/SUMMARY.md)
+- [Negative five-region Whisper-linear simulation](active/70f80f1e17e5-whisper/REPORT.md)
+- [D27 actual national and regional learning curves](active/d27-summary/README.md)
+- [All 21 matched DEV label-budget/data-extension runs](development-growth/README.md)
+- [TRAIN-only augmentation protocol](../docs/methods/augmentation-comparison-protocol.md)
+
+### Adaptation, domains and diagnostic failures
+
+Source adaptation, hierarchical prediction and encoder tuning answer different questions from an ordinary regional closed-set task.
+
+- [Actual LoRA adaptation and negative regional result](experiments/D35/README.md)
+- [Genuine mixed-source training cohort](../docs/data/DOMAIN_COHORT.md)
+- [Mixed-resolution hierarchy limitations](../docs/data/HIERARCHICAL_COHORT.md)
+- [Nuisance and oracle-reference-text controls](controls-regional/README.md)
+- [Unseen-category max-confidence diagnostic](open-set/README.md)
+- [Train-distance novelty follow-up](distance-novelty/README.md)
+- [Qualified latency and cost interpretation](../docs/methods/latency.md)
+- [Feature provenance incident retained transparently](infrastructure/feature-provenance-incident-001/README.md)
+
+### Transcription, dialect conditioning and English evaluation
+
+These are protocols and infrastructure links until their actual final quality reports are explicitly included above. A staged runtime is not a measured accuracy result.
+
+- [Downstream benchmark and conditions](../docs/downstream/benchmark.md)
+- [Native ASR quality campaign](../docs/downstream/native-quality-queue.md)
+- [Experimental selected ASR/MT runtime identities](../docs/downstream/selected-experimental-runtimes.md)
+- [Generic, predicted and oracle dialect routing](../docs/downstream/routing-study.md)
+- [English reference and sealed-evaluation policy](../docs/downstream/sealed-english-evaluation.md)
+- [Reserved external source challenge protocol](../docs/methods/voxforge-external-protocol.md)
+
+### Reproduce, inspect and extend
+
+Reproduction retains exact data/checkpoint/source identities and failures. Implementation controls alone never count as dialect accuracy.
+
+- [Environment, data and experiment reproduction](../docs/REPRODUCE.md)
+- [Model-weight and dependency license audit](../docs/models/license-audit.md)
+- [Canonical detector report protocol](../docs/methods/final-detector-report-protocol.md)
+- [Assembler and outcome inclusion contract](../docs/reporting/USER_REPORT.md)
+
+## Reproducibility and report boundaries
+
+Every scored experiment retains its source/configuration, data identity and status. Models, source audio, restricted transcripts, reference translations and feature arrays stay outside Git. Source and weight rights are audited separately; research-restricted corpus permission does not become a permissive deployment license.
+
+This assembler reads only three whitelisted committed aggregate JSON inputs, its navigation config and optional explicitly approved aggregate outcome reports. It never scans raw experiment JSONs, opens audio/model artifacts, scores examples, refits/calibrates, reranks candidates or updates selection freezes. Local link validation checks tracked paths without loading linked research contents.
+
+Regenerate the pending skeleton:
+
+```sh
+PYTHONPATH=src .venv/bin/python -m ptdialect.user_report
+```
+
+Final outcome inclusion requires a committed coordinator-curated section manifest plus `--include-final-outcomes --outcomes PATH`; see [assembler protocol](../docs/reporting/USER_REPORT.md). The opt-in is a workflow guard, not an assertion that a report is scientifically correct or that authorization exists independently of the coordinator.
