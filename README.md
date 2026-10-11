@@ -14,6 +14,7 @@ Start with the [research handoff and current report status](results/FINAL_REPORT
 | [Active-learning evidence](results/active/d27-summary/README.md) | Do retrospective acquisition policies improve real learning curves? |
 | [Label budgets and TRAIN-only growth](results/development-growth/README.md) | Did more supplied labels or extra accounts help matched DEV recipes? |
 | [Negative LoRA result](results/experiments/D35/README.md) | What happened when the bounded encoder adapter was actually trained? |
+| [Confidence and contributor errors](results/calibration-errors/README.md) | How reliable are fixed-winner confidence scores and where do errors concentrate? |
 | [Unseen-category diagnostic](results/open-set/README.md) | Why is closed-set confidence insufficient for unseen dialect coverage? |
 | [Overseas source audit](docs/data/OVERSEAS_COVERAGE.md) | What blocks African/Asian Portuguese benchmark acquisition? |
 | [Reproduction and environment](docs/REPRODUCE.md) | How are code, data, model identities, tests and failures reproduced? |
