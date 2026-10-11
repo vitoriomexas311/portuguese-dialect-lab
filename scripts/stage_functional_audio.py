@@ -3,6 +3,7 @@
 No dialect, Portuguese transcript or English gold label is assigned. This audio
 cannot produce an accuracy measurement or influence any model selection.
 """
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -17,9 +18,13 @@ CATALOG = 'https://librivox.org/os-lusiadas-by-luis-vaz-de-camoes/'
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--sequential', action='store_true', help='Preserve v1 and avoid MP3 random-seek decoder priming')
+    args = parser.parse_args()
     root = Path('.artifacts/data/functional-librivox')
     root.mkdir(parents=True, exist_ok=True)
-    evidence = Path('results/data/functional-librivox.json')
+    evidence = Path('results/data/functional-librivox-sequential.json' if args.sequential
+                    else 'results/data/functional-librivox.json')
     if evidence.exists():
         raise FileExistsError('Preserve the staged functional fixture and its evidence')
     with urllib.request.urlopen('https://archive.org/metadata/' + ITEM, timeout=30) as response:
@@ -46,11 +51,15 @@ def main():
     # concatenating utterances or claiming long-form reference quality.
     offset, duration = 120, 65
     with sf.SoundFile(source) as audio:
-        audio.seek(offset * audio.samplerate)
-        samples = audio.read(duration * audio.samplerate, dtype='float32', always_2d=True)
+        if args.sequential:
+            prefix = audio.read((offset + duration) * audio.samplerate, dtype='float32', always_2d=True)
+            samples = prefix[offset * audio.samplerate:]
+        else:
+            audio.seek(offset * audio.samplerate)
+            samples = audio.read(duration * audio.samplerate, dtype='float32', always_2d=True)
     if len(samples) != duration * info.samplerate:
         raise ValueError('Source cannot supply the exact fixed continuous window')
-    clip = root / 'continuous-120s-185s.wav'
+    clip = root / ('continuous-120s-185s-sequential.wav' if args.sequential else 'continuous-120s-185s.wav')
     sf.write(clip, samples, info.samplerate, subtype='PCM_16')
     write_json(evidence, dict(schema='functional-continuous-audio-fixture-v1', created_at=utcnow(),
         code_commit=revision(), source_catalog=CATALOG, source_item='https://archive.org/details/' + ITEM,
@@ -61,6 +70,7 @@ def main():
         window_start_seconds=offset, window_end_seconds=offset + duration, path=str(clip),
         audio_sha256=hashlib.sha256(clip.read_bytes()).hexdigest(), duration_seconds=duration,
         sample_rate=info.samplerate, channels=info.channels, continuous_source=True,
+        preparation='Sequential decode from source start then exact sample slice' if args.sequential else 'MP3 random seek then65s decode; warning recorded separately',
         dialect_ground_truth=None, portuguese_reference=None, english_reference=None,
         purpose='Functional full-coverage/timestamp/actual-runtime QA only; no accuracy or community coverage evidence',
         selection='Fixed120–185s continuous source window before model output; no concatenation/selection by quality'))
