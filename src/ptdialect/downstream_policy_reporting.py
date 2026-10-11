@@ -87,7 +87,7 @@ def selected_asr_section(path):
         source_report=dict(path=str(path), sha256=sha(path)), source_plan={k: report['plan'][k] for k in ('path', 'sha256')},
         source_policy={k: plan['policy'][k] for k in ('path', 'sha256')}, runtime_snapshot_digest=digest(snapshot),
         private_prediction_bindings=private,
-        interpretation='Actual frozen DEV-selected ASR policy vs global generic on identical held-out speech; no test-based model/route/calibration changes.')
+        interpretation='Actual frozen DEV-selected ASR policy vs global generic on identical held-out speech; generic fallback is allowed per utterance. No test-based model/route/calibration changes.')
 
 
 def conditional_recipe(item):
@@ -143,9 +143,9 @@ def conditional_english_sections(paths):
             actual_policy_runtime(report.get('actual_asr_policy_runtime', {}), recipe['policy_snapshot'], 50, conditional=True)
             private = prediction_bindings(report, ('dev',))
             group = digest(dict(comparison=report['comparison'], cohort=cohort))[:16]
-            section = dev.setdefault(group, dict(kind='conditional_english_dev', asr_scope='Actual conditional ASR upstream',
+            section = dev.setdefault(group, dict(kind='conditional_english_dev', asr_scope='Actual conditional ASR policy; generic fallback allowed',
                 group_id=group, cohort=cohort, split='dev', candidates=[], paired={}, selected_recipe_id=None,
-                interpretation='Actual same conditional ASR on all DEV50 speech before English; English scores reuse DEV selection data. No selection is performed here.'))
+                interpretation='Actual same conditional ASR policy executes on all DEV50 speech before English, including generic fallback for abstained/unsupported decisions; this does not prove every utterance was prompted/rerouted. English scores reuse DEV selection data. No selection is performed here.'))
             if any(row['recipe_id'] == key for row in section['candidates']):
                 raise ValueError('Duplicate conditional English DEV recipe')
             section['candidates'].append(dict(recipe_id=key, name=english_label(dict(english=recipe['english'])),
@@ -192,12 +192,12 @@ def conditional_english_sections(paths):
                     next(row[metric] for row in candidates if row['recipe_id'] == selected),
                     next(row[metric] for row in candidates if row['recipe_id'] == key), 100)
                     for metric in ('chrf_plus_plus', 'sacrebleu')}
-            sections.append(dict(kind='conditional_english_test', asr_scope='Actual conditional ASR upstream',
+            sections.append(dict(kind='conditional_english_test', asr_scope='Actual conditional ASR policy; generic fallback allowed',
                 group_id=digest(dict(selection=report['selection'], cohort=cohort))[:16], cohort=cohort, split='test',
                 candidates=candidates, paired=paired, selected_recipe_id=selected,
                 cohort_provenance='Observed report exactly matches frozen custody', private_prediction_bindings=private,
                 source_selection={k: report['selection'][k] for k in ('path', 'sha256')},
-                interpretation='Frozen conditional-ASR/English policy on all100 human-reference utterances; generic English never substitutes for actual conditional upstream decoding.'))
+                interpretation='Frozen conditional-ASR/English policy executes on all100 human-reference utterances with allowed generic fallback. The policy execution flag does not prove every utterance received a prompt/alternate route; generic-policy English evidence cannot substitute.'))
         else:
             raise ValueError('Unsupported conditional English schema')
     return [*dev.values(), *sections]

@@ -58,6 +58,12 @@ Held-out ASR likewise requires selected/global private prediction SHA metadata.
 These bindings are inspected as metadata without opening private outputs in the
 saved-interval rendering mode.
 
+The runtime's conditional execution flag describes the chosen policy, not
+necessarily every utterance's realized route. Unknown/abstained decisions can
+use generic fallback, potentially for every clip in a batch. Figures therefore
+say actual conditional **policy** execution with fallback allowed; they do not
+claim each utterance received a dialect prompt or an alternative model.
+
 ## Provenance and privacy
 
 Public report bytes must match repository HEAD and their plan/selection SHA

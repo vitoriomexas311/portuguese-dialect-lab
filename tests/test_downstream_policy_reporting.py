@@ -117,7 +117,7 @@ class PolicyReportControls(unittest.TestCase):
         paths,value=self.conditional_fixture()
         sections=policy.conditional_english_sections(paths+['conditional-test.json'])
         self.assertEqual(len(sections),2)
-        self.assertTrue(all(section['asr_scope']=='Actual conditional ASR upstream' for section in sections))
+        self.assertTrue(all(section['asr_scope']=='Actual conditional ASR policy; generic fallback allowed' for section in sections))
         self.assertEqual(sections[-1]['selected_recipe_id'],value['selected_recipe_id'])
         self.assertIn('exactly matches',sections[-1]['cohort_provenance'])
         with patch.object(output,'revision',return_value='synthetic-source'):
