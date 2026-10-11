@@ -63,7 +63,7 @@ def main():
         sample_rate=info.samplerate, channels=info.channels, continuous_source=True,
         dialect_ground_truth=None, portuguese_reference=None, english_reference=None,
         purpose='Functional full-coverage/timestamp/actual-runtime QA only; no accuracy or community coverage evidence',
-        selection='Fixed120–185s continuous source window before model output; no concatenation/selection by quality')))
+        selection='Fixed120–185s continuous source window before model output; no concatenation/selection by quality'))
     print(evidence)
 
 
