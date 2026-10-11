@@ -102,5 +102,73 @@ class DownstreamReportControls(unittest.TestCase):
         self.assertTrue(list(Path('public-render').rglob('generic-asr.png')))
         with self.assertRaises(FileExistsError): report.generate(['plan.json'], 'public-render')
 
+    @staticmethod
+    def english_fixture(split='dev'):
+        count = 50 if split == 'dev' else 100
+        cohort = dict(rows=count, contributor_groups=count, benchmark_identity='fixture-english', study_identity='fixture-study',
+            native_ordered_id_digest='ordered', sorted_id_digest='sorted', split_counts={split: count},
+            pt_reference_complete=count, english_reference_complete=count, english_provenance_complete=count,
+            duration_min_seconds=3, duration_max_seconds=10, unexpected_private_text='RAW_SECRET_ENGLISH')
+        def recipe(kind): return dict(global_asr={'model': 'generic'}, english={'type': kind, 'name': 'opusmt'}, dialect_conditioning={'validated': False})
+        def scores(value): return dict(chrf_plus_plus=value, sacrebleu=value, n=count, bleu_signature='synthetic BLEU', chrf_signature='synthetic chrF++')
+        runtime = dict(asr={'fixed': 'same generic ASR'}, english={'fixed': 'MT'})
+        return cohort, recipe, scores, runtime
+
+    def test_english_dev_only_groups_exact_cohort_and_upstream_asr(self):
+        cohort, recipe, scores, runtime = self.english_fixture()
+        paths=[]
+        for i, kind in enumerate(('text_mt', 'mlx_text_mt')):
+            path=f'english-dev-{i}.json';paths.append(path)
+            write_json(path, dict(schema='actual-english-dev-v1', status='completed', split='dev', quality_evaluated=True,
+                human_english_provenance_enabled=True, english_reference_rows=50, sealed_test_rows_accessed=0,
+                cohort=cohort, runtime_snapshots=runtime, recipe=recipe(kind), translation_metrics=scores(20 + i)))
+        sections = report.english_sections(paths)
+        self.assertEqual(len(sections), 1); self.assertEqual(len(sections[0]['candidates']), 2)
+        self.assertNotIn('RAW_SECRET_ENGLISH', json.dumps(sections))
+        value=json.loads(Path(paths[0]).read_text());value['translation_metrics']['n']=49;write_json(paths[0],value)
+        with self.assertRaisesRegex(ValueError,'Complete'): report.english_sections(paths)
+
+    def test_english_frozen_test_keeps_choice_and_saved_intervals_without_private_reads(self):
+        cohort, recipe, scores, runtime = self.english_fixture('test')
+        selection=dict(kind='sealed-english-selection-v1', frozen=True, selected_recipe_id='selected', comparison_recipe_ids=['baseline'],
+            test_recipes={key:dict(recipe=recipe(kind), runtime_snapshots=runtime) for key,kind in
+                          (('selected','mlx_text_mt'),('baseline','text_mt'))})
+        write_json('english-selection.json',selection)
+        interval=dict(low=18, high=22, unit='speaker', resamples=1000, seed=42)
+        paired=dict(unit='speaker',resamples=1000,seed=42,metrics={metric:dict(a=20,b=10,a_minus_b=10,low=-1,high=15,private_text='RAW_SECRET_ENGLISH')
+                    for metric in ('chrf_plus_plus','sacrebleu')})
+        value=dict(status='completed', split='test', quality_evaluated=True, human_english_provenance_enabled=True,
+            no_reselection_or_calibration=True, selection_file='english-selection.json',selection_sha256=report.sha('english-selection.json'),
+            selected_recipe_id='selected',clips=100,cohort=cohort,
+            recipes={'selected':dict(translation_metrics=scores(20)),'baseline':dict(translation_metrics=scores(10))},
+            selected_english_intervals={metric:interval for metric in ('chrf_plus_plus','sacrebleu')},paired_comparisons={'baseline':paired})
+        write_json('english-test.json',value)
+        with patch.object(report,'read_jsonl',side_effect=AssertionError('No English private reads')):
+            sections=report.english_sections(['english-test.json'])
+            with patch.object(report,'revision',return_value='synthetic-source'):
+                result=report.generate([], 'english-public',english_reports=['english-test.json'])
+        self.assertEqual(sections[0]['selected_recipe_id'],'selected')
+        self.assertNotIn('RAW_SECRET_ENGLISH',json.dumps(sections))
+        self.assertFalse(result['private_predictions_opened'])
+        self.assertTrue(list(Path('english-public').rglob('english-paired.png')))
+        value['selected_recipe_id']='baseline';write_json('english-test.json',value)
+        with self.assertRaisesRegex(ValueError,'frozen'):report.english_sections(['english-test.json'])
+
+    def test_routing_reference_controls_are_diagnostic_and_not_latency(self):
+        self.plan.update(sources={'fixture-source':'a'*64},routes={'BR':'small','PT':'medium'})
+        write_json('plan.json',self.plan)
+        value=dict(schema='controlled-asr-routing-v1',status='completed',split='dev',
+            plan=dict(path='plan.json',sha256=report.sha('plan.json')),source_pins=self.plan['sources'],global_model='small',routes=self.plan['routes'],
+            quality_only=True,model_switch_latency_measured=False,
+            conditions={name:dict(asr_metrics=asr_metrics(self.rows),route_clip_counts={'small':4}) for name in ('generic','predicted','oracle','wrong')})
+        write_json('routing.json',value)
+        section=report.routing_section('routing.json')
+        self.assertEqual([r['reference_assisted_diagnostic'] for r in section['conditions']],[False,False,True,True])
+        with patch.object(report,'revision',return_value='synthetic-source'):
+            report.generate([], 'routing-public',routing_reports=['routing.json'])
+        self.assertTrue(list(Path('routing-public').rglob('routing-diagnostics.svg')))
+        value['split']='test';write_json('routing.json',value)
+        with self.assertRaisesRegex(ValueError,'unsupported'):report.routing_section('routing.json')
+
 
 if __name__ == '__main__': unittest.main()
