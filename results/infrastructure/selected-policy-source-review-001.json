@@ -1,0 +1,77 @@
+{
+  "audit_markdown": "docs/audits/selected-policy-source-review-001.md",
+  "audit_markdown_sha256": "f15712f1b104ac0a12178897811d0cc05382ab23b44890bfef065eb949cc2fc9",
+  "blocking_findings": [],
+  "fixture_results": [
+    {
+      "passed": 5,
+      "path": "tests/test_selected_asr_policy_runtime.py",
+      "source_sha256": "8c9de649c32d06a129e8604c0547122c3241a99de657974a28f6d6cf4b4cf4c9",
+      "type": "literal/mock/temporary controls; no neural inference"
+    },
+    {
+      "passed": 12,
+      "path": "tests/test_policy_evaluation.py",
+      "source_sha256": "d33496946f442fe9d2dc33c7bea138478d6c33a75c6d7020c870393162fba04d",
+      "type": "literal/mock/temporary controls; no neural inference"
+    },
+    {
+      "passed": 10,
+      "path": "tests/test_asr_conditioning_controller.py",
+      "source_sha256": "7ffd4a3167c28450c58df9e368f9b10ce438f79d0a502fbc3a756724d5e40834",
+      "type": "literal/mock/temporary controls; no neural inference"
+    },
+    {
+      "passed": 12,
+      "path": "tests/test_sealed_english.py",
+      "source_sha256": "9cffd2f0d17656cfddf962989fe50746c3e2da8fb7a685cf4b092388404d2fd7",
+      "type": "literal/mock/temporary controls; no neural inference"
+    },
+    {
+      "passed": 5,
+      "path": "tests/test_english_batch_runtime.py",
+      "source_sha256": "30b5107a3eec4a8b2d58179f3785807b518ab5511a6e72cbf7d76e170367bb9e",
+      "type": "literal/mock/temporary controls; no neural inference"
+    }
+  ],
+  "fixtures_passed": 44,
+  "limitations": [
+    "No actual quality/coverage claim or live asset/reference validation.",
+    "Adaptive DEV reuse remains; TEST does not select recipes.",
+    "Serial code ordering does not enforce a machine-wide allocation lock or hard RSS limit.",
+    "Upstream foundation-model pretraining overlap remains possible."
+  ],
+  "requested_commit": "dc901f9",
+  "requested_target_module_diff": "empty",
+  "reviewed_commit": "6045c7f28bcc804e531beb362b6da5dec7299702",
+  "schema": "selected-policy-source-review-v1",
+  "scope": "Independent source/fixture review only; no actual private data, references, predictions, artifacts, models, audio or final quality result access.",
+  "source_sha256": {
+    "configs/english-comparison-protocol.v1.json": "4916bd027857df94cf41c282ff4eaa6fc59070c4b9e7bdf9a9978d2c992aded4",
+    "src/ptdialect/asr_conditioning_controller.py": "b869f584b435ab5e9c22cd88c148bf440a5cb9b704c3d170e3e6cdfc2c4f48ea",
+    "src/ptdialect/asr_study.py": "5c22ccb1c45ed8439100885ebfebd7fd2955c476494d2ac296e8055c92fa859f",
+    "src/ptdialect/cpp_runtime.py": "fb0d25cfc5449531bf6c3889b9780c7fbf6a9a99c9137a251b2c53a8662db453",
+    "src/ptdialect/downstream.py": "ed030a2384df7759a3a0b604825027c7db1935fac0d68c40926373f05c887237",
+    "src/ptdialect/downstream_comparison.py": "031ccdfc8eb9fa3262506831b05a088e234af49483a34447452f5c2d298871c0",
+    "src/ptdialect/english_batch_runtime.py": "e4c752c5b602c3a39b9d676e0cde97a6f3bf17254156cbd80c0d7a5de7a99eca",
+    "src/ptdialect/extended_features.py": "d737ec2f6c8863464d39be436720a93517b47805d55321c8d5c6751e3c3df694",
+    "src/ptdialect/feature_dispatch.py": "d565d8f8e1c4a18de694d4371c6de7bf94dbc51f904411cbe3be7e216b0b4542",
+    "src/ptdialect/features.py": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+    "src/ptdialect/inference.py": "1b6216ea15ddee174b7b677432b2a1fa389d849139d9069e4e998511418736c6",
+    "src/ptdialect/mlx_mt.py": "3fc1c7c9a8f4ea2e8d99f3d05134fb0cc94ae8af7df25f81483743e030db3358",
+    "src/ptdialect/mlx_mt_worker.py": "35c97093d67cdf85e5fb435b8afeec61a0801a8caa29ff7d23d3f2de5854dd1d",
+    "src/ptdialect/model_variants.py": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+    "src/ptdialect/nemo_runtime.py": "c942d2bc21340dbb9d470584fd684164a0662b41317578ee0c968e60787c3ae4",
+    "src/ptdialect/policy_evaluation.py": "00a6f782a35c3a7c5f0295633edb5112867afbf6fbc7ba2f403a5c5fae6c46fb",
+    "src/ptdialect/qwen_asr.py": "90d71bde1baea776c14e396657f0bf76f379a396230c2f9eab586e9e933cd7c6",
+    "src/ptdialect/sealed_english.py": "f667d92843fef81faaf47f410cd6bdaca4fb1c8e07dd5c9865758ca4224f921d",
+    "src/ptdialect/selected_asr_policy_runtime.py": "1ac6853faeec83a00f4ebe4925b4822c9d32187dfa38a3ce4fc50cb684f2792f",
+    "src/ptdialect/selected_runtime.py": "21d2a8ddd403c522adb1901101206dc1394d9e03919844fd96f19b869c56235b",
+    "tests/test_asr_conditioning_controller.py": "7ffd4a3167c28450c58df9e368f9b10ce438f79d0a502fbc3a756724d5e40834",
+    "tests/test_english_batch_runtime.py": "30b5107a3eec4a8b2d58179f3785807b518ab5511a6e72cbf7d76e170367bb9e",
+    "tests/test_policy_evaluation.py": "d33496946f442fe9d2dc33c7bea138478d6c33a75c6d7020c870393162fba04d",
+    "tests/test_sealed_english.py": "9cffd2f0d17656cfddf962989fe50746c3e2da8fb7a685cf4b092388404d2fd7",
+    "tests/test_selected_asr_policy_runtime.py": "8c9de649c32d06a129e8604c0547122c3241a99de657974a28f6d6cf4b4cf4c9"
+  },
+  "target_source_changed": false
+}
