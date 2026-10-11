@@ -97,6 +97,7 @@ Source adaptation, hierarchical prediction and encoder tuning answer different q
 - [Genuine mixed-source training cohort](../docs/data/DOMAIN_COHORT.md)
 - [Mixed-resolution hierarchy limitations](../docs/data/HIERARCHICAL_COHORT.md)
 - [Nuisance and oracle-reference-text controls](controls-regional/README.md)
+- [Fixed-winner reliability, risk/coverage and contributor errors](calibration-errors/README.md)
 - [Unseen-category max-confidence diagnostic](open-set/README.md)
 - [Train-distance novelty follow-up](distance-novelty/README.md)
 - [Qualified latency and cost interpretation](../docs/methods/latency.md)
@@ -112,6 +113,7 @@ These are protocols and infrastructure links until their actual final quality re
 - [Generic, predicted and oracle dialect routing](../docs/downstream/routing-study.md)
 - [English reference and sealed-evaluation policy](../docs/downstream/sealed-english-evaluation.md)
 - [Reserved external source challenge protocol](../docs/methods/voxforge-external-protocol.md)
+- [Exact serial execution, conditioning and sealed-test commands](../docs/downstream/execution-cookbook.md)
 
 ### Reproduce, inspect and extend
 
