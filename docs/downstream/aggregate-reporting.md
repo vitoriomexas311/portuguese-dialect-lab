@@ -50,11 +50,13 @@ partial cohort is not a quality result.
   exact pre-test set. Existing saved English CIs/paired intervals are reused,
   without reading private English outputs or recalibrating/reselecting.
 
-For the initial conditional-English test producer version, the report omits
-a repeated cohort descriptor. In that case the renderer explicitly labels
-the cohort as the frozen custody descriptor, rather than inventing observed
-metadata. A supplied observed descriptor must match it exactly. Later producer
-metadata can include the observed descriptor/human-provenance flag directly.
+The producer's initial conditional-English test metadata omission was corrected
+before actual outputs: the renderer requires an observed cohort exactly matching
+frozen custody, complete human-English provenance/counts, source/scorer versions
+and all private prediction file SHA bindings. There is no expected-only fallback.
+Held-out ASR likewise requires selected/global private prediction SHA metadata.
+These bindings are inspected as metadata without opening private outputs in the
+saved-interval rendering mode.
 
 ## Provenance and privacy
 

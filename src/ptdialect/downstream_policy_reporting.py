@@ -42,6 +42,20 @@ def actual_policy_runtime(actual, snapshot, clips, *, conditional):
         raise ValueError('Actual complete matching policy execution required; generic evidence cannot substitute')
 
 
+def prediction_bindings(report, expected):
+    files = report.get('private_prediction_files', {})
+    if set(files) != set(expected):
+        raise ValueError('Exact private prediction file SHA bindings required')
+    output = {}
+    for key, value in files.items():
+        pin = value.get('sha256')
+        if (not isinstance(value.get('path'), str) or not value['path'] or not isinstance(pin, str) or
+                len(pin) != 64 or any(character not in '0123456789abcdef' for character in pin)):
+            raise ValueError('Malformed private prediction file binding')
+        output[key] = {name: value[name] for name in ('path', 'sha256')}
+    return output
+
+
 def selected_asr_section(path):
     report = read_committed_json(path)
     if (report.get('schema') != 'actual-selected-asr-test-v1' or report.get('status') != 'completed' or
@@ -64,6 +78,7 @@ def selected_asr_section(path):
         raise ValueError('Selected/global ASR support populations differ')
     paired = paired_metric(report.get('paired_selected_vs_global', {}), 'speaker_label_macro_wer',
                            chosen['wer'], generic['wer'], clips)
+    private = prediction_bindings(report, ('selected', 'global'))
     return dict(kind='selected_asr_test', group_id=digest(dict(plan=report['plan'], kind='heldout-asr'))[:16],
         cohort={k: plan['cohort'][k] for k in ('clips', 'speakers', 'evaluation_digest', 'audio_seconds')},
         benchmark_identity=plan['benchmark_identity'], study_identity=plan['study_identity'],
@@ -71,6 +86,7 @@ def selected_asr_section(path):
         selected=chosen, global_generic=generic, paired_selected_vs_global=paired,
         source_report=dict(path=str(path), sha256=sha(path)), source_plan={k: report['plan'][k] for k in ('path', 'sha256')},
         source_policy={k: plan['policy'][k] for k in ('path', 'sha256')}, runtime_snapshot_digest=digest(snapshot),
+        private_prediction_bindings=private,
         interpretation='Actual frozen DEV-selected ASR policy vs global generic on identical held-out speech; no test-based model/route/calibration changes.')
 
 
@@ -125,6 +141,7 @@ def conditional_english_sections(paths):
                 raise ValueError('Conditional DEV report changed its bound recipe/source/cohort')
             cohort = cohort_descriptor(report['cohort'], 'dev'); recipe = report['recipe']
             actual_policy_runtime(report.get('actual_asr_policy_runtime', {}), recipe['policy_snapshot'], 50, conditional=True)
+            private = prediction_bindings(report, ('dev',))
             group = digest(dict(comparison=report['comparison'], cohort=cohort))[:16]
             section = dev.setdefault(group, dict(kind='conditional_english_dev', asr_scope='Actual conditional ASR upstream',
                 group_id=group, cohort=cohort, split='dev', candidates=[], paired={}, selected_recipe_id=None,
@@ -133,7 +150,8 @@ def conditional_english_sections(paths):
                 raise ValueError('Duplicate conditional English DEV recipe')
             section['candidates'].append(dict(recipe_id=key, name=english_label(dict(english=recipe['english'])),
                 **translation_metrics(report.get('translation_metrics', {}), 50), intervals={},
-                runtime_snapshot_digest=digest(dict(policy=recipe['policy_snapshot'], english=recipe['english_snapshot'])), source_report=source))
+                runtime_snapshot_digest=digest(dict(policy=recipe['policy_snapshot'], english=recipe['english_snapshot'])),
+                private_prediction_bindings=private, source_report=source))
         elif schema == 'actual-conditional-english-test-v1':
             if report.get('split') != 'test' or report.get('no_reselection_or_calibration') is not True or report.get('clips') != 100:
                 raise ValueError('Fixed all100 conditional English test required')
@@ -145,15 +163,16 @@ def conditional_english_sections(paths):
                     set(report.get('results', {})) != set(expected) or selected not in expected or
                     choice.get('custody') != plan.get('custody')):
                 raise ValueError('Conditional test changed frozen selection/comparators/custody')
-            if (report.get('source_sha256') is not None and report['source_sha256'] != plan.get('source_sha256') or
-                    report.get('metric_versions') is not None and report['metric_versions'] != plan.get('metric_versions')):
+            if (report.get('source_sha256') != plan.get('source_sha256') or report.get('metric_versions') != plan.get('metric_versions')):
                 raise ValueError('Conditional test source/scorer metadata changed')
             expected_cohort = choice['custody']['aggregate']['test100_balanced_subset_limit10000_seed42']
-            if report.get('cohort') is not None and report['cohort'] != expected_cohort:
+            if report.get('cohort') != expected_cohort:
                 raise ValueError('Observed conditional English test cohort differs')
-            if report.get('human_english_provenance_enabled') is not None and report['human_english_provenance_enabled'] is not True:
+            if (report.get('human_english_provenance_enabled') is not True or report.get('english_reference_rows') != 100 or
+                    report.get('sealed_test_rows_accessed') != 100):
                 raise ValueError('Conditional English human provenance disabled')
             cohort = cohort_descriptor(expected_cohort, 'test')
+            private = prediction_bindings(report, expected)
             recipe = plan['recipes'][selected]['recipe']
             actual_policy_runtime(report.get('actual_asr_policy_runtime', {}), recipe['policy_snapshot'], 100, conditional=True)
             candidates = []
@@ -176,7 +195,7 @@ def conditional_english_sections(paths):
             sections.append(dict(kind='conditional_english_test', asr_scope='Actual conditional ASR upstream',
                 group_id=digest(dict(selection=report['selection'], cohort=cohort))[:16], cohort=cohort, split='test',
                 candidates=candidates, paired=paired, selected_recipe_id=selected,
-                cohort_provenance='Observed report plus frozen custody' if report.get('cohort') else 'Frozen custody descriptor; this producer version omits a repeated observed descriptor',
+                cohort_provenance='Observed report exactly matches frozen custody', private_prediction_bindings=private,
                 source_selection={k: report['selection'][k] for k in ('path', 'sha256')},
                 interpretation='Frozen conditional-ASR/English policy on all100 human-reference utterances; generic English never substitutes for actual conditional upstream decoding.'))
         else:

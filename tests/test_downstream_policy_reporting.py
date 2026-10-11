@@ -47,6 +47,7 @@ class PolicyReportControls(unittest.TestCase):
         value=dict(schema='actual-selected-asr-test-v1',status='completed',split='test',quality_evaluated=True,
                    no_reselection_or_calibration=True,plan=dict(path='asr-plan.json',sha256=output.sha('asr-plan.json')),
                    source_sha256=plan['source_sha256'],cohort=cohort,selected_runtime=self.actual(4),
+                   private_prediction_files={key:dict(path='.artifacts/'+key+'.jsonl',sha256='a'*64) for key in ('selected','global')},
                    selected_asr_metrics=asr_metrics(rows),global_asr_metrics=asr_metrics(generic),
                    paired_selected_vs_global=self.paired(0,1,4,'speaker_label_macro_wer'))
         write_json('asr-test.json',value);return value
@@ -89,6 +90,7 @@ class PolicyReportControls(unittest.TestCase):
                        human_english_provenance_enabled=True,english_reference_rows=50,sealed_test_rows_accessed=0,
                        comparison=binding,recipe_id=key,recipe=item['recipe'],source_sha256=plan['source_sha256'],metric_versions=plan['metric_versions'],
                        cohort=dev,actual_asr_policy_runtime=self.actual(50),translation_metrics=scores(50,20+index))
+            value['private_prediction_files']={'dev':dict(path='.artifacts/'+key+'.jsonl',sha256='a'*64)}
             name='conditional-dev-'+str(index)+'.json';write_json(name,value);dev_paths.append(name)
         keys=list(plan['recipes']);selected=keys[0]
         choice=dict(schema='conditional-english-selection-v1',frozen=True,comparison=binding,custody=plan['custody'],
@@ -101,6 +103,9 @@ class PolicyReportControls(unittest.TestCase):
             paired[key]['metrics']['sacrebleu']=copy.deepcopy(paired[key]['metrics']['chrf_plus_plus'])
         value=dict(schema='actual-conditional-english-test-v1',status='completed',split='test',quality_evaluated=True,
                    no_reselection_or_calibration=True,clips=100,selection=dict(path='conditional-selection.json',sha256=output.sha('conditional-selection.json')),
+                   source_sha256=plan['source_sha256'],metric_versions=plan['metric_versions'],cohort=test,
+                   human_english_provenance_enabled=True,english_reference_rows=100,sealed_test_rows_accessed=100,
+                   private_prediction_files={key:dict(path='.artifacts/'+key+'.jsonl',sha256='a'*64) for key in keys},
                    selected_recipe_id=selected,actual_asr_policy_runtime=self.actual(100),
                    results={key:dict(translation_metrics=scores(100,20+index)) for index,key in enumerate(keys)},
                    selected_confidence_intervals={metric:dict(low=18,high=22,unit='speaker',resamples=1000,seed=42) for metric in ('chrf_plus_plus','sacrebleu')},
@@ -114,7 +119,7 @@ class PolicyReportControls(unittest.TestCase):
         self.assertEqual(len(sections),2)
         self.assertTrue(all(section['asr_scope']=='Actual conditional ASR upstream' for section in sections))
         self.assertEqual(sections[-1]['selected_recipe_id'],value['selected_recipe_id'])
-        self.assertIn('omits',sections[-1]['cohort_provenance'])
+        self.assertIn('exactly matches',sections[-1]['cohort_provenance'])
         with patch.object(output,'revision',return_value='synthetic-source'):
             result=output.generate([], 'conditional-public',conditional_english_reports=paths+['conditional-test.json'])
         text='\n'.join(path.read_text() for path in Path('conditional-public').rglob('*') if path.suffix in {'.json','.csv','.svg','.md'})
@@ -127,6 +132,13 @@ class PolicyReportControls(unittest.TestCase):
         _,value=self.conditional_fixture();value['results'].pop(next(iter(value['results'])))
         write_json('conditional-test.json',value)
         with self.assertRaisesRegex(ValueError,'comparators'):policy.conditional_english_sections(['conditional-test.json'])
+
+    def test_current_schema_requires_observed_cohort_and_private_sha_bindings(self):
+        _,value=self.conditional_fixture();original=copy.deepcopy(value)
+        value.pop('cohort');write_json('conditional-test.json',value)
+        with self.assertRaisesRegex(ValueError,'Observed'):policy.conditional_english_sections(['conditional-test.json'])
+        value=original;value['private_prediction_files']={};write_json('conditional-test.json',value)
+        with self.assertRaisesRegex(ValueError,'SHA'):policy.conditional_english_sections(['conditional-test.json'])
 
 
 if __name__=='__main__':unittest.main()
