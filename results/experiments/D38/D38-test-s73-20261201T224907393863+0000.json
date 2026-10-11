@@ -1,0 +1,3590 @@
+{
+  "abstention_threshold": {
+    "accept_rule": "maximum calibrated class probability >= threshold",
+    "accepted_clips": 0,
+    "accepted_speakers": 0,
+    "accuracy_weighting": "original full-dev per-speaker clip weights restricted to accepted clips",
+    "claim": "empirical development accuracy only; target accuracy is not guaranteed on new speech",
+    "coverage": 0.0,
+    "empirical_accuracy": null,
+    "feasible": false,
+    "min_coverage": 0.0,
+    "min_speakers": 5,
+    "partition_requirement": "independent threshold-selection dev speakers; never test",
+    "selection_method": "maximum empirical speaker-weighted dev coverage satisfying constraints",
+    "target_accuracy": 0.9,
+    "threshold": 1.01
+  },
+  "benchmark_identity": "70f80f1e17e5e25b31f23c13de17b8663cb1e7d1b0c30e112730767e551f9a57",
+  "benchmark_track": "exploratory",
+  "calibration_feature_event_log": {
+    "capture_implementation_sha256": "1e974a8f0f3c9907007fe493c5eeea1e9c777399e2265b5755d6480ced7331d3",
+    "event_count": 4,
+    "global_source_path": "/Users/backupmac/Documents/Codex/portuguese-dialect-lab/.artifacts/features/events.jsonl",
+    "owner": "D38-test-s73-20261201T224907393863+0000-calibration",
+    "path": ".artifacts/features/.events/D38-test-s73-20261201T224907393863+0000-calibration-31a97d0868144e7aa9dc2cc979c1aadb.jsonl",
+    "policy": "Process-local scoped append redirection; never merged into the global log",
+    "schema": 1,
+    "sha256": "b64bde1b57ebb67dcab50c7e87abc265e6a2897da6da17288d4e5b5c65406728"
+  },
+  "calibration_feature_events": [
+    {
+      "cache_hits": 142,
+      "computed": 0,
+      "elapsed_seconds": 0.00010283291339874268,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "xlsr",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 3,
+        "model_id": "facebook/wav2vec2-xls-r-300m",
+        "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 0.0,
+      "model_load_seconds": 0.0,
+      "processed_audio_seconds": 0.0,
+      "real_time_factor": null,
+      "rows": 142,
+      "timing_condition": "cold first inference included; cache hits excluded"
+    },
+    {
+      "cache_hits": 142,
+      "computed": 0,
+      "elapsed_seconds": 0.00011424999684095383,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "wavlm",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 3,
+        "model_id": "microsoft/wavlm-base-plus",
+        "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 0.0,
+      "model_load_seconds": 0.0,
+      "processed_audio_seconds": 0.0,
+      "real_time_factor": null,
+      "rows": 142,
+      "timing_condition": "cold first inference included; cache hits excluded"
+    },
+    {
+      "cache_hits": 142,
+      "computed": 0,
+      "elapsed_seconds": 9.679142385721207e-05,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "whisper",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 3,
+        "model_id": "openai/whisper-small",
+        "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 0.0,
+      "model_load_seconds": 0.0,
+      "processed_audio_seconds": 0.0,
+      "real_time_factor": null,
+      "rows": 142,
+      "timing_condition": "cold first inference included; cache hits excluded"
+    },
+    {
+      "cache_hits": 142,
+      "code_commit": "e18395500d8d4b18bc04a760fa5c8251156122e7",
+      "computed": 0,
+      "elapsed_seconds": 0.016747583635151386,
+      "feature_cache_keys": [
+        "d6c6decf5413692e97ab6353d0f83b811ff0619bb22d77ab38856bdd48585d2c",
+        "dba8f6025e3e0db5d3527050d19f5534e29908fcb0fd614448914cc3752b90c5",
+        "45a72065cf3c019db87865f62c4883dfafa50a191165e96009eb181abe7815b2",
+        "f9a4c2a3ae318bea5e8a098404d5add7a04c16e3bcc03e07f7fa4a63b1566b6f",
+        "cb57932ea5e18d04a3c8778bd2b1374fa1eaede0491805c0a72c717f0efbcc22",
+        "b6f4088bfce2313dc2693041a8177c9adfe72ad483cbed4d8cfc1ef4b4126daa",
+        "367914b6a92dbaab19a5f7dd0b37041f021e178a009067c417898e6bdb03c43e",
+        "5bd7dc4556c293969c5a8508b84c05b8ad8352167e82ee7f992e378fcf6febb1",
+        "49695e373305cc9dc16ae4e13db5024e56d9df7185a35a434b0dc6fa2d8ad044",
+        "3f863ba13d5b4b8bda7de0dbbf0b0eecd696022e95a4b40aded713171a3ecf8d",
+        "2168cc8ddbc724e9cc5afd4a7b672f69f3a29622a2375f4dc7802d758ad68048",
+        "e21ad3f4a4bca0689d68a6cf2ecf4b5e362f804a816f2f6eefb4cb0e043f933a",
+        "d7f6bc468b50f5c77d61cbbd4e2cac4d14b3414c49e64ab88178224b9437a80b",
+        "0819bb31473b901888a54eefe202c1c6baf47c5a7f5625fd285ec40fb0db2af9",
+        "5418c0ac9f58574ad9c4a96a94b4d6a80edc0ca291ddaf8e3795785e79ae0a89",
+        "73d4924ed1bccd974724494cad28352f79eec3f15d52370288d1d3f4c24f73dc",
+        "1fb76d70d37e77f2364aaf0c480b958cdd2a3e2c797cf6e5b6bb5b866028c414",
+        "26f292403f3629bdc25e2e3d33af7cd7099192b966725fec8c62cab9afa820ef",
+        "3299895b433ce01ff273f57b548303ca124b772db2d56f0f3eaecac86c197d10",
+        "9c79bec2606a6e09e13068c475e45ede61326ceaf8ddb6a671e433c2f0133998",
+        "9968f002870b706fd7fad3f3940e1d1fbea049973320e5afe1fa5d49bccc0330",
+        "dde914f77e30cbe7af747b8718dd846ff7846b8fee3d4e6fc96e06ae0a119cbc",
+        "6e1e66317ba02fadacf5652b189d9623e6d1eafeb1dd372b7bfb738d4754ad41",
+        "74ea276ef9d7279fecd4a7adbac0c00520d8aa477398d717a1adfc991663e30b",
+        "16f153d0544f4eed699b7e985a44c2709f786c18e1bded3b2b93f7ef649f2ec5",
+        "4fa702a8b822977033a886fe08732874add04f745453df3fb3444274b6d5aab3",
+        "82161b5dcd7ef1e25e5e7b0761e9189bfd439ad057db6a75762ea2fba6587e0f",
+        "455ec0d01b285e9df72aa0a42e0b63cabd728d94ba524bfbded4581f265f6f0a",
+        "bb2641b28f9e3047736c77bb2910efcd1146e71f9c8b2d4827e5cba23bfb78b0",
+        "7e4c7484a92a2746470f6f4e71fb6beeae333f1de6e104fc6a52b006be2b391e",
+        "904efdab4161762fdfc0b53fd1671322a83cd33b3c874482cb61054dbe500201",
+        "31d2002b2178a0753658c9b88d6c3b52af85eaccd761b93697726c22f6fa41bb",
+        "f3b615a6a7a0104fd9d847ec15f8265248b5237f1834a0bfa7cf014be5199ced",
+        "dce9020d56c2a40ec4c0538f63b8987da270eabf525c88b7a465df2e8eed32b3",
+        "a1bdea21a34b59288fb59156b489c6c4d9ededbd987875e85314994df097f277",
+        "b35be32ffa62634032055153d6e4457aaa48e3bedcf8b5d6046f50a1925d1afd",
+        "9873d21a11f440a7d659a364534e1d6e7382042c46a471643f77cb791d366d1b",
+        "49753bcbc7260a99cf03828e5f82b5213de6eff16fd491035c82151af23b0b1e",
+        "efb64c3de283f9a1740635a2b5aacf0965983e640c8df5cd714909bf2ed909d6",
+        "0fcd25e03a0be542b628d83915ac2bfb98a36d0df046bd2a7a2aebf4c436c1dc",
+        "24b0b7a236fd5960bd02c2b3548aaf028b34e1fec6e94304ddf682352d248800",
+        "d2ce8dae12f7202360f01f29efdf1136db83e74cabafd956de457c455bd33e0c",
+        "6cc37fd868e8f195665afffb5adc17ef86189585d13367f74167b30f3f4894e5",
+        "ebe33d3eadcb9a9e198c777d83ccb4d75836fd4949735b6d61ba10ce90cd7215",
+        "f4fd1bfb70c7abfb654c45aafd01e66522362da55281625a0e8af2e1bf819149",
+        "81659f7b66eb14f29b4c10ec53accab139b62e41ee4e396c9684f7460c2e8ca2",
+        "293dede1545abce145be51e86aacfa237be3771c484059c1227831a701339f45",
+        "3ea91103fa4916998caf7c1496a1702df063ede9f2052a7ad42ee6b9259a1e21",
+        "2ac0948eceb8bb1393950782ce1ef1aa911ae0e264c9649b5ff51370753c65c7",
+        "8f30d9f47c3dfeb938942326313d13b69063d5414bb8f8b3e267f19a11db4de4",
+        "6e04c252f56aad623c4427e244d4077d46b3583893ebfb56bc8558856cb1989d",
+        "6580da37c6186328d4fd0d2660144a9677868c954d7134fe3e2ca58ea0471f35",
+        "c773dfb8a088a5d188775ce5171f50922b9ad49510f00bd9ef31204fe72f47f0",
+        "c21128997b9ef1df5f7983062b98ea1b778e99782e5ee5ce9f9f03edea4c66e5",
+        "5ae423698bf0e2bf25ef7c5f4e7cda8a3c52df299d8f9802d334c72cc9c0ef6e",
+        "23f9316f735abca53118ed2aa447004b9ff8e77069d88dff8427d72d92f76409",
+        "df4b634245dfbfc91326fdd559a52190092c5752b81378b446c876633337b25c",
+        "a7b41bb37551447b9d53509b2b2692be7216cbd735b4be8f1a104b231de978d1",
+        "b7e94dbb31b78f0a46d772da63ce9ac5f63fb0885d20edf2ac3d6e1ae0857204",
+        "17a3d496b7413c7f51c6c56a19e53d1f4f728039ea3f92b55954d33492ce26f0",
+        "a825653d49dc00c2e7dfa0025fb619fb57d20a10f22a667d959a5b57873c2bef",
+        "373c92df5add793af67113948de38643de4a5c4eaa16e71ec667bea0cbb6bb9b",
+        "b26b11e54f9629a3ce829ef2d045cf7f851c56078d7ed942e6a5d9d59e4d76e3",
+        "338eab2514bd3b1bfef916c64e749379b7400ae4ef6cd1dec58658e462b4a3ba",
+        "7fcd3f6fc774c80dea5787f2aacd49c4e0d454fc1475d49675926dee0f22d759",
+        "55feedc8d6c13732dfb128181263dce62d3056f124f739a5a1c7445acc3d86f3",
+        "9ddee110eec4ad896ba601fd3c76bd2e8d80ddd0c6b86847c3d980387ec60399",
+        "3f9695903fa066a30373ab32c563088ab1995bceac5b91ff1ea68d367995bb88",
+        "a4a351b59a702ce441686ac0a8b8b52cb1d3988db0878cf16b5b81765a079911",
+        "56f91c00bb43efed065d40ad5d73ea8560ee49de1444b1357b2901c0347a4b1c",
+        "a6d6d1bd3298a14f22c9d2ecdc8aabfa2764644f22cf8c2975a7c63ff11588a2",
+        "bf972e2203f15b4ef09fb7ac4ede27995991ae2c8959ffe0279bf63ddac2af85",
+        "26cf6ca3c7b347ed1461a5561a46c7522a8cf84085f10ed3056dd325057a0433",
+        "5ddb781d9dd4f8d1cfc77ee21f11dce9249b4596af7eea35b203d800066ef97e",
+        "cb2100fdaa210e67ef5c7029f79867052f6c5427a82e5072158a14dab2bf4697",
+        "55e05e33d38d7d365355ecb4f55b44e5083482a3b4362c8922b4ac3e9cf497ca",
+        "73dc1358278f5a26e64ecae31c4ce2d3c217e12ff1a42140e2fae0a7a9e3db4e",
+        "c2074a67d04485c999ddd320ab753fba1f6d0c69c820fad1869d152ae489d6ee",
+        "ec1e8dd2acc41d1b0c9952b3371784ae15ed4ceadac59d5b3e55d4a5cd9a6be6",
+        "988163032a8b3c71ec60963f69a39d2e14e475cb47582f505652e392f51fbd09",
+        "c9ef6c22cc2713ff2913f3c51257c8db3dcfc085b9395423e5e054ab06fba322",
+        "39fe28377f1749dbbfd8a060903c7fa60e95b6729013ce420b1da35bd028a5d8",
+        "1473c8c96515ad56282a4a6ced0bc059fab86972f8a2977df1a272583edce9b7",
+        "53f38dbb9acf8a9a67a8309f73c652588a13cc7b23659c9b081aea5b4f2d3401",
+        "658ce083d72f87ac855b0c27cac280462b25c7e903fa0229d06bf1b550d213dc",
+        "af68c042494661523d556a16c91a7157fee8879302224a0e788d266489142a72",
+        "97516f2ab4ca37acda08a030f914584b12049db6bb48df1dda96d6e86f0288af",
+        "3092e86511e3e602c1cb3bee9dc047b9b2a5b28acb3d8d120e03520c19aa9d48",
+        "75b3ff96f0c4c15525f8f6f2de92331168e68439cc5b9c4c9f6ffab6dd524a64",
+        "eb183ee9d262a782ccd951965be8ecc8cf0c30e984b06be1dbbf026fb752a348",
+        "a1594b60870b8d93a98a6cb521f2a7450ad4d5a6c1aac1e4f29fbed631dda3b5",
+        "52fec92e98592d046e95e7d0352bf0164d4bc99e7d2e48c794e3311bae7895be",
+        "ae39a6f8ff351305c586a961eba4bd513681967ae199ec224671afbe5ab8ecb0",
+        "82bd2d28bbc61e02f6c3ab0d7531b81bf43b92ebed95777850d261414509b12c",
+        "5c292c748b3d34a67349799a67977265df9dc3fb029cfc5b4f3575c227d976dc",
+        "d4afe6c926a4fae4a1694d9af190534eef681a0434ba5512e363e1e9ecdea4c9",
+        "900b0c3a8f9f4b7d33e1111fa8f395d795626bc6a67d3bfd2da06bb0e53a5a7c",
+        "8f72a8864db04f060933fe9106060222eec9331766f3e29e20857636147e1f70",
+        "a0f8850d3909230480f24a3a54cd1ea0b4dc6d1258891e4833d651c4ad852a96",
+        "49f0e91f83f3ce4708c6262faceb534bcdfe46cc973e27966507d61fcd12d351",
+        "2aef147571d1454600b2e85bc429e6b163a748ef5b9dda34a21e7b886ac8112b",
+        "e964917001da358426a73de54d98bbb227e62b803356947db80d39a481bd1481",
+        "b05e21bd6441c9c13bc3f776a1e0e7df905c21793d9a0c7b0b57fc6ddc20ca77",
+        "143ebe11dbb570f80d7a1ad2b7d7cdcfd1b0059cfe2d0d79d692b8d86791dc62",
+        "d727a7aef9c09ce2ede0994a8e7778c72cfb90951cb108d27bc125b8e9f37d6a",
+        "b06b77cca46a8732029835b355a994830fb4a7d2e69ae5c23ee5ed32dd10bd44",
+        "665e55a81175f0817922fe41e922de4e488ba628f6575cff75647766b279f0c6",
+        "89182cf1da5212be144f2b1e7273e94ed589782509a102d4499390eb514897ba",
+        "dddbb1c45c8f4444f65d45b8477b902cfabd25d7ea56da24f389b1fc2122d137",
+        "f89725b51d85d738bfa798bfd85d20a8cf5a5d75899f5553f48890524f647bb9",
+        "3a4fc86cc129aa3eb6b3bacf134a6993991c46e028da016e6b39ee75efda0715",
+        "22fc627495d7277ca9fad3e3912c4fd6ef3dc40028bc69d11d93aa0274effe61",
+        "2f055eacb00bc39575de23332b2d208b2a3166980a5719df393e415ce7a0d824",
+        "b0925d25a93337d4c95a7099025535f9d3732b1d17231e491c15af3b374408fc",
+        "449cb28b0ef1e27222bdec0413d9165fd558d1cb9b74e0d0971d4b45d5f66e96",
+        "baaa2e688681bbfd5f3b0bc0eb8e43e9037207e89486b3ec53596747b95aff45",
+        "6807b53bb3091e50fb45dfa6b272cd20e70ba80cc37f8080851cda7d13f3db1f",
+        "c7d894fa867b99ea84baec3a9678a76e76654070c1672d65256c6a9f6ef1ca4b",
+        "6be74b1eb53cfddc9d95cc6faf8ca864f406bb795dbc11602b3dc81601cf8ce1",
+        "54fd7303e6eb9c5eb9d251339ab34a02715e672ead82c3403f4381dc73e75441",
+        "92a8fba487210d4c11a6b454ac504c05b86b5764bf9df6cb411d973a7dd1a088",
+        "2348a4f9095dc822d32c7dcfc9b45f4b882df4a4d80820789ae61e9722031b44",
+        "6bc0ec0649f36fef9452bcb13da1729a11cf3226981e97473bdac39697c5641f",
+        "da88c008890f91e9ce73bad809d425dd3306b1c8c3934c00188c87e7db7e42ee",
+        "c287adf5883b663867fdc4acbbdbf2b04d04756a1a927984014469f7f95d30d0",
+        "95c22701390c771634e9169c5212c08caacdf439a7c5ecc8eb7bac54880c30cc",
+        "50ab0da9fcbe816b74ea4064b58dfbf9ae91a18a9fc8cab45a6b821b9dd5d3d0",
+        "91992f83a8af61f2238089f190b92c4d4f2b38d46125da6d7f2c0ec73294ed42",
+        "0df2db3d5410f30ec9445ee20782dd358ed131bccbde271e2ed60439b788dd78",
+        "243c4ba0d09682bc8eaae775e4c0dbc44d45e30ae96fdf754fa59bcdec39e3f2",
+        "7576998b5e25612452b6cc43d2e2a30f11aea28b1f0efd776732922037ffb24a",
+        "7afaa3fb3a3a1be24d179d41a7febe67409a8269539995ecd67e56e4fa7e775f",
+        "85c97f9d7a0ce6f6a7eac73612d7ab388bf04dffca7168b0aa954e22973d79cb",
+        "db94ab0435b798ca2b750b09531927ed34f5d25fcd2062255cd36e8284e976f5",
+        "856dfbb206773a320b7864a2211e5f6accd3022f62f4004fc2e43bfcd91193c5",
+        "946d8934a85912714983a0b1b24c84fc50bf52fd719740cf339739169c8f08ad",
+        "2435e79cc9946d4922ec65059e59e487ecc92b4a5d343aeba8bbf8efceb31fa4",
+        "4362d5b80e73277d3df5623bae3ec4ff03f2ad0954ea17b9ddab9a0a66aa24b0",
+        "f036b47f64e7fe5fce4b08fa7799724110a0d4afc88a86632fa6cac6418f8d0b",
+        "072f783105fc8fb2a112a06e3252b3bf2088b145e485479e4891285a0d9c874c",
+        "c1dff9cb163871c3e429629a3917a3b6caa27f12329a5f67ba4e846584b1ecc9",
+        "568de034dfcab2573acf413832a14f9225e334b2ab1d1302849800c198c59db2"
+      ],
+      "identity": {
+        "device": "mlx-metal",
+        "dtype": "float16 encoder;float32 pooling/cache",
+        "feature": "qwen_encoder",
+        "feature_width": 2048,
+        "frontend": "audited community native128mel400FFT160hop;natural-frame-length",
+        "implementation_sha256": "a98c9b1f13864492272768b6aee2d907af1bf2eeaa938aa422e39b3c2f671871",
+        "implementation_sources": {
+          "feature_dispatch.py": "d565d8f8e1c4a18de694d4371c6de7bf94dbc51f904411cbe3be7e216b0b4542",
+          "mlx_features.py": "35afa7fddc2f35ca26df25d524ad35d9971dd99d61b77141009984d8e481cac2",
+          "mlx_runtime.py": "0175d689513dd84731835b126bbdb52bbc380546ae86fd404c2325a979b77187"
+        },
+        "max_seconds": 3.0,
+        "model_files_digest": "c1afc6940f69ede1a11c674326144c04b549669b0fbf8a4a9e47fe5f1299c6ce",
+        "model_id": "Qwen/Qwen3-ASR-0.6B",
+        "pooling": "mean and population std over only output_lens valid projected audio_tower states",
+        "revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+        "runtime_descriptor": {
+          "platform": "macOS-14.8.4-arm64-arm-64bit",
+          "python": "3.11.18 (main, Nov 24 2026, 16:50:12) [Clang 23.1.3 ]",
+          "source_files": [
+            {
+              "bytes": 10756,
+              "path": "mlx_qwen3_asr-0.4.4.dist-info/licenses/LICENSE",
+              "sha256": "b1bf3235db81e05ddee37f4734454807b3a6b2c72b68b2cf1cd6af6cc30baee0"
+            },
+            {
+              "bytes": 541,
+              "path": "mlx_qwen3_asr/__init__.py",
+              "sha256": "ab5a4f7c92f29e2ee429b60a75982d1b2096d6ed9aef6d80e0671c4b00c3290b"
+            },
+            {
+              "bytes": 172,
+              "path": "mlx_qwen3_asr/__main__.py",
+              "sha256": "d03203978daf18b8201c8bd9347f714394ff797b39a8ec288348ab15ab6c174c"
+            },
+            {
+              "bytes": 22,
+              "path": "mlx_qwen3_asr/_version.py",
+              "sha256": "e86fe0897e9472ec1ea3bc393a27eda1799b34ba2a894feca1726853c6a22e66"
+            },
+            {
+              "bytes": 275834,
+              "path": "mlx_qwen3_asr/assets/korean_dict_jieba.dict",
+              "sha256": "cc157a9ab78f92bf11ed98a69b285768d6627cf5cd57a581e6c06693effce37d"
+            },
+            {
+              "bytes": 103180,
+              "path": "mlx_qwen3_asr/assets/mel_filters.npz",
+              "sha256": "084872864fd3534f82076964b27ae0af92cf8ead8585200232b3c66a3703d1cf"
+            },
+            {
+              "bytes": 2406,
+              "path": "mlx_qwen3_asr/attention.py",
+              "sha256": "18f9c200a22c53e0bbd54ee7989d9b4a8181a397a60158d25e5b657cfad7ce5f"
+            },
+            {
+              "bytes": 17417,
+              "path": "mlx_qwen3_asr/audio.py",
+              "sha256": "0e8be26ab99d14f26bdbb91f888583d940306f28abd76cdc13b6e99c4f9f2be6"
+            },
+            {
+              "bytes": 1637,
+              "path": "mlx_qwen3_asr/cache_utils.py",
+              "sha256": "c237bc7c23f40e622c5bd338650820556ecb40295eb156f0a42a69d846839922"
+            },
+            {
+              "bytes": 3155,
+              "path": "mlx_qwen3_asr/chunking.py",
+              "sha256": "b414495f8ceb5797b7ad4e32d07d017687e84bd5321ae0c56f500b4cf412d9a7"
+            },
+            {
+              "bytes": 30787,
+              "path": "mlx_qwen3_asr/cli.py",
+              "sha256": "d154ae1058301bc62a3a1e9673af4a20cf200808800040b22c137528991e08ac"
+            },
+            {
+              "bytes": 8021,
+              "path": "mlx_qwen3_asr/config.py",
+              "sha256": "d6ec7d76c488caf508ae56f184384e85db65d9925708efc9c302c0a88fb4ef0c"
+            },
+            {
+              "bytes": 3317,
+              "path": "mlx_qwen3_asr/convert.py",
+              "sha256": "ae14f0fdd17a96c6cadc27fb53bbb0cece9640d6a0a7630a2f64277174918994"
+            },
+            {
+              "bytes": 17389,
+              "path": "mlx_qwen3_asr/decoder.py",
+              "sha256": "3dc7fdc9d605736c333bc142eda62227666d0150fe25386350418a08055c66cd"
+            },
+            {
+              "bytes": 21131,
+              "path": "mlx_qwen3_asr/diarization.py",
+              "sha256": "ef6843d196907b2d8e8f3e20f6bf6caf1e666ab5a9899bc102eadabf1df96a70"
+            },
+            {
+              "bytes": 22801,
+              "path": "mlx_qwen3_asr/encoder.py",
+              "sha256": "23944d9c6cd446e9dff1c28bb38a7e7deccd7f9fa1f3fff94e39545212b0db93"
+            },
+            {
+              "bytes": 14474,
+              "path": "mlx_qwen3_asr/forced_aligner.py",
+              "sha256": "04c6add8512eb7ff29aa5943b94bcd8879c25aeaf5699488301e8efaa7d8ca2b"
+            },
+            {
+              "bytes": 19061,
+              "path": "mlx_qwen3_asr/generate.py",
+              "sha256": "b317a31ed9312f469c2883eaf1810c61b9a08d47332450d21afd24853909d016"
+            },
+            {
+              "bytes": 13200,
+              "path": "mlx_qwen3_asr/load_models.py",
+              "sha256": "3dfdefaf5ea1c71943245ef7363977e5a04745f3010528b461e6f78949007449"
+            },
+            {
+              "bytes": 14801,
+              "path": "mlx_qwen3_asr/model.py",
+              "sha256": "3d17f166e228c94b1df6fe68f64284c73013cd06bb7a6bb04e013fe4d94cfd43"
+            },
+            {
+              "bytes": 6146,
+              "path": "mlx_qwen3_asr/mrope.py",
+              "sha256": "1c0956f77999f9e8a278543564d125c57be03c5a6a867bb6ed7479517ff8f2fe"
+            },
+            {
+              "bytes": 0,
+              "path": "mlx_qwen3_asr/py.typed",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "bytes": 30398,
+              "path": "mlx_qwen3_asr/server.py",
+              "sha256": "7256b696b9ee6824f0cd6e65454cf53ff70389dd1077592793d2bd4a4a9a92ff"
+            },
+            {
+              "bytes": 8511,
+              "path": "mlx_qwen3_asr/session.py",
+              "sha256": "0656c2659945cdd1bb07ee242fb26eb05769931d7ed1fa3a6971897703a81f71"
+            },
+            {
+              "bytes": 39085,
+              "path": "mlx_qwen3_asr/streaming.py",
+              "sha256": "1425faacc7450e2ce5f183d4aa21bd560602aa5d196022d11ef957b8f76ff6f4"
+            },
+            {
+              "bytes": 21158,
+              "path": "mlx_qwen3_asr/tokenizer.py",
+              "sha256": "68ff4e357a7142fc47343f488fef392b796eb5017fe7b07742959effc9fd31fa"
+            },
+            {
+              "bytes": 28518,
+              "path": "mlx_qwen3_asr/transcribe.py",
+              "sha256": "5468f0c1dcf9bb4c5055f4a88c964e4872a18d572cd80f8740b4dbb88bb93162"
+            },
+            {
+              "bytes": 12030,
+              "path": "mlx_qwen3_asr/writers.py",
+              "sha256": "d3d4c8de4af3bfed5f6e8976af9bc18b5712a86f62cccab013603556458bc045"
+            }
+          ],
+          "source_tree_sha256": "3314a4e18d71916d2b8e5d9a81c50e31035ea858fb0231e3aa9ed481d3b08ad4",
+          "versions": {
+            "PyYAML": "6.0.4",
+            "anyio": "4.16.0",
+            "cffi": "2.1.1",
+            "click": "8.5.1",
+            "filelock": "4.3.2",
+            "fsspec": "2026.9.0",
+            "h11": "0.16.0",
+            "hf-xet": "1.8.0",
+            "httpcore2": "2.17.0",
+            "httpx2": "2.17.0",
+            "huggingface_hub": "2.5.0",
+            "idna": "3.20",
+            "mlx": "0.32.5",
+            "mlx-metal": "0.32.5",
+            "mlx-qwen3-asr": "0.4.4",
+            "numpy": "2.4.6",
+            "packaging": "26.4",
+            "pycparser": "3.12",
+            "regex": "2026.11.30",
+            "soundfile": "0.14.0",
+            "tqdm": "4.70.1",
+            "truststore": "0.10.5",
+            "typing_extensions": "4.16.0"
+          }
+        },
+        "runtime_platform": "macOS-14.8.4-arm64-arm-64bit",
+        "runtime_python": "3.11.18 (main, Nov 24 2026, 16:50:12) [Clang 23.1.3 ]",
+        "runtime_source_tree_sha256": "3314a4e18d71916d2b8e5d9a81c50e31035ea858fb0231e3aa9ed481d3b08ad4",
+        "sample_rate": 16000,
+        "schema": "qwen-mlx-features-v1",
+        "versions": {
+          "PyYAML": "6.0.4",
+          "anyio": "4.16.0",
+          "cffi": "2.1.1",
+          "click": "8.5.1",
+          "filelock": "4.3.2",
+          "fsspec": "2026.9.0",
+          "h11": "0.16.0",
+          "hf-xet": "1.8.0",
+          "httpcore2": "2.17.0",
+          "httpx2": "2.17.0",
+          "huggingface_hub": "2.5.0",
+          "idna": "3.20",
+          "mlx": "0.32.5",
+          "mlx-metal": "0.32.5",
+          "mlx-qwen3-asr": "0.4.4",
+          "numpy": "2.4.6",
+          "packaging": "26.4",
+          "pycparser": "3.12",
+          "regex": "2026.11.30",
+          "soundfile": "0.14.0",
+          "tqdm": "4.70.1",
+          "truststore": "0.10.5",
+          "typing_extensions": "4.16.0"
+        },
+        "waveform_preprocessing_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "waveform_versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        },
+        "weight_sha256": "79d6cbd4c98c7bbffe9db2edac07f56cd6637d0d5944b27f6c2b8353840323ea"
+      },
+      "inference_seconds": 0.0,
+      "model_load_seconds": 0.0,
+      "processed_audio_seconds": 0.0,
+      "real_time_factor": null,
+      "rows": 142,
+      "status": "completed",
+      "timing_condition": "MLX synchronized frontend+encoder+pooling; excludes canonical waveform prep/model load/cache I/O"
+    }
+  ],
+  "calibration_identity": {
+    "benchmark_identity": "70f80f1e17e5e25b31f23c13de17b8663cb1e7d1b0c30e112730767e551f9a57",
+    "clips": 142,
+    "ordered_id_digest": "d8069afb7afd9809c1e8b33d7b16f5ee4214782520e6e2480613ac12986207fa",
+    "ordered_speaker_digest": "b9943614a295752e56458d8dadbc0dc07a5b5fd0512984f5f9325dd451a8ad7d",
+    "scope": "All eligible development rows; no test labels fit calibration",
+    "speaker_set_digest": "5f87914499d80bc40fd5febf17b137b676130a21a8753b81126a6d20a8e4d386",
+    "speakers": 13,
+    "split": "dev"
+  },
+  "calibration_note": "Temperature and abstention threshold reuse dev speakers; acceptance accuracy is empirical, not guaranteed.",
+  "closed_set_metrics": {
+    "accuracy": 0.19615384615384612,
+    "accuracy_coverage": [
+      {
+        "accuracy": 0.19615384615384612,
+        "coverage": 1.0,
+        "threshold": 0
+      },
+      {
+        "accuracy": null,
+        "coverage": 0.0,
+        "threshold": 0.5
+      },
+      {
+        "accuracy": null,
+        "coverage": 0.0,
+        "threshold": 0.6
+      },
+      {
+        "accuracy": null,
+        "coverage": 0.0,
+        "threshold": 0.7
+      },
+      {
+        "accuracy": null,
+        "coverage": 0.0,
+        "threshold": 0.8
+      },
+      {
+        "accuracy": null,
+        "coverage": 0.0,
+        "threshold": 0.9
+      },
+      {
+        "accuracy": null,
+        "coverage": 0.0,
+        "threshold": 0.95
+      }
+    ],
+    "balanced_accuracy": 0.17333333333333328,
+    "brier": 0.8369752359127371,
+    "clips": 99,
+    "confusion_matrix": [
+      [
+        0.05,
+        0.25,
+        1.3000000000000003,
+        0.25,
+        0.15000000000000002
+      ],
+      [
+        0.0,
+        0.8999999999999999,
+        0.6000000000000001,
+        1.5,
+        0.0
+      ],
+      [
+        0.15000000000000002,
+        0.7000000000000001,
+        0.15000000000000002,
+        1.25,
+        0.75
+      ],
+      [
+        0.7,
+        0.2,
+        0.7,
+        1.4,
+        0.0
+      ],
+      [
+        0.2375,
+        0.49999999999999994,
+        0.8375000000000001,
+        0.375,
+        0.05
+      ]
+    ],
+    "ece_10_bins": 0.15034332991133262,
+    "per_class_recall": {
+      "pt-BR-interior_sp": 0.02499999999999999,
+      "pt-BR-minas_gerais": 0.2999999999999999,
+      "pt-BR-nordeste": 0.05000000000000005,
+      "pt-BR-rio_janeiro": 0.4666666666666665,
+      "pt-BR-sao_paulo": 0.024999999999999994
+    },
+    "speaker_balanced_macro_f1": 0.15915291073930404,
+    "speakers": 13
+  },
+  "code_commit": "e18395500d8d4b18bc04a760fa5c8251156122e7",
+  "condition_seconds": 3,
+  "confidence_interval": {
+    "fixed_threshold": null,
+    "high": 0.2382183835629112,
+    "low": 0.06980663716176697,
+    "metric": "closed_set_macro_f1",
+    "repeated_cluster_copies_have_distinct_bootstrap_IDs": true,
+    "resamples": 1000,
+    "stratified_by_reference_label": true,
+    "threshold_refitted_in_resamples": false,
+    "unit": "speaker"
+  },
+  "confidence_status": "development-temperature-scaled",
+  "deployed_confidence_interval": {
+    "fixed_threshold": 1.01,
+    "high": 0.0,
+    "low": 0.0,
+    "metric": "deployed_all_reference_macro_f1",
+    "repeated_cluster_copies_have_distinct_bootstrap_IDs": true,
+    "resamples": 1000,
+    "stratified_by_reference_label": true,
+    "threshold_refitted_in_resamples": false,
+    "unit": "speaker"
+  },
+  "deployed_metrics": {
+    "abstained_clips": 99,
+    "accept_rule": "maximum class probability >= threshold",
+    "accepted_clips": 0,
+    "accepted_only_accuracy": null,
+    "accepted_speakers": 0,
+    "accuracy": 0.0,
+    "balanced_accuracy": 0.0,
+    "clips": 99,
+    "confusion_matrix_with_abstention": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.000000000000001
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.000000000000001
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.9999999999999973
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.000000000000001
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0000000000000004
+      ]
+    ],
+    "confusion_prediction_labels": [
+      "pt-BR-interior_sp",
+      "pt-BR-minas_gerais",
+      "pt-BR-nordeste",
+      "pt-BR-rio_janeiro",
+      "pt-BR-sao_paulo",
+      "__abstain__"
+    ],
+    "confusion_reference_labels": [
+      "pt-BR-interior_sp",
+      "pt-BR-minas_gerais",
+      "pt-BR-nordeste",
+      "pt-BR-rio_janeiro",
+      "pt-BR-sao_paulo"
+    ],
+    "coverage": 0.0,
+    "per_class_recall": {
+      "pt-BR-interior_sp": 0.0,
+      "pt-BR-minas_gerais": 0.0,
+      "pt-BR-nordeste": 0.0,
+      "pt-BR-rio_janeiro": 0.0,
+      "pt-BR-sao_paulo": 0.0
+    },
+    "policy": "fixed threshold; abstentions count as errors on all-reference scoring",
+    "speaker_balanced_macro_f1": 0.0,
+    "speakers": 13,
+    "threshold": 1.01,
+    "threshold_source": "stored policy selected on development data; not fitted on evaluation labels",
+    "weighting": "original full-evaluation inverse clip count per speaker; restrict only for accepted-only accuracy"
+  },
+  "estimator_parameters": {},
+  "evaluation_audio_seconds": 297,
+  "evaluation_clips": 99,
+  "evaluation_digest": "9f78776c6db0dfc81e0e1a5f9bf215e19dbbbc93c5a12f18aa64800d38a9b4d5",
+  "evaluation_split": "test",
+  "feature": "multi_encoder_qwen",
+  "feature_event_log": {
+    "capture_implementation_sha256": "1e974a8f0f3c9907007fe493c5eeea1e9c777399e2265b5755d6480ced7331d3",
+    "event_count": 4,
+    "global_source_path": "/Users/backupmac/Documents/Codex/portuguese-dialect-lab/.artifacts/features/events.jsonl",
+    "owner": "D38-test-s73-20261201T224907393863+0000",
+    "path": ".artifacts/features/.events/D38-test-s73-20261201T224907393863+0000-9bb383d4ec184441910713bfa04d52cb.jsonl",
+    "policy": "Process-local scoped append redirection; never merged into the global log",
+    "schema": 1,
+    "sha256": "940d215100584138e04ff305a9f4ef9c8f5875afec0c6f966feb8107f73d9b93"
+  },
+  "feature_events": [
+    {
+      "cache_hits": 515,
+      "computed": 0,
+      "elapsed_seconds": 0.0001848330721259117,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "xlsr",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 3,
+        "model_id": "facebook/wav2vec2-xls-r-300m",
+        "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 0.0,
+      "model_load_seconds": 0.0,
+      "processed_audio_seconds": 0.0,
+      "real_time_factor": null,
+      "rows": 515,
+      "timing_condition": "cold first inference included; cache hits excluded"
+    },
+    {
+      "cache_hits": 515,
+      "computed": 0,
+      "elapsed_seconds": 0.00011979136615991592,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "wavlm",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 3,
+        "model_id": "microsoft/wavlm-base-plus",
+        "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 0.0,
+      "model_load_seconds": 0.0,
+      "processed_audio_seconds": 0.0,
+      "real_time_factor": null,
+      "rows": 515,
+      "timing_condition": "cold first inference included; cache hits excluded"
+    },
+    {
+      "cache_hits": 515,
+      "computed": 0,
+      "elapsed_seconds": 8.44169408082962e-05,
+      "identity": {
+        "device": "cpu",
+        "dtype": "float32",
+        "feature": "whisper",
+        "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "max_seconds": 3,
+        "model_id": "openai/whisper-small",
+        "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+        "sample_rate": 16000,
+        "schema": "features-v1",
+        "versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        }
+      },
+      "inference_seconds": 0.0,
+      "model_load_seconds": 0.0,
+      "processed_audio_seconds": 0.0,
+      "real_time_factor": null,
+      "rows": 515,
+      "timing_condition": "cold first inference included; cache hits excluded"
+    },
+    {
+      "cache_hits": 515,
+      "code_commit": "e18395500d8d4b18bc04a760fa5c8251156122e7",
+      "computed": 0,
+      "elapsed_seconds": 0.0541160823777318,
+      "feature_cache_keys": [
+        "006709f55e05285493f7656a03e43b904e2a21db050dd062f588ac1bbf93ff45",
+        "e42f09770105e3e94c334c41a36c08dd319762bda194b8879a3c7397deb42a13",
+        "8586908848ce982191a4147f2e7a322ffb0866873f057a4f8eff894d6c743f93",
+        "8c609c619ea7bdfb0e8781059a02cd74c8862a7a54006522103f6816b3f06db7",
+        "3a88ed1613aa8fda752a2ebee7981d212bbc11c9fc3ea6615cbc0066a04bd162",
+        "b5f5d030c3b94de52bc295d75edd76c159982e467a06f2d9abd2e566c0f1cf77",
+        "bcd727553357dd5c2e7c355518cffea5427b71a3f0b163ee998c05e7f67b9bbe",
+        "0a556415fb0be0cf10e590b29ec10bd79641d69e0a04b380d53ef3dab63c4a1a",
+        "a66f28c547c21ae3d05e6b4b6fffaca26b3aedaad239a4a9d3b8bd0cbba82bb6",
+        "20c4e26b9d64d58ead08143b5912c7397abc3ba9614a3a4268b91bd5e7a583d2",
+        "cff6638cc4248b3b86a8a7cd71625314c8dc95d8d3fb3be8ad2c2ee35c5daa31",
+        "47b03b8afadaa423cbb93a0e797f8ac34551da657f51b2f4fd9232d18a30e2c5",
+        "8336ba047cef0fb6ecf6c57cd359822e4a36de7c931b3336a2048c30d1b3cb0c",
+        "4b7be2c84d115887dbcfea036b2c3f0443d84d9a2c9d99787fdb47830b9a7592",
+        "fa0c193fcad4b5b26554b60b13a939d9b680fca1768f8aadc779d2c4964d5966",
+        "17ef7d3561672c2a470380c7fc26fee81505c566b13a98973c8ed830ef25604e",
+        "b6214a89028d757a57e024390801f639fdd91a151ad941a26a7176a7ab654b98",
+        "41318eb49d48aa88787f3badb85a56632bbdfd7552bfd7d534f95b4890151f27",
+        "27ebc071ce9de69f1749c7c11e52daa686b70bc0ed89f7e340c723d68dcf087b",
+        "3151f89d92f613b30c76df2609b00970403906301d23d59a5c80d79d599c6baa",
+        "7a5ffb3d0a8ad5a5e85b3532c126581af70c34fbd5de11d46838d9c18c1f57e1",
+        "68a7225dcc48efcdd7751822dd4fe4515a4b905423ac1e560688fc2f32a6910c",
+        "2f850975fe862d2b97903579db7838edd488496145b4f5ff98ff6cfb40a9f26f",
+        "b82d2130d2fa360dbb62215ba128936a9c0aeea983678d7ee34799d230d0d915",
+        "1bb142012b0cb3779989af330ff57b8c8fdaf4c92002edeb1a091277edb4d6e8",
+        "31eb6fe92b941d072eb41e53c5d00596ad6500345f2382e92c3b969313714f76",
+        "350b913737f19406f1dba743fc2dd66b8d222e4d8a349f31f1eebd0933e14b1f",
+        "f56dce7918cd5e14a796bae83895368d0540068368b43d0a047d6ef9ad455f82",
+        "7b87640c9b59bb561f1953b575333e79e40769780e59bffcc4e7a494cddb5040",
+        "1780474e6927cd2449e5daac30e636486c77f1defbda2b9e0cf6811a5d570e32",
+        "ca434d881e2f1df235005a78d42f17a14b87092a5ef24e1316eb967f0dde4854",
+        "9e2689237f0dd3b396c5889a78b06bf26644b12838246ca8603402a8fdea09fc",
+        "933971fd20b489bda5cd688671dfeceba207fa508331f6bf7e0f13e30b133d64",
+        "a4b6c15b9cd9ba9c94ea435c0655b531d7f21ade64eea306884e9b846dca4739",
+        "ac7708f8c0316eac184dda4b67635db2386cb187c1fbf258c4b162cb3b50d9a4",
+        "1bb2f3167786c814854b56fcf7296b0df77fe3852aaab7b2168dbce70fc1a858",
+        "1ba238aa1653bcfd47c67f835daa8e1c48fdbe6d1674064ca112bad518df065a",
+        "9bb1e0d6000c9a8b08c5fb5e00646f1009ccdc55f206c928cddf069dca36ec41",
+        "517383ec8a198d6cc9e858adaedb370635b98ce9be6859b64cf3b1ead863a0d3",
+        "42b6856bd54950bce953cd1383c25444c8f543da0a21231dd0a5a80a33afb3f6",
+        "6c0cd3117b42c8d17f2f0e3a563c79cdfc92c7f043790333afbe3c4a8abf6d8e",
+        "c8ab9fbe1d211f21617a333833caba04f0e7a5cc75d077e55dd3aa9a40d5ac96",
+        "8ea2a42879bf6525a5de97dc40816b9e271a461b7a715df8d2ce5a71c56ead75",
+        "d651b1947a4ee2a92e819e5ea3234290f48e07d35b91579c0b097b7b7facbdd0",
+        "efdd83ce3bbb61dac15bfaf864c8f4ee31064a8920417cec504df9545f43e436",
+        "f7c91d29a9af2b222bb13ccc0c62a82fa479d7b699d8117381cee75f578dd9b1",
+        "92f8ec1980af8692289c672f1fb169db26534e80c0de8fb3d0f15c9ced5e0bf8",
+        "13778a143652fa89ec25ff7c5e525256bd2fda04cd3ce1b5c3c2749dd7d66625",
+        "d2b41ff634c471640ff4bd335890a1400515166ecc553c7d9e50a51d0cdb8ff1",
+        "85b55e83d46a654278f2b5dd837e6ff3a0f31cf93bd6bd963dd4a2b1c06241f6",
+        "f801728dd812e37e28fff58b2ec1581083cb7f5afb710e66ec0087ea3ea4a673",
+        "9d15e2c81614fc4603c46b8f62866faeb04afaa089d2bf0e78b5ae0248bbbdef",
+        "77194251a49caebbf5d129f8e9a6b32c07a10efc17cf4d12fc0f362a7609e8a0",
+        "49f5cb63b73d40eb5519bba315261cb48466f757867af45f5022cd7172314dd8",
+        "767ce8b166f49cf0fee14c5fac1eb4b042b85a9579199210bd5a5636423382f3",
+        "58215a3bc953008f98f766fca8de31b0229e07e629de478d91035225f731335c",
+        "f766e7edd2f49ce8ca1e70ea14617ee2431c74fd9b6bc489c325d93b468e4ab4",
+        "de8758d33576bd1e3aff4e3b1f1b30326999b5fac2c3f60e8fd9fdfc1f8a8548",
+        "6b579f4a9e27d4c9d957270a55bbdf2d42a2826f5cf47df973d4504dfdb1a348",
+        "67fd409f8ad2fdc31b53d9f7b744d204193285ea06c87611b22e6e7a4588a14b",
+        "5516e2a434a2ee3f6370a9c4b8d8dd5a44a8e7e6efa74ffabce37909f0afdd00",
+        "37b7a62ab4db75c4685a107911c0d4b473ce58cca6211de1a3cb598e247841e1",
+        "c8607dd3bac9475f255b726e0836a813a28e045a12cc2bb0ffc769eb2d30467f",
+        "c6ccfffbeaa5393df1d9a0934325552ce25da135d5ff6e2580732e9c1588b3e6",
+        "03faa1fab9eeab71b090536628ec58c7f9be5d1e0e1bd0783f82c61013403fab",
+        "e376d4bc87a24ecdf333af70a50fbc2bcab35bc280b5b5cbf556788e677139b0",
+        "589df31c79272fe6a8183619b9e38c6b388e542fb18ff9b85cf3ed14dd1cc769",
+        "24c69244a590116d06bd4be6249f20d3e89327d0aefe03a3d5c9c05e53153c2d",
+        "c2f9fcdfddea647277c78ee7681ef9de8cfb9dc3d9da34561e05d3fc4962dd87",
+        "539500808624e9fbdab06c08493dbd7a076a7d0cd40856ab40976811b3ababab",
+        "8b76c6f9cd87d791588af045469386de0e5445c23a2b08c0ecba1061aed177cc",
+        "bec7d35c0535719a6b925ee7237f269435d5cfeb03cf783deea49256f0c929e5",
+        "d9bcc5e1a0c7d12af767f592ae579ec23e0af2388008be5ae72b12de36344a8c",
+        "5942eb11cea3b697c188ea5bc93637b8cc8a5ca3dfa795ebd63ed35dfd1c6b95",
+        "4189ff51a8015e1aae96530a78de09ce242416fbfadb967f5c82f0d4d5a7ad35",
+        "ccb7262ba6a83cbdbc3b68bb245972b638930c4c626cbf3fb19997a712f69826",
+        "66dd4a6da2c2a84651a878602c65916d5220e9c3c251c48c65566a51f08d640e",
+        "1693a3d489cec397daa206bc56b602645cec695eedc042497d35d90ce8a7dc57",
+        "708e466c1bbb383571a3fb5b0e6dd8ffcedb34e00d814874b88bbc47735b857b",
+        "02a912bdc012c6c36bfbafa70fead3fd07fef4c07dc76c2abb4bc66ccda57126",
+        "df4f4fb1013957965cd05db9bd379ecbb70f4e7e545cb3083a4b9defdf6f6d6a",
+        "ea06caf218bd8aff1c92c0e21cfc54d22c398dd0c7c72ecc810636dae2d14241",
+        "d7e75a2417233b841de52f18ce137caffc6bf1344131db47224e36e01e2d08cc",
+        "bb0c92887d63959612976caaccb0786dc7c2381d5cf031f523372b7435df2f5a",
+        "21dac03ae77147ba15b4f127061f8a9637453881002aa5ac14d35a06baffde43",
+        "10ec1dc9ca2e5950b580e0431a37daaf90b1e5c79c94b433b59ab66fb1e179c6",
+        "55cec67c8a897a3c7ac9bf9c7d6a21c9e08c29e30cb47c251cb4bd6f67f20059",
+        "2839e732c38373f1e2fa034be36afcfd23a47a1c8782e67036e882fbfd1fc4cb",
+        "21442d19c4541351308937729d213ed90c8cca95ded2c3ff36b4e99fd6857043",
+        "8ce653cd184d20e644562e64d1571d740e3448184dc5ed8731272fdcf62e767d",
+        "166e7477331bd516c6cf0d486df3024cfec64e04851256cfb733cae68ba66271",
+        "4835a255f1eb963ddb35be06719b39d2bd5f31bf463260a59156c7e94f1cbdd5",
+        "eeebc39a730cebb5770137d4cce7c107ab833146beea6129cdc0392ab3db7c02",
+        "fceec758eaf3b8d4243dfbec0bc8646318cbe186cacc5a06d4bb90056bf25feb",
+        "de446436b26cacef2a0a54e47882cff9aae2b684cee6ef58f2400d938201dd46",
+        "a08a89b95c5ccb6e25634862622dc6d6fd25c8f73b57f2dc30a0464bf04764a2",
+        "912cefdf08ed2d240c69442d2f1f6b4e195198ac30da6ae9e56a159f50f29476",
+        "689cc8eba979ee1747ff11665b631f0c127a8b9bba6690772c2f9624c1e6ad7f",
+        "e8524fe8beaf0569c71a908d0a08dcc37c3920539fcde841af9518fd93ab6574",
+        "84f7dc251360753136daf72f4584d22fa1523b835ea11eaa14292fdd55e96cd1",
+        "bde9934fdb9ba0d4782079bd32977c3c80df26b2e41efe2c3c8e157ddfffc9b4",
+        "8e5e582ee5fbc58c4a90a9f269fd1a4b12050517ae5632a87718ff9f95542e61",
+        "644b94b1f9798506fdcaadaa041974badea57f8467242499c0bc968aced367ba",
+        "63d16d547d79a6c3d1207e04845168a09f7ec161dc4bc887c2daa8bbfb313231",
+        "c55c4e763c0f202cd7933e31992a664fd2749ee09590f2b2848efa21646ea4fa",
+        "18beae64003f0d9310388bdd198137c4643abe2933ef01f9c11d8b32db6edb10",
+        "9d461355994d72cf5c90dd2e6ce677daf09f739d04bd88979bd1b935fdb6a41f",
+        "bee63418880949aee1d50f707ab35aee8db66efd9890f85ca867a6d18bc999b1",
+        "3e81704a3c1676649170bce461a9cc06d5ef81ca5799ec95162206306ed16f7d",
+        "aa318379feeb713ef2cc3a8de8ee92abc089de6b7ddf7a932629139d34a66224",
+        "b61bb9a83b8bbba4d305ded413416c4daa7ce0531a3ab59f6b7f9b779b0203ff",
+        "f87c76a4f4097851423734823f7d768e10834ea798c9b14b9db42841741e5a46",
+        "b2aa60590b438eeaae55fd7abfacc1f6253bc5ebdd513610a0d820f3f92215bd",
+        "8cde8ed33a1bf4fc333498ba6c049eda222da7c692c0db370d5625a343d5063b",
+        "c8061441df5fad935ee4dd19cecda11b84fd6e5b948766f493fa2ae4cf06d4a4",
+        "93bc068a9e83f20dfd1eb367c402cf522c5e80d01627499779c604c86d86abdf",
+        "a71b4068f0487032a43cf6949b331fec4faa7f2d08ca04c6a53334842f284499",
+        "e1636c33c04ab988b83f7a4ff4b1eb727deba0526568623033fc453b19c5991d",
+        "b639f1cbfb64b4c9ebb2821a0505ae766817a0d773e497a1f2e535af7b9bfc7a",
+        "f5706dd2466714e51196d7f3fa4bea368fba03cac15bb8612c2174818126ba3b",
+        "793706bc6589d033d6046d31808fdd1a72ce9fc05a1abc3be497dc1afab69d7d",
+        "43e7908c26262b990934f2d4c8f0e6303aefe4d221534a9a49a72549ff5d3fc8",
+        "33d19779879e6cdee5641dd316219685046aa67abfe660c607cbf8af0f8ead5d",
+        "4e604c3ba878726acea140c4bf21fddae11a42b2c8afe518133dd5f107c11d5e",
+        "86dd6e4ee42383712cc1a45fbca94f1296f61bf29e7e15767e3ed748aa120719",
+        "2e8fea51ba94064991a70fb550fb8d5254435365cbb79c8f9525760bb0c21d64",
+        "6788f726b0a3f4f5e82ad6f7486508dc110cb1c897001cabdef32600872c8b0e",
+        "8d4d1d305814fe19cff36d94fea5ca2595e4ad9f4015ac1a58a5f8212bb94856",
+        "ad065104f51ef714aabe29bac6bca3db09790fb329b46cfb25cf1d38d0bb0f06",
+        "9118c8c90e2512afb34c46f374e13e6a769013d5abc01cdcb090ef5755aaea3e",
+        "4723dea210b5b5710f0516f33838fccad4a44d40531d7ab60c6ec768d2749ccd",
+        "5acd34030961697c976da8c06d5c56b0ee65e1395c1c1caa744e2cccfab7b10e",
+        "0739d5cede8503210c7192a5771ba16b3bfeb9d1a29d7ead21f8f451607bd1f2",
+        "f085ff55647686771aae067354dbeec3ceab4ccdf0c84820ead3fec21d4c90dc",
+        "cb36e745df8b40390161316a2324b6936159497eef9989ea88e269a4e6e4c859",
+        "818f49c49b623e22429635d0e6860a8a6ed064c89f738374dc949aeff32f769e",
+        "9af3a70f44547fb1e9c8ffc675bccf65e46df9690f579c60b9d07a9a154ffeb6",
+        "8838f5711935f3737b16034358dbc60a72d2525b75f31ea0a370296e9d3d8ec8",
+        "2f4c1fab4b0d8a789a58765312276e93e466addaf8a6f171e55b11be43e4a657",
+        "5273dad9f162460bfa1c671d99ba7da27cc2413f746ee7856a7b291eeba65e91",
+        "bbdfdf66a0e5f93c0b7063cdda412786a9a95e7f050307451329af0049890851",
+        "70ea9256a4c54399d252e2c634a86d7d4e3c8f125a9c13bb45f71e5e7a2bd696",
+        "56e48675c7051201fbda5954066824d979b067cbe3d226deab796a8fc0cf804c",
+        "03d54060a82014443e0b31981d950102bb358750b0c52aff31d414686b172cc9",
+        "9fcf3385d1d7d1efe2ce272d3ba183c2b80b95cb688bce4c2293b32156d4e449",
+        "a17540523af8bc08b3341ee06765420120098d33033158ed320f948ff575500a",
+        "bd7afd586133f14d7d93c7e2a55e8808149259ef4233bde7718f2ba27aa9b71a",
+        "4907963cdd2ec3657cff7d93a3687f23e34833bd7f0cb56a3fee9b4b4d9c6c32",
+        "9a2d9ecf462c6448f160c33638aa7733d23db23af05af5cd9c7d5f55561648a8",
+        "3c6b1fab00548a45fd9e4bfe9a758f01a35820865d4877227d9200e78e31e5fd",
+        "fb40de350f781f99531ad52eb367cfdc3ce351bf002473a634ac76576ac6da51",
+        "8b2ed7a05d10d2ebec844b733bcdd3fe68511b2e0adba4b7b33c82ec89fa2a18",
+        "b1c5f69b88430cb0505adfcdbb118eb4cba1e78ba436709b3831d3e8fd533e3d",
+        "f860b65b15ede06da6574cd9d7255e0c173ecc759dbe7777d26b44248aa86154",
+        "704e64ffa82f86169b652b7eadd3c74bf9aa78a0cf5a20aad575c78582cc16b3",
+        "04e4730e7d5f37eb083c873c4c8498569e4065c3dad9c63e43cae9391c14b95c",
+        "81bdaa2247dbd9f9cc5763064bb9c05bbefb637d0547428a8d59d6dd36524268",
+        "d37455be7578df9cd62fc30693f2d6d0fa73c80d687dddee36f2f0b9efffc20d",
+        "95ad7237b7739497f15487cfed819cdca442acee8c8f81caaac35a96e8329981",
+        "0068d6c961e9807fcaecb3723ecabe36e83d0c5edc78cc18b640eaaf3d0938ed",
+        "1fbf04470312b80985e1a366cfe1d1e39d5b2942bb51c553493f2442f42f14aa",
+        "045366359f40b3b6208901d386b7f3a00b0154cb1a0ca8529706e0d0a655da6c",
+        "055c0eafa1d16799aceb68e4c1d3d51ecd1266276dba479b99411aa4705590d1",
+        "95681992dcfb7bdf920f6687880d4929faf4b2d2d4841cd58b5edded63757b03",
+        "fd1f18d5769036e9d9cc7b534abe56316f6bda9ba2116e690ec0fb043e3c6fa1",
+        "45c4436d32e906cd22b271cb491b01a732807b866fe175a3e1403f29421cce88",
+        "53b791eb99029125fa55152ef976e73fd7f32ba40d5a4387ca5d2a48e26a4077",
+        "88ceefad39dca2032788fe5d216e43535aa74874c8afacf3aaf26b1a5c0eec4b",
+        "b9f777a38802b17d3fd07154c531c7b2498348fbb69a9760334cec6d0d6a6fe5",
+        "21e76cd06d186067ee24cf6f941e5519fcee34fbde49022de229c3a97f239cc4",
+        "9e1ea580679380834a4773cac600d928d2c0b508bd1f23cb9716c5ca791f009e",
+        "7edf160005086131b8b53292286509b8a3b6fbfa7e0480c293a6a8bb1d9a4bf4",
+        "7cbcfe3e33b7b2c74cc6b74df233caa494a8f225a455d40b4ec14b4654466c87",
+        "072fb04b58e2e4904870de868db365eb202e5665c8b853aee18c20a841b318c6",
+        "e399a2400334702783f363989ec4a9f7661eb8c6ab2f1de6813bf328f1ed3f4c",
+        "6540e47b69c96878645503f443847470815a9dd590926d2c70b43e31de6e3dfd",
+        "49082944aa54914d0341db926f8ce4462471c820f8ef0aeb42d4e72bab848843",
+        "e4f8202742fe0c8c030bb9897be15ce7c62b52be91607e9ae9d87bc49cf9ede2",
+        "e310fd450ccda5ed37e26dc61d3d327fb0d50900bb027beb1ebcb2f6eed0354c",
+        "03dfcefea45c2620a8f4a0ea8e29e33d571528fc7a039e0b4974f84a87a7357d",
+        "5988fbc8fd9279a13eb9bf7d970492baa4f7a4bd02142c2d5bad1ef1a5c61472",
+        "a0c91097cb399f6cbf50b5c03f186a0a4159a775e12d3a49bca3d8529eff74ae",
+        "3d8b95433fa716bd0ab51e148ef737c2e797171aecb857b7114679cec3999a81",
+        "12212ba9fcd1e9d6a2892a41faf14fc64fce80b8824398831eb116963cf952d4",
+        "8b869c0f146448842c4611f7fc4b6112eb0d5edc89ee563d4b6d07c517dc58aa",
+        "6a8325712e132cea1f8184cdb3e823f8b606796771d50f38d36a69141e59ba4c",
+        "9efa717596fc464baf370dc3709bc10bed3c39bb8b53e2749f9665cce8c7d73e",
+        "76ec361b011aee3de65c56a53c60fee161b4650eac318fdb4110cb5742e6bfb0",
+        "d56c938d7c20bfed260d9fe85a75cba6b6b3048347edef16b7037e681bf254b9",
+        "bbb7c654283278c2d1b1b5b69ed52e7ace2c145f09279eb7b7bb0e61783e02bf",
+        "fc8705642a501cfa20f7b3d770ac8804319e6226acf78bd4b24f7430e921f9f2",
+        "74e4cb4765319a6a1b0a970d0e5556b8f85edf6c4f58b0bfc85a88f6b47edd33",
+        "38d1bb8c24b1cfd4ee799d3101a88152248c0052abfd121ca87ebb6d0fb646f1",
+        "c900f1472b15969d0df9160c324ef06af7946e9cf77e04626cd3dc7b30548ce8",
+        "33585da709dfa1997a56284b270016492014c595a3c62aef0c26890e11d80fb8",
+        "4fcb9f10132a5f384b845635f94cd36f3488c8774299a94e6fd4cd4abd4d62b2",
+        "2d16cf16eb12437b8f528394607090df1facecad0e802c5c60b75854610c9fc7",
+        "035c88b2c3bd1fd782b25a1c61ccb61f84825f52a90364e9a80c48d5afdb8890",
+        "6fc95656159f364e95542088dd86a5112f2895117297826c584bc5cf693d3d04",
+        "ec4cf7e41c1f77c4a0355caa5c96d328995bec430b6f8f58288223f5d869db6b",
+        "a701810607ad6d62c7eec6cfa5c2d315c3c61cc5d8f4f2567b96084e75b39d1f",
+        "3c9f3dfde57b5df464b21f6b87d9f7b44175a990e77becf9d251cbbfb723dea1",
+        "5b63bbbccf227570dae62c22698d684f3b73010984e9afa32f8ef203b8a06486",
+        "a3284afaf59aeae42c5e1d68dc78f42d19879c65f725ae8ce75c560f947b08c5",
+        "584f0ece16ebea936210351a40de740f20bbd4e44fd149b149f61c21b1742d19",
+        "a7fc87dceebcdf62247023bc505613888e8eba4062ee4cef8360bea8be627026",
+        "4ec74fda97cdea84388cd4d15ebdf8903c85ddb598d4dd2527b62cbb1a01c888",
+        "253521c1aae90ef8963b55a48a438acbe2939588831539a7da5e58adace8a9d1",
+        "d810946d07b1abd92bbe2ba5d40e3edb56330f240587c63ceeab7ada5757d9f3",
+        "9e6f0181ae0d8f6436057d7b834bb0aecb4e061f9c842c074785be5ec9addcf3",
+        "bb99a004b6157db7ae33ff2a818b11cd715d9c3ed693e5ca2235e1df27162821",
+        "9ae1fc3928b446a84f34f9a464e62b7ed6f25f8f13edaf1aa62ca311f8e4654b",
+        "bb2cc6faab87d0042a82737bb63c0885885bae5a52feb9a5904a25b4ed87e591",
+        "84926685cc2e9816adf8926865c33fd951aa0bd16685d3c095a2e9eeb4948cc9",
+        "4759b92bc0971c789293c6f3845d42b63dc5f3f9adbd34121611627618b217e5",
+        "4fa930c1dad46a737b05758464529ad8f82bc1ec4acf1efc667f1ef40aa2f7e4",
+        "ff79b4efd7345eb6b5655d5415f8d7956ef24ccbb979608ab1b0be441002a4cd",
+        "beacdeb38a088377cf54244cab2d46cb00e44de3b5ecab0545d362b843c0682e",
+        "6023a51336229191d2b5c1f18563af71c0ee466be74361345534000327ca9d61",
+        "cbd6602e869556007e351f546ac15647aa471b9fc4a3e093ef07d074cf6be091",
+        "26748b3f62790aabfdad5cc72bf5ba14eeb108e3abe3066c13f72e6b292babf2",
+        "a568015536606308d357ead0c90e88bf268c8404c6bdec64de1da846c361fffd",
+        "2ea754684c701e2ae9a42de207d09926539e564a63d6fe2f4e6ea3fc83510339",
+        "8b8120d045b9deae34aa64c847aad868b64d95a6f86eb627e2e6f065dce1af2c",
+        "d02e7fa4fc88e1c4ec58b4b4b5d4f6cccaadd69cad4e4bd557314671bbac43bc",
+        "03cb88f8e3656f8dc7fdbdc2589d1a4e7e72fe207c90a85335473e1617114814",
+        "3d74a46fccf25f8e996ca26e2d4c9a1b481d901a8434cc1732c92e30c388c831",
+        "7fb1e3775092f52ff1eaeed8dd1c469502f133cbe53e9e62e8d6122be1beaf75",
+        "c570f17759805da4090d6ded7078c2d27c33b25e6a4376fa656e3c82b4ad8ad4",
+        "7c01e4767e72f7430fe606f7734b932295633c56dc18803145b54d7bdd13dff8",
+        "733a6456e2ca350457360c03c969e57002e13f888b72d746a3fcaa2e6710dd7f",
+        "0c9f305f918eede23ea8d1f9600d0f3543355511988dc39a85a385462114c4c8",
+        "6b03cc7642f80017f166d0a23c0a41f2d8ff2e34072997e058060c571f32264c",
+        "06b8cc3aa0a9a1a3c21510eaf309c6f624c28ba070dcbdc09e3a6c0b41b41ea7",
+        "c41fcd6ff20ab05467b81afbce86a3bcd5ac5ab163069b16ba977e3ccb05d3b0",
+        "f625542ed102800cc32db7b3aaa0b42156f1c3d2f6c6fc14e93e07c018115096",
+        "0516474318ae283d3922c63384eac6d0f1e3befc8b464e5e72059e0d44e8dd13",
+        "8dda43570fd37ed9679c09fc9c9517a08181d04ea82ac5d4f5068fbfd8c09dc5",
+        "e09c7000fa14d50fa4d6032a5d3215387604d2ef5d7fb3d9385ed89bb3a945ae",
+        "6c2c18beea1638806710c2364d28650a5c12599ede2391d4a1616859cc82a53e",
+        "15fad068343551449e2e24355ab1669a84afa41843e64b0d928f2e6ea4953967",
+        "5eed6b632741314a2bb97f4b2fbeba4c521fd3217b776a8444930f92125770b8",
+        "a2d1e5399b3e3fcfb7e6daa4f4a07fec9e7b15a9bb1ed8d88eedd76d874902ff",
+        "a719710d4461a4cc05a86e6e74c10e81273308159bdb8982bba0e498b96ecb03",
+        "060c8ba629add44642e4e1b6690e9c63f402054a5ad9e62235bcd8a58ec1b2f3",
+        "066c5226e8a757a809e9811cc72d31af75ea4c485b55e73efdb87d3923c20540",
+        "8c77bd44dd11af068da2dbb6f1f546e0fb7ed0ce050db7f078a9713e39f2c273",
+        "f00bcc7326a4bda6e9fe2dcd4f68183ca75ecc33664edc0305f90031d0cd5fda",
+        "9589be0dffff482a609bd502c9f4efafd80fe6b1c6c895aa14ec47516fec2e1b",
+        "ce37f5b39220458ce106b3dc320b87be2d84af48b079782792e2c4e81c8a4f6a",
+        "fd39e944638410930bef8dc2079263a4f306ac091bcb4451f20f2e352a9a5e13",
+        "1ff1b9b870503f9ad9a081fa1244fb1fd6892cd14570a9f27feb9801bbb8503a",
+        "cb132b890f8bf46f4df18759eeb37f9af6a8dcf861a7a2a426240abf846227cd",
+        "9a5ab42153c32321888f136f4b86313b1809920237d8b9917c368b1670d4e02f",
+        "1b0610e04cccb7f6260b1a3d13290aa487361f2256de52ee45f8487bca93ca2d",
+        "3505ac6ac9c083f1c6ed78c516f8561548a609507b097605b464c94d366e9641",
+        "ee8654f7eaec13954c81e683ed8a84817cd99ba2a609dd174b8738e293e8a1da",
+        "093918376aa83d12f0e3834556b886d852bce5e5de1b1dc14c5c4e0951407d00",
+        "8b5fb39dcc5203b52f78173c0b243d2d6e2ce5ea0c27183f0b3c758494ea4676",
+        "21c16f1a5e54464bad9c4df3376cf6a441b91072b15b8ebc4223dcfaf4d2bded",
+        "c274b1098556e509657fd24d2d8c2933d52df9c24b686f8bafd756738a61cecf",
+        "d496775071513ef0b9a4eb606c82fcfaeed380f3d62499be8fdea62aa662abba",
+        "a5063b48defa2adf291ca2c5df2c9257084a82b0503921ae4e0113a13f938201",
+        "a2c5d0daffc837c5bf5c40c40a1614072310dd397d911c4154dfe5ea06f03a81",
+        "da9128f2ab2d4f58ae115ddafa95bf7d7ebb53e9214c45663ecafd014eb00fb4",
+        "7f1d733438d6d6f86469dbc3738928bdefecb82053b6fe63e00ec30d9f429c7f",
+        "313ac04aedfd7812949b7d604de8172929948542d7ed486f267b74107aaf962a",
+        "aeb1b5ce03b7360e125a1872b8fdaae7f01603aaed2efbdd687530a18936785a",
+        "a6b68a4d7226a221c211de788be27ea0a2c2ba5c8095e21f597fec6c2c7f511c",
+        "76354830fa5f73b38da9b488e5d6b3bc83793c2b33f88d5df4ef9890a2c28f1f",
+        "7547ffa0e1b1ab858ee95f5e043440464deb75ecebceea89e8fa1cde5349d5d0",
+        "93c9361388269306e4d9169927615dc57c38a1eeb5fdfe481ec251ccb2b5b013",
+        "c2445c303768aadd113acfdb07112454949cf279551c5428ed7fd17ac835e47f",
+        "fb0cb8c109507f4ae94c6c8e3a4d126474e1113cc9d49c74d8aa335dcfe37af1",
+        "153642e4cfb6b40c866643c3c114f69e3b9ac2ef7b7303c31ad286127d3c9998",
+        "e56a713b695e22751d6e2403b1d2953da73cbd8ae393d8162a7319693f4efed1",
+        "0b828b3ee7dc6b7aa65df97da28faf5d0f10597ae08674cde1571ecdf8cda24f",
+        "46cf1fa5e5bf414568047ac4bf541c13510e9bcb46e7b291122ff3363356fe4b",
+        "8be77e5f5781365195143c851945eb4f89d5cecfa8cd7535c39f76be7d2ef0df",
+        "1ff3abec44d8ce0fdf18031bb237c6f01964fea882cab0051334436b82fb3e76",
+        "f8f4a892cb8e9d253976175255f65e1d53e70d40734fdb0edd843ca3ae9e50d7",
+        "6641bb1763adf535db037689e04360818b8db806fb2e530b5d6695c8da149b9b",
+        "c819fa512ae125b4257adaceeb828c83c604d1e2870c935a085f01df3f85f146",
+        "d94f1b3edb30f2a4e8dc35a0b6bedae4f48cf1ddade56bbea26359811fcf7fa6",
+        "e7126478eaa3ad55b0968e48825f62fd2c5d779c8981035fdd581203ef95d6d7",
+        "45c85ce8b14d08b649e7f2a20c2d03071814cf5a334c1ec865688f62195b14e0",
+        "2f107af084d56b88a82e42f8fe6458528464c8995ff31d31e64fbe71237910ce",
+        "ce99defc9453a8039017b79f5511ddda639ff729b7c8581a165673f0513f752d",
+        "7d4e362bee6158ec48b6f19e393ed5e04764fe00f3a85b58093478b7e0993baf",
+        "b9eb69c380562cd188913b4e66e17658e7d38f6272ef64f165762f1ea6d0c85e",
+        "4a10bca3ecba1009c16af613d6876b5c28b4d2f773ed4680d934c06cee36b74f",
+        "22770da790d2dfd73c4fdbdfdc125e130b539a845933dc84372ab555d568da49",
+        "49915f99db7e1f787758abb8cf9981b5688606240fdf5dba13b84691812655a2",
+        "f4fe2333c64386281a7693570df0d851e44c81ffd6b382ba867abb4d5e652e05",
+        "42ced39b9242ab76086bb2c388d52757ab0c9ce8c1e6d08764c09168f1deab78",
+        "220fca14db408ea02dc505fee5c12c3470bb64f360824e157ad2f9740ab20fdf",
+        "8d85feb92fb1ed349e62d8eac2ce4c3e3af928588e251c1ec32d343ecc7b7940",
+        "b9fcf17bb74fe095fb131b480a9db5cba88e6a5d147e24606d19b44f701127b8",
+        "f6a1c0a211864780610bddb65100b603ae280643b379a24a43a864bdcb6a5c7d",
+        "2b93931caa65e19eb1758caef6baaf6abeeac77f66817e5addf66ca5d864faa6",
+        "32c1a691740ad67ec389284d4187e82f1806c339d4b69588a20915d46241dd78",
+        "e506c4d513387db48709d3fa0121eeb007aff740f08c0b80cac2d76e1d289088",
+        "954948c450cb1235aa13f705e7d4dcfa4b74564b074d30670f4f206afc653f99",
+        "5f9128e939d5776f59fe5b4909f1af6a801079ec212052924c99bc6d8f5b8ae8",
+        "681443c6236d55e261ee201a0530a9a26d731c344dcaad73710fea441675782e",
+        "777ab4326f10064aa2cb4d58d4a90b7e5af62fd5e3ebcd524ac37d177494b586",
+        "b7da73bbfe6eab865292a2aaabfa0191e9100bc5f3c32e6e57ad291dc0a63486",
+        "2ab784d53741f637b982b924b4a973df65b326764d1875095a7085b104473fc3",
+        "4d49dc097f18e65a9f95b9a55b40a41aa8489411485d018295c6fa255198b975",
+        "e6a4ecc65d0a56cfe55882f523378187b76e91bb21b50cc7e3ca70586b9ba6d0",
+        "2bb41d17fade7b83c03a9bc2f8d751fd9b7ebba93ac80346b46dd2fc2d656307",
+        "945a54948f49bc6e9ac85937d0983eb695d69c50a16c79b0013c3e44734c345a",
+        "644bea3e1af75ef01189f70661566c4eb9f2f8a5e78ba5574b80adf2f3339399",
+        "df63e07fce761df9cdb1215e711e02f7f0c52bc87f50359172abeb8df5e75feb",
+        "9b018682e4b676322680a88b1051837977b3ff5d221142d661cf6c41ba0777d8",
+        "b2cab060f9487931aef31c59a04a12946b14b5287c00305c0370fad89db64c10",
+        "0d4efac8d0484e9285c67ad81c3bc9db08e719636e526b60a231a10489a0c504",
+        "1b868b188006bb3e674c76080f8dceec5c73c13abafb100444e89a37c095a0e6",
+        "ed2e80bc5f4de55a5d684287ae098d2b8da73adade86c82e30646a702ace2d18",
+        "921e5aa607164b636e2fa8577abea34f1fe55c5fbaa6dc3b14d135c595286b26",
+        "0f380ce6d2202b0d4b7cb2f7e808d59c8672f2cb2a57730c334dffb3123f2864",
+        "dba1430d15b53ca172d60815bcdc44f7b65b44c630e425884f954a4a2961ef43",
+        "f61942439d7fcaf978279ea3a51701593405d334c2508e572a0ceb5004c3f951",
+        "304b26ba072fa9ca7b91586b3c9665c07923381dcde12d345a5b9ce27742d4a4",
+        "c3626cb9574c65a03f3691d727222fb42029b7a287b84086482ac06071609f8e",
+        "502ba4dfb229b9a2637217bfa1d5dd8fe46f59eedfa5f9784bc267e5a544062f",
+        "0531c0ee0336b41fc86b1853dfc983963fce24281e3d1645fee0c97ed15bfa31",
+        "a8f7a55be7148f6bf59a12a96017c850115c42e9b766b3e68d067e3c96d8d168",
+        "4acfe70e4651f055d1605d18f1916391f4f66a411620279e530b882eda4f31e6",
+        "7ddaf365e7cc58837920fe424b1c57d6164acbcbc80a8d1232e57139bc3db0bb",
+        "8db48aedf272f11164d5d749fb324a78c68114265b7a7f76d9a607ed8b09bfd3",
+        "377eda1082f21ad38fa612fb5c25612b38e3bca7ec58fa3b92fe9bb73decebec",
+        "a620724eafab16192a3743566d828a1e122a6a873e28148be02ef62738777993",
+        "2e2a72142f16a19054b4d61253d82e81b184be0f60c965f29eb8f1c7ea6429da",
+        "facbd26d738e3919779616f79ca606f9f804870c05dc838f7acf570e4149443c",
+        "6111646d717a71332106b8ac6347c42ac84d132eddeacd307c1101ff0c45ebea",
+        "592c0d05e9309cd68abc50c99258cccb20bc996207bd6b51ae7e17c4ce3fa280",
+        "78bd7b7e5160467243b3551005e2b0c0906fafbb65f9ebed0e53bcae8480c1b0",
+        "706d295cba21054326d46c3074acc75a0d649e1fb65ea4b817de3854240f677e",
+        "9852b5427c83a1ddb98491817a8b04ab33a0af28f022b1a8fa22a7e9c370f0d9",
+        "351a91474f6806958086175861d2be5e8cf688998cc65f2d2e2eafd1862f1caa",
+        "64e068080e610f355fcf1eeb1362502dd2fa61b243149b7f80dd0cb43e28b179",
+        "cb27fe8aacfdab2cf90415eea9bd6800bf1d3d2d0ee671095d9492441c93e185",
+        "48d8abd4ddacb8e441058548b0477720bd0357a404a3e4f4bab1b52bacc3fdb7",
+        "6361e4e937b5341cd181dfd91954d1f022e3e6f917248c4a2140138fb3fd3255",
+        "041447cd68bfe6a372682df600a344f117dd5fd7f8cdba32ca01c0362837d0c1",
+        "f72cc965f3f43c59a9346c18396bcd415f732a34a6c6bdf936617f1a39ab264c",
+        "0666f02ef8569b9108250af3e11cf8bb8f080ba4a774eea91c01a1f3149a955d",
+        "f347f7e3a61cdfcd5b6fb0753f8c1a93347c68fdd033965ba8e70715d0552958",
+        "93edbce79624b58004b279533ce986aaa943715b7969d19630c78064c0635d90",
+        "6726747dbe2f912e1b35a85fa37aa62a8320d84ad6e4f617388bcbbfc5734da6",
+        "62f87596ead43ecaf578079ae57a00e62a9504cffe65b5aa86845fc7759912a0",
+        "46e997381e81c9b647fd2fac41753e0b6a00bb91041fe5ac7f16043f6263bf92",
+        "475a7c5ad0e46c4336154424e6acdc106d268362a2aad5f0ea333ec63698da7e",
+        "5ddb6bd0aed0748d3f4aafac6e90b9d4ed7a3a7c0b37865610cc78ee3c18b52c",
+        "f3eef72bda3456ca7f4e719907ee8e32148bc95eb96285bf5854f2beb1a4af4c",
+        "4151d0823b9b6903a610113ff7ac0b202cd1e3dcc701739499fc5352ec2a79a8",
+        "a767d3e8361f14c5d7543931494b7575f5dab9998183e8817acdda22fbd34923",
+        "60b7d5dae2942d26a16ca19a92064f3eba9165fd7e278a16fba60cd8aee37081",
+        "fd8a399fcb7601fcc652eaeb355fdee1bd96c02aac2e6a5ca10bec9d2f79a4d1",
+        "e21174a4a6b16e922a30b5c079dbcb14991282a37287a900a7124b59a086e51b",
+        "d3bc500cea93f6e50ff7ace90e788b34d9518c6147fb28bb0b053d60343487a7",
+        "8838c765c879c846d9f6bcd088b9f40c32f454bdd3771facf4be4fb2178b5c54",
+        "64a90825edcaa23aa968e0e99339bec03a430a2f93b0f649b57aadda344d7407",
+        "568e66048746d474a2d80c370e6d64d081e26592d4065074beb66f32277d296a",
+        "0d17295810b7c1a80884c0ab22095fd9262680b3c9ce11673e525005693e6c30",
+        "855993cc18ac1191e9e066f6ff5c321d91f03ddfa97bd3a64d7de541f24ebaac",
+        "3b3d122d47db53828edb236ec4a1046283bed4b56a0f2cda70986bab62d99d12",
+        "ae7a3b659f9e329e7bf995f565c2c0efbf878302167e50d3af15d5a3623ad57d",
+        "c2d2de8113e8078741501534ebd01337b6a69359c3e981789b83849d3561d346",
+        "239952ac956ce7e6a848b6c2d5e71ddc5c2d211c4270a858112934478797c29f",
+        "3cb5f5a2a8f58aff125adc90bc6cae5a5e1f35ca0396eaccdae3dd37fdee18f3",
+        "8fcd2aaf781f2e519266695a136fb980b64d02b20e50dbba23f7b6b7fe66b3b9",
+        "8f24078361be49a153dc8322b897dea58f76ef63a7904cc1f4b167333b9881ce",
+        "ff3873223d9a7adf5172613f3331348ab95f512cfd600df8a26349a6a6732db6",
+        "25308976bd643bfdac78177a585844b43dde17b3c0f7a53930ab20f753739e53",
+        "0952c33228da0c33463cdc9b087ae27c8b52636466f16e474d8baa639af659e2",
+        "747dd29a4c87062c7216b6e757e552acf048fb7f5ef548ea358d7e0c92b995fc",
+        "9d20d40d1755bb48c0791f6b45de6fe893a7a8389061e0f916bdfcd603bfb855",
+        "8976e9d604ddf045cad573a6019e1b665ed02c9826cc18400f77a63b352fbe08",
+        "1a6f69dff1e9c59ebaca658f5ff33913a6efd3c001121cb6dfe6df4b7300a311",
+        "541f15ec2b04cf078a829581d5f7b3b9484627513ca31b08311ce90a222f7e72",
+        "bba0e71f6fdea35cf0419ef54c5d87672f07c17bd3156fa1424787f827825786",
+        "5e9e6ab79247fd5776174e33afb25f4fcc3032ec977911eb5f6ef1faceaf0285",
+        "3f7be213ce2b032fabd53f13a56034862634b96e91fbd9c68923cf524c9bb4dc",
+        "7a69171745ad2cddcf41cc08b07415dc69626ab6257f0a21573e7df0749d73c1",
+        "79abcab3d0c744b6e019d7742d21038453cd7b7aef8d43bcf89aa3c539d6257e",
+        "acefb48b04170b0ee8f161c8cefb0094085f360c3af8e74601b9e7c77b78035c",
+        "5e4eed6743b6454db41edbcb10379e9620b914b5d164c93fdf83beb58fab4326",
+        "fd7f55eccb88583146339bf0fd701dbc531fc5bb704ea12cb194f46774ba3434",
+        "106f52462d290afc45b3645cae6eba3674ab32eeaacba98bf7fef97979bf4535",
+        "de02345cd69f95d8b40d33dad4077ba8a4eb04b355b8d32e7de99fa47bc1a133",
+        "d707909aa3d6469a7ad39e2f45358e3fdf201e66851cd6db5351f7a887620896",
+        "b19d9aec77ae681dc7df18d7e058c970900abf09cd9d561e872f2636ce14b293",
+        "bf8184ca298db17f0cc96245bb6d66d02d80366f067dc498a9378d21b53a672e",
+        "c56a2a8a3d1f8f1f86d151cceab6e4737d35c020538b27951332dc673f83010f",
+        "a9c4fb625c02b3931595b359c238b34aadb0b86e97339d7a9bb238a6c14434db",
+        "da55b70fe999e8ec605ebb982c47afdecb349c8b951aad2ceae04c4fe30bfebc",
+        "c3926853b44c5ecca0c15612898338750e9dc3adca2c4d7276dab79ca5d8c9b9",
+        "ce824a50b52940f1031b1188f8a380d62a1e864de8f3bdacf8f14ab246f79b8e",
+        "7e41b6dd725bfadcee1e9375e5099ad15e6b824be60bd842301e0637d2da0d1e",
+        "8fb1fe0157d42d9d6cdb8acc9228fb1284f9022555ea578e850bcadea5e91278",
+        "5c10ab1c6bafd95714f22b9cfa15845771cbe7c130580786c79a21bbe6a28af3",
+        "bc6fa0e18da699dda68f8faca94f9c453e955f8642c08652f473a3569acbf3f7",
+        "a8d471fda55986b04a89121eddec2d3dd302a04da8e935b209488b5994c92cc8",
+        "05f1033f5dd5217e1c0914a106b505b16657b99a96c5549116ad0cc68c34b6f0",
+        "05fc7fd8bca1463d2cf77d0891d2a27aa0bc5c107c97f9ef5d17f02e5962ad76",
+        "b750bdf7918531effabc5c0a4b11842af010cd0e6042e335bd85d886583c2678",
+        "33bc4f20c609db645e50b46ea8c1fd1af2dc06efde5a04fd012c93b4095dca78",
+        "65a8c2780e9929030e6ecf855ef2f693ad8ce699d347512c20aa2e5cd637cdea",
+        "818c4b958fb25c63e3abdac26524ab9988c9e5279ae9e250deefc5348e65278f",
+        "ffc2a29577e559cd238b26b616bb5537ed0c72eb4b49d806ab896470656ed653",
+        "47cd1ef13981bcf3f18e0b80fc6a23dd999ded8b8b968d739a5bc04e3b11559a",
+        "377f5bf86b4236e3ab2d861e97919ebce80a8174eeb9dc115324f35709e50355",
+        "430fb5f8ab311e66637ec966c344c6c0e4bfde2fa2bee16d36e48127941d6a35",
+        "f3e478f42bc8debd786b944fa374328a70aeca02441c3ebb55a1adea80eea046",
+        "054180ce5d87278de7a23a172ada9e9179da040b4e8b6989c03faed55ea37253",
+        "d5d7fccd5508e5fcffb3d5c386bc75689c9cbf559390a22d57262e6fb7676707",
+        "caa524d1cea0321281094f95020d29cdd6b73e08d7be843477fbb0bab5869283",
+        "4959f1c0b48b6ac2b6aaebc9351a93733758d067680f23043129b2fb9a5cf1d8",
+        "a775d0def774a826db5a2997b7c0b160c5d2fd5973d8297efd2d4e62af6b9fee",
+        "546c766d4e0ce537c1caecd61487e0f815f02ba10b74c11ceffce9992d337f9f",
+        "48bf3c4be61368dbdb686ab4ba6bf9a8ec93d4d303ec87229e63b58a7b37cbaa",
+        "ae427ff9c71fc45cc39349577f8e4c5559fbf206ce4266ab3a8e4e4f04849277",
+        "de4901de882d535da5ea7245ae5818db40652ad3701108a0fc4b49ae054ff95b",
+        "1ea52679b80a20e298cf2605425c2056b623e3cc9633184c919e1592a66a41a9",
+        "d6ce2cc6d2690e007774ccc8e5bf569282e7264404903634edfc7573bfb175b2",
+        "bdc3fb5532580b72212104580d2c1595f76d905c8056373d1098e3397743d7ce",
+        "42fd649669ccfe662bcdfd60713e9468d317d32d602f0300a15bc5d972e6c211",
+        "2112ba46daf65d8396d38a375c3c2f13f6ae8ddafa8cb57107f8dad484ec5fcf",
+        "f585adcc751e6cfce296dcb25b46656edc1a1c7ab676094a8e43fa243fe0e020",
+        "0c9c00bbf4d0cdb7e67f08fde2bc0bd2498acf010ecbdc33c2ddcdcbd7f56f4c",
+        "91f492b895b850c6d687694703c554f9b262f21e83d5449ec1b7f4c03e0af2be",
+        "0cea458110c59d2381b4e0738dc6c8ed21b556b5570c224256cea02fbdcc3167",
+        "99f0367317c5620794055f2ec4109dcfc8d257ed08893fddcf9ec167968911d1",
+        "699fc0ee8da9ff0505e37f1ae11ff352468dd39c9f65dcf6f7f6803aee8c64af",
+        "acd95733a6f42a444309f3fbdbf160fe82b3cd6ef1f3734bdf9545d02ba3abd0",
+        "7a00f1fce0f08bc396e02d4e21104812a82e79b9cbc4e1ff3f9e5ec671066688",
+        "614d6621d4bf31a095cfc7a01f086e251c88726b3807e5c3d32023c569a289e5",
+        "a6eebde81341965c012a30e93c41d1e319585b72598355cd95ffeb5e9396d6bf",
+        "fc025e8dce55d6bf93afe2d7f022ca4e06d81c288a5860ad09605a9f2d48d79a",
+        "7e0a2b533b8d3b0393157e31ea3dac2749763f4ba9261cc85284bd464250e1d4",
+        "39baa29b05f253d04cee1104f9a2c60fd3ab6f5f796a6df0fe675d6d0c854e96",
+        "56a2158539a374321f4a112ba3918ede14246ad237f73b15db511b2546b2cd99",
+        "d14a42b8f8f413feb5fa9b9c2d47f242ac9f159f8c7446ac2261ec5594cf8c39",
+        "a2555fa97ec47b6a9c78f2b31a90d2cc08b20f8e01febb07d038fcb27d47811a",
+        "2516fc5f3a7121d18d1e1c7977367fd7fb9bb48b90899196794e549e031a527c",
+        "1cb8e0a2a6646ea05dfd71d1bf67160e6e6a3f8c33f19dc679251a2f69bfc6e4",
+        "868166c98d597c32165d39c5286afde6aee2f80f596a4d4030738a0cb6b3f60d",
+        "58a588333ab67e2039178d1cfedc50d1426e255ecadb1a7d658fc8586050fdb3",
+        "5726fd9dea9a2c5cd5a6d8adc22214a31d6f180b4eb00fcc6ba527cdf3927285",
+        "9c68026a88a835e4c42569de7462d55d1e7ac469a8fb9820f4bbfcf0ae630e0e",
+        "62617eb8202ef510bac2012a0eaa5e64db782102c8363c7052da0f0745446e05",
+        "ac461bef48df945b1d1243fa67f5a211c6db5fb8d825258f7299bd7bc64ce2e5",
+        "61ad020cff8b9f0adba020d91a3a26388ab263facd471a4ba96148cddc9ebc00",
+        "b400b4a0be76b1b59cd225ed0dde3371e94f079fe19572af1107c03ca21b6497",
+        "89685afcc29d23ea0519b8004fa37a7ef70e08cb57655aa4ba7d480630a1ffe3",
+        "99cfb2244dc6e2474f468ec63819a17c060ddb79dca60c4209b5b466a9600aa0",
+        "1afd434241f2010b6094f00264807662e0af5df5f7547efbc2343edeaaf7c0c4",
+        "be891e7a6cbb76712e28fd521409eb758bae7971ee4ff5e6542107c5a11a5fd3",
+        "dc9339a1e448a4a78809f80d1b1264bfd6bd64aeb11d174b4b962e7d24846101",
+        "e43736d6c21e8bc1e875d2e17d5f39fc4b67998d6f9494222cefadf4b8915c54",
+        "95626eb9c50861f9959d5981b047ab8835ba4441369a101a7fc685e959d57251",
+        "a63095ca247a218d89e4702f88cba728ed21cea6bef8c013cf174093c5dedbbb",
+        "0cad4a848ce446fa29d2b8e34536490c45f2a9e7185b444b1ec51a52295a0bb3",
+        "b7aa2f48ac5586ae35e5093bb5fe830c631070bc44775f075e4fad0b9b60391f",
+        "d5a7727bfd4db56809bdf61e1470fdb2225d488560daa6b2282d91dea966a2eb",
+        "d55777b983311763cdfe8dab9d7287b8b3616a79b7ffad64a98993085499da17",
+        "b0bf4ed628619e31c09228280ca9438646228fb03890ed694db0358ad9812527",
+        "711f6732fffdb5f4f8e76040b482b4f4c14618878a941d67e957584e0f047511",
+        "7fe2652ccf970d3f6907f947ba6bf44165ce67d879209a462658feebd83e8cfa",
+        "714eee50ed31cd82fafae4f44305dacbf961208ed0025b05f2fa5d7f9f9fe585",
+        "1895a9544b2b7e8a1957bc7cb63543af4e89d25a136303ad8e13e1042df75f53",
+        "b1d6d430bebbc9851d19b559f6704eed9bf6d1b713ba7bf9652d306ffc183fc3",
+        "db2cde467c472f1c93ea8675468843f1f9c781fd0579c4b19ed2f83063656b11",
+        "7acb60698e29b49153b63b04d7d9d4c50f10b5592166d33089610432e3196ac5",
+        "15f966050303a3e7fbb870e20812a66aab082575e737be666105bb6f93f91166",
+        "c9f179c5d3da441855b0d4cb57583d6470078c62cd1e75c491017149eff67fcf",
+        "571800a68f59559713b131a9503aa3b566175f5ec2948ce83dba901daf07191e",
+        "fab21a9bf89d9382e3978eb0de8dd3ecc4728d1d184317dc4e7e643e8a0e2a0b",
+        "b14f53c077cc0aeef4435260906eb3eb906326fea0d8694df8e7688aa463409d",
+        "72688832ed1ce1a97eae5cbf058a4392531e6551826ee630b7f13e881cf85344",
+        "22d49a9c56b2a926c992db72ad7f147ecd30ceaa5fd6368f1f2a5cca05d19720",
+        "3b1711e67e0b345caafe13ae43bae1a32bbd810bc5d821370fe9a31078362c42",
+        "168f385e724cfb7e54b00600e82ff0f8cf85035a0ed40c743c712a89865c102f",
+        "05351e1d65214ea277cd584cbda1dfcdb2c1948fb67ee41642e291dd4caf191a",
+        "6e8b54aee6a279f38879e1440df0d1fe5045ebd97ee9e0e18c448d4b8b257b51",
+        "a08df089b748b9b3e29761f6ce04124fdd3546b7a890c81e11334b2e2ff16a04",
+        "2fc9162dd2157878eec02d2e4a333bf26a647f168df22e3cb8366b310bcd5cba",
+        "e140f5b61632e0639cdbf9029dfb854014d2d9046fbb97c90be91a8e93f97a45",
+        "a637a162cdeb4c9c3dbb4a62c40873b44df91490be1e5914c4fb1dd399b7e8f7",
+        "7b96efe00ba6c71a45c08f22fec08a8b143dbd02eb27fe54ae9197c5b543e448",
+        "95dad6ab0f3fc29f4f09bff6101cf2acfb5b8bb71c79a4f8770f4b2fe6ce5461",
+        "5563f805018e9f003843674114d524ab3e9ec8b356cc198bb92cd0d0edd4760f",
+        "66f3aa7ffffe6132ff7c95e17041217e622757db640d7c35c11f435f24e59d35",
+        "0c9daf049bc5bdde6ac1f50010b5adb729249d84adc0445a5461addd506231e1",
+        "162f2ae23f7f6a4dc11630e1e55d71fece13f2cfad5c74515eede51633c68daf",
+        "36bb337e91d2bb9567d6ec2080a8c03ed5ffc79adcf41375c519d9a29eae4419",
+        "2b100c47014475d67cd14b57ed322fd82321d23a46e8abd93715ddea656fabc6",
+        "9cb2a66b33e4a6de1128554234fbcb73fe49d24ba6b5f928cfd48cc40cb80872",
+        "81a8c815f1e9436e126438a9b0685c5b47f3fc3e8e23f9ed251e08ae2966e702",
+        "0c0cdcf263b453e309aa5f69cf096fc917e788078f8e2a18b63c7cedd461a97b",
+        "29c57db76bcebf09f4adf90589e8d1451933b7efb2ccbebe4ba98db0e9a6e30a",
+        "3ca6aa1fc260d09ab95e76429c87ec556328cdb7bc1ef699762aa2917a0d5f25",
+        "f27f13e7ee9f6859d3cd525bda25b03c240c37ff997408b2d22b774ae8035944",
+        "60ed1f7ca36a06f067b93a9827624c6389c98f08881c9423ca17d68900934453",
+        "201dce1189ed218c5e7b5eea5fd629147ddd68d6a030b782ced5613068f58bb3",
+        "08cdaafbbe4cb4dc984c02ce4d733b61db3def34573ac16da87c91160866047e",
+        "271ec8e3c37f3e86cfdbe8dfaa8720a2722f069ffdb2b6e01760a26cbf775b3b",
+        "00bacd3e6a074da222351229ccd129e37336e89919c7fc94d3b2dd0db99e13b1",
+        "0258070a1a693c7c361e96c3701a65f25980320b62e6dc2824d56e8826c571b7",
+        "482fa2cb7146f4b0a3e86a6d1558321e282b862a2586045173eb99034df5bbc4",
+        "8af7cac538d047052fdc2285e8d70814493b382805340810b62f5b6429fafdba",
+        "a0546f47ad723552fe0ca34bd9a9efa8db6dc47f62ad9c632e16861417239d73",
+        "b78c89fe200bfee563e280ae031be127dedcfb5b7a6ef4f26b9d5136174cc49e"
+      ],
+      "identity": {
+        "device": "mlx-metal",
+        "dtype": "float16 encoder;float32 pooling/cache",
+        "feature": "qwen_encoder",
+        "feature_width": 2048,
+        "frontend": "audited community native128mel400FFT160hop;natural-frame-length",
+        "implementation_sha256": "a98c9b1f13864492272768b6aee2d907af1bf2eeaa938aa422e39b3c2f671871",
+        "implementation_sources": {
+          "feature_dispatch.py": "d565d8f8e1c4a18de694d4371c6de7bf94dbc51f904411cbe3be7e216b0b4542",
+          "mlx_features.py": "35afa7fddc2f35ca26df25d524ad35d9971dd99d61b77141009984d8e481cac2",
+          "mlx_runtime.py": "0175d689513dd84731835b126bbdb52bbc380546ae86fd404c2325a979b77187"
+        },
+        "max_seconds": 3.0,
+        "model_files_digest": "c1afc6940f69ede1a11c674326144c04b549669b0fbf8a4a9e47fe5f1299c6ce",
+        "model_id": "Qwen/Qwen3-ASR-0.6B",
+        "pooling": "mean and population std over only output_lens valid projected audio_tower states",
+        "revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+        "runtime_descriptor": {
+          "platform": "macOS-14.8.4-arm64-arm-64bit",
+          "python": "3.11.18 (main, Nov 24 2026, 16:50:12) [Clang 23.1.3 ]",
+          "source_files": [
+            {
+              "bytes": 10756,
+              "path": "mlx_qwen3_asr-0.4.4.dist-info/licenses/LICENSE",
+              "sha256": "b1bf3235db81e05ddee37f4734454807b3a6b2c72b68b2cf1cd6af6cc30baee0"
+            },
+            {
+              "bytes": 541,
+              "path": "mlx_qwen3_asr/__init__.py",
+              "sha256": "ab5a4f7c92f29e2ee429b60a75982d1b2096d6ed9aef6d80e0671c4b00c3290b"
+            },
+            {
+              "bytes": 172,
+              "path": "mlx_qwen3_asr/__main__.py",
+              "sha256": "d03203978daf18b8201c8bd9347f714394ff797b39a8ec288348ab15ab6c174c"
+            },
+            {
+              "bytes": 22,
+              "path": "mlx_qwen3_asr/_version.py",
+              "sha256": "e86fe0897e9472ec1ea3bc393a27eda1799b34ba2a894feca1726853c6a22e66"
+            },
+            {
+              "bytes": 275834,
+              "path": "mlx_qwen3_asr/assets/korean_dict_jieba.dict",
+              "sha256": "cc157a9ab78f92bf11ed98a69b285768d6627cf5cd57a581e6c06693effce37d"
+            },
+            {
+              "bytes": 103180,
+              "path": "mlx_qwen3_asr/assets/mel_filters.npz",
+              "sha256": "084872864fd3534f82076964b27ae0af92cf8ead8585200232b3c66a3703d1cf"
+            },
+            {
+              "bytes": 2406,
+              "path": "mlx_qwen3_asr/attention.py",
+              "sha256": "18f9c200a22c53e0bbd54ee7989d9b4a8181a397a60158d25e5b657cfad7ce5f"
+            },
+            {
+              "bytes": 17417,
+              "path": "mlx_qwen3_asr/audio.py",
+              "sha256": "0e8be26ab99d14f26bdbb91f888583d940306f28abd76cdc13b6e99c4f9f2be6"
+            },
+            {
+              "bytes": 1637,
+              "path": "mlx_qwen3_asr/cache_utils.py",
+              "sha256": "c237bc7c23f40e622c5bd338650820556ecb40295eb156f0a42a69d846839922"
+            },
+            {
+              "bytes": 3155,
+              "path": "mlx_qwen3_asr/chunking.py",
+              "sha256": "b414495f8ceb5797b7ad4e32d07d017687e84bd5321ae0c56f500b4cf412d9a7"
+            },
+            {
+              "bytes": 30787,
+              "path": "mlx_qwen3_asr/cli.py",
+              "sha256": "d154ae1058301bc62a3a1e9673af4a20cf200808800040b22c137528991e08ac"
+            },
+            {
+              "bytes": 8021,
+              "path": "mlx_qwen3_asr/config.py",
+              "sha256": "d6ec7d76c488caf508ae56f184384e85db65d9925708efc9c302c0a88fb4ef0c"
+            },
+            {
+              "bytes": 3317,
+              "path": "mlx_qwen3_asr/convert.py",
+              "sha256": "ae14f0fdd17a96c6cadc27fb53bbb0cece9640d6a0a7630a2f64277174918994"
+            },
+            {
+              "bytes": 17389,
+              "path": "mlx_qwen3_asr/decoder.py",
+              "sha256": "3dc7fdc9d605736c333bc142eda62227666d0150fe25386350418a08055c66cd"
+            },
+            {
+              "bytes": 21131,
+              "path": "mlx_qwen3_asr/diarization.py",
+              "sha256": "ef6843d196907b2d8e8f3e20f6bf6caf1e666ab5a9899bc102eadabf1df96a70"
+            },
+            {
+              "bytes": 22801,
+              "path": "mlx_qwen3_asr/encoder.py",
+              "sha256": "23944d9c6cd446e9dff1c28bb38a7e7deccd7f9fa1f3fff94e39545212b0db93"
+            },
+            {
+              "bytes": 14474,
+              "path": "mlx_qwen3_asr/forced_aligner.py",
+              "sha256": "04c6add8512eb7ff29aa5943b94bcd8879c25aeaf5699488301e8efaa7d8ca2b"
+            },
+            {
+              "bytes": 19061,
+              "path": "mlx_qwen3_asr/generate.py",
+              "sha256": "b317a31ed9312f469c2883eaf1810c61b9a08d47332450d21afd24853909d016"
+            },
+            {
+              "bytes": 13200,
+              "path": "mlx_qwen3_asr/load_models.py",
+              "sha256": "3dfdefaf5ea1c71943245ef7363977e5a04745f3010528b461e6f78949007449"
+            },
+            {
+              "bytes": 14801,
+              "path": "mlx_qwen3_asr/model.py",
+              "sha256": "3d17f166e228c94b1df6fe68f64284c73013cd06bb7a6bb04e013fe4d94cfd43"
+            },
+            {
+              "bytes": 6146,
+              "path": "mlx_qwen3_asr/mrope.py",
+              "sha256": "1c0956f77999f9e8a278543564d125c57be03c5a6a867bb6ed7479517ff8f2fe"
+            },
+            {
+              "bytes": 0,
+              "path": "mlx_qwen3_asr/py.typed",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "bytes": 30398,
+              "path": "mlx_qwen3_asr/server.py",
+              "sha256": "7256b696b9ee6824f0cd6e65454cf53ff70389dd1077592793d2bd4a4a9a92ff"
+            },
+            {
+              "bytes": 8511,
+              "path": "mlx_qwen3_asr/session.py",
+              "sha256": "0656c2659945cdd1bb07ee242fb26eb05769931d7ed1fa3a6971897703a81f71"
+            },
+            {
+              "bytes": 39085,
+              "path": "mlx_qwen3_asr/streaming.py",
+              "sha256": "1425faacc7450e2ce5f183d4aa21bd560602aa5d196022d11ef957b8f76ff6f4"
+            },
+            {
+              "bytes": 21158,
+              "path": "mlx_qwen3_asr/tokenizer.py",
+              "sha256": "68ff4e357a7142fc47343f488fef392b796eb5017fe7b07742959effc9fd31fa"
+            },
+            {
+              "bytes": 28518,
+              "path": "mlx_qwen3_asr/transcribe.py",
+              "sha256": "5468f0c1dcf9bb4c5055f4a88c964e4872a18d572cd80f8740b4dbb88bb93162"
+            },
+            {
+              "bytes": 12030,
+              "path": "mlx_qwen3_asr/writers.py",
+              "sha256": "d3d4c8de4af3bfed5f6e8976af9bc18b5712a86f62cccab013603556458bc045"
+            }
+          ],
+          "source_tree_sha256": "3314a4e18d71916d2b8e5d9a81c50e31035ea858fb0231e3aa9ed481d3b08ad4",
+          "versions": {
+            "PyYAML": "6.0.4",
+            "anyio": "4.16.0",
+            "cffi": "2.1.1",
+            "click": "8.5.1",
+            "filelock": "4.3.2",
+            "fsspec": "2026.9.0",
+            "h11": "0.16.0",
+            "hf-xet": "1.8.0",
+            "httpcore2": "2.17.0",
+            "httpx2": "2.17.0",
+            "huggingface_hub": "2.5.0",
+            "idna": "3.20",
+            "mlx": "0.32.5",
+            "mlx-metal": "0.32.5",
+            "mlx-qwen3-asr": "0.4.4",
+            "numpy": "2.4.6",
+            "packaging": "26.4",
+            "pycparser": "3.12",
+            "regex": "2026.11.30",
+            "soundfile": "0.14.0",
+            "tqdm": "4.70.1",
+            "truststore": "0.10.5",
+            "typing_extensions": "4.16.0"
+          }
+        },
+        "runtime_platform": "macOS-14.8.4-arm64-arm-64bit",
+        "runtime_python": "3.11.18 (main, Nov 24 2026, 16:50:12) [Clang 23.1.3 ]",
+        "runtime_source_tree_sha256": "3314a4e18d71916d2b8e5d9a81c50e31035ea858fb0231e3aa9ed481d3b08ad4",
+        "sample_rate": 16000,
+        "schema": "qwen-mlx-features-v1",
+        "versions": {
+          "PyYAML": "6.0.4",
+          "anyio": "4.16.0",
+          "cffi": "2.1.1",
+          "click": "8.5.1",
+          "filelock": "4.3.2",
+          "fsspec": "2026.9.0",
+          "h11": "0.16.0",
+          "hf-xet": "1.8.0",
+          "httpcore2": "2.17.0",
+          "httpx2": "2.17.0",
+          "huggingface_hub": "2.5.0",
+          "idna": "3.20",
+          "mlx": "0.32.5",
+          "mlx-metal": "0.32.5",
+          "mlx-qwen3-asr": "0.4.4",
+          "numpy": "2.4.6",
+          "packaging": "26.4",
+          "pycparser": "3.12",
+          "regex": "2026.11.30",
+          "soundfile": "0.14.0",
+          "tqdm": "4.70.1",
+          "truststore": "0.10.5",
+          "typing_extensions": "4.16.0"
+        },
+        "waveform_preprocessing_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "waveform_versions": {
+          "librosa": "0.11.0",
+          "numpy": "2.4.6",
+          "soundfile": "0.14.0",
+          "torch": "2.15.0",
+          "transformers": "4.57.6"
+        },
+        "weight_sha256": "79d6cbd4c98c7bbffe9db2edac07f56cd6637d0d5944b27f6c2b8353840323ea"
+      },
+      "inference_seconds": 0.0,
+      "model_load_seconds": 0.0,
+      "processed_audio_seconds": 0.0,
+      "real_time_factor": null,
+      "rows": 515,
+      "status": "completed",
+      "timing_condition": "MLX synchronized frontend+encoder+pooling; excludes canonical waveform prep/model load/cache I/O"
+    }
+  ],
+  "feature_identities": [
+    {
+      "device": "cpu",
+      "dtype": "float32",
+      "feature": "xlsr",
+      "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+      "max_seconds": 3,
+      "model_id": "facebook/wav2vec2-xls-r-300m",
+      "revision": "1a640f32ac3e39899438a2931f9924c02f080a54",
+      "sample_rate": 16000,
+      "schema": "features-v1",
+      "versions": {
+        "librosa": "0.11.0",
+        "numpy": "2.4.6",
+        "soundfile": "0.14.0",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      }
+    },
+    {
+      "device": "cpu",
+      "dtype": "float32",
+      "feature": "wavlm",
+      "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+      "max_seconds": 3,
+      "model_id": "microsoft/wavlm-base-plus",
+      "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+      "sample_rate": 16000,
+      "schema": "features-v1",
+      "versions": {
+        "librosa": "0.11.0",
+        "numpy": "2.4.6",
+        "soundfile": "0.14.0",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      }
+    },
+    {
+      "device": "cpu",
+      "dtype": "float32",
+      "feature": "whisper",
+      "implementation_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+      "max_seconds": 3,
+      "model_id": "openai/whisper-small",
+      "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+      "sample_rate": 16000,
+      "schema": "features-v1",
+      "versions": {
+        "librosa": "0.11.0",
+        "numpy": "2.4.6",
+        "soundfile": "0.14.0",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      }
+    },
+    {
+      "device": "mlx-metal",
+      "dtype": "float16 encoder;float32 pooling/cache",
+      "feature": "qwen_encoder",
+      "feature_width": 2048,
+      "frontend": "audited community native128mel400FFT160hop;natural-frame-length",
+      "implementation_sha256": "a98c9b1f13864492272768b6aee2d907af1bf2eeaa938aa422e39b3c2f671871",
+      "implementation_sources": {
+        "feature_dispatch.py": "d565d8f8e1c4a18de694d4371c6de7bf94dbc51f904411cbe3be7e216b0b4542",
+        "mlx_features.py": "35afa7fddc2f35ca26df25d524ad35d9971dd99d61b77141009984d8e481cac2",
+        "mlx_runtime.py": "0175d689513dd84731835b126bbdb52bbc380546ae86fd404c2325a979b77187"
+      },
+      "max_seconds": 3.0,
+      "model_files_digest": "c1afc6940f69ede1a11c674326144c04b549669b0fbf8a4a9e47fe5f1299c6ce",
+      "model_id": "Qwen/Qwen3-ASR-0.6B",
+      "pooling": "mean and population std over only output_lens valid projected audio_tower states",
+      "revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+      "runtime_descriptor": {
+        "platform": "macOS-14.8.4-arm64-arm-64bit",
+        "python": "3.11.18 (main, Nov 24 2026, 16:50:12) [Clang 23.1.3 ]",
+        "source_files": [
+          {
+            "bytes": 10756,
+            "path": "mlx_qwen3_asr-0.4.4.dist-info/licenses/LICENSE",
+            "sha256": "b1bf3235db81e05ddee37f4734454807b3a6b2c72b68b2cf1cd6af6cc30baee0"
+          },
+          {
+            "bytes": 541,
+            "path": "mlx_qwen3_asr/__init__.py",
+            "sha256": "ab5a4f7c92f29e2ee429b60a75982d1b2096d6ed9aef6d80e0671c4b00c3290b"
+          },
+          {
+            "bytes": 172,
+            "path": "mlx_qwen3_asr/__main__.py",
+            "sha256": "d03203978daf18b8201c8bd9347f714394ff797b39a8ec288348ab15ab6c174c"
+          },
+          {
+            "bytes": 22,
+            "path": "mlx_qwen3_asr/_version.py",
+            "sha256": "e86fe0897e9472ec1ea3bc393a27eda1799b34ba2a894feca1726853c6a22e66"
+          },
+          {
+            "bytes": 275834,
+            "path": "mlx_qwen3_asr/assets/korean_dict_jieba.dict",
+            "sha256": "cc157a9ab78f92bf11ed98a69b285768d6627cf5cd57a581e6c06693effce37d"
+          },
+          {
+            "bytes": 103180,
+            "path": "mlx_qwen3_asr/assets/mel_filters.npz",
+            "sha256": "084872864fd3534f82076964b27ae0af92cf8ead8585200232b3c66a3703d1cf"
+          },
+          {
+            "bytes": 2406,
+            "path": "mlx_qwen3_asr/attention.py",
+            "sha256": "18f9c200a22c53e0bbd54ee7989d9b4a8181a397a60158d25e5b657cfad7ce5f"
+          },
+          {
+            "bytes": 17417,
+            "path": "mlx_qwen3_asr/audio.py",
+            "sha256": "0e8be26ab99d14f26bdbb91f888583d940306f28abd76cdc13b6e99c4f9f2be6"
+          },
+          {
+            "bytes": 1637,
+            "path": "mlx_qwen3_asr/cache_utils.py",
+            "sha256": "c237bc7c23f40e622c5bd338650820556ecb40295eb156f0a42a69d846839922"
+          },
+          {
+            "bytes": 3155,
+            "path": "mlx_qwen3_asr/chunking.py",
+            "sha256": "b414495f8ceb5797b7ad4e32d07d017687e84bd5321ae0c56f500b4cf412d9a7"
+          },
+          {
+            "bytes": 30787,
+            "path": "mlx_qwen3_asr/cli.py",
+            "sha256": "d154ae1058301bc62a3a1e9673af4a20cf200808800040b22c137528991e08ac"
+          },
+          {
+            "bytes": 8021,
+            "path": "mlx_qwen3_asr/config.py",
+            "sha256": "d6ec7d76c488caf508ae56f184384e85db65d9925708efc9c302c0a88fb4ef0c"
+          },
+          {
+            "bytes": 3317,
+            "path": "mlx_qwen3_asr/convert.py",
+            "sha256": "ae14f0fdd17a96c6cadc27fb53bbb0cece9640d6a0a7630a2f64277174918994"
+          },
+          {
+            "bytes": 17389,
+            "path": "mlx_qwen3_asr/decoder.py",
+            "sha256": "3dc7fdc9d605736c333bc142eda62227666d0150fe25386350418a08055c66cd"
+          },
+          {
+            "bytes": 21131,
+            "path": "mlx_qwen3_asr/diarization.py",
+            "sha256": "ef6843d196907b2d8e8f3e20f6bf6caf1e666ab5a9899bc102eadabf1df96a70"
+          },
+          {
+            "bytes": 22801,
+            "path": "mlx_qwen3_asr/encoder.py",
+            "sha256": "23944d9c6cd446e9dff1c28bb38a7e7deccd7f9fa1f3fff94e39545212b0db93"
+          },
+          {
+            "bytes": 14474,
+            "path": "mlx_qwen3_asr/forced_aligner.py",
+            "sha256": "04c6add8512eb7ff29aa5943b94bcd8879c25aeaf5699488301e8efaa7d8ca2b"
+          },
+          {
+            "bytes": 19061,
+            "path": "mlx_qwen3_asr/generate.py",
+            "sha256": "b317a31ed9312f469c2883eaf1810c61b9a08d47332450d21afd24853909d016"
+          },
+          {
+            "bytes": 13200,
+            "path": "mlx_qwen3_asr/load_models.py",
+            "sha256": "3dfdefaf5ea1c71943245ef7363977e5a04745f3010528b461e6f78949007449"
+          },
+          {
+            "bytes": 14801,
+            "path": "mlx_qwen3_asr/model.py",
+            "sha256": "3d17f166e228c94b1df6fe68f64284c73013cd06bb7a6bb04e013fe4d94cfd43"
+          },
+          {
+            "bytes": 6146,
+            "path": "mlx_qwen3_asr/mrope.py",
+            "sha256": "1c0956f77999f9e8a278543564d125c57be03c5a6a867bb6ed7479517ff8f2fe"
+          },
+          {
+            "bytes": 0,
+            "path": "mlx_qwen3_asr/py.typed",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 30398,
+            "path": "mlx_qwen3_asr/server.py",
+            "sha256": "7256b696b9ee6824f0cd6e65454cf53ff70389dd1077592793d2bd4a4a9a92ff"
+          },
+          {
+            "bytes": 8511,
+            "path": "mlx_qwen3_asr/session.py",
+            "sha256": "0656c2659945cdd1bb07ee242fb26eb05769931d7ed1fa3a6971897703a81f71"
+          },
+          {
+            "bytes": 39085,
+            "path": "mlx_qwen3_asr/streaming.py",
+            "sha256": "1425faacc7450e2ce5f183d4aa21bd560602aa5d196022d11ef957b8f76ff6f4"
+          },
+          {
+            "bytes": 21158,
+            "path": "mlx_qwen3_asr/tokenizer.py",
+            "sha256": "68ff4e357a7142fc47343f488fef392b796eb5017fe7b07742959effc9fd31fa"
+          },
+          {
+            "bytes": 28518,
+            "path": "mlx_qwen3_asr/transcribe.py",
+            "sha256": "5468f0c1dcf9bb4c5055f4a88c964e4872a18d572cd80f8740b4dbb88bb93162"
+          },
+          {
+            "bytes": 12030,
+            "path": "mlx_qwen3_asr/writers.py",
+            "sha256": "d3d4c8de4af3bfed5f6e8976af9bc18b5712a86f62cccab013603556458bc045"
+          }
+        ],
+        "source_tree_sha256": "3314a4e18d71916d2b8e5d9a81c50e31035ea858fb0231e3aa9ed481d3b08ad4",
+        "versions": {
+          "PyYAML": "6.0.4",
+          "anyio": "4.16.0",
+          "cffi": "2.1.1",
+          "click": "8.5.1",
+          "filelock": "4.3.2",
+          "fsspec": "2026.9.0",
+          "h11": "0.16.0",
+          "hf-xet": "1.8.0",
+          "httpcore2": "2.17.0",
+          "httpx2": "2.17.0",
+          "huggingface_hub": "2.5.0",
+          "idna": "3.20",
+          "mlx": "0.32.5",
+          "mlx-metal": "0.32.5",
+          "mlx-qwen3-asr": "0.4.4",
+          "numpy": "2.4.6",
+          "packaging": "26.4",
+          "pycparser": "3.12",
+          "regex": "2026.11.30",
+          "soundfile": "0.14.0",
+          "tqdm": "4.70.1",
+          "truststore": "0.10.5",
+          "typing_extensions": "4.16.0"
+        }
+      },
+      "runtime_platform": "macOS-14.8.4-arm64-arm-64bit",
+      "runtime_python": "3.11.18 (main, Nov 24 2026, 16:50:12) [Clang 23.1.3 ]",
+      "runtime_source_tree_sha256": "3314a4e18d71916d2b8e5d9a81c50e31035ea858fb0231e3aa9ed481d3b08ad4",
+      "sample_rate": 16000,
+      "schema": "qwen-mlx-features-v1",
+      "versions": {
+        "PyYAML": "6.0.4",
+        "anyio": "4.16.0",
+        "cffi": "2.1.1",
+        "click": "8.5.1",
+        "filelock": "4.3.2",
+        "fsspec": "2026.9.0",
+        "h11": "0.16.0",
+        "hf-xet": "1.8.0",
+        "httpcore2": "2.17.0",
+        "httpx2": "2.17.0",
+        "huggingface_hub": "2.5.0",
+        "idna": "3.20",
+        "mlx": "0.32.5",
+        "mlx-metal": "0.32.5",
+        "mlx-qwen3-asr": "0.4.4",
+        "numpy": "2.4.6",
+        "packaging": "26.4",
+        "pycparser": "3.12",
+        "regex": "2026.11.30",
+        "soundfile": "0.14.0",
+        "tqdm": "4.70.1",
+        "truststore": "0.10.5",
+        "typing_extensions": "4.16.0"
+      },
+      "waveform_preprocessing_sha256": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+      "waveform_versions": {
+        "librosa": "0.11.0",
+        "numpy": "2.4.6",
+        "soundfile": "0.14.0",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      },
+      "weight_sha256": "79d6cbd4c98c7bbffe9db2edac07f56cd6637d0d5944b27f6c2b8353840323ea"
+    }
+  ],
+  "feature_model_overrides": {},
+  "feature_override_helper_sha256": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+  "feature_routing": {
+    "components": [
+      "xlsr",
+      "wavlm",
+      "whisper",
+      "qwen_encoder"
+    ],
+    "estimator_source_sha256": "9774684429261a954286ba322a8954609dc298df865f9cede8054d7fefe1f91a",
+    "feature": "multi_encoder_qwen",
+    "model_ids": {
+      "qwen_encoder": "Qwen/Qwen3-ASR-0.6B",
+      "wavlm": "microsoft/wavlm-base-plus",
+      "whisper": "openai/whisper-small",
+      "xlsr": "facebook/wav2vec2-xls-r-300m"
+    },
+    "outer_router_sha256": "d737ec2f6c8863464d39be436720a93517b47805d55321c8d5c6751e3c3df694",
+    "supported_whole_duration_seconds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "widths": [
+      2048,
+      1536,
+      1536,
+      2048
+    ]
+  },
+  "feature_seconds": 0.5292894998565316,
+  "finished_at": "2026-12-01T22:49:10.081425+00:00",
+  "fit_cap_seconds": 300,
+  "fit_seconds": 0.17912387568503618,
+  "label_levels": [
+    "regional_self_report"
+  ],
+  "labeled_fraction": 0.8,
+  "labels": [
+    "pt-BR-interior_sp",
+    "pt-BR-minas_gerais",
+    "pt-BR-nordeste",
+    "pt-BR-rio_janeiro",
+    "pt-BR-sao_paulo"
+  ],
+  "latency_note": "Feature wall time includes training and evaluation extraction and may use cache; not an inference-only latency benchmark.",
+  "manifest_digest": "a5a1e2dd0ea6ff010cc1e3e598bd545ca36552c3de98a1232008365a14933c15",
+  "method_id": "D38",
+  "method_name": "Fixed four-encoder probability fusion",
+  "metric_definitions": {
+    "deployed_metrics": "separate fixed development-selected threshold; every abstention is an error, with accepted-only accuracy separate",
+    "metrics": "legacy closed-set argmax scores; identical to closed_set_metrics; validation ranking remains unchanged"
+  },
+  "metrics": {
+    "accuracy": 0.19615384615384612,
+    "accuracy_coverage": [
+      {
+        "accuracy": 0.19615384615384612,
+        "coverage": 1.0,
+        "threshold": 0
+      },
+      {
+        "accuracy": null,
+        "coverage": 0.0,
+        "threshold": 0.5
+      },
+      {
+        "accuracy": null,
+        "coverage": 0.0,
+        "threshold": 0.6
+      },
+      {
+        "accuracy": null,
+        "coverage": 0.0,
+        "threshold": 0.7
+      },
+      {
+        "accuracy": null,
+        "coverage": 0.0,
+        "threshold": 0.8
+      },
+      {
+        "accuracy": null,
+        "coverage": 0.0,
+        "threshold": 0.9
+      },
+      {
+        "accuracy": null,
+        "coverage": 0.0,
+        "threshold": 0.95
+      }
+    ],
+    "balanced_accuracy": 0.17333333333333328,
+    "brier": 0.8369752359127371,
+    "clips": 99,
+    "confusion_matrix": [
+      [
+        0.05,
+        0.25,
+        1.3000000000000003,
+        0.25,
+        0.15000000000000002
+      ],
+      [
+        0.0,
+        0.8999999999999999,
+        0.6000000000000001,
+        1.5,
+        0.0
+      ],
+      [
+        0.15000000000000002,
+        0.7000000000000001,
+        0.15000000000000002,
+        1.25,
+        0.75
+      ],
+      [
+        0.7,
+        0.2,
+        0.7,
+        1.4,
+        0.0
+      ],
+      [
+        0.2375,
+        0.49999999999999994,
+        0.8375000000000001,
+        0.375,
+        0.05
+      ]
+    ],
+    "ece_10_bins": 0.15034332991133262,
+    "per_class_recall": {
+      "pt-BR-interior_sp": 0.02499999999999999,
+      "pt-BR-minas_gerais": 0.2999999999999999,
+      "pt-BR-nordeste": 0.05000000000000005,
+      "pt-BR-rio_janeiro": 0.4666666666666665,
+      "pt-BR-sao_paulo": 0.024999999999999994
+    },
+    "speaker_balanced_macro_f1": 0.15915291073930404,
+    "speakers": 13
+  },
+  "model_artifact": ".artifacts/models/D38-test-s73-20261201T224907393863+0000.joblib",
+  "model_artifact_sha256": "66e7d881ddcdedbb419fd584fc59191dd8017d160e8b6b867b9f82ffd904d1ea",
+  "peak_process_memory_bytes": 431882240,
+  "pipeline_wall_seconds_per_eval_audio_second": 0.0017901377639535701,
+  "predict_seconds": 0.0023814160376787186,
+  "predictions": [
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "fee51f7ba7bb7e1b53c2",
+      "probabilities": [
+        0.31084962832273133,
+        0.21896374651159384,
+        0.05620974821880105,
+        0.14843545306102157,
+        0.2655414238858521
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "bcf83025e1a1e32bdc57",
+      "probabilities": [
+        0.11190826710921865,
+        0.1748381674389052,
+        0.3727919839058503,
+        0.10603685662838055,
+        0.23442472491764535
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "45a817525e695989c79f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "f788d1606e8fc010bc6a",
+      "probabilities": [
+        0.06843596318280684,
+        0.40879936037591486,
+        0.21985448919496528,
+        0.19336047364618864,
+        0.10954971360012446
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "d98c7bdb412b48ad1afc",
+      "probabilities": [
+        0.14767422524616688,
+        0.2443321487544187,
+        0.22975995457529882,
+        0.22343748740153752,
+        0.154796184022578
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "a5c5ad3250d2eda7af29",
+      "probabilities": [
+        0.1201238032940559,
+        0.1226108252001392,
+        0.30306187774061777,
+        0.2864435610973776,
+        0.1677599326678096
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "070f05d5637e4fa31b7d",
+      "probabilities": [
+        0.17247061320914117,
+        0.23492147537004066,
+        0.24671912192595016,
+        0.22677614491482723,
+        0.11911264458004085
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "a96784777babf7e04eb9",
+      "probabilities": [
+        0.13074984875865153,
+        0.23003800427784982,
+        0.23851129635474386,
+        0.297633005945014,
+        0.10306784466374082
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "6fcb1600b0c0f4bbc500",
+      "probabilities": [
+        0.17444364111748015,
+        0.1910926920979514,
+        0.2235301988789517,
+        0.1258646519667587,
+        0.2850688159388581
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "42784ba0aebf93a1f105",
+      "probabilities": [
+        0.09865613929340487,
+        0.3908314008785182,
+        0.1437240228056512,
+        0.32820682039468324,
+        0.0385816166277425
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "bef5a315fab0e2b37dbc",
+      "probabilities": [
+        0.20007670924295526,
+        0.127873616829894,
+        0.2717343674375767,
+        0.3127601129067183,
+        0.08755519358285581
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "2c092620bbd813a3e39e",
+      "probabilities": [
+        0.17921350656461088,
+        0.09474487038709309,
+        0.2510458257078058,
+        0.2681768840221153,
+        0.2068189133183749
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "4052612af77afe8628ce",
+      "probabilities": [
+        0.10809378739074013,
+        0.3132150617531208,
+        0.2876934456686857,
+        0.2016250453302922,
+        0.08937265985716114
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "b670088468c42693966c",
+      "probabilities": [
+        0.13870555434038476,
+        0.36135407183597,
+        0.1599017989482009,
+        0.24995740740419897,
+        0.0900811674712453
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "5fc67b99239c02ab8b4a",
+      "probabilities": [
+        0.20690840040699623,
+        0.16198865425480452,
+        0.2307370425947026,
+        0.26299235701311136,
+        0.13737354573038535
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "bc556389da98f7d34f99",
+      "probabilities": [
+        0.13585166339898336,
+        0.12481467921701385,
+        0.2918557147522293,
+        0.23082954267376934,
+        0.21664839995800403
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "019058e6554837044e93",
+      "probabilities": [
+        0.14340792875903063,
+        0.18835311734270446,
+        0.243545828462736,
+        0.22389174298797368,
+        0.20080138244755533
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "f81c140141f3c5f6551d",
+      "probabilities": [
+        0.22216207927123865,
+        0.15781494643857955,
+        0.24644003368154033,
+        0.23820940610351268,
+        0.13537353450512876
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "69242d75bc1983447b49",
+      "probabilities": [
+        0.09539023912783058,
+        0.15825443759295715,
+        0.2723541495884139,
+        0.30373204529008924,
+        0.17026912840070918
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "c959e94694b460f448fc",
+      "probabilities": [
+        0.1001401025808686,
+        0.2142020511843543,
+        0.2607483836267064,
+        0.15268578245562764,
+        0.27222368015244314
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "67e172e20a1454a8f57b",
+      "probabilities": [
+        0.1452618517196864,
+        0.22157481339949794,
+        0.2716972038742752,
+        0.19503045774135822,
+        0.16643567326518227
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "e07fb8d875d12018fb56",
+      "probabilities": [
+        0.0862886899550859,
+        0.24875087760151698,
+        0.23758001335532714,
+        0.12261509498682732,
+        0.3047653241012426
+      ],
+      "reference": "pt-BR-interior_sp",
+      "speaker_hash": "26efe36be54049f89059"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "26109ab796fbcf8945f6",
+      "probabilities": [
+        0.11231034945458483,
+        0.4166134659705495,
+        0.1777427278013237,
+        0.21899241094184754,
+        0.07434104583169432
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "9be6c245b9bc62d74a1f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "7072085dcd86210dbef7",
+      "probabilities": [
+        0.24304189349582964,
+        0.04174029722384753,
+        0.11341782498948999,
+        0.33520157902254116,
+        0.2665984052682917
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "01497155623752d2bfd9"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "e8c708606fbf22b8cee9",
+      "probabilities": [
+        0.13065360789667288,
+        0.2843671373274866,
+        0.19735327609206968,
+        0.23086462438497168,
+        0.1567613542987993
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "f0773d5495ca92949e27"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "9da4342d0c8e7a3735f2",
+      "probabilities": [
+        0.13369040287040834,
+        0.277183578511658,
+        0.1810568494297781,
+        0.3393351163022873,
+        0.06873405288586837
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "9be6c245b9bc62d74a1f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "b9ceac072ff42926bfcf",
+      "probabilities": [
+        0.11709111198275615,
+        0.2557831569907156,
+        0.2934848473524829,
+        0.13757662351176328,
+        0.19606426016228207
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "f0773d5495ca92949e27"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "6a775e145f5914bc95c7",
+      "probabilities": [
+        0.12282369425320147,
+        0.2482039978453258,
+        0.3458715279447389,
+        0.1774778942164711,
+        0.10562288574026261
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "f0773d5495ca92949e27"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "71937c4ce6c2e45e1065",
+      "probabilities": [
+        0.21154491599531122,
+        0.2094697261928485,
+        0.28329305584737535,
+        0.08227863515036418,
+        0.21341366681410065
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "f0773d5495ca92949e27"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "ff262bf11ee359944d56",
+      "probabilities": [
+        0.1529798283606032,
+        0.3243992469432326,
+        0.2184584315218857,
+        0.13817368654123172,
+        0.16598880663304702
+      ],
+      "reference": "pt-BR-minas_gerais",
+      "speaker_hash": "f0773d5495ca92949e27"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "8d706bdbd678be3c72d6",
+      "probabilities": [
+        0.1012617119790649,
+        0.24576747824055023,
+        0.19105514406171956,
+        0.34043787582619417,
+        0.12147778989247117
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "bae3fff76eca407cedfb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "2999522489c4c0768c31",
+      "probabilities": [
+        0.11034770947248028,
+        0.23065767660337905,
+        0.1940900267789613,
+        0.23159713563639647,
+        0.23330745150878307
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "0c8c99c43aa00961f600"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "126d47a808b228e3f290",
+      "probabilities": [
+        0.322170033597454,
+        0.28050560042383055,
+        0.18959508579590312,
+        0.1444691002439324,
+        0.06326017993887989
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "fef84b444f3d4b4667c3",
+      "probabilities": [
+        0.11397027550364061,
+        0.21997833279606707,
+        0.17764950121562553,
+        0.34825271303344113,
+        0.14014917745122552
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "bae3fff76eca407cedfb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "f6a5b4fd1f30694994f4",
+      "probabilities": [
+        0.0631357605851636,
+        0.265648818874149,
+        0.230436043859399,
+        0.3132099533200351,
+        0.12756942336125343
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "0c8c99c43aa00961f600"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "301301bc9c1c8d58b28a",
+      "probabilities": [
+        0.19449068970908764,
+        0.2474802001812271,
+        0.2503296197043155,
+        0.24340718468203976,
+        0.06429230572333008
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "fe336e2cba119079b082",
+      "probabilities": [
+        0.06756838634364008,
+        0.22114183268731752,
+        0.1662720261176479,
+        0.3686970543386949,
+        0.17632070051269974
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "bae3fff76eca407cedfb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "0a6601de7ff91b833851",
+      "probabilities": [
+        0.11361968840475742,
+        0.3519758067771112,
+        0.24315949075125806,
+        0.17506071888437016,
+        0.11618429518250316
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "32d1491c34614fd7cc44",
+      "probabilities": [
+        0.18141516614483957,
+        0.16644592491515536,
+        0.14729495995384745,
+        0.2474743234710085,
+        0.2573696255151491
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "bae3fff76eca407cedfb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "af270e56403b1c1a9fe8",
+      "probabilities": [
+        0.1602406205328436,
+        0.20595828336744662,
+        0.27389528491435633,
+        0.21768709924477797,
+        0.1422187119405753
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "d4fb6c3073fff6ed5590",
+      "probabilities": [
+        0.2862893892479862,
+        0.16138621483426685,
+        0.2554567050944469,
+        0.2107759658189138,
+        0.08609172500438625
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "c38027a9dcc24d709530",
+      "probabilities": [
+        0.20575319150339566,
+        0.44271719175351987,
+        0.15530691219801218,
+        0.13961092213374668,
+        0.056611782411325626
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "3ad7c391e42f1b5396fb",
+      "probabilities": [
+        0.12926292679458906,
+        0.29498779203495645,
+        0.2388965743814702,
+        0.2779267269394529,
+        0.05892597984953152
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "d176e50cf070dda57b10",
+      "probabilities": [
+        0.25296790015776743,
+        0.13198319125793745,
+        0.27809758648959315,
+        0.19033432270624856,
+        0.14661699938845352
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "a11bfd20a6acf09714e1",
+      "probabilities": [
+        0.1968951983680044,
+        0.29411801084359157,
+        0.1629495133497789,
+        0.2758804607237645,
+        0.07015681671486068
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "99bf1cbea60157bdb9d9",
+      "probabilities": [
+        0.24520198944286234,
+        0.21668967498190023,
+        0.20052880582328178,
+        0.21350805510103635,
+        0.12407147465091943
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "0246ffa4f718495c78b4",
+      "probabilities": [
+        0.24909593868255434,
+        0.31086080278323425,
+        0.14647451621991645,
+        0.21548361071607566,
+        0.07808513159821939
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "b01998bf5b32a4c89649",
+      "probabilities": [
+        0.18359085879231257,
+        0.349676173548011,
+        0.14201397175312677,
+        0.25360899853559987,
+        0.07110999737094978
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "1db4f274a87812b41898",
+      "probabilities": [
+        0.15368864549164424,
+        0.4034244893836671,
+        0.12083519011231382,
+        0.2573199862506472,
+        0.06473168876172762
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "9ab3a762cda3b7a5f14f",
+      "probabilities": [
+        0.11474232572795112,
+        0.4119042988526108,
+        0.11498807959838735,
+        0.27687668807192267,
+        0.08148860774912801
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "528e56cd2a6d5d4c2620",
+      "probabilities": [
+        0.19895639957761785,
+        0.3227393150280438,
+        0.1868774085255193,
+        0.22252215664437472,
+        0.06890472022444452
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "2d76de3b4323fd2b93c5",
+      "probabilities": [
+        0.2058095188213247,
+        0.2493311624228436,
+        0.23663246176651248,
+        0.16620620601960076,
+        0.14202065096971855
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "0283ba28d00de8ad0677",
+      "probabilities": [
+        0.12999953102167003,
+        0.2869519300949561,
+        0.23846414347033576,
+        0.21381778534515208,
+        0.13076661006788595
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "af14be2ff04c0c8517e9",
+      "probabilities": [
+        0.20494294795086204,
+        0.3425830963073784,
+        0.21906905833895834,
+        0.1987248641900787,
+        0.03468003321272251
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "9350466fdd16892621a8",
+      "probabilities": [
+        0.13227239606866306,
+        0.37453749597963953,
+        0.16074303892160935,
+        0.2739022775271923,
+        0.05854479150289567
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "3675579edd009393c04e",
+      "probabilities": [
+        0.17592247211519632,
+        0.3344741997608976,
+        0.24235662641250483,
+        0.16902896726845432,
+        0.07821773444294686
+      ],
+      "reference": "pt-BR-nordeste",
+      "speaker_hash": "4ccbe0f70999924dc27f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "4fe1abfd67ab6a7f31bc",
+      "probabilities": [
+        0.30751065638346237,
+        0.214550487365105,
+        0.16760283533337114,
+        0.2544205731486687,
+        0.05591544776939259
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "3f814cb5930c7dcfda1f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "4f95e7775d9fb7f55f59",
+      "probabilities": [
+        0.10737203814913435,
+        0.2741391336690293,
+        0.2379182731838267,
+        0.25372261570092164,
+        0.12684793929708804
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "913a299b5fcddf941604"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "7cf4ddc8f6d41e7eec9e",
+      "probabilities": [
+        0.11540277661112577,
+        0.21277331077949038,
+        0.1833073249609764,
+        0.38489925637923694,
+        0.1036173312691705
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "35737ec0397eaf0f907f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "48ab24050cb255131066",
+      "probabilities": [
+        0.1414712791144951,
+        0.24244678188861463,
+        0.3029888218403438,
+        0.23405994997002658,
+        0.0790331671865198
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "3f814cb5930c7dcfda1f"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "7c817ecefac2d1bef17a",
+      "probabilities": [
+        0.29754765308847136,
+        0.2559193548149633,
+        0.13715211398784372,
+        0.20954226228476522,
+        0.09983861582395646
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "913a299b5fcddf941604"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "60bc1e147edf27e23420",
+      "probabilities": [
+        0.20384828877888986,
+        0.23692766978025023,
+        0.17964504331907624,
+        0.2937130124105027,
+        0.08586598571128107
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "913a299b5fcddf941604"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "d70c101a02ff4322dcfe",
+      "probabilities": [
+        0.22114026404515652,
+        0.1686393126937871,
+        0.23619365073658857,
+        0.21358150239445045,
+        0.1604452701300172
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "913a299b5fcddf941604"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "ef78a1b19d9c459b4f5e",
+      "probabilities": [
+        0.11168997316592044,
+        0.24799181331002754,
+        0.18513632011248357,
+        0.3255951061442955,
+        0.1295867872672731
+      ],
+      "reference": "pt-BR-rio_janeiro",
+      "speaker_hash": "913a299b5fcddf941604"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "571a4dfce855d66fbf3f",
+      "probabilities": [
+        0.12668868635378583,
+        0.2359116882286825,
+        0.20771005516328178,
+        0.2974831810598769,
+        0.13220638919437314
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "55f8200531a702f9de97",
+      "probabilities": [
+        0.21014671438302115,
+        0.2438433818466003,
+        0.2753750664712206,
+        0.15375688612088553,
+        0.11687795117827239
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "864973b783ff79770ec3"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "9741d2c1fa8c05854f6f",
+      "probabilities": [
+        0.2379758982983943,
+        0.12129476965528821,
+        0.3543387917588365,
+        0.20896256912096087,
+        0.07742797116652023
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "f12de8413adabcc3be4c",
+      "probabilities": [
+        0.2826354223621737,
+        0.19766549242528983,
+        0.19396662432217626,
+        0.2452328269854653,
+        0.080499633904895
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "864973b783ff79770ec3"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "db64a939ccefc4b7bbf4",
+      "probabilities": [
+        0.10444349859568004,
+        0.24061435028047057,
+        0.17912992212472698,
+        0.2293641928204424,
+        0.24644803617867994
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "8aaae0cfde84e23b2f85",
+      "probabilities": [
+        0.17277231371970872,
+        0.26518344463948335,
+        0.22399528730565268,
+        0.24359961321416332,
+        0.09444934112099192
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "864973b783ff79770ec3"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "2b99bf1145d635cfe129",
+      "probabilities": [
+        0.23128455414883198,
+        0.13338179905313924,
+        0.3118798875402678,
+        0.19559904193259633,
+        0.12785471732516476
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "2eb67ba9cda01d8de8e0",
+      "probabilities": [
+        0.15856398055858867,
+        0.17182169620578183,
+        0.3594814953046741,
+        0.23174972451022802,
+        0.07838310342072727
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "864973b783ff79770ec3"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "df7f5cae1945a5c4234c",
+      "probabilities": [
+        0.16604338344647557,
+        0.2232747826195815,
+        0.3225559460908161,
+        0.17961028992192268,
+        0.10851559792120409
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "e3a0d2eac54c2563146b",
+      "probabilities": [
+        0.23678096421174083,
+        0.2949791631256458,
+        0.23559868624240773,
+        0.13848058879901834,
+        0.09416059762118721
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "864973b783ff79770ec3"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "3a603f46647123d0cf03",
+      "probabilities": [
+        0.21718894394566673,
+        0.19629391505901886,
+        0.31463335630195455,
+        0.19317910218736323,
+        0.07870468250599652
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "724b6c81b5d9a8f94ce5",
+      "probabilities": [
+        0.18047707258833756,
+        0.23756048845289657,
+        0.2467597766807547,
+        0.17731050684754074,
+        0.15789215543047044
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "864973b783ff79770ec3"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "2bd0eb8fb3d9b01f689e",
+      "probabilities": [
+        0.08144307998228237,
+        0.3076440452325378,
+        0.13356072290870827,
+        0.25693905482016327,
+        0.22041309705630827
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "e9ca6e302707e668e34c",
+      "probabilities": [
+        0.13454818237413502,
+        0.4332477104606662,
+        0.1036322341393158,
+        0.3032172729991563,
+        0.025354600026726643
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "864973b783ff79770ec3"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "bfef02c44d5db3d5ebc5",
+      "probabilities": [
+        0.2520797540633609,
+        0.22038192083982308,
+        0.34124005562771376,
+        0.11924164356390868,
+        0.06705662590519366
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "4c6337741f91eac4b092",
+      "probabilities": [
+        0.345087174775073,
+        0.10927303436907186,
+        0.24681390402847497,
+        0.25642399310325076,
+        0.04240189372412949
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "864973b783ff79770ec3"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "bef1af22b39344716161",
+      "probabilities": [
+        0.10522055626860546,
+        0.26514531707259453,
+        0.19414525912457783,
+        0.3182523165814904,
+        0.11723655095273172
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "fe7c8ce9a24b34eb2572",
+      "probabilities": [
+        0.16483726426457512,
+        0.2478141523920706,
+        0.24922602327421187,
+        0.25049031667139027,
+        0.08763224339775216
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "864973b783ff79770ec3"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "0aaa8f6d0b0d8d8bca24",
+      "probabilities": [
+        0.141653477788166,
+        0.34716003615941904,
+        0.23507607723946763,
+        0.16592279874265045,
+        0.1101876100702968
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "3ca6c9fb1120e3cb8eb4",
+      "probabilities": [
+        0.13213587619130437,
+        0.2822770110605427,
+        0.22732120268682698,
+        0.2854697259853699,
+        0.07279618407595609
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "864973b783ff79770ec3"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "2306a0261d8c4c63338a",
+      "probabilities": [
+        0.18039640233814733,
+        0.13575033931951122,
+        0.34552124691081293,
+        0.2629930632391727,
+        0.07533894819235575
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "5bebddf90841b2a8b4a2",
+      "probabilities": [
+        0.31645672678105013,
+        0.12791566601447657,
+        0.26783662941828573,
+        0.17536545497858766,
+        0.1124255228075999
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "864973b783ff79770ec3"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "dc95f35fdd103cfe6979",
+      "probabilities": [
+        0.13461411917251415,
+        0.26072976985888163,
+        0.2550799574712048,
+        0.22775684645470787,
+        0.12181930704269159
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "6192bf975932059786ad",
+      "probabilities": [
+        0.20081177303839354,
+        0.14798304034457377,
+        0.28043203879669437,
+        0.24130997036405477,
+        0.12946317745628352
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "864973b783ff79770ec3"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "db2229059b33b0e7ec65",
+      "probabilities": [
+        0.23330323949810247,
+        0.18593709734103334,
+        0.304423762821029,
+        0.23386840859164484,
+        0.042467491748190346
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "f9eadf4a92cb109c04ab",
+      "probabilities": [
+        0.11301799951796505,
+        0.4058711108897714,
+        0.13303063282959035,
+        0.32479400737677067,
+        0.02328624938590255
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "864973b783ff79770ec3"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "4cd85e3316bbd56abf1b",
+      "probabilities": [
+        0.0876371413574335,
+        0.22868564517708775,
+        0.24111113509863244,
+        0.2557069884824895,
+        0.18685908988435687
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "7a4c545b7a8a22b44df3",
+      "probabilities": [
+        0.1600183214617939,
+        0.16267050009916265,
+        0.30025168336840224,
+        0.26824011545026394,
+        0.10881937962037705
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "864973b783ff79770ec3"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "c44c5a4400887b20c93a",
+      "probabilities": [
+        0.20282446979091098,
+        0.26849760845600457,
+        0.19897785249589744,
+        0.18090248371065742,
+        0.14879758554652953
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "6a4240b4b6938a79ea8b",
+      "probabilities": [
+        0.21946357733914726,
+        0.13884818222912734,
+        0.29930823271691714,
+        0.2491702668514866,
+        0.09320974086332157
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "864973b783ff79770ec3"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "698ad2f6e8d02809ba45",
+      "probabilities": [
+        0.25891483569604534,
+        0.282646265642392,
+        0.13795401107358768,
+        0.2122365759822702,
+        0.10824831160570483
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "e75e6ac363ef3f199274",
+      "probabilities": [
+        0.14949593176730128,
+        0.2640013752445479,
+        0.2808839926109198,
+        0.2611247615328955,
+        0.04449393884433571
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "864973b783ff79770ec3"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "1800c2488359037d0f38",
+      "probabilities": [
+        0.2486633402554247,
+        0.20913997377840765,
+        0.1931261331657631,
+        0.27613346739340017,
+        0.07293708540700439
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "5f36b2671a4bc980a5f2",
+      "probabilities": [
+        0.1995870344753795,
+        0.13354685409475958,
+        0.3131377300952299,
+        0.1986584453283734,
+        0.15506993600625765
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "a686bab1508569ed3a08",
+      "probabilities": [
+        0.23203151042575978,
+        0.21969453032326797,
+        0.2239952399678895,
+        0.11917311806181384,
+        0.20510560122126897
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    },
+    {
+      "accepted": false,
+      "deployed_prediction": null,
+      "id_hash": "ffcb3e051431032ee1d5",
+      "probabilities": [
+        0.21820350543614186,
+        0.15632072003470507,
+        0.21132183044090166,
+        0.23813326027113438,
+        0.17602068381711708
+      ],
+      "reference": "pt-BR-sao_paulo",
+      "speaker_hash": "efe30934f27b3922cacb"
+    }
+  ],
+  "run_id": "D38-test-s73-20261201T224907393863+0000",
+  "seed": 73,
+  "selection_freeze": {
+    "benchmark_identity": "70f80f1e17e5e25b31f23c13de17b8663cb1e7d1b0c30e112730767e551f9a57",
+    "benchmark_track": "exploratory",
+    "code_commit": "5825099c780d557c0365eeaa89a71db52c3d394e",
+    "created_at": "2026-12-01T21:31:02.200722+00:00",
+    "finalists": [
+      "D27",
+      "D36",
+      "D38"
+    ],
+    "manifest_digest": "a5a1e2dd0ea6ff010cc1e3e598bd545ca36552c3de98a1232008365a14933c15",
+    "near_tie_estimated_frontend_plus_classifier_rtf": {
+      "D27": 0.34968425595642044
+    },
+    "notes": [
+      "Test performance cannot change this campaign's selected recipe.",
+      "Near ties within 0.005 validation macro-F1 favor uncached frontend cost plus classifier inference estimate; cached extraction time is excluded.",
+      "Unknown frontend cost cannot win a speed tie. Estimates exclude model loading and shared audio I/O; see feature-cost evidence."
+    ],
+    "selected_estimator_parameters": {
+      "D27": {},
+      "D36": {},
+      "D38": {}
+    },
+    "selected_feature_model_overrides": {
+      "D27": {},
+      "D36": {},
+      "D38": {}
+    },
+    "selected_feature_override_helper_sha256": {
+      "D27": null,
+      "D36": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+      "D38": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770"
+    },
+    "selected_feature_revisions": {
+      "D27": {
+        "facebook/wav2vec2-xls-r-300m": "1a640f32ac3e39899438a2931f9924c02f080a54",
+        "microsoft/wavlm-base-plus": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+        "openai/whisper-small": "973afd24965f72e36ca33b3055d56a652f456b4d"
+      },
+      "D36": {
+        "facebook/wav2vec2-xls-r-300m": "1a640f32ac3e39899438a2931f9924c02f080a54",
+        "microsoft/wavlm-base-plus": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+        "openai/whisper-small": "973afd24965f72e36ca33b3055d56a652f456b4d"
+      },
+      "D38": {
+        "Qwen/Qwen3-ASR-0.6B": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+        "facebook/wav2vec2-xls-r-300m": "1a640f32ac3e39899438a2931f9924c02f080a54",
+        "microsoft/wavlm-base-plus": "4c66d4806a428f2e922ccfa1a962776e232d487b",
+        "openai/whisper-small": "973afd24965f72e36ca33b3055d56a652f456b4d"
+      }
+    },
+    "selected_feature_routing": {
+      "D27": null,
+      "D36": null,
+      "D38": {
+        "components": [
+          "xlsr",
+          "wavlm",
+          "whisper",
+          "qwen_encoder"
+        ],
+        "estimator_source_sha256": "9774684429261a954286ba322a8954609dc298df865f9cede8054d7fefe1f91a",
+        "feature": "multi_encoder_qwen",
+        "model_ids": {
+          "qwen_encoder": "Qwen/Qwen3-ASR-0.6B",
+          "wavlm": "microsoft/wavlm-base-plus",
+          "whisper": "openai/whisper-small",
+          "xlsr": "facebook/wav2vec2-xls-r-300m"
+        },
+        "outer_router_sha256": "d737ec2f6c8863464d39be436720a93517b47805d55321c8d5c6751e3c3df694",
+        "supported_whole_duration_seconds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "widths": [
+          2048,
+          1536,
+          1536,
+          2048
+        ]
+      }
+    },
+    "selection_run_ids": [
+      "D27-dev-s42-20261201T182806859006+0000",
+      "D36-dev-s42-20261201T192158589547+0000",
+      "D38-dev-s42-20261201T203615454056+0000"
+    ],
+    "test_recipe": {
+      "bootstrap_speaker_resamples": 1000,
+      "duration_seconds": [
+        3,
+        10,
+        30
+      ],
+      "labeled_fraction": 0.8,
+      "maximum_per_label_test": 10000,
+      "maximum_per_label_train": 10000,
+      "seeds": [
+        17,
+        42,
+        73
+      ]
+    },
+    "validation_winner": "D27"
+  },
+  "started_at": "2026-12-01T22:49:07.411583+00:00",
+  "status": "completed",
+  "temperature": {
+    "T": 3.312448327836054,
+    "claim": "empirical development fit; no out-of-sample calibration guarantee",
+    "clips": 142,
+    "fit_method": "bounded_scalar_log_temperature_speaker_weighted_nll",
+    "fit_success": true,
+    "log_T_bounds": [
+      -3.0,
+      3.0
+    ],
+    "nll_after": 1.477077314151713,
+    "nll_before": 1.8478837573003535,
+    "nll_probability_floor": 1e-15,
+    "optimizer_message": "Solution found.",
+    "partition_requirement": "independent calibration-dev speakers; never test",
+    "regularization": 0.001,
+    "regularization_penalty": "regularization * log(T)^2",
+    "speakers": 13,
+    "used_optimized_temperature": true,
+    "weighting": "one divided by full calibration-partition clip count per speaker",
+    "zero_reference_probability_clips": 0
+  },
+  "training_audit": {
+    "fusion_policy_": "Four independent train-only scalers/C1 balanced logistic heads; fixed equal probability mean"
+  },
+  "training_clips": 320,
+  "training_digest": "a867ee7432f15ebd00b5c1736e0d80f39a2111a0cca80f7123692349b20ddd9b",
+  "training_source_audit": {
+    "cells": [
+      {
+        "clips": 59,
+        "label": "pt-BR-interior_sp",
+        "source": "Common Voice 17 validated (historical public CC0 mirror)",
+        "speaker_groups": 5
+      },
+      {
+        "clips": 72,
+        "label": "pt-BR-minas_gerais",
+        "source": "Common Voice 17 validated (historical public CC0 mirror)",
+        "speaker_groups": 6
+      },
+      {
+        "clips": 73,
+        "label": "pt-BR-nordeste",
+        "source": "Common Voice 17 validated (historical public CC0 mirror)",
+        "speaker_groups": 7
+      },
+      {
+        "clips": 90,
+        "label": "pt-BR-rio_janeiro",
+        "source": "Common Voice 17 validated (historical public CC0 mirror)",
+        "speaker_groups": 8
+      },
+      {
+        "clips": 26,
+        "label": "pt-BR-sao_paulo",
+        "source": "Common Voice 17 validated (historical public CC0 mirror)",
+        "speaker_groups": 3
+      }
+    ],
+    "every_source_label_cell_present": true,
+    "interpretation": "Supplied source metadata and contributor grouping proxies, not inferred identity; source is context for declared training objectives only",
+    "missing_source_rows": 0,
+    "source_count": 1
+  },
+  "training_speakers": 29,
+  "unlabeled_pool_clips": 96,
+  "wall_seconds": 2.6689503332599998
+}
