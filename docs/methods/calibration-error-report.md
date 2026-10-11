@@ -1,0 +1,19 @@
+# Post-freeze calibration and account-error diagnostics
+
+This supplemental diagnostic is declared after the actual frozen deployment choices and their seed42/ten-second canonical tests completed. It selects exactly the already frozen winner under the national 1.0 selection, final fine-data choice and broad-region 1.0 selection listed in `configs/calibration-error-report.v1.json`. It does not select a detector, data view, label budget, operating threshold or temperature from test outcomes. No neural job, audio, model artifact, raw text, reference manifest or new prediction is read/generated.
+
+Read each committed freeze, locate only its exact hash-suffixed committed finalist checkpoint, then read only the checkpoint cell with winner/seed42/ten seconds. Require exactly one successful cell/evidence path, completed canonical test status and exact embedded freeze equality. Reuse the canonical report validator for parameters, revisions, feature routing, artifact-checksum metadata, labels and grouping. Validate every saved anonymous deployment decision against the stored threshold. Recompute all original closed/deployed numeric metrics using unchanged `metrics.py` and require agreement to 1e−10; this includes weighted accuracy, macro-F1, per-class recall, confusion, ECE and Brier. No artifact file is opened by metadata validation.
+
+For reliability and risk, assign each original full-cohort clip weight 1/account_clip_count, so every supplied account has equal total mass. This is the same account scheme used by saved accuracy; macro-F1 additionally averages class-specific F1. Ten equal-width half-open confidence bins (final bin includes 1) are fixed before reading these selected outcomes. Each prediction must enter exactly one bin; report account-weight mass, mean confidence, weighted accuracy and partition ECE. Empty bins remain unmeasured.
+
+A literal synthetic control exposed a narrow legacy ECE edge issue: `metrics.py` uses `np.arange` float lower bounds and `lo+.1`, so exact maximum confidence 0.6 can fall in no bin. Preserve the original metric file and all saved results. The posthoc diagnostic reports a mathematically partitioned ECE separately from the saved/recomputed legacy ECE, retaining their numerical difference rather than silently rewriting prior evidence. This changes no F1/accuracy, learned calibration, threshold or selection.
+
+The risk/coverage curve uses only unique saved confidences plus 0,1.01 and the unchanged stored deployment threshold. Risk is 1−accepted-only account-weighted accuracy, using original full-cohort weights restricted to accepted rows; it is null when no row is accepted. Coverage is accepted mass/full mass. Mark the stored DEV threshold. Other curve points diagnose scores; never optimize/recommend a replacement threshold from them. Deployed all-reference metrics count abstentions as errors.
+
+Show account mean accepted-error and abstention rates at anonymous ordinal IDs, ordered by sorted anonymous account keys. Do not publish the original account hashes again or infer identities. Retain a descriptive largest-ceil(N/4)-accounts share of summed account-mean error, undefined when there are no errors. It is not a subgroup effect or inferential claim. No class/community is declared worse from tiny supports.
+
+Export three PNG/SVG pairs (reliability, risk/coverage, account errors), three CSVs, complete source tables with freeze/report hashes and Markdown. Inspect every plot visually. Existing saved 1000-cluster F1 intervals remain conditional on the fixed source cohort/recipe; do not invent bin, curve, account or population intervals. State actual account-proxy counts, exploratory fine-task status, related/shared source dependence, adaptive DEV reuse and unknown overseas coverage. A posthoc diagnostic does not add a method or independent replication.
+
+```sh
+PYTHONPATH=src .venv/bin/python -m ptdialect.calibration_error_report
+```

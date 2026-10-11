@@ -1,0 +1,10 @@
+{
+  "schema": "posthoc-frozen-calibration-errors-v1",
+  "scope": "Authorized exploratory model-free diagnostics after all three validation choices were frozen; no threshold fitting, recalibration, model or data-view reselection",
+  "fixed_design": {"seed":42,"duration_seconds":10,"reliability_bins":10,"bin_policy":"equal width, half-open except final inclusive; all probabilities partitioned exactly once","risk_points":"unique saved confidences plus 0,1.01 and unchanged stored threshold; diagnostic only","group_weights":"inverse original full-cohort clip count per supplied account","account_ordinals":"sorted anonymous account keys, original keys not exported again","uncertainty":"retain existing conditional F1 intervals only; no new curve/bin/account CI or p-value"},
+  "tasks": {
+    "national": {"title":"National varieties","selection":"results/full-label/d1ce61daf2303fc5/deployment-test-budget-1.0.json"},
+    "fine5": {"title":"Five regions (exploratory)","selection":"results/augmentation/9406cfd17fffa63f/final-deployment-test.json"},
+    "broad2": {"title":"Two broad regions","selection":"results/full-label/933fc651b696419b/deployment-test-budget-1.0.json"}
+  }
+}
