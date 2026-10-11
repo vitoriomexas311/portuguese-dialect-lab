@@ -27,6 +27,8 @@ def accepted_reports(cohort,native_campaign,qwen_campaign):
             if not evidence.resolve().is_relative_to((Path.cwd()/'results/asr').resolve()):
                 raise ValueError('Accepted study must be local metadata under results/asr')
             report=read_committed_json(evidence);model=report.get('model')
+            if (kind=='qwen' and model!='qwen3-asr-0.6b') or (kind=='native' and event['stage']!=cohort+'-'+str(model)):
+                raise ValueError('Campaign stage/candidate identity differs from accepted report')
             if (report.get('status')!='completed' or report.get('split')!='dev' or report.get('condition')!='generic'
                     or report.get('task')!='transcribe' or report.get('translator') is not None):
                 raise ValueError('Accepted campaign points to a non-generic/non-DEV study')
