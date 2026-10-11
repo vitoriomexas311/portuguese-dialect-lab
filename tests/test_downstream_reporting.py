@@ -63,6 +63,18 @@ class DownstreamReportControls(unittest.TestCase):
         self.assertEqual(section['private_prediction_bindings'], [])
         self.assertNotIn('edits', json.dumps(section))
 
+    def test_zero_wer_axes_and_heatmap_never_display_negative_error(self):
+        import matplotlib.pyplot as plt
+        observed=[]
+        def capture(fig,path):
+            observed.append((fig.axes[0].get_ylim(),fig.axes[1].images[0].norm.vmin,fig.axes[1].images[0].norm.vmax))
+            plt.close(fig)
+        with patch.object(report,'save_figure',side_effect=capture):
+            report.render_generic(report.generic_plan('plan.json'),Path('figure'))
+        self.assertEqual(observed[0][0][0],0)
+        self.assertEqual(observed[0][1],0)
+        self.assertGreater(observed[0][2],0)
+
     def test_failed_partial_or_mismatched_cohort_never_becomes_a_score(self):
         for changes in (dict(status='failed'), dict(split='train'), dict(clips=3), dict(evaluation_digest='other'),
                         dict(condition='oracle'), dict(beam_size=1)):
