@@ -12,7 +12,7 @@ import soundfile as sf
 from ptdialect.io import revision, utcnow, write_json
 
 ITEM = 'os_lusiadas_0908_librivox'
-NAME = 'lusiadas_01_camoes.mp3'
+NAME = 'lusiadas_01_camoes_64kb.mp3'
 CATALOG = 'https://librivox.org/os-lusiadas-by-luis-vaz-de-camoes/'
 
 
