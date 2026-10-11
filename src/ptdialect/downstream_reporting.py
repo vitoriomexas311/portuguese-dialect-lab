@@ -285,7 +285,7 @@ def render_english(section, directory):
                 axis.vlines(index, interval['low'], interval['high'], color='black', linewidth=1.5)
         axis.set(xticks=range(len(names)), xticklabels=names, ylim=(0, 100), ylabel=metric + ' (higher is better)')
         axis.tick_params(axis='x', rotation=25)
-    fig.suptitle(f"Human-reference English • {section['split'].upper()} • {section['cohort']['rows']} clips\nSaved selected-recipe speaker intervals only; absent intervals are unmeasured")
+    fig.suptitle(f"Human-reference English • {section['split'].upper()} • {section['cohort']['rows']} clips\n{section.get('asr_scope', 'Generic upstream ASR or direct ST')}; saved selected-recipe intervals only")
     save_figure(fig, directory / 'english-quality')
     if section['paired']:
         fig, axes = plt.subplots(1, 2, figsize=(11, 4.5), layout='constrained')
@@ -385,7 +385,8 @@ def render_generic(section, directory):
         save_figure(fig, directory / 'generic-paired')
 
 
-def generate(asr_plans, output, *, paired=False, resamples=1000, english_reports=(), routing_reports=()):
+def generate(asr_plans, output, *, paired=False, resamples=1000, english_reports=(), routing_reports=(),
+             selected_asr_reports=(), conditional_english_reports=()):
     import matplotlib
     matplotlib.use('Agg')
     destination = Path(output)
@@ -394,7 +395,10 @@ def generate(asr_plans, output, *, paired=False, resamples=1000, english_reports
     sections = [generic_plan(path, paired=paired, resamples=resamples) for path in asr_plans]
     english = english_sections(english_reports)
     routing = [routing_section(path) for path in routing_reports]
-    if not sections and not english and not routing:
+    from .downstream_policy_reporting import selected_asr_section, conditional_english_sections, render_selected_asr
+    selected_asr = [selected_asr_section(path) for path in selected_asr_reports]
+    english.extend(conditional_english_sections(conditional_english_reports))
+    if not sections and not english and not routing and not selected_asr:
         raise ValueError('Supply actual committed evidence; no pending scores are rendered')
     if len({section['group_id'] for section in sections}) != len(sections):
         raise ValueError('Duplicate generic cohort plans cannot silently double-count a population')
@@ -417,13 +421,15 @@ def generate(asr_plans, output, *, paired=False, resamples=1000, english_reports
                 source=section['source_plan']['path'], source_sha256=section['source_plan']['sha256']))
     result = dict(schema='aggregate-downstream-report-v1', created_at=utcnow(), code_commit=revision(),
         renderer_source_sha256=sha(__file__), sections=sections,
-        english_sections=english, routing_sections=routing, model_jobs_executed=False, audio_or_model_artifacts_opened=False,
-        private_predictions_opened=paired, new_model_selection=False,
-        unprovided_sections=['Selected-policy held-out ASR requires its actual schema handoff; no pending quality numbers invented.'])
+        english_sections=english, routing_sections=routing, selected_asr_sections=selected_asr,
+        model_jobs_executed=False, audio_or_model_artifacts_opened=False,
+        private_predictions_opened=bool(paired and sections), new_model_selection=False,
+        unprovided_sections=['Selected-policy held-out ASR not supplied; no pending quality numbers invented.'] if not selected_asr else [])
     for section in english:
         render_english(section, destination / ('english-' + section['group_id']))
         for row in section['candidates']:
-            source_rows.append(dict(cohort=section['group_id'], split=section['split'], model=row['name'], backend='saved English recipe',
+            source_rows.append(dict(cohort=section['group_id'], split=section['split'], model=row['name'],
+                backend='actual conditional ASR + English' if section['kind'].startswith('conditional_') else 'generic English recipe',
                 label='human English reference cohort', clips=section['cohort']['rows'], label_speakers=section['cohort'].get('contributor_groups'),
                 overall_wer=None, per_label_wer=None, runtime_snapshot_digest=row['runtime_snapshot_digest'],
                 source_report=row['source_report']['path'], source_report_sha256=row['source_report']['sha256'],
@@ -445,6 +451,19 @@ def generate(asr_plans, output, *, paired=False, resamples=1000, english_reports
                     label=label, clips=section['cohort']['clips'], label_speakers=metric['speakers'], overall_wer=row['wer'], per_label_wer=metric['wer'],
                     source_report=section['source_report']['path'], source_report_sha256=section['source_report']['sha256'],
                     reference_assisted_diagnostic=row['reference_assisted_diagnostic']))
+    for section in selected_asr:
+        render_selected_asr(section, destination / ('selected-asr-' + section['group_id']))
+        for name, row in (('global_generic', section['global_generic']), (section['selected_policy'], section['selected'])):
+            for label, metric in row['per_label'].items():
+                source_rows.append(dict(cohort=section['group_id'], split='test', model=name, backend='actual frozen ASR policy',
+                    label=label, clips=section['cohort']['clips'], label_speakers=metric['speakers'], overall_wer=row['wer'], per_label_wer=metric['wer'],
+                    runtime_snapshot_digest=section['runtime_snapshot_digest'],source_report=section['source_report']['path'],
+                    source_report_sha256=section['source_report']['sha256']))
+        value = section['paired_selected_vs_global']
+        paired_rows.append(dict(cohort=section['group_id'],split='test',a=section['selected_policy'],b='global_generic',
+            metric='speaker_label_macro_wer',a_value=value['a'],b_value=value['b'],difference=value['a_minus_b'],
+            low=value['low'],high=value['high'],resamples=1000,seed=42,unit='speaker',
+            source=section['source_report']['path'],source_sha256=section['source_report']['sha256']))
     write_json(destination / 'sources.json', result)
     with (destination / 'source-table.csv').open('w', newline='') as stream:
         if source_rows:
@@ -471,6 +490,9 @@ def generate(asr_plans, output, *, paired=False, resamples=1000, english_reports
     for section in routing:
         lines += [f"## DEV routing diagnostic {section['group_id']}", '',
                   f"![Routing diagnostic](routing-{section['group_id']}/routing-diagnostics.png)", '', section['interpretation'], '']
+    for section in selected_asr:
+        lines += [f"## Held-out frozen ASR policy {section['group_id']}", '',
+                  f"![Actual frozen ASR policy](selected-asr-{section['group_id']}/selected-policy-asr.png)", '', section['interpretation'], '']
     lines += ['Only supplied actual sections are rendered. No resource probe, failed/partial batch, staged runtime, or unsupported future schema is treated as quality evidence.', '',
         'Read speech, contributor accounts, corpus references, reused DEV selection and unaudited upstream pretraining limit interpretation. Lower WER does not establish dialect detection or English quality.']
     (destination / 'README.md').write_text('\n'.join(lines) + '\n')
@@ -482,6 +504,8 @@ if __name__ == '__main__':
     parser.add_argument('--asr-plans', nargs='*', default=[])
     parser.add_argument('--english-reports', nargs='*', default=[])
     parser.add_argument('--routing-reports', nargs='*', default=[])
+    parser.add_argument('--selected-asr-reports', nargs='*', default=[])
+    parser.add_argument('--conditional-english-reports', nargs='*', default=[])
     parser.add_argument('--output', required=True)
     parser.add_argument('--paired', action='store_true')
     parser.add_argument('--resamples', type=int, default=1000)

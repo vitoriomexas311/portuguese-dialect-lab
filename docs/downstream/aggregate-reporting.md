@@ -35,10 +35,26 @@ partial cohort is not a quality result.
   panel. Missing intervals remain unmeasured; no English score or interval is
   newly computed by this renderer.
 
-Selected-policy held-out Portuguese-ASR reports require a source-schema handoff
-before support is added. A DEV result is never silently relabeled as test.
-Conditioned English also needs its own actual supported runtime schema; the
-current generic-English protocol cannot validate it by implication.
+- **Actual selected-policy held-out ASR:** `actual-selected-asr-test-v1` must
+  bind its committed `selected-asr-test-plan-v1`, unchanged source/cohort and
+  DEV policy snapshot. Complete actual policy execution, selected/global clip
+  and per-label support, and saved paired1000-speaker interval must agree.
+  Separate panels show actual held-out WER, per-label WER and the saved paired
+  difference. No DEV figure is relabeled as test.
+- **Actual conditional English:** `actual-conditional-english-dev-v1` and
+  `actual-conditional-english-test-v1` follow their own predeclared
+  comparison/recipe/selection bindings. Actual complete conditional ASR must
+  match the selected policy SHA and report `actual_conditional_decoding=true`.
+  Generic English can never substitute. All three English mechanisms share
+  the same frozen upstream conditional policy; test comparators remain the
+  exact pre-test set. Existing saved English CIs/paired intervals are reused,
+  without reading private English outputs or recalibrating/reselecting.
+
+For the initial conditional-English test producer version, the report omits
+a repeated cohort descriptor. In that case the renderer explicitly labels
+the cohort as the frozen custody descriptor, rather than inventing observed
+metadata. A supplied observed descriptor must match it exactly. Later producer
+metadata can include the observed descriptor/human-provenance flag directly.
 
 ## Provenance and privacy
 
@@ -76,7 +92,9 @@ PYTHONPATH=src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
   .venv/bin/python -m ptdialect.downstream_reporting \
   --asr-plans COMMITTED_NATIONAL_PLAN.json COMMITTED_REGIONAL_PLAN.json \
   --routing-reports COMMITTED_ROUTING_DIAGNOSTIC.json \
+  --selected-asr-reports COMMITTED_HELDOUT_ASR.json \
   --english-reports COMMITTED_ENGLISH_DEV.json COMMITTED_ENGLISH_TEST.json \
+  --conditional-english-reports COMMITTED_CONDITIONAL_DEV.json COMMITTED_CONDITIONAL_TEST.json \
   --paired --resamples 1000 --output results/downstream-report/VERSION
 ```
 
@@ -87,3 +105,10 @@ mode, identical-prediction paired intervals, frozen English choice retention,
 CI validation, WER above one, diagnostic labeling and absence of private
 strings/IDs from exported JSON/CSV/Markdown/SVG. They do not measure speech or
 translation quality.
+
+The policy schema adapters live in `downstream_policy_reporting.py`. They
+read public immutable metadata only and never invoke runtime policy gates,
+which may verify source audio/model assets. Fixtures confirm actual conditional
+decoding cannot be replaced by generic metadata, incomplete comparison sets
+fail, source/cohort mismatches fail, and frozen choices survive even when a
+synthetic comparator has a higher test score.
