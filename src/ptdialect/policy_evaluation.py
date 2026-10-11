@@ -113,6 +113,7 @@ def run_asr_test(plan_file,output,*,allocated_model=False):
         if len(pt)!=len(rows) or len(generic)!=len(rows):raise ValueError('Incomplete ASR comparison; no partial quality')
         chosen=asr_prediction_rows(rows,pt);global_rows=asr_prediction_rows(rows,generic)
         write_jsonl(private/'selected.jsonl',chosen);write_jsonl(private/'global.jsonl',global_rows)
+        result['private_prediction_files']={'selected':binding(private/'selected.jsonl'),'global':binding(private/'global.jsonl')}
         result.update(status='completed',quality_evaluated=True,selected_runtime=actual,global_runtime=baseline,
             cohort=descriptor(rows),selected_asr_metrics=asr_metrics(chosen),global_asr_metrics=asr_metrics(global_rows),
             paired_selected_vs_global=compare(chosen,global_rows,resamples=1000,seed=42),
@@ -252,6 +253,7 @@ def run_english_dev(comparison_file,recipe_id,output,*,allocated_model=False,reu
         en,english=batch.english_batch(clean,pt,recipe['english'],recipe['english_snapshot'],private/'english')
         english_seconds=time.monotonic()-english_started
         predictions=seal.prediction_rows(rows,pt,en);write_jsonl(private/'predictions.jsonl',predictions)
+        result['private_prediction_files']={'dev':binding(private/'predictions.jsonl')}
         result.update(status='completed',quality_evaluated=True,actual_asr_policy_runtime=actual,english_runtime=english,
             machine_asr=machine,reused_asr_from=reused,
             english_stage_wall_seconds=english_seconds,shared_asr_wall_seconds=actual['wall_seconds'],
@@ -346,7 +348,10 @@ def run_english_test(selection_file,output,*,allocated_model=False):
     private=Path('.artifacts/conditional-english-test')/uuid.uuid4().hex;private.mkdir(parents=True)
     result=dict(schema='actual-conditional-english-test-v1',status='running',split='test',selection=binding(selection_file),
         created_at=utcnow(),code_commit=revision(),private_output=str(private),quality_evaluated=False,
-        no_reselection_or_calibration=True,selected_recipe_id=choice['selected_recipe_id'])
+        no_reselection_or_calibration=True,selected_recipe_id=choice['selected_recipe_id'],
+        source_sha256=sources(),metric_versions=seal.versions(),cohort=seal.descriptor(rows),
+        human_english_provenance_enabled=True,english_reference_rows=len(rows),sealed_test_rows_accessed=len(rows),
+        private_prediction_files={})
     write_json(output,result);started=time.monotonic()
     try:
         recipe=plan['recipes'][choice['selected_recipe_id']]['recipe']
@@ -357,6 +362,7 @@ def run_english_test(selection_file,output,*,allocated_model=False):
             en,meta=batch.english_batch(clean,pt,candidate['english'],candidate['english_snapshot'],private/key)
             outputs[key]=seal.prediction_rows(rows,pt,en);runtime[key]=meta
             write_jsonl(private/(key+'.jsonl'),outputs[key])
+            result['private_prediction_files'][key]=binding(private/(key+'.jsonl'))
         # Genuine empty/capped model outputs remain; every frozen recipe must
         # complete before any whole-cohort score or model comparison is made.
         scores={key:dict(translation_metrics=score_predictions(value,english_references_human=True)['translation'],

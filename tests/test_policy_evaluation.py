@@ -59,6 +59,8 @@ class PolicyEvaluationControls(unittest.TestCase):
             result=study.run_english_dev('comparison.json','opus','dev.json',allocated_model=True)
         self.assertEqual(result['status'],'completed');self.assertEqual(result['translation_metrics']['n'],50)
         self.assertEqual(result['empty_translation_count'],1);self.assertEqual(result['shared_asr_wall_seconds'],7.)
+        evidence=result['private_prediction_files']['dev']
+        self.assertEqual(study.sha(evidence['path']),evidence['sha256'])
         self.assertAlmostEqual(result['selection_wall_seconds'],7+result['english_stage_wall_seconds'])
         self.assertEqual(observed,['asr-exited','mt-exited'])
 
@@ -119,6 +121,10 @@ class PolicyEvaluationControls(unittest.TestCase):
             result=study.run_english_test('selection.json','failed-test.json',allocated_model=True)
             score.assert_not_called();intervals.assert_not_called()
         self.assertEqual(result['status'],'failed');self.assertFalse(result['quality_evaluated'])
+        self.assertEqual(result['cohort']['rows'],100);self.assertEqual(result['cohort']['contributor_groups'],100)
+        self.assertTrue(result['human_english_provenance_enabled']);self.assertEqual(result['english_reference_rows'],100)
+        self.assertEqual(set(result['private_prediction_files']),{'opus'})
+        evidence=result['private_prediction_files']['opus'];self.assertEqual(study.sha(evidence['path']),evidence['sha256'])
 
     def test_asr_rows_preserve_genuine_empty_and_do_not_require_english_gold(self):
         rows=[dict(id='x',speaker_id='s',label='A',text='fonte')]
@@ -152,6 +158,8 @@ class PolicyEvaluationControls(unittest.TestCase):
              patch.object(study,'sources',return_value={}),patch.object(study,'compare',return_value={'resamples':1000}) as comparison:
             result=study.run_asr_test('asr-plan.json','asr-test.json',allocated_model=True)
         self.assertEqual(result['status'],'completed');self.assertEqual(result['selected_asr_metrics']['corpus']['normalized_wer'],1.)
+        self.assertEqual(set(result['private_prediction_files']),{'selected','global'})
+        for item in result['private_prediction_files'].values():self.assertEqual(study.sha(item['path']),item['sha256'])
         self.assertEqual(comparison.call_args.kwargs,{'resamples':1000,'seed':42})
         self.assertEqual(order,['selected-exited','global-exited'])
 
