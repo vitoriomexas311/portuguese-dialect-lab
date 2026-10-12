@@ -4,10 +4,11 @@ Research into **Portuguese dialect detection first**, Portuguese transcription s
 
 The worldwide inventory has 30 operational research targets. **It does not establish detection of all 30 dialects:** no exact regional inventory target currently meets the primary data gate. Four have exploratory data; 26 remain unsupported. The national pt-BR/pt-PT benchmark and broad regional categories are separate tasks. Audio is volunteered read speech, with corpus self-report labels and contributor accounts rather than independently adjudicated dialects and verified unique people.
 
-Start with the [research handoff and current report status](results/FINAL_REPORT.md). Final detector, transcription, dialect-conditioning and English-evaluation sections remain explicitly pending until committed actual aggregate evidence is included. Validation selection, implementation checks and staged models are distinct from final quality results.
+Start with the [research handoff and current report status](results/FINAL_REPORT.md). The frozen detector results are available. Transcription, dialect-conditioning and English evaluation are underway and remain pending until their actual aggregate evidence is complete. Validation selection, implementation checks and staged models are distinct from final quality results.
 
 | Read next | What it answers |
 |---|---|
+| [Selected detector test results](results/selected-detectors/README.md) | How well do the fixed country and regional models generalize, and when do they abstain? |
 | [World coverage and source matrices](results/coverage/README.md) | Which communities have usable data, and which remain unknown or unacquired? |
 | [D01–D38 methods and primary literature](docs/methods/README.md) | What differs among 30 primary and 8 supplemental configurations? |
 | [Matched development cohorts](results/COHORTS.md) | Which scores can be compared on identical populations? |
