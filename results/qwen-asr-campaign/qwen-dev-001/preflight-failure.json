@@ -1,0 +1,29 @@
+{
+  "attempt_state_created": false,
+  "audio_decoded": false,
+  "code_commit": "7c9572503e493f52d1d9a70499fc8f0bfcbeb7be",
+  "command": "PYTHONPATH=$PWD/src .venv/bin/python -m ptdialect.qwen_asr_campaign run configs/qwen-asr-campaign.v1.json qwen-dev-001 --max-stages 3 --allocated-model --allocation-tag root-baseline-allocation-2302utc",
+  "config": "configs/qwen-asr-campaign.v1.json",
+  "config_sha256": "edb8e9e01dad769a37fe7529c5d26b1251913b22ebfdbfd28e33a016a03d0168",
+  "controller_session": 57605,
+  "created_at": "2026-12-01T23:27:51.811717+00:00",
+  "error": "Qwen offline checkpoint/runtime identity drift",
+  "exit_code": 1,
+  "identity_differences": [
+    {
+      "actual": "0.1.0",
+      "expected": null,
+      "path": "assets.identity.runtime.versions.portuguese-dialect-lab"
+    },
+    {
+      "actual": "be655e1a15f683df548f8cd60470c94247204a4da46d6f33d05dd098e9b0b3ad",
+      "expected": "2c84a33db3c595cd56627ce455913dc80464763cdda0dc01f223e6f1d08f76fe",
+      "path": "assets.typed_pins.runtime_identity_sha256"
+    }
+  ],
+  "model_loaded": false,
+  "retry_run": false,
+  "schema": "qwen-asr-campaign-preflight-failure-v1",
+  "source_or_config_modified": false,
+  "status": "failed_preflight"
+}
