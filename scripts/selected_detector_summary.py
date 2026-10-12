@@ -1,5 +1,6 @@
 """Summarize already frozen deployment choices; never rank by test scores."""
 from collections import Counter
+import argparse
 import hashlib
 from pathlib import Path
 
@@ -11,6 +12,46 @@ CHOICES = {
     'Five Brazilian regional self-reports': 'results/augmentation/9406cfd17fffa63f/final-deployment-test.json',
     'Sao Paulo state vs South Brazil': 'results/full-label/933fc651b696419b/deployment-test-budget-1.0.json',
 }
+
+
+def write_index():
+    source = read_committed_json(SOURCE)
+    groups = {}
+    for group in source['groups']:
+        groups.setdefault(group['selection_file'], []).append(group)
+    lines = ['# Frozen detector figure index', '',
+        'Start with the [three selected detectors](../selected-detectors/README.md). This index covers every frozen finalist, label budget and data-choice view. It does not choose models from test scores.', '',
+        'Each PNG has an SVG with the same basename. The star marks the model selected on development data. Thirty-second panels explicitly record unavailable evidence; they contain no measured thirty-second accuracy.', '',
+        '| Task | Freeze / label budget | Cap | Status | Canonical seed 42 | Shared-test seed stability | Fixed winner confusion |',
+        '|---|---|---:|---|---|---|---|']
+    for selection, members in sorted(groups.items()):
+        actual = next(g for g in members if g['seeds']['42']['status'] == 'completed')
+        labels = actual['seeds']['42']['labels']
+        task = ('Brazil / Portugal' if set(labels) == {'pt-BR','pt-PT'} else
+                'Five Brazilian regional labels' if len(labels) == 5 else 'Sao Paulo state / South Brazil')
+        name = ('Original finalists' if '/selections/' in selection else
+                'Final data choice' if '/augmentation/' in selection else 'Label-budget comparison')
+        budget = actual['template']['labeled_fraction']
+        for duration in sorted({g['template']['duration'] for g in members}):
+            subset = [g for g in members if g['template']['duration'] == duration]
+            states = {v['status'] for g in subset for v in g['seeds'].values()}
+            if len(states) != 1:
+                raise ValueError('Incomplete mixed-status group cannot be catalogued as complete')
+            state = next(iter(states))
+            folder = subset[0]['selection_sha256'][:16]
+            links = []
+            for stem, title in (('seed42','scores / intervals'),('seed-stability','three seeds'),
+                                ('frozen-winner-confusion','abstention column')):
+                relative = f'{folder}/{stem}-{duration}s.png'
+                if not (Path('results/final-detectors') / relative).is_file():
+                    raise ValueError('Missing inspected figure: ' + relative)
+                links.append(f'[{title}]({relative})')
+            lines.append(f'| {task} | {name}, {budget:g} ([freeze](../../{selection})) | {duration} s | {state} | ' + ' | '.join(links) + ' |')
+    lines += ['',
+        'The original finalist sets contain three methods each. Budget/data-choice views reuse test populations and often the same recipes, so additional panels are not independent replications. Accepted-only accuracy is undefined when coverage is zero. Fixed-threshold all-reference scoring counts abstentions as errors.', '',
+        'See the [aggregate provenance and shared-population audit](source-tables.json), [per-seed metrics](seed-metrics.csv), [stability table](seed-stability.csv), and [visual/numeric QA](../../docs/audits/final-detector-figure-QA.md).']
+    Path('results/final-detectors/INDEX.md').write_text('\n'.join(lines) + '\n')
+    print('results/final-detectors/INDEX.md')
 
 
 def main():
@@ -71,4 +112,9 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--index-only', action='store_true')
+    if parser.parse_args().index_only:
+        write_index()
+    else:
+        main()
