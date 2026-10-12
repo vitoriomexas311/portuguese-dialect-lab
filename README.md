@@ -9,6 +9,7 @@ Start with the [research handoff and current report status](results/FINAL_REPORT
 | Read next | What it answers |
 |---|---|
 | [Selected detector test results](results/selected-detectors/README.md) | How well do the fixed country and regional models generalize, and when do they abstain? |
+| [All frozen detector figures](results/final-detectors/INDEX.md) | Compare the fixed methods by task, audio cap and label budget. |
 | [World coverage and source matrices](results/coverage/README.md) | Which communities have usable data, and which remain unknown or unacquired? |
 | [D01–D38 methods and primary literature](docs/methods/README.md) | What differs among 30 primary and 8 supplemental configurations? |
 | [Matched development cohorts](results/COHORTS.md) | Which scores can be compared on identical populations? |
