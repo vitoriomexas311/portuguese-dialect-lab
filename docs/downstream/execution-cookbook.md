@@ -3,7 +3,8 @@
 This is a source-prepared command reference. None of the model, selection, map, recipe, reference-evaluation or test commands below ran while preparing this document. Run in the main research checkout on its isolated `codex/` branch. The coordinator grants the sole model slot; file locks and sequential functions do not establish whole-machine exclusivity. Keep model/audio/private predictions under ignored `.artifacts/`. Commit the exact new metadata files after every stage, preserving unrelated staged changes. Existing executed configurations and failed attempts remain immutable.
 
 ```sh
-export PYTHONPATH="$PWD/src"
+# Use the main already-installed editable .venv; do not inject project src.
+# Launch wrappers remove inherited PYTHONPATH/PYTHONHOME for isolated workers.
 PT_PY=.venv/bin/python
 ```
 
@@ -19,13 +20,15 @@ $PT_PY -m ptdialect.native_campaign run configs/native-campaign.v3.json native-d
 Prepare the Qwen config **in the main checkout**, not a worker tree. Preparation describes the isolated runtime and hashes staged assets only. Commit the resulting config before execution. The worker-prepared config is not the root configuration. Then smoke and resume:
 
 ```sh
-$PT_PY -m ptdialect.qwen_asr_campaign prepare configs/qwen-asr-campaign.v1.json
+$PT_PY -m ptdialect.qwen_asr_campaign prepare configs/qwen-asr-campaign.v2.json
 # Commit the new exact config before either run.
-$PT_PY -m ptdialect.qwen_asr_campaign run configs/qwen-asr-campaign.v1.json qwen-dev-001 \
+$PT_PY -m ptdialect.qwen_asr_campaign run configs/qwen-asr-campaign.v2.json qwen-dev-002 \
   --max-stages 1 --allocated-model --allocation-tag coordinator-qwen-smoke
-$PT_PY -m ptdialect.qwen_asr_campaign run configs/qwen-asr-campaign.v1.json qwen-dev-001 \
+$PT_PY -m ptdialect.qwen_asr_campaign run configs/qwen-asr-campaign.v2.json qwen-dev-002 \
   --max-stages 3 --allocated-model --allocation-tag coordinator-qwen-dev
 ```
+
+The executed v1 launcher stopped before model/audio at a strict metadata preflight: inherited project-source `PYTHONPATH` exposed generated editable-project egg-info to the otherwise frozen isolated descriptor. The v1 failure/diagnosis and generated metadata remain preserved. The v2 launcher removes inherited `PYTHONPATH`/`PYTHONHOME` for metadata discovery and child execution; all original23 package descriptors, model/runtime source SHA, weights, decoder and cohorts remain exactly the same. It is not another model or method. Use fresh campaign `qwen-dev-002`, and retain successful native `native-dev-003` unchanged.
 
 Qwen order is two longest eligible NATIONAL training clips, NATIONAL DEV78, then fine-region DEV142; both DEV cohorts use3–10 second files and cap50/category. Each attempt has fresh private outputs and a persistent `.artifacts/qwen-asr-campaigns/ID/state.json`. Smoke is unscored. Complete actual Metal/runtime/IDs/order/counts are required; genuine empty/capped text is retained. Smoke outer deadline is360 seconds versus existing inner300. Each DEV outer deadline is1900 seconds (31m40s), earlier than the unchanged inner2700 seconds. Observed process-tree RSS abort is10GiB; these are supervisory limits, not OS isolation or measured throughput. Every attempt and actual ASR report is committed before another starts. Failure stops the queue. After inspection, explicit `--retry-failed` creates a new attempt; interrupted controllers first require metadata-only `recover CONFIG ID`. Live descendants prevent recovery. No automatic checkpoint overwrite or fallback changes the model/runtime.
 
@@ -35,10 +38,10 @@ Qwen order is two longest eligible NATIONAL training clips, NATIONAL DEV78, then
 
 ```sh
 $PT_PY -m ptdialect.asr_evidence_index --cohort national \
-  --native-campaign native-dev-003 --qwen-campaign qwen-dev-001 \
+  --native-campaign native-dev-003 --qwen-campaign qwen-dev-002 \
   --prepare-plan results/asr-conditioning/national-plan.v1.json
 $PT_PY -m ptdialect.asr_evidence_index --cohort fine5 \
-  --native-campaign native-dev-003 --qwen-campaign qwen-dev-001 \
+  --native-campaign native-dev-003 --qwen-campaign qwen-dev-002 \
   --prepare-plan results/asr-conditioning/fine5-plan.v1.json
 ```
 

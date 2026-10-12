@@ -29,7 +29,7 @@ Portable metadata paths let the existing loader read a relocated policy director
 Use the actual NATIONAL ASR freeze and the actual matching English DEV selection from the execution cookbook. All three source selections/recipes/reports must already be committed. Export does file/runtime metadata checks and starts no neural process:
 
 ```sh
-export PYTHONPATH="$PWD/src"
+# Use the main installed editable .venv; no PYTHONPATH/PYTHONHOME injection.
 .venv/bin/python -m ptdialect.composite_pipeline export \
   results/asr-conditioning/national-policy.v1.json \
   ACTUAL_MATCHING_ENGLISH_DEV_SELECTION.json \
@@ -42,6 +42,8 @@ Commit the new policy and exact evidence directory before verification or infere
 .venv/bin/python -m ptdialect.composite_pipeline verify \
   results/pipelines/national.v1/policy.json
 ```
+
+Public `export`, `verify`, `infer` and context-building APIs clear inherited `PYTHONPATH`/`PYTHONHOME` during their scoped metadata/child-interpreter work and restore the caller environment afterward. The helper source SHA is included in export provenance. This prevents generated editable-project metadata from changing the frozen isolated runtime descriptor; it does not change/remove project metadata, package versions or model backend source. Launch from the main already-installed editable .venv.
 
 `verify` requires unchanged committed policy/evidence bytes, current bound source hashes and runtimes, original actual-DEV selections, the canonical detector SHA and exact derived deployment behavior. It also validates the result with the existing `pipeline_policy.load_policy`. It does not load joblib/neural models, decode audio or open English TEST references.
 
@@ -71,4 +73,4 @@ This API is separate from the older manual `ptdialect.cli infer`, whose underlyi
 
 The composite covers trained NATIONAL BR/PT categories only. It does not validate regional English policies,30 distinct dialects, reliable rejection of every unsupported dialect, mixed-dialect long files or word-level timestamps. One initial detector decision selects the route for the full recording. A65-second unlabeled functional QA recording can demonstrate complete chunk coverage and serial operation; it cannot establish dialect, ASR or translation accuracy.
 
-Eight model-free controls pass: existing-loader compatibility, relocated relative evidence, exact source-copy SHA, reconstruction against forged wrapper metrics, generic/conditional evidence mismatch, TEST-report rejection, global unknown fallback, missing allocation/exact detector enforcement and a mocked65-second full-coverage call into unchanged inference. No real quality result is claimed from these fixtures.
+Nine model-free controls pass, including poisoned Python path/home restoration around public export/verify/infer: existing-loader compatibility, relocated relative evidence, exact source-copy SHA, reconstruction against forged wrapper metrics, generic/conditional evidence mismatch, TEST-report rejection, global unknown fallback, missing allocation/exact detector enforcement and a mocked65-second full-coverage call into unchanged inference. No real quality result is claimed from these fixtures.
