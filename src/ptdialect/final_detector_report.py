@@ -246,39 +246,47 @@ def render(report,output):
     for (freeze_sha,duration),groups in by.items():
         folder=output/freeze_sha[:16];folder.mkdir(parents=True,exist_ok=True)
         names=[g['template']['method_id']+(' ★' if g['is_frozen_validation_winner'] else '') for g in groups]
+        unavailable=all(g['unavailable_condition'] is not None for g in groups)
+        unavailable_text=f'Unavailable: insufficient natural {duration}s audio'
         fig,axes=plt.subplots(1,2,figsize=(10,4.8))
         for axis,metrics,title in zip(axes,(('closed_f1','deployed_f1'),('closed_accuracy','deployed_accuracy')),('Seed42 macro-F1','Seed42 all-reference accuracy')):
             for i,group in enumerate(groups):
                 pair=[group['seeds']['42']['scores'][key] for key in metrics]
                 if all(value is not None for value in pair):axis.plot([i-.08,i+.08],pair,color='#BBBBBB',lw=1,zorder=0)
-            for keys,offset,color,label in ((metrics[0],-.08,'#2166AC','Closed set'),(metrics[1],.08,'#B35806','Fixed threshold; rejects wrong')):
+            for keys,offset,color,label in ((metrics[0],-.08,'#2166AC','Closed set'),(metrics[1],.08,'#B35806','Fixed threshold')):
                 for i,group in enumerate(groups):
                     seed=group['seeds']['42'];value=seed['scores'][keys]
-                    if value is None:axis.text(i+offset,.04,'unmeasured',rotation=90,ha='center',va='bottom',fontsize=8);continue
+                    if value is None:
+                        if not unavailable:axis.text(i+offset,.04,seed['status'] if seed['status']!='completed' else 'unmeasured',rotation=90,ha='center',va='bottom',fontsize=8)
+                        continue
                     axis.plot(i+offset,value,'o',color=color,label=label if i==0 else None)
                     ci=seed.get('closed_interval' if keys.startswith('closed') else 'deployed_interval',{}).get('value')
                     if keys.endswith('_f1') and ci:axis.vlines(i+offset,ci['low'],ci['high'],color=color,lw=2)
-            axis.set(xticks=range(len(groups)),xticklabels=names,ylim=(0,1.03),title=title);axis.grid(axis='y',alpha=.2)
+            axis.set(xticks=range(len(groups)),xticklabels=names,ylim=(-.025,1.03),title=title);axis.grid(axis='y',alpha=.2)
+            if unavailable:axis.text(.5,.5,unavailable_text,ha='center',va='center',transform=axis.transAxes,fontsize=10)
         from matplotlib.lines import Line2D
-        handles=[Line2D([],[],marker='o',linestyle='',color=color,label=label) for color,label in (('#2166AC','Closed set'),('#B35806','Fixed threshold; rejects wrong'))]
+        handles=[Line2D([],[],marker='o',linestyle='',color=color,label=label) for color,label in (('#2166AC','Closed set'),('#B35806','Fixed threshold'))]
         fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.5,.91),ncol=2,frameon=False)
-        context=groups[0];fig.suptitle(f"Frozen selection {freeze_sha[:8]} • {duration}s • budget{context['template']['labeled_fraction']} • {context['benchmark_track']}",fontsize=12,y=.99)
-        fig.text(.5,.025,'★ = validation-frozen winner, not test-selected • F1 intervals are saved1000-group bootstrap; missing is not zero\nSeparate budget/data population; account proxies and development-reused calibration limit generalization.',ha='center',fontsize=8.5)
+        context=groups[0];fig.suptitle(f"Frozen selection {freeze_sha[:8]} • {duration}s • budget {context['template']['labeled_fraction']} • {context['benchmark_track']}",fontsize=12,y=.99)
+        fig.text(.5,.025,'★ = validation-frozen winner, not test-selected • F1 intervals: saved 1000-group bootstrap.\nAbstentions count as errors; missing/unavailable is not zero. Separate budget/data population.\nAccount proxies and DEV-reused calibration limit generalization.',ha='center',fontsize=8.5)
         fig.tight_layout(rect=(0,.12,1,.82));save(fig,folder/f'seed42-{duration}s')
         fig,axes=plt.subplots(1,2,figsize=(10,4.7),sharey=True)
         for axis,metric,title in zip(axes,('closed_f1','deployed_f1'),('Closed-set macro-F1','Fixed-threshold macro-F1')):
             for group,name in zip(groups,names):
                 values=[group['seeds'][str(seed)]['scores'][metric] for seed in SEEDS]
-                axis.plot(SEEDS,[np.nan if v is None else v for v in values],'o-',label=name)
-            axis.set(xticks=SEEDS,ylim=(0,1.03),title=title,xlabel='Training seed');axis.grid(alpha=.2)
+                if any(v is not None for v in values):axis.plot(SEEDS,[np.nan if v is None else v for v in values],'o-',label=name)
+            axis.set(xticks=SEEDS,ylim=(-.025,1.03),title=title,xlabel='Training seed');axis.grid(alpha=.2)
+            if unavailable:axis.text(.5,.5,unavailable_text,ha='center',va='center',transform=axis.transAxes,fontsize=10)
+            elif not any(g['seeds'][str(seed)]['scores'][metric] is not None for g in groups for seed in SEEDS):
+                axis.text(.5,.5,'No measured scores for this metric',ha='center',va='center',transform=axis.transAxes)
         handles,labels=axes[0].get_legend_handles_labels()
         if handles:fig.legend(handles,labels,loc='upper center',bbox_to_anchor=(.5,.9),ncol=min(3,len(groups)),frameon=False)
         fig.suptitle(f'Seed stability on shared test data • {freeze_sha[:8]} • {duration}s',fontsize=12,y=.99)
-        fig.text(.5,.025,'Three seeds are not independent test populations; mean/min/max appear only for a complete17/42/73 grid.\nNo independent SE, pooled CI or cross-cohort average is computed.',ha='center',fontsize=8.5)
+        fig.text(.5,.025,'Three seeds are not independent test populations; mean/min/max appear only for a complete 17/42/73 grid.\nNo independent SE, pooled CI or cross-cohort average is computed.',ha='center',fontsize=8.5)
         fig.tight_layout(rect=(0,.12,1,.82));save(fig,folder/f'seed-stability-{duration}s')
         winner=next(g for g in groups if g['is_frozen_validation_winner']);seed=winner['seeds']['42'];matrix=seed.get('deployed_confusion_matrix')
         fig,axis=plt.subplots(figsize=(max(6,1.1*len(seed.get('labels',[]))),5.2))
-        if matrix is None:axis.text(.5,.5,'Frozen winner seed42 deployment confusion unavailable\nNo abstain counts are invented.',ha='center',va='center',transform=axis.transAxes);axis.axis('off')
+        if matrix is None:axis.text(.5,.5,unavailable_text+'\nNo confusion or abstain counts are invented.' if unavailable else 'Frozen winner seed42 deployment confusion unavailable\nNo abstain counts are invented.',ha='center',va='center',transform=axis.transAxes);axis.axis('off')
         else:
             matrix=np.asarray(matrix,float);labels=seed['labels'];columns=seed.get('deployed_prediction_labels')
             if matrix.shape!=(len(labels),len(labels)+1) or columns!=[*labels,'__abstain__']:raise ValueError('Saved deployed confusion lacks exact abstain column')
@@ -286,7 +294,7 @@ def render(report,output):
             axis.set(xticks=range(len(columns)),xticklabels=[*labels,'Abstain'],yticks=range(len(labels)),yticklabels=labels,xlabel='Fixed-policy prediction',ylabel='Reference')
             plt.setp(axis.get_xticklabels(),rotation=25,ha='right')
             for (i,j),value in np.ndenumerate(normalized):axis.text(j,i,f'{value:.2f}',ha='center',va='center',color='white' if value>.6 else 'black')
-        axis.set_title(f"Frozen winner {winner['validation_winner']} • seed42/{duration}s\nRow-normalized account-weighted confusion")
+        axis.set_title(f"Frozen winner {winner['validation_winner']} • seed42/{duration}s\n"+('Confusion unavailable; no evaluated audio' if unavailable else 'Row-normalized account-weighted confusion'))
         fig.tight_layout();save(fig,folder/f'frozen-winner-confusion-{duration}s')
 
 

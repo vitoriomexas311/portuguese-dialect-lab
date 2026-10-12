@@ -90,5 +90,21 @@ class FinalDetectorReportTests(unittest.TestCase):
         self.assertEqual(report['groups'][0]['seeds']['42']['duplicate_completed_attempt_count'],2)
         self.assertEqual(report['groups'][0]['seeds']['42']['scores']['closed_f1'],.5)
 
+    def test_render_explicit_natural_unavailability_and_honest_threshold_legend(self):
+        import tempfile
+        from pathlib import Path
+        from ptdialect.final_detector_report import render
+        freeze=self.freeze(methods=('D01',),durations=(30,))
+        checkpoint={'state':{'selection_sha256':freeze['sha256'],'unavailable_conditions':[{'requested_seconds':30,'maximum_test_clip_seconds':11.,'reason':'no natural30s clip'}]}}
+        report=build_report([freeze],[],[checkpoint])
+        with tempfile.TemporaryDirectory() as directory:
+            render(report,directory)
+            score=next(Path(directory).rglob('seed42-30s.svg')).read_text()
+            confusion=next(Path(directory).rglob('frozen-winner-confusion-30s.svg')).read_text()
+            self.assertIn('Unavailable: insufficient natural 30s audio',score)
+            self.assertIn('abstentions count as errors',score.lower())
+            self.assertNotIn('rejects wrong',score)
+            self.assertIn('Confusion unavailable; no evaluated audio',confusion)
+
 
 if __name__=='__main__':unittest.main()
