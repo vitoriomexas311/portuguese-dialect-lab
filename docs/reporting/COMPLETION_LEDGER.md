@@ -1,0 +1,32 @@
+# Homogeneous completion/status ledger
+
+This additive ledger complements `scripts/research_inventory.py`; it does not change its legacy consumers or the detector/backend implementation. Preparation is source/fixtures only. Do not generate the real ledger until the coordinator says all intended runs have finished and their actual evidence is committed. The CLI refuses all Git/result access unless `--final-records-authorized` is supplied. That flag records workflow intent, not independent permission or a technical guarantee of scientific completeness.
+
+## Evidence units
+
+`configs/completion-ledger-profiles.v1.json` maps recognized exact schema/kind values to category, role and quality semantics. Existing schema-less producers require exact content signatures, plus their homogeneous namespace when available: detector experiments; retrospective AL simulations; native attempts and queue envelopes; actual native/Qwen ASR study records; generic sealed English tests; implementation-test/reproduction records; functional inference. An unknown explicit schema never falls through to a familiar legacy signature. Missing, malformed and unknown records remain unclassified with path/hash and explicit missing status, rather than silently disappearing or becoming completed/failed.
+
+Keep separate categories for detector experiments, active-learning simulations, native/Qwen campaign wrappers, actual ASR studies, conditioning prompt wrappers, routing replays, policy freezes, actual held-out ASR, generic/conditional English DEV/test100, external freeze/evaluation, functional preparation/inference, implementation tests/reproduction, and plans/bindings/report QA. Every top-level record has its committed path, SHA, declared schema or explicit legacy profile, role, exact reported status, actual code commit when supplied and a separate reported source/prepared commit. Missing code metadata remains null; current HEAD is not invented as a past run's code commit.
+
+Counts are grouped by **namespace+category+producer profile**, preserving exact raw status strings (including blocked_data, timed_out, invalid_provenance, failed, not_run, smoke_passed, running and producer-specific statuses). No undifferentiated grand total is emitted. A completed wrapper is not an additional quality run; a frozen or prepared object without status remains not_reported with its recorded frozen/model-run metadata. The ledger inventories existing records, not stages that never produced a committed record; absence cannot establish zero attempted or completed work.
+
+Measured-quality fields are **producer-reported claims**, not independently verified quality. Recognize actual scored fields/flags where each writer defines them, retain explicit unscored smoke/preparation and do not infer success from filenames. English TEST records report selected/comparator recipe count separately from the single cohort-evaluation record. A partial/failed record cannot claim completed recipe quality even if some nested results exist. Test suites and functional behavior are implementation evidence, not speech accuracy.
+
+## Dependence and duplication
+
+Retain benchmark/study/evaluation/training digests, duration, seed, label budget, method/model/condition and safe cohort counts where supplied. Disclose exact byte duplicates, repeated detector recipe signatures and matching cohort signatures; no score/ranking/model selection is computed. Missing comparable digests mean dependence unknown, never independent. Fields describing hyperparameters or feature routing enter recipe digests but private IDs and text do not enter exported metadata. Public wrapper links identify underlying study records without opening them recursively. The real ledger can therefore show multiple evidence records for the same process/study without inflating independent methods or people.
+
+Functional fixture schemas indicate preparation only: continuous audio acquisition, finite-sample QC, expected 65-second chunking and actual_inference_chunks=not_run do not complete functional model inference. Preserve staging history entries as separate **embedded history units**, never extra top-level runs. Syntax error, size guard rejection, decoder-warning staging and sequential staging remain exact recorded statuses. Core reproduction records retain passed/failed suites and test counts; an earlier empty-environment install/import attempt stays a nested setup failure rather than a classifier failure or code regression. Unstructured narrative error counts are not fabricated into numeric test fields.
+
+## Access and reproduction
+
+The actual assembler reads **committed bytes via git show HEAD** for public `results/**/*.json`; worktree updates and untracked outputs are excluded. It does not follow private paths, manifests, artifacts, logs, references or model links and never opens audio, raw source text or weights. Its own output directory and the legacy derived inventory are excluded to prevent self-counting. Unknown source audits/summary schemas may appear as unclassified public records; they do not become experiment failures. Only whitelisted scalar metadata, source hashes, counts and aggregate identity digests are exported, never nested predictions/reference text/raw speaker IDs.
+
+```sh
+# Source/fixture preparation: no actual result generation.
+PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -p test_completion_ledger.py -v
+# Later, only after coordinator signals final committed records are ready:
+PYTHONPATH=src .venv/bin/python scripts/completion_ledger.py --final-records-authorized
+```
+
+Outputs: `results/completion-ledger/{README.md,records.csv,source-tables.json}`. Inspect unclassified profiles before giving their scientific meaning; extend the source mapping with a documented actual producer signature rather than guessing from a path. The Markdown and CSV expose per-unit completion/failure statuses and source identity. They do not certify models, references, licenses, external-machine reproducibility or completion of the entire proposed 30-dialect goal.
