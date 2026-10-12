@@ -6,35 +6,35 @@ Exact-target data coverage remains **0 primary-supported, 4 exploratory and 26 u
 
 ## Final evaluation status
 
-Final outcomes are included only when the coordinator supplies committed final aggregate evidence. The default skeleton leaves every slot pending. A successful download, resource gate, implementation control or DEV selection does not complete a quality evaluation.
+Final results below come from committed aggregate evidence. A successful download, resource gate, implementation control or DEV selection does not complete a final quality evaluation.
 
 | Evaluation | Included status | Evidence |
 |---|---|---|
-| Frozen detector tests | pending | Not included |
+| Frozen detector tests | completed | [aggregate report](selected-detectors/README.md) |
 | Reserved VoxForge external challenge | pending | Not included |
 | Portuguese ASR and dialect conditioning | pending | Not included |
 | English translation with independent references | pending | Not included |
 
-**Frozen detector tests:** No authorized final aggregate report included in this snapshot.
+**Frozen detector tests:** The development-selected country detector reaches account-balanced test macro-F1 0.898 (95% interval 0.781–0.978). Fine-region and broad-region closed-set F1 are 0.464 and 0.575; both fixed regional deployment policies abstain on every test clip. All 96 frozen test fits completed. These results do not establish recognition of all 30 Portuguese dialect targets or accuracy on 30 seconds of audio.
 
-**Reserved VoxForge external challenge:** No authorized final aggregate report included in this snapshot.
+**Reserved VoxForge external challenge:** Final aggregate evidence has not yet been included in this snapshot.
 
-**Portuguese ASR and dialect conditioning:** No authorized final aggregate report included in this snapshot.
+**Portuguese ASR and dialect conditioning:** Final aggregate evidence has not yet been included in this snapshot.
 
-**English translation with independent references:** No authorized final aggregate report included in this snapshot.
+**English translation with independent references:** Final aggregate evidence has not yet been included in this snapshot.
 
 These statuses describe evidence included here, not live process state. No missing result is zero accuracy, and no final winner is selected from test results.
 
 ## What actually completed: units and dated counts
 
-The committed [record inventory](checkpoints/research-evidence-inventory.json) was assembled from source commit `dbeda39a04d7afe18c827c5632770ba5ba3d1466`. Its counts are a dated snapshot, not an automatic census of current or running jobs.
+The committed [record inventory](checkpoints/research-evidence-inventory.json) was assembled from source commit `afb8aa72b4c1016b620ea24805dc5a13fed3efd6`. Its counts are a dated snapshot, not an automatic census of current or running jobs.
 
 - **30 primary configurations D01–D30 and 8 supplemental configurations D31–D38** have completed evidence on their declared tasks. These are configurations across shared method families, not 38 independent foundation models or 38 complete thirty-dialect systems.
 - **72 active-learning records**, with statuses `{"completed": 72}`, represent four separate 18-run studies (two representations/detectors × two cohorts × six strategies × three seeds). They are simulated label reveals, not 72 new detector methods or live human annotation.
-- **130 experiment records** have snapshot statuses `{"blocked_data": 4, "completed": 122, "failed": 1, "invalid_provenance": 1, "smoke_passed": 1, "timed_out": 1}`. Repeated seeds, budgets, checkpoints, smoke results, provenance-invalid attempts and shared test populations do not create independent methods/replications.
+- **193 experiment records** have snapshot statuses `{"blocked_data": 4, "completed": 185, "failed": 1, "invalid_provenance": 1, "smoke_passed": 1, "timed_out": 1}`. Repeated seeds, budgets, checkpoints, smoke results, provenance-invalid attempts and shared test populations do not create independent methods/replications.
 - The separate matched label-budget/data-extension report contains **21 actual DEV runs** (18 budget comparisons plus 3 training-append runs). These do not add method IDs.
 
-Historical failures remain visible even after a configuration later succeeds. Blocked data and unvalidated source alignment are distinct from failed model quality. The final detector report will supply its own exact missing/failed/unavailable cell counts after authorized assembly.
+Historical failures remain visible even after a configuration later succeeds. Blocked data and unvalidated source alignment are distinct from failed model quality. Use the linked detector aggregate for exact completed, missing, failed and unavailable test-cell counts.
 
 ## Data scope and worldwide gaps
 

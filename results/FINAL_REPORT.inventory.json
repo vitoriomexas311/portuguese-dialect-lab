@@ -1,9 +1,9 @@
 {
-  "created_at": "2026-12-01T22:55:24.205887+00:00",
-  "generator_commit": "0cab9cf36e78de24ca02f932046efdfbf92e2396",
-  "generator_sha256": "bbcdac0e3811b77670cd8a4a6fe805e3ba0288d5c534c5435988051dd1139e73",
-  "included_final_outcomes": false,
-  "inventory_asof_source_commit": "dbeda39a04d7afe18c827c5632770ba5ba3d1466",
+  "created_at": "2026-12-01T23:16:24.041679+00:00",
+  "generator_commit": "23d81dd592f3e25f6d8f9897d63dfe9710842f5a",
+  "generator_sha256": "8ec2d095c92b685b2232e94cca4353c1cca4eca75137d9b11d54811ca7e52522",
+  "included_final_outcomes": true,
+  "inventory_asof_source_commit": "afb8aa72b4c1016b620ea24805dc5a13fed3efd6",
   "navigation": [
     {
       "label": "Twelve-hour preregistration and scientific gates",
@@ -199,34 +199,43 @@
   "outcome_slots": {
     "asr": {
       "status": "pending",
-      "summary": "No authorized final aggregate report included in this snapshot."
+      "summary": "Final aggregate evidence has not yet been included in this snapshot."
     },
     "detector": {
-      "status": "pending",
-      "summary": "No authorized final aggregate report included in this snapshot."
+      "evidence_json": "results/selected-detectors/summary.json",
+      "evidence_schema": "selected-detector-summary-v1",
+      "evidence_sha256": "186cc9122c12e06a7a92d1a37b2e37d0f6ed2f805916da009389a35e1305d6bc",
+      "markdown_path": "results/selected-detectors/README.md",
+      "markdown_sha256": "1d53ce6769e7e2aa68d4e5a26443af37619cfd1af3326d50c6c9d93a035c981e",
+      "status": "completed",
+      "summary": "The development-selected country detector reaches account-balanced test macro-F1 0.898 (95% interval 0.781\u20130.978). Fine-region and broad-region closed-set F1 are 0.464 and 0.575; both fixed regional deployment policies abstain on every test clip. All 96 frozen test fits completed. These results do not establish recognition of all 30 Portuguese dialect targets or accuracy on 30 seconds of audio."
     },
     "english": {
       "status": "pending",
-      "summary": "No authorized final aggregate report included in this snapshot."
+      "summary": "Final aggregate evidence has not yet been included in this snapshot."
     },
     "external": {
       "status": "pending",
-      "summary": "No authorized final aggregate report included in this snapshot."
+      "summary": "Final aggregate evidence has not yet been included in this snapshot."
     }
   },
   "output_markdown": "results/FINAL_REPORT.md",
-  "output_sha256": "3c16f02fb7560199dcc29ba21f9216125af2343ec1ac9610f3ce3eab35acd4f1",
+  "output_sha256": "b000b1a44bb38aa8786a4982139d31e939f674f30815eaa41450cc0f5f2fc557",
   "raw_experiment_or_audio_or_artifact_reads": false,
   "schema": "user-research-report-inventory-v1",
   "selection_or_quality_recomputation": false,
   "sources": {
+    "configs/final-report-sections.json": {
+      "schema": "approved-final-report-sections-v1",
+      "sha256": "dadd6ecc1c6023faee2b4b1e247b1800d8af548e7bebda1e03bba06833bfe086"
+    },
     "configs/user-report.json": {
       "schema": "curated-user-report-navigation-v1",
       "sha256": "23557af48e2e5457c4b8a67dac2c2398aa7834eb6f64a57ab4fb4646efaa2e25"
     },
     "results/checkpoints/research-evidence-inventory.json": {
       "schema": "committed-research-evidence-inventory-v1",
-      "sha256": "5c5c40922547ea62d7a7b968916b01684de5a48824f4cea58aa60a98869d56f0"
+      "sha256": "d6305757036dc0f890c1d88eb9b60f8e52348c7bcf7af6f385b5413ceda0c6c5"
     },
     "results/coverage/coverage-source-table.json": {
       "schema": "aggregate-without-schema",
@@ -235,6 +244,14 @@
     "results/development-growth/source-tables.json": {
       "schema": "dev-label-budget-data-growth-report-v1",
       "sha256": "b09a7b4cf01c2ce7c1788f24b1412dcaf3da2977fd00710c95cbe7e22fc19e8b"
+    },
+    "results/selected-detectors/README.md": {
+      "role": "coordinator-approved aggregate narrative",
+      "sha256": "1d53ce6769e7e2aa68d4e5a26443af37619cfd1af3326d50c6c9d93a035c981e"
+    },
+    "results/selected-detectors/summary.json": {
+      "schema": "selected-detector-summary-v1",
+      "sha256": "186cc9122c12e06a7a92d1a37b2e37d0f6ed2f805916da009389a35e1305d6bc"
     }
   }
 }
