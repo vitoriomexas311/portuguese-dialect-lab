@@ -15,6 +15,7 @@ from . import english_recipe_factory as factory, policy_evaluation as conditiona
 from . import pipeline_policy, sealed_english as seal, selected_asr_policy_runtime as speech
 from .io import digest,read_committed_json,revision,utcnow,write_json
 from .native_quality_queue import sha
+from .python_environment import isolated_python_environment
 
 NATIONAL_DETECTOR_SHA='0e786eb7d5dd8a28301798e0797a01e17b8e1317fd8f6debc5040aee8af69099'
 NATIONAL_DETECTOR_REPORT='results/experiments/D38/D38-test-s42-20261201T223324288340+0000.json'
@@ -23,7 +24,7 @@ WRAPPERS=('evidence/asr-dev.json','evidence/english-dev.json')
 
 def sources():
     return dict(conditional.sources(),**{name:sha(Path(__file__).with_name(name)) for name in
-        ('composite_pipeline.py','english_recipe_factory.py','pipeline_policy.py','inference.py')})
+        ('composite_pipeline.py','english_recipe_factory.py','pipeline_policy.py','inference.py','python_environment.py')})
 
 
 def local(path):return Path(path).resolve().relative_to(Path.cwd().resolve()).as_posix()
@@ -80,6 +81,7 @@ def conditional_english(selection_file,context,asr_policy_file):
         reports=reports,extra_paths=[selection['comparison']['path']],selected_key=key,mode='conditional')
 
 
+@isolated_python_environment
 def build_context(asr_policy_file,english_selection_file):
     context=speech.resolve(asr_policy_file);plan=context['plan'];binding=context['detector_binding']
     if plan['cohort']['evaluation_digest']!=conditional.NATIONAL_DEV_DIGEST or plan['wrong_label_order']!=['pt-BR','pt-PT']:
@@ -181,6 +183,7 @@ def derived_evidence(context,copies):
         derivation='Exact selected actual human-reference DEV50 metrics, copied without test selection.')]
 
 
+@isolated_python_environment
 def export(asr_policy_file,english_selection_file,output_directory):
     directory=Path(output_directory)
     if directory.exists():raise FileExistsError('Use a fresh versioned pipeline directory')
@@ -210,6 +213,7 @@ def inside(directory,relative):
     return path
 
 
+@isolated_python_environment
 def verify(policy_file):
     policy=read_committed_json(policy_file);directory=Path(policy_file).parent
     if policy.get('kind')!='verified-national-composite-pipeline-v1':raise ValueError('Require an exported verified NATIONAL composite policy')
@@ -242,6 +246,7 @@ def verify(policy_file):
     return loaded,context
 
 
+@isolated_python_environment
 def infer(policy_file,audio_path,output_path,*,allocated_model=False):
     if not allocated_model:raise ValueError('Explicit sole-model allocation required before end-to-end inference')
     policy,context=verify(policy_file)
@@ -259,6 +264,7 @@ def infer(policy_file,audio_path,output_path,*,allocated_model=False):
     write_json(output_path,result);return result
 
 
+@isolated_python_environment
 def main():
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='action',required=True)
     p=sub.add_parser('export');p.add_argument('asr_policy_file');p.add_argument('english_selection_file');p.add_argument('output_directory')

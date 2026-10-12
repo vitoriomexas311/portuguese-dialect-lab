@@ -126,5 +126,21 @@ class CompositeControls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'cannot validate a conditional'):
                 composite.generic_english('generic-selection',self.context,'asr-policy')
 
+    def test_public_export_and_infer_isolate_children_and_restore_poisoned_caller(self):
+        def context(*args):
+            self.assertNotIn('PYTHONPATH',os.environ);self.assertNotIn('PYTHONHOME',os.environ)
+            return self.context
+        with self.scope(),patch.dict(os.environ,{'PYTHONPATH':'poison-project-src','PYTHONHOME':'poison-home'}),\
+             patch.object(composite,'build_context',side_effect=context):
+            value=composite.export('results/asr-policy.json','results/english-selection.json','results/clean-environment')
+            composite.verify('results/clean-environment/policy.json')
+            self.assertEqual(os.environ['PYTHONPATH'],'poison-project-src');self.assertEqual(os.environ['PYTHONHOME'],'poison-home')
+            def run(*args,**kwargs):
+                self.assertNotIn('PYTHONPATH',os.environ);self.assertNotIn('PYTHONHOME',os.environ)
+                return {'status':'completed','detector':{'artifact_sha256':self.artifact_sha},'chunks':[]}
+            with patch.object(composite,'verify',return_value=(value,self.context)),patch('ptdialect.inference.run',side_effect=run):
+                composite.infer('results/clean-environment/policy.json','audio','.artifacts/env-clean.json',allocated_model=True)
+            self.assertEqual(os.environ['PYTHONPATH'],'poison-project-src');self.assertEqual(os.environ['PYTHONHOME'],'poison-home')
+
 
 if __name__=='__main__':unittest.main()
