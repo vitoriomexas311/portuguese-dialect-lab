@@ -111,7 +111,12 @@ def aggregate(rows):
     for row in rows:buckets[(row['namespace'],row['category'],row['recognized_profile'] or row['declared_schema'] or 'unclassified-legacy')].append(row)
     result=[]
     for (ns,category,schema),items in sorted(buckets.items()):
-        result.append(dict(namespace=ns,category=category,profile_or_schema=schema,record_count=len(items),
+        strata=defaultdict(list)
+        for row in items:
+            dims={key:row['dimensions'][key] for key in ('model','backend','condition','split','evaluation_split','mode','method_id','condition_seconds','labeled_fraction') if key in row['dimensions']}
+            strata[json.dumps(dims,sort_keys=True)].append(row)
+        dimension_status_counts=[dict(dimensions=json.loads(key),status_counts=dict(sorted(Counter(r['status'] for r in values).items())),record_count=len(values)) for key,values in sorted(strata.items())]
+        result.append(dict(namespace=ns,category=category,profile_or_schema=schema,record_count=len(items),dimension_status_counts=dimension_status_counts,
             status_counts=dict(sorted(Counter(r['status'] for r in items).items())),quality_state_counts=dict(sorted(Counter(r['quality_state'] for r in items).items())),
             reported_result_recipe_counts=[r['reported_result_recipe_count'] for r in items if r['reported_result_recipe_count'] is not None],
             reported_substatus_counts={key:dict(sorted(Counter(r['reported_substatuses'][key] for r in items if key in r['reported_substatuses']).items())) for key in sorted({key for r in items for key in r['reported_substatuses']})},
@@ -144,9 +149,9 @@ def generate(config='configs/completion-ledger-profiles.v1.json',output='results
         no_undifferentiated_grand_total=True,records=rows,**summary,
         interpretation='Record/status counts by homogeneous producer profile and namespace, not independent methods, datasets, runs or replications. Wrappers link underlying study records; plans/freezes/preparation/QA and smoke are not measured speech quality.')
     output=Path(output);output.mkdir(parents=True,exist_ok=True);(output/'source-tables.json').write_text(json.dumps(report,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
-    fields=('path','sha256','namespace','declared_schema','recognized_profile','category','record_role','status','code_commit','reported_source_commit','quality_state','reported_result_recipe_count','scored_recipe_count_claim','declared_test_recipe_count')
+    fields=('path','sha256','namespace','declared_schema','recognized_profile','category','record_role','status','code_commit','reported_source_commit','quality_state','reported_result_recipe_count','scored_recipe_count_claim','declared_test_recipe_count','dimensions_json','cohort_metadata_json')
     with (output/'records.csv').open('w',newline='') as stream:
-        writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows({key:r[key] for key in fields} for r in rows)
+        writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows({key:(json.dumps(r['dimensions'],sort_keys=True) if key=='dimensions_json' else json.dumps(r['cohort_metadata'],sort_keys=True) if key=='cohort_metadata_json' else r[key]) for key in fields} for r in rows)
     markdown(report,output);return report
 
 
@@ -157,6 +162,7 @@ def markdown(report,output):
     for g in report['groups']:lines.append(f"| {g['namespace']} | {g['category']} / {g['profile_or_schema']} | {g['record_count']} | `{json.dumps(g['status_counts'],sort_keys=True)}` | `{json.dumps(g['quality_state_counts'],sort_keys=True)}` |")
     claimed=[method for method,value in report['detector_configuration_statuses'].items() if value['completed_metric_claim']]
     lines+=['','Recorded detector configuration IDs with completed metric claims: '+', '.join(claimed)+'. IDs are configurations across shared families, not independent foundation models; per-ID historical statuses remain in JSON.','', '## Interpretation and audit trail','',
+        'Within every schema/namespace group, JSON also provides exact status strata by reported model/backend/condition/split/mode/method/duration/label budget. The CSV retains these dimensions so generic/predicted/oracle/wrong, DEV/TEST and model-specific ASR records remain distinguishable rather than pooled scientific comparisons.','',
         'The [record CSV](records.csv) gives every top-level record path, committed SHA, actual schema or explicit legacy signature, code/source commit, exact status and role. [Complete metadata tables](source-tables.json) preserve safe cohort/recipe descriptors and linked public reports; no linked file is followed. A producer-reported measured flag is a claim recorded from its pinned evidence, not independent validation of outputs or scientific correctness.','',
         'Repeated detector recipe signatures, byte-identical payloads and shared cohort descriptors are listed explicitly in JSON. Shared-cohort signatures require available comparable digest fields; absence is unknown, not evidence of independence. National/fine/broad tasks and label-budget/data-extension variants must not be pooled or added as new people. A repeated random seed or matched rerun does not add a detector configuration.','',
         'Campaign attempts and queue/prompt wrappers often link the same underlying ASR study. Count them as provenance/process attempts, never again as independent measured methods. English all100 records list the reported/scored recipe count separately: one selected pipeline plus comparators is still one frozen cohort evaluation. Record counts cannot establish completed intended stages missing from Git. An unrun claim is included only when the producer explicitly records it.','',

@@ -48,3 +48,10 @@ class CompletionLedgerControls(unittest.TestCase):
     def test_unknown_malformed_json_not_silently_dropped_or_failed(self):
         item=metadata('results/new/a.json',b'{broken',PROFILES)
         self.assertEqual(item['category'],'unclassified');self.assertEqual(item['status'],'not_reported');self.assertEqual(len(item['sha256']),64)
+
+    def test_asr_condition_split_model_status_strata_remain_separate(self):
+        base=dict(run_id='r',backend='native',model='small',task='transcribe',condition='generic',split='dev',status='completed',asr_metrics={'status':'measured'})
+        a=row('results/asr/a.json',base);b=row('results/asr/b.json',dict(base,model='medium',condition='predicted',status='failed'))
+        group=aggregate([a,b])['groups'][0]
+        self.assertEqual(len(group['dimension_status_counts']),2)
+        self.assertEqual({g['dimensions']['condition'] for g in group['dimension_status_counts']},{'generic','predicted'})
