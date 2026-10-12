@@ -186,7 +186,8 @@ def calibration_cohort(records, labels):
         ordered_speaker_digest=digest([r['speaker_id'] for r in rows]),
         speaker_set_digest=digest(sorted({r['speaker_id'] for r in rows})),
         clips=len(rows),speakers=len({r['speaker_id'] for r in rows}),
-        benchmark_identity=benchmark_identity(records),split='dev')
+        benchmark_identity=benchmark_identity(records),split='dev',
+        scope='All eligible development rows; no test labels fit calibration')
 
 
 def detector_binding(plan_file, selection_file, detector_report, canonical_manifest, training_manifest, output):

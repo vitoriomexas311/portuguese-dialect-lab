@@ -152,6 +152,53 @@ class ConditioningControls(unittest.TestCase):
         self.assertNotEqual(identity['ordered_id_digest'],reordered['ordered_id_digest'])
         self.assertEqual(identity['speaker_set_digest'],reordered['speaker_set_digest'])
 
+    def test_actual_shaped_producer_identity_binds_and_scope_or_id_tamper_still_rejects(self):
+        from ptdialect.benchmark import benchmark_identity,balanced_subset
+        from ptdialect.runner import labeled_pool_split
+        rows=[dict(id=f'{split}-{label}',path=f'/private/{split}-{label}.wav',duration=4.,text='ola mundo',
+                   label=label,speaker_id=f'{split}-{label}',recording_id=f'{split}-{label}',split=split,
+                   dataset='synthetic-fixture',source_revision='fixture',audio_sha256=f'{split}-{label}',
+                   label_provenance='synthetic control') for split in ('train','dev','test') for label in ('A','B')]
+        manifest=self.directory/'canonical.jsonl';write_jsonl(manifest,rows)
+        plan_path=self.directory/'plan.json';write_json(plan_path,{'synthetic':True})
+        freeze=dict(validation_winner='D01',finalists=['D01'],benchmark_identity=benchmark_identity(rows),
+                    test_recipe={'labeled_fraction':1.,'maximum_per_label_train':10000})
+        train=balanced_subset([r for r in rows if r['split']=='train'],10000,seed=42)
+        labeled,_=labeled_pool_split(train,1.,42)
+        dev=[r for r in rows if r['split']=='dev']
+        producer=dict(ordered_id_digest=digest([r['id'] for r in dev]),
+            ordered_speaker_digest=digest([r['speaker_id'] for r in dev]),
+            speaker_set_digest=digest(sorted({r['speaker_id'] for r in dev})),clips=2,speakers=2,
+            benchmark_identity=benchmark_identity(rows),split='dev',
+            scope='All eligible development rows; no test labels fit calibration')
+        base=dict(labels=['A','B'],duration=10,training_digest=digest([r['id'] for r in labeled]),
+            code_commit='synthetic-fixture',feature='mfcc',temperature={'T':1.,'clips':2,'speakers':2},
+            abstention_threshold={'threshold':1.01})
+        plan={'cohort':controller.cohort_identity(manifest)}
+        for case in ('producer','scope-tamper','id-tamper','missing-scope'):
+            calibration=dict(producer)
+            if case=='scope-tamper':calibration['scope']='altered scope'
+            elif case=='id-tamper':calibration['ordered_id_digest']='altered cohort digest'
+            elif case=='missing-scope':calibration.pop('scope')
+            artifact=dict(base,calibration_identity=calibration)
+            report=dict(base,calibration_identity=calibration,status='completed',evaluation_split='test',
+                seed=42,condition_seconds=10,method_id='D01',labeled_fraction=1.,selection_freeze=freeze,
+                benchmark_identity=freeze['benchmark_identity'],model_artifact='trusted-local-fixture.joblib',
+                model_artifact_sha256='fixture-artifact-sha')
+            def bound(path):
+                return (freeze if path=='selection' else report),{'path':str(path),'sha256':'fixture'}
+            output=self.directory/(case+'.json')
+            with self.subTest(case=case),patch.object(controller,'validate_plan',return_value=plan),\
+                 patch.object(controller,'bound',side_effect=bound),\
+                 patch('ptdialect.inference.load_detector',return_value=(artifact,'fixture-artifact-sha')):
+                if case=='producer':
+                    value=controller.detector_binding(plan_path,'selection','report',manifest,manifest,output)
+                    self.assertEqual(value['calibration_identity'],producer)
+                else:
+                    with self.assertRaisesRegex(ValueError,'exact stored canonical DEV calibration identity'):
+                        controller.detector_binding(plan_path,'selection','report',manifest,manifest,output)
+                    self.assertFalse(output.exists())
+
     def test_conditioned_prediction_metrics_and_runtime_cannot_be_fabricated_from_cpu(self):
         prompts={'A':'Português A.','B':'Português B.'};predictions={'a':'A','b':None}
         rows=[dict(r,prompt=prompts.get(predictions[r['id']])) for r in self.rows]
