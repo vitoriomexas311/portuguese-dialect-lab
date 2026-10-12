@@ -60,7 +60,7 @@ def validate_coverage(value):
 
 
 def outcome_slots(value=None):
-    slots={name:{'status':'pending','summary':'No authorized final aggregate report included in this snapshot.'} for name in SLOTS}
+    slots={name:{'status':'pending','summary':'Final aggregate evidence has not yet been included in this snapshot.'} for name in SLOTS}
     if value is None:return slots
     if value.get('schema')!='approved-final-report-sections-v1' or not value.get('approval_context'):
         raise ValueError('Expected a coordinator-curated final-report manifest with approval context')
@@ -109,7 +109,7 @@ def generate(config='configs/user-report.json',output='results/FINAL_REPORT.md',
         'Portuguese dialect detection comes first, followed by Portuguese transcription and English translation. The repository contains an audited thirty-target research inventory and measured detector/active-learning experiments. It does not establish recognition of every Portuguese dialect.','',
         f"Exact-target data coverage remains **{coverage['status_counts']['supported']} primary-supported, {coverage['status_counts']['exploratory']} exploratory and {coverage['status_counts']['unsupported']} unsupported**. Country identification, broad regional categories and fine regional targets are separate tasks. Unknown or unacquired speakers are not measured zeros.",'',
         '## Final evaluation status','',
-        'Final outcomes are included only when the coordinator supplies committed final aggregate evidence. The default skeleton leaves every slot pending. A successful download, resource gate, implementation control or DEV selection does not complete a quality evaluation.','',
+        'Final results below come from committed aggregate evidence. A successful download, resource gate, implementation control or DEV selection does not complete a final quality evaluation.','',
         '| Evaluation | Included status | Evidence |','|---|---|---|']
     names={'detector':'Frozen detector tests','external':'Reserved VoxForge external challenge','asr':'Portuguese ASR and dialect conditioning','english':'English translation with independent references'}
     for name,row in slots.items():
@@ -123,7 +123,7 @@ def generate(config='configs/user-report.json',output='results/FINAL_REPORT.md',
         f"- **{inventory['active_learning_records']} active-learning records**, with statuses `{json.dumps(inventory['active_learning_status_counts'],sort_keys=True)}`, represent four separate 18-run studies (two representations/detectors × two cohorts × six strategies × three seeds). They are simulated label reveals, not 72 new detector methods or live human annotation.",
         f"- **{inventory['experiment_records']} experiment records** have snapshot statuses `{json.dumps(inventory['experiment_status_counts'],sort_keys=True)}`. Repeated seeds, budgets, checkpoints, smoke results, provenance-invalid attempts and shared test populations do not create independent methods/replications.",
         f"- The separate matched label-budget/data-extension report contains **{dev['actual_DEV_results']} actual DEV runs** (18 budget comparisons plus 3 training-append runs). These do not add method IDs.",'',
-        'Historical failures remain visible even after a configuration later succeeds. Blocked data and unvalidated source alignment are distinct from failed model quality. The final detector report will supply its own exact missing/failed/unavailable cell counts after authorized assembly.','',
+        'Historical failures remain visible even after a configuration later succeeds. Blocked data and unvalidated source alignment are distinct from failed model quality. Use the linked detector aggregate for exact completed, missing, failed and unavailable test-cell counts.','',
         '## Data scope and worldwide gaps','',
         link('Worldwide coverage figures and source tables','results/coverage/README.md')+' distinguish the exact-target inventory from four related benchmark tasks. No broad parent label proves its city/region descendants, and overlapping CV17/CV22 contributor pools must not be added.','',
         '!['+'Thirty-target data inventory'+']('+os.path.relpath('results/coverage/worldwide-inventory.png',output.parent)+')','',
