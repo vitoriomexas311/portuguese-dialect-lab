@@ -66,6 +66,8 @@ Start with the declared goal, then inspect each recipe and the primary literatur
 - [Method-to-literature map](../docs/methods/literature-map.md)
 - [Matched development cohort reports](COHORTS.md)
 - [Adaptive schedule and implementation decisions](../docs/ADAPTATIONS.md)
+- [Selected canonical detector test results](selected-detectors/README.md)
+- [All frozen test figures by task and label budget](final-detectors/INDEX.md)
 
 ### Data, taxonomy and worldwide coverage
 
