@@ -285,17 +285,17 @@ def render(report,output):
         fig.text(.5,.025,'Three seeds are not independent test populations; mean/min/max appear only for a complete 17/42/73 grid.\nNo independent SE, pooled CI or cross-cohort average is computed.',ha='center',fontsize=8.5)
         fig.tight_layout(rect=(0,.12,1,.82));save(fig,folder/f'seed-stability-{duration}s')
         winner=next(g for g in groups if g['is_frozen_validation_winner']);seed=winner['seeds']['42'];matrix=seed.get('deployed_confusion_matrix')
-        fig,axis=plt.subplots(figsize=(max(6,1.1*len(seed.get('labels',[]))),5.2))
+        fig,axis=plt.subplots(figsize=(max(8,1.1*len(seed.get('labels',[]))),5.8))
         if matrix is None:axis.text(.5,.5,unavailable_text+'\nNo confusion or abstain counts are invented.' if unavailable else 'Frozen winner seed42 deployment confusion unavailable\nNo abstain counts are invented.',ha='center',va='center',transform=axis.transAxes);axis.axis('off')
         else:
             matrix=np.asarray(matrix,float);labels=seed['labels'];columns=seed.get('deployed_prediction_labels')
             if matrix.shape!=(len(labels),len(labels)+1) or columns!=[*labels,'__abstain__']:raise ValueError('Saved deployed confusion lacks exact abstain column')
-            normalized=matrix/np.maximum(matrix.sum(axis=1,keepdims=True),1e-15);image=axis.imshow(normalized,vmin=0,vmax=1,cmap='Blues');fig.colorbar(image,ax=axis)
+            normalized=matrix/np.maximum(matrix.sum(axis=1,keepdims=True),1e-15);image=axis.imshow(normalized,vmin=0,vmax=1,cmap='Blues');fig.colorbar(image,ax=axis,shrink=.75,pad=.035)
             axis.set(xticks=range(len(columns)),xticklabels=[*labels,'Abstain'],yticks=range(len(labels)),yticklabels=labels,xlabel='Fixed-policy prediction',ylabel='Reference')
             plt.setp(axis.get_xticklabels(),rotation=25,ha='right')
             for (i,j),value in np.ndenumerate(normalized):axis.text(j,i,f'{value:.2f}',ha='center',va='center',color='white' if value>.6 else 'black')
-        axis.set_title(f"Frozen winner {winner['validation_winner']} • seed42/{duration}s\n"+('Confusion unavailable; no evaluated audio' if unavailable else 'Row-normalized account-weighted confusion'))
-        fig.tight_layout();save(fig,folder/f'frozen-winner-confusion-{duration}s')
+        fig.suptitle(f"Frozen winner {winner['validation_winner']} • seed42/{duration}s\n"+('Confusion unavailable; no evaluated audio' if unavailable else 'Row-normalized account-weighted confusion'),fontsize=12,y=.98)
+        fig.tight_layout(rect=(0,0,1,.88));save(fig,folder/f'frozen-winner-confusion-{duration}s')
 
 
 def generate(selection_paths,*,plans=(),checkpoints=(),output='results/final-detectors'):
