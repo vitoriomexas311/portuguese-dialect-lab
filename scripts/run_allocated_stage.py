@@ -45,6 +45,11 @@ def main():
         PTDIALECT_DEVICE='cpu', CUDA_VISIBLE_DEVICES='', PYTHONNOUSERSITE='1',
         OMP_NUM_THREADS='4', OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1',
         VECLIB_MAXIMUM_THREADS='1', TOKENIZERS_PARALLELISM='false')
+    # The installed main venv already supplies its editable project. Passing
+    # project search paths into isolated MLX children exposes generated project
+    # distribution metadata and changes their otherwise immutable identity.
+    for name in ('PYTHONPATH', 'PYTHONHOME'):
+        env.pop(name, None)
     with (private / 'stdout.log').open('w') as stdout, (private / 'stderr.log').open('w') as stderr:
         guard = run(command, stdout, stderr, environment=env,
             timeout_seconds=min(args.seconds, remaining), rss_limit_bytes=10 * 1024**3,
