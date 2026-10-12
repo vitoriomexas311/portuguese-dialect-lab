@@ -134,5 +134,45 @@ class ExternalPrimaryControls(unittest.TestCase):
         self.assertEqual(result['status'],'blocked_cache_only');self.assertFalse(result['quality_scored'])
         load.assert_not_called();score.assert_not_called()
 
+    def test_complete_cached_fixture_uses_all_three_stored_temperatures_and_thresholds(self):
+        #830 literal rows preserve the actual protocol size/support, without
+        #opening any real corpus or loading a trained model.
+        rows=[dict(id=f'PRIVATE_CLIP_{i}',speaker_id=f'BR-{i%90}' if i<814 else f'PT-{i%2}',
+                   label='pt-BR' if i<814 else 'pt-PT') for i in range(830)]
+        candidates={method:contrast.canonical_metadata(row,self.selection) for method,row in self.rows.items()}
+        plan=dict(external_freeze=dict(path='freeze.json',sha256='a'*64),component_identities=self.identities,
+                  candidates=candidates,main_deployment_context=dict(labeled_fraction=1.,separately_reported=True))
+        external={'artifact_sha256':'b'*64};main=dict(status='completed',freeze_sha256='a'*64,whole_cohort_clips=830,artifact_sha256='b'*64)
+        Path('plan.json').write_text('{}');write_json('result.json',main)
+        class LiteralHead:
+            classes_=np.array([0,1])
+            def fit(self,*args):raise AssertionError('Never refit cached external heads')
+            def predict_proba(self,X):return np.array([[.9,.1]])
+        def load(path):
+            method=Path(path).stem;item=candidates[method]
+            return dict(item['expected'],estimator=LiteralHead(),duration=10,feature_width=item['feature_width']),item['artifact']['sha256']
+        def cache(records,identity,directory):
+            return np.zeros((830,contrast.WIDTHS[identity['feature']]),np.float32),dict(feature=identity['feature'],computed=0,cache_hits=830)
+        def validate(artifact,expected):
+            method=next(method for method in candidates if candidates[method]['expected']==expected)
+            return candidates[method]['feature_revisions'],.8
+        with patch.object(contrast,'revision',return_value='synthetic-source'),patch.object(contrast,'environment',return_value={}),\
+             patch.object(contrast,'load_plan',return_value=(plan,external)),patch.object(contrast,'read_committed_json',return_value=main),\
+             patch.object(contrast,'frozen_rows',return_value=rows),patch.object(contrast,'read_component_cache',side_effect=cache),\
+             patch('ptdialect.inference.load_detector',side_effect=load),patch('ptdialect.external_challenge.validate_artifact',side_effect=validate),\
+             patch('ptdialect.metrics.bootstrap_f1',return_value={'resamples':1000,'unit':'speaker','fixture':True}) as bootstrap:
+            result=contrast.worker('plan.json','all-three.json',allocation_tag='synthetic-cheap-allocation')
+        self.assertEqual(result['status'],'completed',result.get('error'));self.assertEqual(set(result['methods']),set(contrast.METHODS))
+        self.assertEqual(result['forbidden_calls'],{});self.assertEqual(bootstrap.call_count,6)
+        for call in bootstrap.call_args_list:self.assertEqual(call.kwargs['n'],1000)
+        for value in result['methods'].values():
+            self.assertEqual(value['deployed_metrics']['coverage'],0)
+            self.assertEqual(value['deployed_metrics']['accuracy'],0)
+            self.assertIsNone(value['deployed_metrics']['accepted_only_accuracy'])
+        self.assertEqual(len(result['anonymous_predictions']),830)
+        for value in result['anonymous_predictions'][0]['methods'].values():
+            np.testing.assert_allclose(value['probabilities'],[.75,.25]);self.assertFalse(value['accepted'])
+        self.assertNotIn('PRIVATE_CLIP_',json.dumps(result))
+
 
 if __name__=='__main__':unittest.main()
