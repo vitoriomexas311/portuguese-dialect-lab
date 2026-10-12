@@ -22,6 +22,31 @@ class QwenCampaignControls(unittest.TestCase):
         value={'campaign_id':'fixture','config_sha256':campaign.sha('config.json'),'attempts':attempts}
         write_json(self.state_path,value);return value
 
+    def test_assets_identity_uses_clean_python_environment_and_restores_caller(self):
+        def identity():
+            self.assertNotIn('PYTHONPATH',os.environ);self.assertNotIn('PYTHONHOME',os.environ)
+            raise RuntimeError('metadata-only fixture stop')
+        with patch.dict(os.environ,{'PYTHONPATH':'poison-project-src','PYTHONHOME':'poison-home'}),\
+             patch.object(campaign.qwen_asr,'identity',side_effect=identity):
+            with self.assertRaisesRegex(RuntimeError,'fixture stop'):campaign.assets()
+            self.assertEqual(os.environ['PYTHONPATH'],'poison-project-src');self.assertEqual(os.environ['PYTHONHOME'],'poison-home')
+
+    def test_child_launcher_removes_python_paths_and_keeps_offline_limits(self):
+        state=self.state([]);observed={}
+        config=dict(cohorts={'national':{'manifest':'fixture.jsonl'}},
+            assets={'environment':'isolated-env','model_directory':'staged-weights','staging_evidence':'audit.json'},
+            smoke={'outer_timeout_seconds':360,'rss_abort_bytes':campaign.LIMIT})
+        def guard(*args,**kwargs):
+            observed.update(kwargs)
+            raise RuntimeError('mock stop before model launch')
+        with patch.dict(os.environ,{'PYTHONPATH':'poison-project-src','PYTHONHOME':'poison-home'}),\
+             patch.object(campaign.watchdog,'run',side_effect=guard),patch.object(campaign.journal,'ensure_commit'),\
+             patch.object(campaign,'revision',return_value='fixture'):
+            campaign.execute(config,state,self.state_path,'smoke','fixture-allocation')
+        env=observed['environment'];self.assertNotIn('PYTHONPATH',env);self.assertNotIn('PYTHONHOME',env)
+        self.assertEqual(env['HF_HUB_OFFLINE'],'1');self.assertEqual(env['TRANSFORMERS_OFFLINE'],'1')
+        self.assertEqual(observed['timeout_seconds'],360);self.assertEqual(observed['rss_limit_bytes'],campaign.LIMIT)
+
     def test_explicit_allocation_required_before_any_metadata_or_model_io(self):
         with patch.object(campaign,'committed_config') as gate:
             with self.assertRaisesRegex(ValueError,'allocation'):campaign.run('config.json','fixture')

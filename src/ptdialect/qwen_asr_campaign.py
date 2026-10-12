@@ -17,17 +17,19 @@ from .benchmark import benchmark_identity, validate_isolation
 from .io import digest, read_committed_json, read_jsonl, revision, utcnow, write_json
 from .native_quality_queue import COHORTS, cohort_identity, selected, sha, versions
 from .selected_runtime import asr_pins
+from .python_environment import child_environment,isolated_python_environment
 
 LIMIT=10*1024**3
 STAGES=('smoke','national-dev','fine5-dev')
 SOURCES=('qwen_asr_campaign.py','qwen_asr_study.py','qwen_asr.py','mlx_asr_runtime.py',
          'mlx_runtime.py','mlx_features.py','features.py','benchmark.py','asr_study.py',
-         'native_campaign.py','native_campaign_watchdog.py','selected_runtime.py')
+         'native_campaign.py','native_campaign_watchdog.py','selected_runtime.py','python_environment.py')
 
 
 def sources():return {name:sha(Path(__file__).with_name(name)) for name in SOURCES}
 
 
+@isolated_python_environment
 def assets():
     """Hash local files and describe the isolated environment without importing MLX."""
     identity=qwen_asr.identity()
@@ -153,7 +155,7 @@ def execute(config,state,state_path,stage,allocation_tag):
                  '--mode','smoke' if stage=='smoke' else 'dev','--limit-per-label','50',
                  '--output-root',str(private/'studies'),'--evidence-root','results/asr']
         pinned=config['assets']
-        env=dict(os.environ,PYTHONPATH=str(Path.cwd()/'src'),PYTHONNOUSERSITE='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',
+        env=dict(child_environment(),PYTHONNOUSERSITE='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',
             TOKENIZERS_PARALLELISM='false',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',
             PTDIALECT_MLX_VENV=pinned['environment'],PTDIALECT_QWEN_MODEL_DIR=pinned['model_directory'],
             PTDIALECT_QWEN_AUDIT=str(Path(pinned['staging_evidence']).resolve()))
