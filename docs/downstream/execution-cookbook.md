@@ -39,46 +39,46 @@ Qwen order is two longest eligible NATIONAL training clips, NATIONAL DEV78, then
 ```sh
 $PT_PY -m ptdialect.asr_evidence_index --cohort national \
   --native-campaign native-dev-003 --qwen-campaign qwen-dev-002 \
-  --prepare-plan results/asr-conditioning/national-plan.v1.json
+  --prepare-plan results/asr-conditioning/national-plan.v2.json
 $PT_PY -m ptdialect.asr_evidence_index --cohort fine5 \
   --native-campaign native-dev-003 --qwen-campaign qwen-dev-002 \
-  --prepare-plan results/asr-conditioning/fine5-plan.v1.json
+  --prepare-plan results/asr-conditioning/fine5-plan.v2.json
 ```
 
-Omit `--prepare-plan` to print the exact five report paths without creating a selection. Commit actual plans before detector binding. Global ASR and best Whisper are selected separately by the predeclared macro normalized WER and lexical exact-tie rule; the best Whisper supplies prompt diagnostics even if the global winner is Qwen/Parakeet.
+Omit `--prepare-plan` to print the exact five report paths without creating a selection. The active conditioning plans use v2. The original v1 plans remain historical evidence; v2 corrects only the calibration consumer's reconstruction of a descriptive scope field. All generic evidence, model choices, routes, cohorts and runtime identities were verified unchanged. Commit actual plans before detector binding. Global ASR and best Whisper are selected separately by the predeclared macro normalized WER and lexical exact-tie rule; the best Whisper supplies prompt diagnostics even if the global winner is Qwen/Parakeet.
 
 ## NATIONAL detector binding, map and diagnostics
 
-Set the two `ACTUAL` values from the already frozen detection campaign: the validation-chosen canonical/deployment selection file and its completed **chosen method, seed42,10s** test report. Do not choose a detector using its test score. For a training-only augmentation winner, point `--training-manifest` at that actual augmented manifest while keeping the original canonical manifest; DEV/TEST identity and stored full calibration-ID/speaker digests must match. Current NATIONAL calibration is114 DEV clips, distinct from78 short ASR DEV clips.
+The NATIONAL commands below bind the actual validation-chosen deployment selection and its completed **chosen method, seed 42, 10 s** report. Future campaigns must bind their own committed choices without ranking test results. Do not choose a detector using its test score. For a training-only augmentation winner, point `--training-manifest` at that actual augmented manifest while keeping the original canonical manifest; DEV/TEST identity and stored full calibration-ID/speaker digests must match. Current NATIONAL calibration is114 DEV clips, distinct from78 short ASR DEV clips.
 
 ```sh
-PT_NPLAN=results/asr-conditioning/national-plan.v1.json
-PT_BIND=results/asr-conditioning/national-detector.v1.json
-PT_MAP=results/asr-conditioning/national-map.v1.json
-PT_POLICY=results/asr-conditioning/national-policy.v1.json
+PT_NPLAN=results/asr-conditioning/national-plan.v2.json
+PT_BIND=results/asr-conditioning/national-detector.v2.json
+PT_MAP=results/asr-conditioning/national-map.v2.json
+PT_POLICY=results/asr-conditioning/national-policy.v2.json
 
 $PT_PY -m ptdialect.asr_conditioning_controller bind-detector \
-  --plan-file "$PT_NPLAN" --selection-file ACTUAL_DETECTION_FREEZE.json \
-  --detector-report ACTUAL_CHOSEN_SEED42_10S_TEST_REPORT.json \
+  --plan-file "$PT_NPLAN" --selection-file results/full-label/d1ce61daf2303fc5/deployment-test-budget-1.0.json \
+  --detector-report results/experiments/D38/D38-test-s42-20261201T223324288340+0000.json \
   --canonical-manifest .artifacts/data/benchmark.jsonl \
-  --training-manifest .artifacts/data/ACTUAL_TRAINING_MANIFEST.jsonl --output "$PT_BIND"
+  --training-manifest .artifacts/data/benchmark.jsonl --output "$PT_BIND"
 # Commit binding, then use the sole model slot.
 $PT_PY -m ptdialect.asr_conditioning_controller map --binding-file "$PT_BIND" \
-  --output .artifacts/asr-conditioning/national-decisions.v1.json --evidence-output "$PT_MAP" --allocated-model
+  --output .artifacts/asr-conditioning/national-decisions.v2.json --evidence-output "$PT_MAP" --allocated-model
 # Commit map evidence before the prompt jobs.
 $PT_PY -m ptdialect.asr_conditioning_controller prompt --plan-file "$PT_NPLAN" --map-evidence "$PT_MAP" \
-  --condition predicted --output results/asr-conditioning/national-predicted.v1.json --allocated-model
+  --condition predicted --output results/asr-conditioning/national-predicted.v2.json --allocated-model
 $PT_PY -m ptdialect.asr_conditioning_controller prompt --plan-file "$PT_NPLAN" --map-evidence "$PT_MAP" \
-  --condition oracle --output results/asr-conditioning/national-oracle.v1.json --allocated-model
+  --condition oracle --output results/asr-conditioning/national-oracle.v2.json --allocated-model
 $PT_PY -m ptdialect.asr_conditioning_controller prompt --plan-file "$PT_NPLAN" --map-evidence "$PT_MAP" \
-  --condition wrong --output results/asr-conditioning/national-wrong.v1.json --allocated-model
+  --condition wrong --output results/asr-conditioning/national-wrong.v2.json --allocated-model
 # Commit each actual report/envelope after its process ends. Replay loads no model.
 $PT_PY -m ptdialect.asr_conditioning_controller replay --plan-file "$PT_NPLAN" --map-evidence "$PT_MAP" \
-  --output results/asr-conditioning/national-routing.v1.json
+  --output results/asr-conditioning/national-routing.v2.json
 # Commit all actual evidence before freezing the Portuguese ASR policy.
 $PT_PY -m ptdialect.asr_conditioning_controller freeze --plan-file "$PT_NPLAN" --map-evidence "$PT_MAP" \
-  --predicted-prompt-job results/asr-conditioning/national-predicted.v1.json \
-  --routing-evidence results/asr-conditioning/national-routing.v1.json --output "$PT_POLICY"
+  --predicted-prompt-job results/asr-conditioning/national-predicted.v2.json \
+  --routing-evidence results/asr-conditioning/national-routing.v2.json --output "$PT_POLICY"
 ```
 
 Oracle and cyclic-wrong are DEV-only reference-assisted controls and never eligible to select deployment. Predicted unknowns use the global model; the prompt policy recomposes global unknown outputs even if the prompt model differs. Text/phone detector feature winners explicitly block this controller until a real provisional generator adapter is provided; references/G2P are never substituted. Fine-region diagnostics use the same sequence with fine5 plan/prompt/benchmark files and their own chosen detector; their policy is exploratory and cannot compete for English upstream.
@@ -88,10 +88,10 @@ Oracle and cyclic-wrong are DEV-only reference-assisted controls and never eligi
 Commit the actual DEV policy first. This new additive runner executes that policy on the fixed original3–10s TEST cohort (cap10000, seed42), plus a real global generic baseline. It does not reuse DEV replay as TEST evidence, and cannot refit detector temperature/threshold or change routes. Generic policy outputs are identical to the baseline and are reused. Predictions remain private with public SHA bindings; paired speaker comparison is exactly1000 seed42 resamples.
 
 ```sh
-$PT_PY -m ptdialect.policy_evaluation prepare-asr-test "$PT_POLICY" results/asr-conditioning/national-test-plan.v1.json
+$PT_PY -m ptdialect.policy_evaluation prepare-asr-test "$PT_POLICY" results/asr-conditioning/national-test-plan.v2.json
 # Commit the exact test plan before decoding.
-$PT_PY -m ptdialect.policy_evaluation asr-test results/asr-conditioning/national-test-plan.v1.json \
-  results/asr-conditioning/national-test.v1.json --allocated-model
+$PT_PY -m ptdialect.policy_evaluation asr-test results/asr-conditioning/national-test-plan.v2.json \
+  results/asr-conditioning/national-test.v2.json --allocated-model
 ```
 
 Root's additive outer stage wrapper can supervise each allocated scientific command, for example `python scripts/run_allocated_stage.py --name national-asr-test --seconds 1800 -- .venv/bin/python -m ptdialect.policy_evaluation asr-test ... --allocated-model`. It writes private logs and commits resource metadata only; commit the scientific child's actual report separately. The20/30-minute outer deadline must be chosen before the run. Within-policy backend groups are serial and validate actual native/MLX Metal proof; a wrapper/allocation remains necessary for whole-process resource control.
