@@ -12,7 +12,7 @@ All five candidates actually ran locally with verified Metal execution. The sele
 | Qwen3-ASR-0.6B | 19.26% | 22.53% |
 | Whisper small | 16.41% | 25.52% |
 
-Bold marks the existing development-selected global model, not a test-selected winner. These are different populations; differences between the two columns cannot establish a causal dialect effect. One regional subgroup has substantially higher measured WER across all five models and is being audited separately. No clip was removed or reference corrected to improve these scores.
+Bold marks the existing development-selected global model, not a test-selected winner. These are different populations; differences between the two columns cannot establish a causal dialect effect. The [completed regional source/reference audit](../data/regional-reference-audit/DIAGNOSIS.md) found that one account with one six-word recording receives half the weight within one subgroup. Source joins, hashes, headers and format checks passed; the recording's error cause remains unadjudicated. No clip was removed or reference corrected to improve these scores.
 
 This aggregate retains its original v1 plan bindings. The prospective [country v2 plan](../asr-conditioning/national-plan.v2.json) and [regional v2 plan](../asr-conditioning/fine5-plan.v2.json) correct only a descriptive calibration-record field in a downstream binding helper. Their cohort, runtime, generic hypotheses, metrics, global/prompt choices and routes were verified identical to v1. This is not a recalibration or a new model comparison.
 
