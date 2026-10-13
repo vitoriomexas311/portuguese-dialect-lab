@@ -1,0 +1,2652 @@
+{
+  "code_commit": "ae36fae345f2a15e93db3ee1b55bd911540d919c",
+  "created_at": "2026-12-02T00:16:02.880079+00:00",
+  "detector_map": {
+    "path": "results/asr-conditioning/national-map.v2.json",
+    "sha256": "88f8b45ba1fd7dc142dd121a6f0be83b48ff1de20623787c36c76560ccc4035f"
+  },
+  "english_conditioning_validated": false,
+  "english_requirement": "If selected policy is conditional, execute that exact policy on CoVoST DEV50 before English selection; existing generic English scores do not validate it.",
+  "frozen": true,
+  "global_asr": {
+    "candidate": {
+      "backend": "whisper.cpp",
+      "beam_size": 5,
+      "device": "metal",
+      "model": "large-v3",
+      "pins": {
+        "model_id": "ggerganov/whisper.cpp",
+        "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+        "sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+        "source_revision": "197887742188b0ca0368e350b6815e57a80e1375"
+      }
+    },
+    "snapshot": {
+      "adapter_sources": {
+        "cpp_runtime.py": "fb0d25cfc5449531bf6c3889b9780c7fbf6a9a99c9137a251b2c53a8662db453",
+        "native_adapters.py": "3f19d6f83794f2185c12c5ccb224ef8a3becad4dfd2494822fe459849e1b78e0",
+        "nemo_runtime.py": "c942d2bc21340dbb9d470584fd684164a0662b41317578ee0c968e60787c3ae4",
+        "selected_runtime.py": "21d2a8ddd403c522adb1901101206dc1394d9e03919844fd96f19b869c56235b"
+      },
+      "candidate": {
+        "backend": "whisper.cpp",
+        "beam_size": 5,
+        "device": "metal",
+        "model": "large-v3",
+        "pins": {
+          "model_id": "ggerganov/whisper.cpp",
+          "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+          "sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+          "source_revision": "197887742188b0ca0368e350b6815e57a80e1375"
+        }
+      },
+      "kind": "native",
+      "model": {
+        "bytes": 3095033483,
+        "filename": "ggml-large-v3.bin",
+        "model_id": "ggerganov/whisper.cpp",
+        "name": "large-v3",
+        "quantization": "unquantized ggml conversion",
+        "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+        "sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+        "weight_license": "MIT (maintainer conversion repository)"
+      },
+      "runtime": {
+        "binary_sha256": "fcb0c361fcd0154d91d77112cbf20678dd22ce36c9ecebf3e04dd5f485f6ad5b",
+        "cmake_settings": {
+          "CMAKE_BUILD_TYPE": "Release",
+          "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+          "CMAKE_OSX_DEPLOYMENT_TARGET": "14.0",
+          "GGML_BLAS": "ON",
+          "GGML_METAL": "ON",
+          "GGML_METAL_EMBED_LIBRARY": "ON",
+          "WHISPER_BUILD_SERVER": "OFF",
+          "WHISPER_BUILD_TESTS": "OFF",
+          "WHISPER_COREML": "OFF",
+          "WHISPER_CURL": "OFF"
+        },
+        "library_sha256": {
+          "libggml-base.1.1.0.dylib": "b0ff960ffcce4c4c76214da3df48e8482d1e9124a7c23b61da80cb4a50cd58b1",
+          "libggml-base.1.dylib": "b0ff960ffcce4c4c76214da3df48e8482d1e9124a7c23b61da80cb4a50cd58b1",
+          "libggml-base.dylib": "b0ff960ffcce4c4c76214da3df48e8482d1e9124a7c23b61da80cb4a50cd58b1",
+          "libggml-blas.1.1.0.dylib": "9f9c221e5a4d1c9dcf089e87ff0289f0f12ad6e9c8ba595cc2d63674705694b0",
+          "libggml-blas.1.dylib": "9f9c221e5a4d1c9dcf089e87ff0289f0f12ad6e9c8ba595cc2d63674705694b0",
+          "libggml-blas.dylib": "9f9c221e5a4d1c9dcf089e87ff0289f0f12ad6e9c8ba595cc2d63674705694b0",
+          "libggml-cpu.1.1.0.dylib": "8a36ffe7a4d78d89eb3a11391af33390ed7df9064fe91915828bd0d3dcd56f78",
+          "libggml-cpu.1.dylib": "8a36ffe7a4d78d89eb3a11391af33390ed7df9064fe91915828bd0d3dcd56f78",
+          "libggml-cpu.dylib": "8a36ffe7a4d78d89eb3a11391af33390ed7df9064fe91915828bd0d3dcd56f78",
+          "libggml-metal.1.1.0.dylib": "f49993a5b40db7f9831d4984f0a9f9f398ef8c56c6e8d599e8e69a75fa273535",
+          "libggml-metal.1.dylib": "f49993a5b40db7f9831d4984f0a9f9f398ef8c56c6e8d599e8e69a75fa273535",
+          "libggml-metal.dylib": "f49993a5b40db7f9831d4984f0a9f9f398ef8c56c6e8d599e8e69a75fa273535",
+          "libggml.1.1.0.dylib": "1e8eada9570b6bd8c8f017aea4f7dc75e2ca86f641af36111101ed831dff4f1c",
+          "libggml.1.dylib": "1e8eada9570b6bd8c8f017aea4f7dc75e2ca86f641af36111101ed831dff4f1c",
+          "libggml.dylib": "1e8eada9570b6bd8c8f017aea4f7dc75e2ca86f641af36111101ed831dff4f1c",
+          "libwhisper.1.9.6.dylib": "fc0c22631f72ce2f92c7960c49553651246da712fc7879e669b96c91b1a5df42",
+          "libwhisper.1.dylib": "fc0c22631f72ce2f92c7960c49553651246da712fc7879e669b96c91b1a5df42",
+          "libwhisper.dylib": "fc0c22631f72ce2f92c7960c49553651246da712fc7879e669b96c91b1a5df42"
+        },
+        "runtime_license": "MIT",
+        "source_repository": "https://github.com/ggml-org/whisper.cpp",
+        "source_revision": "197887742188b0ca0368e350b6815e57a80e1375",
+        "source_tracked_changes": ""
+      }
+    }
+  },
+  "limitation": "Adaptive selection and calibration reuse DEV speakers; test accuracy and open-set guarantees unmeasured. This freeze is Portuguese ASR only, not the English pipeline selection schema.",
+  "metrics": {
+    "generic": {
+      "clips": 78,
+      "corpus": {
+        "n": 78,
+        "normalized_cer": 0.013583815028901734,
+        "normalized_wer": 0.05291970802919708,
+        "raw_wer": 0.17216117216117216
+      },
+      "edits": [
+        {
+          "deletions": 0,
+          "id_hash": "1719dd9ebfd6c44350cb",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 7,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "c8285c9551cf99e53b68",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "6aa14c2dedb1ca9c6b32",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.07692307692307693,
+          "reference_words": 13,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8a3c2420d2a33cf9f219",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8ec1fc2104442cb5ea25",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "02ee60fccd9274f5fd89",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "6353eb0a16aa8025e910",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "60d43bc689346dbfc596",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.1111111111111111,
+          "reference_words": 9,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "1d6073afba4b97695650",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8c424e8dbcfe79ded435",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 11,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "30b354c90fc11d499bbc",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "0fa2904b50e8391ad754",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.08333333333333333,
+          "reference_words": 12,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "24daa0653680bc790af0",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "3e1a81379a29387b0be3",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.125,
+          "reference_words": 8,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "b647e093db0b27850c72",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 10,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "debb452526dee16c5d83",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 9,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "7794b8410d9f0c442759",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.16666666666666666,
+          "reference_words": 6,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "a9f32a733b2feebc50be",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 7,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "03b223aae43cacc567a7",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 13,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "6bf9e9d9cd0881686a3c",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "f0aaa61696210129dd63",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "4ccc9363117ba63d844b",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "9134005a4d0913bd4a25",
+          "insertions": 1,
+          "label": "pt-PT",
+          "normalized_wer": 1.0,
+          "reference_words": 2,
+          "speaker_hash": "4ccc9363117ba63d844b",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "3a2d08111c25e115b9c7",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.125,
+          "reference_words": 8,
+          "speaker_hash": "4ccc9363117ba63d844b",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "f0c298815f2fa5789174",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.3333333333333333,
+          "reference_words": 3,
+          "speaker_hash": "4ccc9363117ba63d844b",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "21de5374c8f624d030e2",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 9,
+          "speaker_hash": "7feaa0e98a2b0f1178b9",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "3482bda68bb8537c99ec",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8ec430597b87e97eff48",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 1.0,
+          "reference_words": 1,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "7ff33bba0fd097f08590",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "64214b242411ca5065e5",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.14285714285714285,
+          "reference_words": 7,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "d3ec3f3ce9237b67d143",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "836dee0e7f56b8904768",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "4652cca6979b7ce64f03",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.1111111111111111,
+          "reference_words": 9,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "e598ef9ce24fa7890503",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 12,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8259924bd7a6bad0f61d",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "ddf840efa45ff6f3fc54",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "3a9da4684450bbedabbc",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8c418112bdbbe1a4cf76",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "79d66bcd4ca92bf58030",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.14285714285714285,
+          "reference_words": 14,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 2
+        },
+        {
+          "deletions": 0,
+          "id_hash": "aff171c1b6e047279d36",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "3560ab1e043323d29c3d",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "221d9cfe3eefc231a887",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "91f0db04589b10f56a4a",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "ff374777dc5548cf029c",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 7,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "4af67d106db3d6da6591",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 1,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "f9fb9aac8d13012b879b",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 1.0,
+          "reference_words": 1,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "af880165884afdeee7dd",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 7,
+          "speaker_hash": "20c86ab7f0f40b74c0eb",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "2de0adf5cef1d844b4fd",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "20c86ab7f0f40b74c0eb",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "bb44eccca55de8960b09",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "20c86ab7f0f40b74c0eb",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "224e0d402a565ad3c34e",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 11,
+          "speaker_hash": "20c86ab7f0f40b74c0eb",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "eb0666e38628abf2f3b4",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 9,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "95c7311adc68dd949d9f",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "4af8bdc61b227ccd004f",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 1,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "c4edac6e914be514796f",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 14,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "82a84a7240f943a1d1f1",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "55571529e32ef7933258",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "cb6292a29f849764f087",
+          "insertions": 1,
+          "label": "pt-BR",
+          "normalized_wer": 0.09090909090909091,
+          "reference_words": 11,
+          "speaker_hash": "55571529e32ef7933258",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "dcd6c387e7c9472b3333",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "55571529e32ef7933258",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "b5842100d0e1466fdc3f",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "55571529e32ef7933258",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8f40a1c860d0d3bbb6f0",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "f9577646aa48ae84c2ad",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.3333333333333333,
+          "reference_words": 6,
+          "speaker_hash": "a16372004d1d43db1ee5",
+          "substitutions": 2
+        },
+        {
+          "deletions": 0,
+          "id_hash": "33c9d46b3e8356210118",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 9,
+          "speaker_hash": "4dfe351815b45ac1c128",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "af06ca5793d29c96315b",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "6cbcd76234b64713e7dc",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 4,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "34e92c17d71d24316b30",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "46f70166661d6f5193d4",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 14,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "ea98a4548b2c04012d26",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 10,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "5012ad7d6afba6a71697",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "fa3d360e7dec2e0aeb78",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "abca8815f48b01ca93b9",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.16666666666666666,
+          "reference_words": 6,
+          "speaker_hash": "2f5075067e3879255823",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "f84092bd49a0ffa17417",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "2f5075067e3879255823",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "9d6b349a209c055500ee",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 10,
+          "speaker_hash": "26abcb1bc33ca0846924",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "fe7ebcb90b7c42d41c21",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 10,
+          "speaker_hash": "211404ddb88e7cb99378",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "a5a80355cbed80827cc9",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.125,
+          "reference_words": 8,
+          "speaker_hash": "08080d4a70ddfa3f3401",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "df80b79beb68634521ad",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "acf11d551acf958bab4d",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "a1364b0f169dc236cd90",
+          "insertions": 3,
+          "label": "pt-BR",
+          "normalized_wer": 0.5555555555555556,
+          "reference_words": 9,
+          "speaker_hash": "acf11d551acf958bab4d",
+          "substitutions": 2
+        },
+        {
+          "deletions": 0,
+          "id_hash": "e877e77acef15685d88c",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.09090909090909091,
+          "reference_words": 11,
+          "speaker_hash": "926fe0612f921f68c6ee",
+          "substitutions": 1
+        },
+        {
+          "deletions": 1,
+          "id_hash": "f302fb5bdcf864648364",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.23076923076923078,
+          "reference_words": 13,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 2
+        },
+        {
+          "deletions": 0,
+          "id_hash": "7812d8efc16937900dd0",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 11,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "14e43fe5453bac1a7198",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 11,
+          "speaker_hash": "a14db488035d1f4df164",
+          "substitutions": 0
+        }
+      ],
+      "interpretation": "Existing corpus transcripts; self-reported regional labels. WER can exceed 1 due to insertions.",
+      "per_label": {
+        "pt-BR": {
+          "speaker_macro_normalized_wer": 0.08871138137538846,
+          "speakers": 12
+        },
+        "pt-PT": {
+          "speaker_macro_normalized_wer": 0.05820999570999571,
+          "speakers": 6
+        }
+      },
+      "speaker_then_label_macro_normalized_wer": 0.07346068854269208,
+      "speakers": 18,
+      "status": "measured"
+    },
+    "predicted_prompt": {
+      "clips": 78,
+      "corpus": {
+        "n": 78,
+        "normalized_cer": 0.012427745664739885,
+        "normalized_wer": 0.05291970802919708,
+        "raw_wer": 0.1684981684981685
+      },
+      "edits": [
+        {
+          "deletions": 0,
+          "id_hash": "1719dd9ebfd6c44350cb",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 7,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "c8285c9551cf99e53b68",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "6aa14c2dedb1ca9c6b32",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.07692307692307693,
+          "reference_words": 13,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8a3c2420d2a33cf9f219",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8ec1fc2104442cb5ea25",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "02ee60fccd9274f5fd89",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.2,
+          "reference_words": 5,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "6353eb0a16aa8025e910",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "60d43bc689346dbfc596",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.1111111111111111,
+          "reference_words": 9,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "1d6073afba4b97695650",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8c424e8dbcfe79ded435",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 11,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "30b354c90fc11d499bbc",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "0fa2904b50e8391ad754",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.08333333333333333,
+          "reference_words": 12,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "24daa0653680bc790af0",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "3e1a81379a29387b0be3",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.125,
+          "reference_words": 8,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "b647e093db0b27850c72",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 10,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "debb452526dee16c5d83",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 9,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "7794b8410d9f0c442759",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.16666666666666666,
+          "reference_words": 6,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "a9f32a733b2feebc50be",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 7,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "03b223aae43cacc567a7",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 13,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "6bf9e9d9cd0881686a3c",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "f0aaa61696210129dd63",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "4ccc9363117ba63d844b",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "9134005a4d0913bd4a25",
+          "insertions": 1,
+          "label": "pt-PT",
+          "normalized_wer": 1.0,
+          "reference_words": 2,
+          "speaker_hash": "4ccc9363117ba63d844b",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "3a2d08111c25e115b9c7",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.125,
+          "reference_words": 8,
+          "speaker_hash": "4ccc9363117ba63d844b",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "f0c298815f2fa5789174",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.3333333333333333,
+          "reference_words": 3,
+          "speaker_hash": "4ccc9363117ba63d844b",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "21de5374c8f624d030e2",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 9,
+          "speaker_hash": "7feaa0e98a2b0f1178b9",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "3482bda68bb8537c99ec",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8ec430597b87e97eff48",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 1.0,
+          "reference_words": 1,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "7ff33bba0fd097f08590",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "64214b242411ca5065e5",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.14285714285714285,
+          "reference_words": 7,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "d3ec3f3ce9237b67d143",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "836dee0e7f56b8904768",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "4652cca6979b7ce64f03",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.1111111111111111,
+          "reference_words": 9,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "e598ef9ce24fa7890503",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 12,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8259924bd7a6bad0f61d",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "ddf840efa45ff6f3fc54",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "3a9da4684450bbedabbc",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8c418112bdbbe1a4cf76",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "79d66bcd4ca92bf58030",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.14285714285714285,
+          "reference_words": 14,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 2
+        },
+        {
+          "deletions": 0,
+          "id_hash": "aff171c1b6e047279d36",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "3560ab1e043323d29c3d",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "221d9cfe3eefc231a887",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "91f0db04589b10f56a4a",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "ff374777dc5548cf029c",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 7,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "4af67d106db3d6da6591",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 1.0,
+          "reference_words": 1,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "f9fb9aac8d13012b879b",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 1,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "af880165884afdeee7dd",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 7,
+          "speaker_hash": "20c86ab7f0f40b74c0eb",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "2de0adf5cef1d844b4fd",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "20c86ab7f0f40b74c0eb",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "bb44eccca55de8960b09",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "20c86ab7f0f40b74c0eb",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "224e0d402a565ad3c34e",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 11,
+          "speaker_hash": "20c86ab7f0f40b74c0eb",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "eb0666e38628abf2f3b4",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 9,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "95c7311adc68dd949d9f",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "4af8bdc61b227ccd004f",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 1,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "c4edac6e914be514796f",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 14,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "82a84a7240f943a1d1f1",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "55571529e32ef7933258",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "cb6292a29f849764f087",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 11,
+          "speaker_hash": "55571529e32ef7933258",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "dcd6c387e7c9472b3333",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "55571529e32ef7933258",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "b5842100d0e1466fdc3f",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "55571529e32ef7933258",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8f40a1c860d0d3bbb6f0",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "f9577646aa48ae84c2ad",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.3333333333333333,
+          "reference_words": 6,
+          "speaker_hash": "a16372004d1d43db1ee5",
+          "substitutions": 2
+        },
+        {
+          "deletions": 0,
+          "id_hash": "33c9d46b3e8356210118",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 9,
+          "speaker_hash": "4dfe351815b45ac1c128",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "af06ca5793d29c96315b",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "6cbcd76234b64713e7dc",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 4,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "34e92c17d71d24316b30",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "46f70166661d6f5193d4",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 14,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "ea98a4548b2c04012d26",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 10,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "5012ad7d6afba6a71697",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "fa3d360e7dec2e0aeb78",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "abca8815f48b01ca93b9",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.16666666666666666,
+          "reference_words": 6,
+          "speaker_hash": "2f5075067e3879255823",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "f84092bd49a0ffa17417",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "2f5075067e3879255823",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "9d6b349a209c055500ee",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 10,
+          "speaker_hash": "26abcb1bc33ca0846924",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "fe7ebcb90b7c42d41c21",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 10,
+          "speaker_hash": "211404ddb88e7cb99378",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "a5a80355cbed80827cc9",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.125,
+          "reference_words": 8,
+          "speaker_hash": "08080d4a70ddfa3f3401",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "df80b79beb68634521ad",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "acf11d551acf958bab4d",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "a1364b0f169dc236cd90",
+          "insertions": 3,
+          "label": "pt-BR",
+          "normalized_wer": 0.5555555555555556,
+          "reference_words": 9,
+          "speaker_hash": "acf11d551acf958bab4d",
+          "substitutions": 2
+        },
+        {
+          "deletions": 0,
+          "id_hash": "e877e77acef15685d88c",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.09090909090909091,
+          "reference_words": 11,
+          "speaker_hash": "926fe0612f921f68c6ee",
+          "substitutions": 1
+        },
+        {
+          "deletions": 1,
+          "id_hash": "f302fb5bdcf864648364",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.23076923076923078,
+          "reference_words": 13,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 2
+        },
+        {
+          "deletions": 0,
+          "id_hash": "7812d8efc16937900dd0",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 11,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "14e43fe5453bac1a7198",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 11,
+          "speaker_hash": "a14db488035d1f4df164",
+          "substitutions": 0
+        }
+      ],
+      "interpretation": "Existing corpus transcripts; self-reported regional labels. WER can exceed 1 due to insertions.",
+      "per_label": {
+        "pt-BR": {
+          "speaker_macro_normalized_wer": 0.08562496162230204,
+          "speakers": 12
+        },
+        "pt-PT": {
+          "speaker_macro_normalized_wer": 0.05933612183612184,
+          "speakers": 6
+        }
+      },
+      "speaker_then_label_macro_normalized_wer": 0.07248054172921194,
+      "speakers": 18,
+      "status": "measured"
+    },
+    "predicted_route": {
+      "clips": 78,
+      "corpus": {
+        "n": 78,
+        "normalized_cer": 0.012427745664739885,
+        "normalized_wer": 0.043795620437956206,
+        "raw_wer": 0.163003663003663
+      },
+      "edits": [
+        {
+          "deletions": 0,
+          "id_hash": "1719dd9ebfd6c44350cb",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 7,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "c8285c9551cf99e53b68",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "6aa14c2dedb1ca9c6b32",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.07692307692307693,
+          "reference_words": 13,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8a3c2420d2a33cf9f219",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8ec1fc2104442cb5ea25",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "02ee60fccd9274f5fd89",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "6353eb0a16aa8025e910",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "60d43bc689346dbfc596",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.1111111111111111,
+          "reference_words": 9,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "1d6073afba4b97695650",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8c424e8dbcfe79ded435",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 11,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "30b354c90fc11d499bbc",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "0fa2904b50e8391ad754",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.08333333333333333,
+          "reference_words": 12,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "24daa0653680bc790af0",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "3e1a81379a29387b0be3",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.125,
+          "reference_words": 8,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "b647e093db0b27850c72",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 10,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "debb452526dee16c5d83",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 9,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "7794b8410d9f0c442759",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.16666666666666666,
+          "reference_words": 6,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "a9f32a733b2feebc50be",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 7,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "03b223aae43cacc567a7",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 13,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "6bf9e9d9cd0881686a3c",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "979746592da47dfe7bff",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "f0aaa61696210129dd63",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "4ccc9363117ba63d844b",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "9134005a4d0913bd4a25",
+          "insertions": 1,
+          "label": "pt-PT",
+          "normalized_wer": 1.0,
+          "reference_words": 2,
+          "speaker_hash": "4ccc9363117ba63d844b",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "3a2d08111c25e115b9c7",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.125,
+          "reference_words": 8,
+          "speaker_hash": "4ccc9363117ba63d844b",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "f0c298815f2fa5789174",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.3333333333333333,
+          "reference_words": 3,
+          "speaker_hash": "4ccc9363117ba63d844b",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "21de5374c8f624d030e2",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 9,
+          "speaker_hash": "7feaa0e98a2b0f1178b9",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "3482bda68bb8537c99ec",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8ec430597b87e97eff48",
+          "insertions": 1,
+          "label": "pt-BR",
+          "normalized_wer": 2.0,
+          "reference_words": 1,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "7ff33bba0fd097f08590",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "64214b242411ca5065e5",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 7,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "d3ec3f3ce9237b67d143",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "836dee0e7f56b8904768",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "4652cca6979b7ce64f03",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 9,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "e598ef9ce24fa7890503",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 12,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8259924bd7a6bad0f61d",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "ddf840efa45ff6f3fc54",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "3a9da4684450bbedabbc",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8c418112bdbbe1a4cf76",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "79d66bcd4ca92bf58030",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.14285714285714285,
+          "reference_words": 14,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 2
+        },
+        {
+          "deletions": 0,
+          "id_hash": "aff171c1b6e047279d36",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "3560ab1e043323d29c3d",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "0010cc76f36fb21cbb31",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "221d9cfe3eefc231a887",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.3333333333333333,
+          "reference_words": 3,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "91f0db04589b10f56a4a",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "ff374777dc5548cf029c",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 7,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "4af67d106db3d6da6591",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 1,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "f9fb9aac8d13012b879b",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 1,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "af880165884afdeee7dd",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 7,
+          "speaker_hash": "20c86ab7f0f40b74c0eb",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "2de0adf5cef1d844b4fd",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "20c86ab7f0f40b74c0eb",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "bb44eccca55de8960b09",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "20c86ab7f0f40b74c0eb",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "224e0d402a565ad3c34e",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 11,
+          "speaker_hash": "20c86ab7f0f40b74c0eb",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "eb0666e38628abf2f3b4",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 9,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "95c7311adc68dd949d9f",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "4af8bdc61b227ccd004f",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 1,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "c4edac6e914be514796f",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 14,
+          "speaker_hash": "51ce92bfddfcafc86a8e",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "82a84a7240f943a1d1f1",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "55571529e32ef7933258",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "cb6292a29f849764f087",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.09090909090909091,
+          "reference_words": 11,
+          "speaker_hash": "55571529e32ef7933258",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "dcd6c387e7c9472b3333",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 3,
+          "speaker_hash": "55571529e32ef7933258",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "b5842100d0e1466fdc3f",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "55571529e32ef7933258",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "8f40a1c860d0d3bbb6f0",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "f9577646aa48ae84c2ad",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.3333333333333333,
+          "reference_words": 6,
+          "speaker_hash": "a16372004d1d43db1ee5",
+          "substitutions": 2
+        },
+        {
+          "deletions": 0,
+          "id_hash": "33c9d46b3e8356210118",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 9,
+          "speaker_hash": "4dfe351815b45ac1c128",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "af06ca5793d29c96315b",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "6cbcd76234b64713e7dc",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 4,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "34e92c17d71d24316b30",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "46f70166661d6f5193d4",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 14,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "ea98a4548b2c04012d26",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 10,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "5012ad7d6afba6a71697",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 6,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "fa3d360e7dec2e0aeb78",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 8,
+          "speaker_hash": "07d9a743c5964b48a268",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "abca8815f48b01ca93b9",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.16666666666666666,
+          "reference_words": 6,
+          "speaker_hash": "2f5075067e3879255823",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "f84092bd49a0ffa17417",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "2f5075067e3879255823",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "9d6b349a209c055500ee",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 10,
+          "speaker_hash": "26abcb1bc33ca0846924",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "fe7ebcb90b7c42d41c21",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 10,
+          "speaker_hash": "211404ddb88e7cb99378",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "a5a80355cbed80827cc9",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.125,
+          "reference_words": 8,
+          "speaker_hash": "08080d4a70ddfa3f3401",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "df80b79beb68634521ad",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 5,
+          "speaker_hash": "acf11d551acf958bab4d",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "a1364b0f169dc236cd90",
+          "insertions": 1,
+          "label": "pt-BR",
+          "normalized_wer": 0.2222222222222222,
+          "reference_words": 9,
+          "speaker_hash": "acf11d551acf958bab4d",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "e877e77acef15685d88c",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.09090909090909091,
+          "reference_words": 11,
+          "speaker_hash": "926fe0612f921f68c6ee",
+          "substitutions": 1
+        },
+        {
+          "deletions": 1,
+          "id_hash": "f302fb5bdcf864648364",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.15384615384615385,
+          "reference_words": 13,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 1
+        },
+        {
+          "deletions": 0,
+          "id_hash": "7812d8efc16937900dd0",
+          "insertions": 0,
+          "label": "pt-BR",
+          "normalized_wer": 0.0,
+          "reference_words": 11,
+          "speaker_hash": "d39d8c24edcc424740b8",
+          "substitutions": 0
+        },
+        {
+          "deletions": 0,
+          "id_hash": "14e43fe5453bac1a7198",
+          "insertions": 0,
+          "label": "pt-PT",
+          "normalized_wer": 0.0,
+          "reference_words": 11,
+          "speaker_hash": "a14db488035d1f4df164",
+          "substitutions": 0
+        }
+      ],
+      "interpretation": "Existing corpus transcripts; self-reported regional labels. WER can exceed 1 due to insertions.",
+      "per_label": {
+        "pt-BR": {
+          "speaker_macro_normalized_wer": 0.06901892105792815,
+          "speakers": 12
+        },
+        "pt-PT": {
+          "speaker_macro_normalized_wer": 0.05820999570999571,
+          "speakers": 6
+        }
+      },
+      "speaker_then_label_macro_normalized_wer": 0.06361445838396193,
+      "speakers": 18,
+      "status": "measured"
+    }
+  },
+  "paired_selected_vs_generic": {
+    "clips": 78,
+    "created_at": "2026-12-02T00:16:16.331709+00:00",
+    "interpretation": "Paired percentile intervals on this fixed cohort; not a guarantee of generalization or correction for adaptive recipe selection.",
+    "metrics": {
+      "speaker_label_macro_wer": {
+        "a": 0.06361445838396193,
+        "a_minus_b": -0.009846230158730152,
+        "b": 0.07346068854269208,
+        "high": 0.0017361111111111084,
+        "improvement_direction": "negative",
+        "low": -0.03035714285714286
+      }
+    },
+    "paired_cohort_digest": "cfc5d1cab5a227a226e44c11849cc7824240c7b1b21090d03a578b42d8b77b5e",
+    "resamples": 1000,
+    "seed": 42,
+    "speakers": 18,
+    "stratified_by_reference_label_set": true,
+    "unit": "speaker"
+  },
+  "plan": {
+    "path": "results/asr-conditioning/national-plan.v2.json",
+    "sha256": "ae77de9ce3e0f3d34f6ce6a9323ada3184ed0ec2c52f844dd4750c2ea4269c6f"
+  },
+  "private_output": ".artifacts/asr-policy-freezes/national-policy.v2",
+  "prompt_asr": {
+    "candidate": {
+      "backend": "whisper.cpp",
+      "beam_size": 5,
+      "device": "metal",
+      "model": "large-v3",
+      "pins": {
+        "model_id": "ggerganov/whisper.cpp",
+        "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+        "sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+        "source_revision": "197887742188b0ca0368e350b6815e57a80e1375"
+      }
+    },
+    "snapshot": {
+      "adapter_sources": {
+        "cpp_runtime.py": "fb0d25cfc5449531bf6c3889b9780c7fbf6a9a99c9137a251b2c53a8662db453",
+        "native_adapters.py": "3f19d6f83794f2185c12c5ccb224ef8a3becad4dfd2494822fe459849e1b78e0",
+        "nemo_runtime.py": "c942d2bc21340dbb9d470584fd684164a0662b41317578ee0c968e60787c3ae4",
+        "selected_runtime.py": "21d2a8ddd403c522adb1901101206dc1394d9e03919844fd96f19b869c56235b"
+      },
+      "candidate": {
+        "backend": "whisper.cpp",
+        "beam_size": 5,
+        "device": "metal",
+        "model": "large-v3",
+        "pins": {
+          "model_id": "ggerganov/whisper.cpp",
+          "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+          "sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+          "source_revision": "197887742188b0ca0368e350b6815e57a80e1375"
+        }
+      },
+      "kind": "native",
+      "model": {
+        "bytes": 3095033483,
+        "filename": "ggml-large-v3.bin",
+        "model_id": "ggerganov/whisper.cpp",
+        "name": "large-v3",
+        "quantization": "unquantized ggml conversion",
+        "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+        "sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+        "weight_license": "MIT (maintainer conversion repository)"
+      },
+      "runtime": {
+        "binary_sha256": "fcb0c361fcd0154d91d77112cbf20678dd22ce36c9ecebf3e04dd5f485f6ad5b",
+        "cmake_settings": {
+          "CMAKE_BUILD_TYPE": "Release",
+          "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+          "CMAKE_OSX_DEPLOYMENT_TARGET": "14.0",
+          "GGML_BLAS": "ON",
+          "GGML_METAL": "ON",
+          "GGML_METAL_EMBED_LIBRARY": "ON",
+          "WHISPER_BUILD_SERVER": "OFF",
+          "WHISPER_BUILD_TESTS": "OFF",
+          "WHISPER_COREML": "OFF",
+          "WHISPER_CURL": "OFF"
+        },
+        "library_sha256": {
+          "libggml-base.1.1.0.dylib": "b0ff960ffcce4c4c76214da3df48e8482d1e9124a7c23b61da80cb4a50cd58b1",
+          "libggml-base.1.dylib": "b0ff960ffcce4c4c76214da3df48e8482d1e9124a7c23b61da80cb4a50cd58b1",
+          "libggml-base.dylib": "b0ff960ffcce4c4c76214da3df48e8482d1e9124a7c23b61da80cb4a50cd58b1",
+          "libggml-blas.1.1.0.dylib": "9f9c221e5a4d1c9dcf089e87ff0289f0f12ad6e9c8ba595cc2d63674705694b0",
+          "libggml-blas.1.dylib": "9f9c221e5a4d1c9dcf089e87ff0289f0f12ad6e9c8ba595cc2d63674705694b0",
+          "libggml-blas.dylib": "9f9c221e5a4d1c9dcf089e87ff0289f0f12ad6e9c8ba595cc2d63674705694b0",
+          "libggml-cpu.1.1.0.dylib": "8a36ffe7a4d78d89eb3a11391af33390ed7df9064fe91915828bd0d3dcd56f78",
+          "libggml-cpu.1.dylib": "8a36ffe7a4d78d89eb3a11391af33390ed7df9064fe91915828bd0d3dcd56f78",
+          "libggml-cpu.dylib": "8a36ffe7a4d78d89eb3a11391af33390ed7df9064fe91915828bd0d3dcd56f78",
+          "libggml-metal.1.1.0.dylib": "f49993a5b40db7f9831d4984f0a9f9f398ef8c56c6e8d599e8e69a75fa273535",
+          "libggml-metal.1.dylib": "f49993a5b40db7f9831d4984f0a9f9f398ef8c56c6e8d599e8e69a75fa273535",
+          "libggml-metal.dylib": "f49993a5b40db7f9831d4984f0a9f9f398ef8c56c6e8d599e8e69a75fa273535",
+          "libggml.1.1.0.dylib": "1e8eada9570b6bd8c8f017aea4f7dc75e2ca86f641af36111101ed831dff4f1c",
+          "libggml.1.dylib": "1e8eada9570b6bd8c8f017aea4f7dc75e2ca86f641af36111101ed831dff4f1c",
+          "libggml.dylib": "1e8eada9570b6bd8c8f017aea4f7dc75e2ca86f641af36111101ed831dff4f1c",
+          "libwhisper.1.9.6.dylib": "fc0c22631f72ce2f92c7960c49553651246da712fc7879e669b96c91b1a5df42",
+          "libwhisper.1.dylib": "fc0c22631f72ce2f92c7960c49553651246da712fc7879e669b96c91b1a5df42",
+          "libwhisper.dylib": "fc0c22631f72ce2f92c7960c49553651246da712fc7879e669b96c91b1a5df42"
+        },
+        "runtime_license": "MIT",
+        "source_repository": "https://github.com/ggml-org/whisper.cpp",
+        "source_revision": "197887742188b0ca0368e350b6815e57a80e1375",
+        "source_tracked_changes": ""
+      }
+    }
+  },
+  "prompt_job": {
+    "path": "results/asr-conditioning/national-predicted.v2.json",
+    "sha256": "c44ca3f69081dccf5a97c9baadbd31c69bac302777ebf45c0bf1b4f82cd1fca3"
+  },
+  "routes": {
+    "pt-BR": "parakeet",
+    "pt-PT": "large-v3"
+  },
+  "routing_evidence": {
+    "path": "results/asr-conditioning/national-routing.v2.json",
+    "sha256": "473a8f564033056550a85d4179bf9a37160fc62208741dfa5e6ff9883a101c1c"
+  },
+  "schema": "portuguese-asr-dev-policy-freeze-v1",
+  "selected_policy": "predicted_route",
+  "selection_rule": "Strictly lower DEV speaker-then-label macro normalized WER than generic; generic wins ties, then prompting before routing.",
+  "source_pins": {
+    "asr_conditioning_controller.py": "18544fd7f7e3f5ce5620d412b1729393d9e368776858a8875e3f2faddd865bac",
+    "asr_study.py": "5c22ccb1c45ed8439100885ebfebd7fd2955c476494d2ac296e8055c92fa859f",
+    "calibration.py": "2d7fc40e693f313c7150b81c3924e4d363cf48873caa48aa46150d4cdb7e1f15",
+    "downstream_comparison.py": "031ccdfc8eb9fa3262506831b05a088e234af49483a34447452f5c2d298871c0",
+    "extended_features.py": "d737ec2f6c8863464d39be436720a93517b47805d55321c8d5c6751e3c3df694",
+    "features.py": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+    "inference.py": "1b6216ea15ddee174b7b677432b2a1fa389d849139d9069e4e998511418736c6",
+    "model_variants.py": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+    "routing_study.py": "93162ee338a16d01f145791c3e18479bf5bdc67e69c3b7a207c960cbc7c6fef5",
+    "runner.py": "95d72f4f841bd60ac5d1b8f1ff661466c3ff5820bac94113a72b5e4e455625a8"
+  },
+  "split": "dev",
+  "unknown_fallback": "global generic ASR"
+}
