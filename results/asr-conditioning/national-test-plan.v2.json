@@ -1,0 +1,275 @@
+{
+  "benchmark_identity": "ea2045fc66ba4107faaaff6a95a124950a110031d62fde17cc8b3bce37156f98",
+  "code_commit": "fa4af5f45d23fd658de13e22e8bc698200918efd",
+  "cohort": {
+    "audio_seconds": 922.32,
+    "clips": 195,
+    "evaluation_digest": "29103e928360e5f6cf8463b100d25be7ea0ad4fdd9ed96fc81892740794d6326",
+    "speakers": 18
+  },
+  "created_at": "2026-12-02T00:16:22.199449+00:00",
+  "manifest": ".artifacts/data/benchmark.jsonl",
+  "manifest_sha256": "84ad87366680233a0a6aae1f228171875013270aa88ee6411672a12d0cbf1200",
+  "metric_versions": {
+    "jiwer": "4.0.0",
+    "numpy": "2.4.6",
+    "sacrebleu": "2.6.0",
+    "torch": "2.15.0",
+    "transformers": "4.57.6"
+  },
+  "model_run": false,
+  "policy": {
+    "path": "results/asr-conditioning/national-policy.v2.json",
+    "sha256": "ee60f0f7141a19e2d967e7b75de41d6fc8ae296aedd9ecd4a8727d5a4571f18a"
+  },
+  "policy_snapshot": {
+    "calibration_identity": {
+      "benchmark_identity": "ea2045fc66ba4107faaaff6a95a124950a110031d62fde17cc8b3bce37156f98",
+      "clips": 114,
+      "ordered_id_digest": "fedc5e3f70f213937b02ea6f70fc32036e0bc4980b31872e3a1a228fd6f66f8a",
+      "ordered_speaker_digest": "83958a4f2e1f9e09449a26d5675519db4b2b8c2b75443a13edfa8733d1b77601",
+      "scope": "All eligible development rows; no test labels fit calibration",
+      "speaker_set_digest": "d678ab089a84edf029a0d33421aeb1732b64683494d47a9d6ced9c626e1c28bc",
+      "speakers": 18,
+      "split": "dev"
+    },
+    "detector_artifact_sha256": "0e786eb7d5dd8a28301798e0797a01e17b8e1317fd8f6debc5040aee8af69099",
+    "plan_sha256": "ae77de9ce3e0f3d34f6ce6a9323ada3184ed0ec2c52f844dd4750c2ea4269c6f",
+    "policy_file": "results/asr-conditioning/national-policy.v2.json",
+    "policy_sha256": "ee60f0f7141a19e2d967e7b75de41d6fc8ae296aedd9ecd4a8727d5a4571f18a",
+    "runtimes": {
+      "large-v3": {
+        "candidate": {
+          "backend": "whisper.cpp",
+          "beam_size": 5,
+          "device": "metal",
+          "model": "large-v3",
+          "pins": {
+            "model_id": "ggerganov/whisper.cpp",
+            "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+            "sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+            "source_revision": "197887742188b0ca0368e350b6815e57a80e1375"
+          }
+        },
+        "snapshot": {
+          "adapter_sources": {
+            "cpp_runtime.py": "fb0d25cfc5449531bf6c3889b9780c7fbf6a9a99c9137a251b2c53a8662db453",
+            "native_adapters.py": "3f19d6f83794f2185c12c5ccb224ef8a3becad4dfd2494822fe459849e1b78e0",
+            "nemo_runtime.py": "c942d2bc21340dbb9d470584fd684164a0662b41317578ee0c968e60787c3ae4",
+            "selected_runtime.py": "21d2a8ddd403c522adb1901101206dc1394d9e03919844fd96f19b869c56235b"
+          },
+          "candidate": {
+            "backend": "whisper.cpp",
+            "beam_size": 5,
+            "device": "metal",
+            "model": "large-v3",
+            "pins": {
+              "model_id": "ggerganov/whisper.cpp",
+              "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+              "sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+              "source_revision": "197887742188b0ca0368e350b6815e57a80e1375"
+            }
+          },
+          "kind": "native",
+          "model": {
+            "bytes": 3095033483,
+            "filename": "ggml-large-v3.bin",
+            "model_id": "ggerganov/whisper.cpp",
+            "name": "large-v3",
+            "quantization": "unquantized ggml conversion",
+            "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+            "sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+            "weight_license": "MIT (maintainer conversion repository)"
+          },
+          "runtime": {
+            "binary_sha256": "fcb0c361fcd0154d91d77112cbf20678dd22ce36c9ecebf3e04dd5f485f6ad5b",
+            "cmake_settings": {
+              "CMAKE_BUILD_TYPE": "Release",
+              "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+              "CMAKE_OSX_DEPLOYMENT_TARGET": "14.0",
+              "GGML_BLAS": "ON",
+              "GGML_METAL": "ON",
+              "GGML_METAL_EMBED_LIBRARY": "ON",
+              "WHISPER_BUILD_SERVER": "OFF",
+              "WHISPER_BUILD_TESTS": "OFF",
+              "WHISPER_COREML": "OFF",
+              "WHISPER_CURL": "OFF"
+            },
+            "library_sha256": {
+              "libggml-base.1.1.0.dylib": "b0ff960ffcce4c4c76214da3df48e8482d1e9124a7c23b61da80cb4a50cd58b1",
+              "libggml-base.1.dylib": "b0ff960ffcce4c4c76214da3df48e8482d1e9124a7c23b61da80cb4a50cd58b1",
+              "libggml-base.dylib": "b0ff960ffcce4c4c76214da3df48e8482d1e9124a7c23b61da80cb4a50cd58b1",
+              "libggml-blas.1.1.0.dylib": "9f9c221e5a4d1c9dcf089e87ff0289f0f12ad6e9c8ba595cc2d63674705694b0",
+              "libggml-blas.1.dylib": "9f9c221e5a4d1c9dcf089e87ff0289f0f12ad6e9c8ba595cc2d63674705694b0",
+              "libggml-blas.dylib": "9f9c221e5a4d1c9dcf089e87ff0289f0f12ad6e9c8ba595cc2d63674705694b0",
+              "libggml-cpu.1.1.0.dylib": "8a36ffe7a4d78d89eb3a11391af33390ed7df9064fe91915828bd0d3dcd56f78",
+              "libggml-cpu.1.dylib": "8a36ffe7a4d78d89eb3a11391af33390ed7df9064fe91915828bd0d3dcd56f78",
+              "libggml-cpu.dylib": "8a36ffe7a4d78d89eb3a11391af33390ed7df9064fe91915828bd0d3dcd56f78",
+              "libggml-metal.1.1.0.dylib": "f49993a5b40db7f9831d4984f0a9f9f398ef8c56c6e8d599e8e69a75fa273535",
+              "libggml-metal.1.dylib": "f49993a5b40db7f9831d4984f0a9f9f398ef8c56c6e8d599e8e69a75fa273535",
+              "libggml-metal.dylib": "f49993a5b40db7f9831d4984f0a9f9f398ef8c56c6e8d599e8e69a75fa273535",
+              "libggml.1.1.0.dylib": "1e8eada9570b6bd8c8f017aea4f7dc75e2ca86f641af36111101ed831dff4f1c",
+              "libggml.1.dylib": "1e8eada9570b6bd8c8f017aea4f7dc75e2ca86f641af36111101ed831dff4f1c",
+              "libggml.dylib": "1e8eada9570b6bd8c8f017aea4f7dc75e2ca86f641af36111101ed831dff4f1c",
+              "libwhisper.1.9.6.dylib": "fc0c22631f72ce2f92c7960c49553651246da712fc7879e669b96c91b1a5df42",
+              "libwhisper.1.dylib": "fc0c22631f72ce2f92c7960c49553651246da712fc7879e669b96c91b1a5df42",
+              "libwhisper.dylib": "fc0c22631f72ce2f92c7960c49553651246da712fc7879e669b96c91b1a5df42"
+            },
+            "runtime_license": "MIT",
+            "source_repository": "https://github.com/ggml-org/whisper.cpp",
+            "source_revision": "197887742188b0ca0368e350b6815e57a80e1375",
+            "source_tracked_changes": ""
+          }
+        }
+      },
+      "parakeet": {
+        "candidate": {
+          "backend": "nemo",
+          "device": "metal",
+          "model": "parakeet",
+          "pins": {
+            "model_id": "nvidia/parakeet-tdt-0.6b-v3",
+            "revision": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b",
+            "sha256": "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e",
+            "source_revision": "e790e463b2913cff9f989a3df224c587f14b4c5c"
+          }
+        },
+        "snapshot": {
+          "adapter_sources": {
+            "cpp_runtime.py": "fb0d25cfc5449531bf6c3889b9780c7fbf6a9a99c9137a251b2c53a8662db453",
+            "native_adapters.py": "3f19d6f83794f2185c12c5ccb224ef8a3becad4dfd2494822fe459849e1b78e0",
+            "nemo_runtime.py": "c942d2bc21340dbb9d470584fd684164a0662b41317578ee0c968e60787c3ae4",
+            "selected_runtime.py": "21d2a8ddd403c522adb1901101206dc1394d9e03919844fd96f19b869c56235b"
+          },
+          "candidate": {
+            "backend": "nemo",
+            "device": "metal",
+            "model": "parakeet",
+            "pins": {
+              "model_id": "nvidia/parakeet-tdt-0.6b-v3",
+              "revision": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b",
+              "sha256": "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e",
+              "source_revision": "e790e463b2913cff9f989a3df224c587f14b4c5c"
+            }
+          },
+          "kind": "native",
+          "model": {
+            "architecture": "FastConformer-TDT",
+            "bytes": 713975456,
+            "filename": "parakeet-tdt-0.6b-v3.q8_0.gguf",
+            "language_note": "Portuguese supported; publisher notes European Portuguese training",
+            "model_id": "nvidia/parakeet-tdt-0.6b-v3",
+            "quantization": "Q8_0 official GGUF",
+            "revision": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b",
+            "sha256": "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e",
+            "weight_license": "CC-BY-4.0"
+          },
+          "runtime": {
+            "binary_sha256": "ee382e9b57d943a759c5f28c8855969a16e92765f3fa3d5b886b29cc645fffe9",
+            "cmake_settings": {
+              "CMAKE_BUILD_TYPE": "Release",
+              "CMAKE_OSX_DEPLOYMENT_TARGET": "14.0",
+              "GGML_BLAS": "ON",
+              "GGML_METAL": "ON",
+              "GGML_METAL_EMBED_LIBRARY": "ON",
+              "NEMO_SPEECH_BUILD_ASR": "ON",
+              "NEMO_SPEECH_BUILD_CLI": "ON",
+              "NEMO_SPEECH_BUILD_DIAR": "OFF",
+              "NEMO_SPEECH_BUILD_EXAMPLES": "OFF",
+              "NEMO_SPEECH_BUILD_GRPC": "OFF",
+              "NEMO_SPEECH_BUILD_HTTP": "OFF",
+              "NEMO_SPEECH_BUILD_MIC_CAPTURE": "OFF",
+              "NEMO_SPEECH_BUILD_NMT": "OFF",
+              "NEMO_SPEECH_BUILD_S2S": "OFF",
+              "NEMO_SPEECH_BUILD_SPEECHLM": "OFF",
+              "NEMO_SPEECH_BUILD_TESTS": "OFF",
+              "NEMO_SPEECH_BUILD_TOOLS": "OFF",
+              "NEMO_SPEECH_BUILD_TTS": "OFF",
+              "NEMO_SPEECH_GGML_PATCHED": "OFF"
+            },
+            "library_sha256": {
+              "libggml-base.0.25.1.dylib": "69594a83fe077c6a27258edf565aa21c2136a65cb3c97e253cf73d39bccad621",
+              "libggml-base.0.dylib": "69594a83fe077c6a27258edf565aa21c2136a65cb3c97e253cf73d39bccad621",
+              "libggml-base.dylib": "69594a83fe077c6a27258edf565aa21c2136a65cb3c97e253cf73d39bccad621",
+              "libggml-blas.0.25.1.dylib": "567799c643c4d42959ec7b71e1d2df5984a0e68c2fbc4ceff8d306101a3d72e7",
+              "libggml-blas.0.dylib": "567799c643c4d42959ec7b71e1d2df5984a0e68c2fbc4ceff8d306101a3d72e7",
+              "libggml-blas.dylib": "567799c643c4d42959ec7b71e1d2df5984a0e68c2fbc4ceff8d306101a3d72e7",
+              "libggml-cpu.0.25.1.dylib": "cb3a7bb1c640ee03fff78968a9b5f8d6145f207a0367dcafcbf4547f8e81b969",
+              "libggml-cpu.0.dylib": "cb3a7bb1c640ee03fff78968a9b5f8d6145f207a0367dcafcbf4547f8e81b969",
+              "libggml-cpu.dylib": "cb3a7bb1c640ee03fff78968a9b5f8d6145f207a0367dcafcbf4547f8e81b969",
+              "libggml-metal.0.25.1.dylib": "a72b13d31326ff46627236b66516844badc86c27e25f81f12ffcc5f2e3796ad2",
+              "libggml-metal.0.dylib": "a72b13d31326ff46627236b66516844badc86c27e25f81f12ffcc5f2e3796ad2",
+              "libggml-metal.dylib": "a72b13d31326ff46627236b66516844badc86c27e25f81f12ffcc5f2e3796ad2",
+              "libggml.0.25.1.dylib": "46c843387d7e6127c49884f1e1fb0fd69107e95251ffa8cc10160db8c35d6192",
+              "libggml.0.dylib": "46c843387d7e6127c49884f1e1fb0fd69107e95251ffa8cc10160db8c35d6192",
+              "libggml.dylib": "46c843387d7e6127c49884f1e1fb0fd69107e95251ffa8cc10160db8c35d6192",
+              "libnemo_speech_asr.dylib": "d633168f5e02cd40a28af5303a4355941af8fbe704f0b6227b11b07e8d6fb9f1"
+            },
+            "llama_revision": "bd4f514db14d87fded667787a7a963bfbaa98e89",
+            "repository": "https://github.com/NVIDIA/NeMo-Speech.cpp",
+            "revision": "e790e463b2913cff9f989a3df224c587f14b4c5c",
+            "runtime_license": "Apache-2.0 with separately retained third-party terms",
+            "sentencepiece_revision": "31646a467d2051eb904e0b45de3a73e91fe1c1e3",
+            "source_tracked_changes": ""
+          }
+        }
+      }
+    },
+    "selected_policy": "predicted_route",
+    "sources": {
+      "asr_conditioning_controller.py": "18544fd7f7e3f5ce5620d412b1729393d9e368776858a8875e3f2faddd865bac",
+      "calibration.py": "2d7fc40e693f313c7150b81c3924e4d363cf48873caa48aa46150d4cdb7e1f15",
+      "cpp_runtime.py": "fb0d25cfc5449531bf6c3889b9780c7fbf6a9a99c9137a251b2c53a8662db453",
+      "english_batch_runtime.py": "e4c752c5b602c3a39b9d676e0cde97a6f3bf17254156cbd80c0d7a5de7a99eca",
+      "extended_features.py": "d737ec2f6c8863464d39be436720a93517b47805d55321c8d5c6751e3c3df694",
+      "feature_dispatch.py": "d565d8f8e1c4a18de694d4371c6de7bf94dbc51f904411cbe3be7e216b0b4542",
+      "features.py": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+      "four_encoder.py": "9774684429261a954286ba322a8954609dc298df865f9cede8054d7fefe1f91a",
+      "inference.py": "1b6216ea15ddee174b7b677432b2a1fa389d849139d9069e4e998511418736c6",
+      "mlx_features.py": "35afa7fddc2f35ca26df25d524ad35d9971dd99d61b77141009984d8e481cac2",
+      "model_variants.py": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+      "native_adapters.py": "3f19d6f83794f2185c12c5ccb224ef8a3becad4dfd2494822fe459849e1b78e0",
+      "nemo_runtime.py": "c942d2bc21340dbb9d470584fd684164a0662b41317578ee0c968e60787c3ae4",
+      "qwen_asr.py": "90d71bde1baea776c14e396657f0bf76f379a396230c2f9eab586e9e933cd7c6",
+      "selected_asr_policy_runtime.py": "1ac6853faeec83a00f4ebe4925b4822c9d32187dfa38a3ce4fc50cb684f2792f",
+      "selected_runtime.py": "21d2a8ddd403c522adb1901101206dc1394d9e03919844fd96f19b869c56235b"
+    }
+  },
+  "recipe": {
+    "bootstrap_seed": 42,
+    "compare_global_generic": true,
+    "maximum_clip_seconds": 10,
+    "maximum_per_label": 10000,
+    "minimum_clip_seconds": 3,
+    "paired_bootstrap_resamples": 1000,
+    "refit_calibration": false,
+    "sampling_seed": 42,
+    "split": "test"
+  },
+  "schema": "selected-asr-test-plan-v1",
+  "source_sha256": {
+    "asr_conditioning_controller.py": "18544fd7f7e3f5ce5620d412b1729393d9e368776858a8875e3f2faddd865bac",
+    "benchmark.py": "3376f9cc2fa68f6ba58d66116133dd63cd37d7f9adef6fb2a97c446480583838",
+    "calibration.py": "2d7fc40e693f313c7150b81c3924e4d363cf48873caa48aa46150d4cdb7e1f15",
+    "cpp_runtime.py": "fb0d25cfc5449531bf6c3889b9780c7fbf6a9a99c9137a251b2c53a8662db453",
+    "downstream.py": "ed030a2384df7759a3a0b604825027c7db1935fac0d68c40926373f05c887237",
+    "downstream_comparison.py": "031ccdfc8eb9fa3262506831b05a088e234af49483a34447452f5c2d298871c0",
+    "english_batch_runtime.py": "e4c752c5b602c3a39b9d676e0cde97a6f3bf17254156cbd80c0d7a5de7a99eca",
+    "extended_features.py": "d737ec2f6c8863464d39be436720a93517b47805d55321c8d5c6751e3c3df694",
+    "feature_dispatch.py": "d565d8f8e1c4a18de694d4371c6de7bf94dbc51f904411cbe3be7e216b0b4542",
+    "features.py": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+    "four_encoder.py": "9774684429261a954286ba322a8954609dc298df865f9cede8054d7fefe1f91a",
+    "inference.py": "1b6216ea15ddee174b7b677432b2a1fa389d849139d9069e4e998511418736c6",
+    "io.py": "76ad5b533c0987b928886f78b7dfe99bea8eb52eee38a919ee7cb7ae276ca5ef",
+    "mlx_features.py": "35afa7fddc2f35ca26df25d524ad35d9971dd99d61b77141009984d8e481cac2",
+    "model_variants.py": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+    "native_adapters.py": "3f19d6f83794f2185c12c5ccb224ef8a3becad4dfd2494822fe459849e1b78e0",
+    "nemo_runtime.py": "c942d2bc21340dbb9d470584fd684164a0662b41317578ee0c968e60787c3ae4",
+    "policy_evaluation.py": "3b17b2df1e20d632a41371d43b2332cfaecf11e3e7db76a8542638d63add9919",
+    "qwen_asr.py": "90d71bde1baea776c14e396657f0bf76f379a396230c2f9eab586e9e933cd7c6",
+    "sealed_english.py": "f667d92843fef81faaf47f410cd6bdaca4fb1c8e07dd5c9865758ca4224f921d",
+    "selected_asr_policy_runtime.py": "1ac6853faeec83a00f4ebe4925b4822c9d32187dfa38a3ce4fc50cb684f2792f",
+    "selected_runtime.py": "21d2a8ddd403c522adb1901101206dc1394d9e03919844fd96f19b869c56235b"
+  },
+  "study_identity": "ee64f4d112155b165d2877b4dda385657230b7aa3965a713d008cf5ebe0bdeea"
+}
