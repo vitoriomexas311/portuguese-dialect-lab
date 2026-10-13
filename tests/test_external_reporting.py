@@ -108,6 +108,11 @@ class ExternalReportControls(unittest.TestCase):
         value=report.prepare('main.json','contrast.json',resamples=2)
         self.assertEqual(value['paired'],[]);self.assertTrue(value['paired_status'].startswith('skipped'))
 
+    def test_accepted_account_support_must_match_public_predictions(self):
+        self.contrast['methods']['D34']['deployed_metrics']['accepted_speakers']=1
+        write_json('contrast.json',self.contrast)
+        with self.assertRaisesRegex(ValueError,'support'):report.prepare('main.json','contrast.json',resamples=2)
+
     def test_incomplete_method_wrong_budget_or_cache_compute_never_publishes(self):
         original=copy.deepcopy(self.contrast)
         for change in ('method','budget','cache'):

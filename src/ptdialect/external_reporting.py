@@ -81,6 +81,11 @@ def validate_metrics(value, *, deployed, threshold):
                 value.get('confusion_prediction_labels') != [*LABELS, '__abstain__']):
             raise ValueError('External stored deployment policy/abstention column differs')
         scores['coverage'] = number(value.get('coverage'))
+        for key, limit in (('accepted_clips',830),('abstained_clips',830),('accepted_speakers',92)):
+            count=value.get(key)
+            if isinstance(count,bool) or not isinstance(count,int) or not 0<=count<=limit:
+                raise ValueError('Invalid external accepted-account/clip support')
+            scores[key]=count
         accepted = matrix[:, :2].sum(); same(scores['coverage'], accepted/92)
         observed = value.get('accepted_only_accuracy')
         if accepted == 0:
@@ -89,7 +94,7 @@ def validate_metrics(value, *, deployed, threshold):
             scores['accepted_only_accuracy'] = None
         else:
             scores['accepted_only_accuracy'] = number(observed); same(observed, tp.sum()/accepted)
-        if value.get('accepted_clips', -1) + value.get('abstained_clips', -1) != 830:
+        if scores['accepted_clips'] + scores['abstained_clips'] != 830 or scores['accepted_speakers'] > scores['accepted_clips']:
             raise ValueError('External accepted/abstained clip counts differ')
     return scores
 
@@ -136,6 +141,7 @@ def verify_predictions(rows, p, summary, threshold):
         for label in LABELS: same(summary[name]['per_class_recall'][label], values['per_class_recall'][label])
     same(summary['deployed']['coverage'], deployed['coverage'])
     same(summary['deployed']['accepted_only_accuracy'], deployed['accepted_only_accuracy'])
+    for key in ('accepted_clips','abstained_clips','accepted_speakers'):same(summary['deployed'][key],deployed[key])
     return y, np.asarray(groups)
 
 
@@ -291,7 +297,7 @@ def render(value, output):
     root = Path(output)
     if root.exists(): raise FileExistsError('Preserve earlier external report; choose a fresh output directory')
     root.mkdir(parents=True); models = value['matched_primary']['models']; source = []
-    fig, axes = plt.subplots(1, 3, figsize=(16, 5), layout='constrained')
+    fig, axes = plt.subplots(1, 3, figsize=(16, 5), layout='constrained');accepted_label_used=False
     for index, method in enumerate(METHODS):
         row = models[method]
         for offset, kind, color in ((-.10, 'closed', '#366a92'), (.10, 'deployed', '#26735e')):
@@ -299,16 +305,18 @@ def render(value, output):
                          label=kind if index == 0 else None)
             interval = row[kind+'_interval']
             if interval: axes[0].vlines(index+offset, interval['low'], interval['high'], color=color)
-        deployed = row['deployed']; axes[1].bar(index-.12, deployed['accuracy'], .24, label='all-reference deployed accuracy' if index == 0 else None)
-        axes[1].bar(index+.12, deployed['coverage'], .24, label='coverage' if index == 0 else None)
+        deployed = row['deployed']; axes[1].bar(index-.12, deployed['accuracy'], .24, color='#26735e',label='all-reference deployed accuracy' if index == 0 else None)
+        axes[1].bar(index+.12, deployed['coverage'], .24,color='#b49c69',label='coverage' if index == 0 else None)
         if deployed['accepted_only_accuracy'] is not None:
-            axes[1].plot(index, deployed['accepted_only_accuracy'], 'ko', label='accepted-only accuracy' if index == 0 else None)
+            axes[1].plot(index, deployed['accepted_only_accuracy'], 'ko', label='accepted-only accuracy' if not accepted_label_used else None)
+            accepted_label_used=True
         else: axes[1].annotate('none accepted', (index, .02), rotation=90, ha='center', fontsize=8)
         source.append(dict(track='matched_primary', method=method, budget=.8, closed_f1=row['closed']['speaker_balanced_macro_f1'],
             closed_ci_low=(row['closed_interval'] or {}).get('low'),closed_ci_high=(row['closed_interval'] or {}).get('high'),
             deployed_f1=deployed['speaker_balanced_macro_f1'],deployed_ci_low=(row['deployed_interval'] or {}).get('low'),
             deployed_ci_high=(row['deployed_interval'] or {}).get('high'),deployed_accuracy=deployed['accuracy'],
             coverage=deployed['coverage'],accepted_only_accuracy=deployed['accepted_only_accuracy'],threshold=row['threshold']))
+        source[-1].update(accepted_accounts=deployed['accepted_speakers'],accepted_clips=deployed['accepted_clips'])
     for axis in axes[:2]: axis.set(xticks=range(3), xticklabels=METHODS, ylim=(0,1.03)); axis.legend(fontsize=8)
     axes[0].set(ylabel='Account-weighted macro-F1', title='Original primary.8 finalists; saved marginal CIs')
     axes[1].set(ylabel='Account-weighted fraction', title='Fixed stored threshold; rejection counts wrong')
@@ -342,6 +350,7 @@ def render(value, output):
         deployed_f1=context['deployed']['speaker_balanced_macro_f1'],deployed_ci_low=(context['deployed_interval'] or {}).get('low'),
         deployed_ci_high=(context['deployed_interval'] or {}).get('high'),deployed_accuracy=context['deployed']['accuracy'],coverage=context['deployed']['coverage'],
         accepted_only_accuracy=context['deployed']['accepted_only_accuracy'],threshold=context['threshold']))
+    source[-1].update(accepted_accounts=context['deployed']['accepted_speakers'],accepted_clips=context['deployed']['accepted_clips'])
     for row in source:
         item = value['sources']['contrast' if row['track']=='matched_primary' else 'main']
         row.update(source_result=item['path'],source_result_sha256=item['sha256'],
@@ -371,9 +380,9 @@ def render(value, output):
         return point+(f" [{ci['low']:.4f}, {ci['high']:.4f}]" if ci else ' [CI unmeasured]')
     def selective(x):return 'undefined (none accepted)' if x is None else score(x)
     lines=['# External national-source comparison','','Exploratory reserved VoxForge source shift; all830 clips/92 source accounts, including only **two pt-PT accounts**. Account aliases are grouping proxies, not proof of unique people. No method is ranked, promoted or reselected from these outcomes.','',
-           '## Matched original primary finalists: budget.8, seed42,10s','','| Method | Closed macro-F1 [95% account CI] | Deployed macro-F1 [95% account CI] | Deployed accuracy | Coverage | Accepted-only accuracy |','|---|---:|---:|---:|---:|---:|']
+           '## Matched original primary finalists: budget.8, seed42,10s','','| Method | Closed macro-F1 [95% account CI] | Deployed macro-F1 [95% account CI] | Deployed accuracy | Coverage | Accepted-only accuracy | Accepted accounts |','|---|---:|---:|---:|---:|---:|---:|']
     for method in METHODS:
-        row=models[method];d=row['deployed'];lines.append(f"| {method} | {with_ci(row,'closed')} | {with_ci(row,'deployed')} | {score(d['accuracy'])} | {score(d['coverage'])} | {selective(d['accepted_only_accuracy'])} |")
+        row=models[method];d=row['deployed'];lines.append(f"| {method} | {with_ci(row,'closed')} | {with_ci(row,'deployed')} | {score(d['accuracy'])} | {score(d['coverage'])} | {selective(d['accepted_only_accuracy'])} | {d['accepted_speakers']} |")
     lines+=['','![Matched primary results](matched-primary.png)','','![Fixed-threshold confusion](matched-deployment-confusion.png)','',
             'All fixed-threshold rejections remain errors on the full reference cohort. Accepted-only accuracy is undefined when none are accepted, never perfect selective accuracy. Saved marginal account-bootstrap CIs are distinct from the separately computed paired differences.','',
             value['paired_status']+'. Paired contrasts use all three predeclared pairs, identical label-stratified account draws per pair/model, and independently weighted repeated copies. Percentile intervals are descriptive; no multiple-comparison correction or broad-population precision is claimed.','',
