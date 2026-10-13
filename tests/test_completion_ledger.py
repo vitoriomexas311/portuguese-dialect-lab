@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import unittest
 from unittest.mock import patch
-from ptdialect.completion_ledger import metadata,aggregate,generate
+from ptdialect.completion_ledger import metadata,aggregate,generate,copied_evidence_path
 
 PROFILES=json.loads((Path(__file__).parents[1]/'configs/completion-ledger-profiles.v1.json').read_text())['profiles']
 
@@ -55,3 +55,48 @@ class CompletionLedgerControls(unittest.TestCase):
         group=aggregate([a,b])['groups'][0]
         self.assertEqual(len(group['dimension_status_counts']),2)
         self.assertEqual({g['dimensions']['condition'] for g in group['dimension_status_counts']},{'generic','predicted'})
+
+    def test_copy_precedence_preserves_payload_but_cannot_add_english_execution(self):
+        value=dict(schema='actual-conditional-english-test-v1',status='completed',split='test',code_commit='source',quality_evaluated=True,
+                   results={'selected':{'translation_metrics':{'n':100}}})
+        original=row('results/conditional-english/real.json',value)
+        copied=row('results/pipelines/p/evidence/sources/001.json',value)
+        self.assertEqual(copied['category'],'copied_public_metadata')
+        self.assertEqual(copied['record_role'],'metadata_copy')
+        self.assertEqual(copied['recognized_profile'],original['recognized_profile'])
+        self.assertEqual(copied['status'],'completed');self.assertEqual(copied['code_commit'],'source')
+        self.assertFalse(copied['scientific_execution_eligible']);self.assertIsNone(copied['scored_recipe_count_claim'])
+        self.assertIsNone(copied['reported_result_recipe_count'])
+        self.assertIn('not_a_new_quality',copied['quality_state'])
+        out=aggregate([original,copied])
+        self.assertEqual(sum(r['scientific_execution_eligible'] for r in (original,copied)),1)
+        self.assertEqual(len(out['byte_identical_records']),1)
+
+    def test_unknown_copied_schema_stays_explicitly_unclassified_at_payload_level(self):
+        item=row('results/bundle/evidence/sources/u.json',dict(schema='future-v99',status='failed'))
+        self.assertEqual(item['category'],'copied_public_metadata');self.assertEqual(item['status'],'failed')
+        self.assertEqual(item['declared_schema'],'future-v99');self.assertIsNone(item['recognized_profile'])
+        self.assertEqual(item['payload_schema_classification'],'unclassified');self.assertTrue(item['unclassified_reason'])
+        self.assertFalse(item['scientific_execution_eligible'])
+
+    def test_copy_detection_requires_exact_result_directory_components(self):
+        self.assertTrue(copied_evidence_path('results/evidence/sources/a.json'))
+        self.assertTrue(copied_evidence_path('results/pipelines/p/evidence/sources/a.json'))
+        for path in ('results/asr/evidence-sources/a.json','results/evidence/source/a.json','outside/evidence/sources/a.json'):
+            self.assertFalse(copied_evidence_path(path))
+
+    def test_derived_dev_wrappers_are_not_executions_even_when_completed(self):
+        for schema in ('verified-derived-asr-dev-evidence-v1','verified-derived-english-dev-evidence-v1'):
+            item=row('results/pipelines/p/derived.json',dict(schema=schema,status='completed',split='dev',quality_evaluated=True))
+            self.assertEqual(item['record_role'],'derivation');self.assertEqual(item['status'],'completed')
+            self.assertFalse(item['scientific_execution_eligible']);self.assertIn('not_a_new_quality',item['quality_state'])
+
+    def test_composite_policy_is_configuration_and_missing_status_stays_missing(self):
+        item=row('results/pipelines/p/policy.json',dict(kind='verified-national-composite-pipeline-v1',frozen=True))
+        self.assertEqual(item['category'],'composite_pipeline_policies');self.assertEqual(item['record_role'],'freeze_or_configuration')
+        self.assertEqual(item['status'],'not_reported');self.assertFalse(item['scientific_execution_eligible'])
+
+    def test_copy_takes_precedence_over_derivation_without_losing_recognized_schema(self):
+        item=row('results/pipelines/q/evidence/sources/derived.json',dict(schema='verified-derived-asr-dev-evidence-v1',status='completed'))
+        self.assertEqual(item['record_role'],'metadata_copy');self.assertEqual(item['payload_schema_classification'],'recognized')
+        self.assertEqual(item['recognized_profile'],'verified-derived-asr-dev-evidence-v1')

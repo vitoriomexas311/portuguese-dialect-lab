@@ -16,6 +16,12 @@ def digest(value):return hashlib.sha256(json.dumps(value,sort_keys=True,separato
 def namespace(path):return str(Path(path).parent.relative_to('results')).split('/')[0]
 
 
+def copied_evidence_path(path):
+    """Exported public metadata copies are never additional executions."""
+    parts=Path(path).parts
+    return bool(parts and parts[0]=='results' and any(parts[i:i+2]==('evidence','sources') for i in range(1,len(parts)-2)))
+
+
 def legacy_profile(path,value):
     """Exact producer signatures plus namespace; filenames never imply success."""
     ns=namespace(path);keys=set(value)
@@ -35,6 +41,7 @@ def scalar(value):return value if value is None or isinstance(value,(str,int,flo
 
 def quality_state(value,rule):
     status=value.get('status');mode=value.get('mode');stage=value.get('stage')
+    if rule=='derivation':return 'derived_existing_evidence_not_a_new_quality_measurement'
     if rule in {'none','preparation','control','wrapper','freeze','policy'}:return 'not_a_quality_measurement'
     if status!='completed':return 'no_complete_quality_claim'
     if mode=='smoke' or stage in {'smoke','probe'} or value.get('quality_evaluated') is False:return 'unscored_or_explicitly_not_quality'
@@ -55,13 +62,20 @@ def metadata(path,raw,profiles):
     schema=value.get('schema') or value.get('kind') if isinstance(value,dict) else None
     profile=schema if isinstance(schema,str) and schema in profiles else legacy_profile(path,value) if isinstance(value,dict) and schema is None else None
     spec=profiles.get(profile,{});category=spec.get('category','unclassified');role=spec.get('role','unclassified')
+    copied=copied_evidence_path(path)
+    # Preserve payload schema/profile/status, but copy provenance outranks its
+    # execution semantics. Unknown payloads remain explicitly unclassified.
+    if copied:category='copied_public_metadata';role='metadata_copy'
     value=value if isinstance(value,dict) else {}
     status=value.get('status');status=status if isinstance(status,str) and status else 'not_reported'
     ns=namespace(path)
     row=dict(path=str(path),sha256=checksum,namespace=ns,declared_schema=scalar(schema),recognized_profile=profile,
         category=category,record_role=role,status=status,code_commit=scalar(value.get('code_commit')),
+        record_origin='copied_metadata' if copied else 'committed_source_record',
+        scientific_execution_eligible=role=='execution' and not copied,
+        payload_schema_classification='recognized' if profile else 'unclassified',
         reported_source_commit=scalar(value.get('source_full_commit') or value.get('source_commit') or value.get('prepared_code_commit')),
-        quality_state=quality_state(value,spec.get('quality','unknown')) if profile else 'unclassified',
+        quality_state='copied_metadata_not_a_new_quality_measurement' if copied else quality_state(value,spec.get('quality','unknown')) if profile else 'unclassified',
         unclassified_reason=None if profile else 'Unknown explicit schema or no registered legacy producer signature; no completion inferred')
     allowed=('run_id','method_id','feature','detector_method','pool_seconds','clips','evaluation_clips','training_clips','model','backend','task','condition','split','evaluation_split','seed','condition_seconds','labeled_fraction',
              'benchmark_identity','study_identity','evaluation_digest','training_digest','campaign_id','stage','attempt','mode',
@@ -79,7 +93,7 @@ def metadata(path,raw,profiles):
     else:row['cohort_metadata']={}
     row['reported_substatuses']={key:scalar(value[key].get('status')) for key in ('process','guard','asr_metrics','translation_metrics') if isinstance(value.get(key),dict) and isinstance(value[key].get('status'),str)}
     row['reported_result_recipe_count']=None;row['scored_recipe_count_claim']=None
-    if spec.get('quality')=='english' and value.get('split')=='test':
+    if not copied and spec.get('quality')=='english' and value.get('split')=='test':
         recipes=value.get('results',value.get('recipes'))
         if isinstance(recipes,dict):
             row['reported_result_recipe_count']=len(recipes)
@@ -102,7 +116,7 @@ def metadata(path,raw,profiles):
     row['shared_cohort_signature']=digest(cohort_key) if any(k in cohort_key for k in ('evaluation_digest','native_ordered_id_digest')) else None
     recipe_keys=('benchmark_identity','evaluation_digest','training_digest','method_id','seed','condition_seconds','labeled_fraction','feature','estimator_parameters','feature_model_overrides','feature_revisions','feature_identities','feature_routing','feature_override_helper_sha256')
     recipe={k:value[k] for k in recipe_keys if k in value}
-    row['detector_recipe_signature']=digest(recipe) if profile=='legacy-detector-run' and {'benchmark_identity','evaluation_digest','training_digest'}<=set(recipe) else None
+    row['detector_recipe_signature']=digest(recipe) if not copied and profile=='legacy-detector-run' and {'benchmark_identity','evaluation_digest','training_digest'}<=set(recipe) else None
     return row
 
 
@@ -128,7 +142,7 @@ def aggregate(rows):
         return {signature:paths for signature,paths in sorted(groups.items()) if len(paths)>1}
     methods=defaultdict(list)
     for row in rows:
-        if row['recognized_profile']=='legacy-detector-run':methods[row['dimensions']['method_id']].append(row)
+        if row['recognized_profile']=='legacy-detector-run' and row['scientific_execution_eligible']:methods[row['dimensions']['method_id']].append(row)
     configuration_statuses={method:dict(recorded_status_counts=dict(sorted(Counter(r['status'] for r in values).items())),completed_metric_claim=any(r['quality_state']=='measured_metric_claim' for r in values)) for method,values in sorted(methods.items())}
     return dict(groups=result,detector_configuration_statuses=configuration_statuses,shared_cohort_records=repeated('shared_cohort_signature'),reused_detector_recipe_records=repeated('detector_recipe_signature'),byte_identical_records=repeated('sha256'))
 
@@ -149,7 +163,7 @@ def generate(config='configs/completion-ledger-profiles.v1.json',output='results
         no_undifferentiated_grand_total=True,records=rows,**summary,
         interpretation='Record/status counts by homogeneous producer profile and namespace, not independent methods, datasets, runs or replications. Wrappers link underlying study records; plans/freezes/preparation/QA and smoke are not measured speech quality.')
     output=Path(output);output.mkdir(parents=True,exist_ok=True);(output/'source-tables.json').write_text(json.dumps(report,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
-    fields=('path','sha256','namespace','declared_schema','recognized_profile','category','record_role','status','code_commit','reported_source_commit','quality_state','reported_result_recipe_count','scored_recipe_count_claim','declared_test_recipe_count','dimensions_json','cohort_metadata_json')
+    fields=('path','sha256','namespace','declared_schema','recognized_profile','category','record_role','record_origin','scientific_execution_eligible','payload_schema_classification','status','code_commit','reported_source_commit','quality_state','reported_result_recipe_count','scored_recipe_count_claim','declared_test_recipe_count','dimensions_json','cohort_metadata_json')
     with (output/'records.csv').open('w',newline='') as stream:
         writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows({key:(json.dumps(r['dimensions'],sort_keys=True) if key=='dimensions_json' else json.dumps(r['cohort_metadata'],sort_keys=True) if key=='cohort_metadata_json' else r[key]) for key in fields} for r in rows)
     markdown(report,output);return report
@@ -165,6 +179,7 @@ def markdown(report,output):
         'Within every schema/namespace group, JSON also provides exact status strata by reported model/backend/condition/split/mode/method/duration/label budget. The CSV retains these dimensions so generic/predicted/oracle/wrong, DEV/TEST and model-specific ASR records remain distinguishable rather than pooled scientific comparisons.','',
         'The [record CSV](records.csv) gives every top-level record path, committed SHA, actual schema or explicit legacy signature, code/source commit, exact status and role. [Complete metadata tables](source-tables.json) preserve safe cohort/recipe descriptors and linked public reports; no linked file is followed. A producer-reported measured flag is a claim recorded from its pinned evidence, not independent validation of outputs or scientific correctness.','',
         'Repeated detector recipe signatures, byte-identical payloads and shared cohort descriptors are listed explicitly in JSON. Shared-cohort signatures require available comparable digest fields; absence is unknown, not evidence of independence. National/fine/broad tasks and label-budget/data-extension variants must not be pooled or added as new people. A repeated random seed or matched rerun does not add a detector configuration.','',
+        'Exported evidence/sources paths are copied public metadata, regardless of a recognized execution schema inside their payload. Their exact statuses and payload classification remain visible, but they cannot add execution or scored-recipe claims. Unknown copied schemas remain explicitly unclassified at payload level. Verified derived DEV wrappers reproduce existing evidence; exported composite policies are freezes/configuration, not new model runs.','',
         'Campaign attempts and queue/prompt wrappers often link the same underlying ASR study. Count them as provenance/process attempts, never again as independent measured methods. English all100 records list the reported/scored recipe count separately: one selected pipeline plus comparators is still one frozen cohort evaluation. Record counts cannot establish completed intended stages missing from Git. An unrun claim is included only when the producer explicitly records it.','',
         'Functional continuous-audio fixtures and fixture QC are preparation: finite samples, 65 seconds and expected chunk boundaries do not mean inference happened. Staging syntax errors, size guards, decoder-warning staging and sequential staging remain embedded history units, separate from top-level records and speech quality. Real functional inference requires its own recognized source-bound aggregate; source success alone supplies no accuracy reference.','',
         'Core test/reproduction counts are implementation controls. Keep failed setup/import attempts separate from code-regression failures, and preserve earlier failed reproduction records even after later passing suites. The historical empty-environment import failure is a nested setup attempt; unstructured error counts in narrative strings are not invented as structured test failures.','',
