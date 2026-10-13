@@ -37,6 +37,11 @@ def normalize_transcript(text: str) -> str:
 
 
 def _model_identity(model_id: str, revision: str | None = None) -> dict:
+    # A full immutable commit is already the requested identity. Resolving it
+    # through model_info unnecessarily requires network access before the
+    # staged, revision-specific from_pretrained cache can be opened.
+    if isinstance(revision, str) and len(revision) == 40 and all(c in '0123456789abcdef' for c in revision):
+        return {"model_id": model_id, "revision": revision}
     from huggingface_hub import HfApi
     return {"model_id": model_id, "revision": HfApi().model_info(model_id, revision=revision, timeout=30).sha}
 
