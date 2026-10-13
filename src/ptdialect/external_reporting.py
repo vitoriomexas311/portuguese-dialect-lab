@@ -318,32 +318,32 @@ def render(value, output):
             coverage=deployed['coverage'],accepted_only_accuracy=deployed['accepted_only_accuracy'],threshold=row['threshold']))
         source[-1].update(accepted_accounts=deployed['accepted_speakers'],accepted_clips=deployed['accepted_clips'])
     for axis in axes[:2]: axis.set(xticks=range(3), xticklabels=METHODS, ylim=(0,1.03)); axis.legend(fontsize=8)
-    axes[0].set(ylabel='Account-weighted macro-F1', title='Original primary.8 finalists; saved marginal CIs')
+    axes[0].set(ylabel='Account-weighted macro-F1', title='Original finalists, budget 0.8; saved marginal CIs')
     axes[1].set(ylabel='Account-weighted fraction', title='Fixed stored threshold; rejection counts wrong')
     if value['paired']:
         for index, pair in enumerate(value['paired']):
             color = '#366a92' if pair['metric'].startswith('closed') else '#26735e'
             axes[2].hlines(index,pair['low'],pair['high'],color=color);axes[2].plot(pair['a_minus_b'],index,'o',color=color)
         axes[2].set(yticks=range(len(value['paired'])),yticklabels=[p['a']+'−'+p['b']+' '+p['metric'].split('_')[0] for p in value['paired']],
-                    xlabel='Paired macro-F1 difference (positive favors first)',title='All3 predeclared pairs; no multiplicity correction')
+                    xlabel='Paired macro-F1 difference (positive favors first)',title='All three predeclared pairs; no multiplicity correction')
         axes[2].axvline(0,color='black',linewidth=.8)
     else:
         axes[2].text(.5,.5,'Paired intervals unavailable\nNo matched public ordinal predictions',ha='center',va='center',transform=axes[2].transAxes);axes[2].set_axis_off()
-    fig.suptitle('External whole830 •92 source accounts •814/90BR and16/twoPT • no reselection')
+    fig.suptitle('External: 830 clips, 92 source accounts • BR: 814 clips/90 accounts; PT: 16 clips/2 accounts • no reselection')
     save(fig,root/'matched-primary')
     fig, axes = plt.subplots(1,3,figsize=(12,4),layout='constrained')
     for axis,method in zip(axes,METHODS):
         matrix=np.asarray(models[method]['deployed']['confusion_matrix']);normalized=matrix/matrix.sum(1,keepdims=True)
         image=axis.imshow(normalized,vmin=0,vmax=1,cmap='Blues')
-        axis.set(xticks=range(3),xticklabels=[*LABELS,'abstain'],yticks=range(2),yticklabels=LABELS,title=method+' primary.8')
+        axis.set(xticks=range(3),xticklabels=[*LABELS,'abstain'],yticks=range(2),yticklabels=LABELS,title=method+' budget 0.8')
         for (i,j),number in np.ndenumerate(normalized):axis.text(j,i,f'{number:.3f}',ha='center',va='center',color='white' if number>.6 else 'black')
-    fig.suptitle('Fixed-threshold row-normalized account-weighted confusion • twoPT accounts only');save(fig,root/'matched-deployment-confusion')
+    fig.suptitle('Fixed-threshold row-normalized account-weighted confusion • only two pt-PT accounts');save(fig,root/'matched-deployment-confusion')
     context=value['chosen_context'];fig,axis=plt.subplots(figsize=(7,4),layout='constrained')
     names=['closed macro-F1','deployed macro-F1','all-reference accuracy','coverage']
     axis.bar(names,[context['closed']['speaker_balanced_macro_f1'],context['deployed']['speaker_balanced_macro_f1'],context['deployed']['accuracy'],context['deployed']['coverage']],color='#86654a')
     for index, name in enumerate(('closed_interval','deployed_interval')):
         if context[name]: axis.vlines(index,context[name]['low'],context[name]['high'],color='black')
-    axis.set(ylim=(0,1.03),ylabel='Account-weighted score/fraction',title='Chosen D38 budget1.0: separate deployment context\nDifferent training budget; not a fair method-effect comparison')
+    axis.set(ylim=(0,1.03),ylabel='Account-weighted score/fraction',title='Chosen D38, budget 1.0: separate deployment context\nDifferent training budget; not a fair method-effect comparison')
     axis.tick_params(axis='x',rotation=20);save(fig,root/'chosen-context-separate')
     source.append(dict(track='chosen_context_separate',method='D38',budget=1.,closed_f1=context['closed']['speaker_balanced_macro_f1'],
         closed_ci_low=(context['closed_interval'] or {}).get('low'),closed_ci_high=(context['closed_interval'] or {}).get('high'),
