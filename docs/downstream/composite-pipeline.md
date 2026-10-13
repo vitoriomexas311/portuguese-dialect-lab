@@ -32,7 +32,7 @@ Use the actual NATIONAL ASR freeze and the actual matching English DEV selection
 # Use the main installed editable .venv; no PYTHONPATH/PYTHONHOME injection.
 .venv/bin/python -m ptdialect.composite_pipeline export \
   results/asr-conditioning/national-policy.v2.json \
-  results/conditional-english/selection.v1.json \
+  results/conditional-english/selection.v2.json \
   results/pipelines/national.v1
 ```
 
