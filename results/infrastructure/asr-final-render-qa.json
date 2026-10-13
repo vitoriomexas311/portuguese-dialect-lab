@@ -1,0 +1,222 @@
+{
+  "schema": "asr-final-render-qa-v1",
+  "status": "passed",
+  "recorded_at": "2026-12-02T00:45:21.251859+00:00",
+  "render_attempt": 1,
+  "early_schema_failures": [],
+  "rendered_at_code_commit": "8253d3bf664dbd84edcb9dd373ce58aacced0014",
+  "qa_at_code_commit": "577cb886100b78e18a9e8cfe11703b12e3c063bb",
+  "command": "env -u PYTHONPATH -u PYTHONHOME OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 .venv/bin/python -m ptdialect.downstream_reporting --routing-reports results/asr-conditioning/national-routing.v2.json results/asr-conditioning/fine5-routing.v2.json --selected-asr-reports results/asr-conditioning/national-test.v2.json results/asr-conditioning/fine5-test.v2.json --output results/asr-final",
+  "installed_source": "/Users/backupmac/Documents/Codex/portuguese-dialect-lab/src/ptdialect/__init__.py",
+  "python_executable": "/Users/backupmac/Documents/Codex/portuguese-dialect-lab/.venv/bin/python",
+  "python_version": "3.11.18 (main, Nov 24 2026, 16:50:12) [Clang 23.1.3 ]",
+  "PYTHONPATH_and_PYTHONHOME_absent": true,
+  "versions": {
+    "numpy": "2.4.6",
+    "matplotlib": "3.11.2",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1"
+  },
+  "reporting_source_sha256": {
+    "downstream_reporting.py": "94b79eb3d65c5f01b8139223ed7bcd528f2de22c65850ff103cd8c6166263d8b",
+    "downstream_policy_reporting.py": "071481fe8b42f502edc23f34769cc8fb9faa98c263dc0027f18a4cd225489dba"
+  },
+  "inputs": [
+    {
+      "path": "results/asr-conditioning/national-routing.v2.json",
+      "sha256": "473a8f564033056550a85d4179bf9a37160fc62208741dfa5e6ff9883a101c1c",
+      "schema": "controlled-asr-routing-v1",
+      "split": "dev",
+      "last_file_commit": "ae36fae345f2a15e93db3ee1b55bd911540d919c"
+    },
+    {
+      "path": "results/asr-conditioning/fine5-routing.v2.json",
+      "sha256": "33734a43e7933224ea5135d504c208ca91cf587c639a5ef71efe4f8ed2c7955d",
+      "schema": "controlled-asr-routing-v1",
+      "split": "dev",
+      "last_file_commit": "2488a947e756274f7b0583c700b453631d3e1445"
+    },
+    {
+      "path": "results/asr-conditioning/national-test.v2.json",
+      "sha256": "961559475d614e86c10fae76c3b9ea1725393a6a1497f2efd3776f4c2ff406c2",
+      "schema": "actual-selected-asr-test-v1",
+      "split": "test",
+      "last_file_commit": "742c1ec82ae39f2efa7d988cf06847fc24e9d0c8"
+    },
+    {
+      "path": "results/asr-conditioning/fine5-test.v2.json",
+      "sha256": "8730569f3bbebfe9f5c1bb88601116106c0b85beb0c566db95a4fbd09893596c",
+      "schema": "actual-selected-asr-test-v1",
+      "split": "test",
+      "last_file_commit": "8b054b1453f6c9527b5462b2bf2789fbfcb4c669"
+    }
+  ],
+  "aggregate_rows": 42,
+  "aggregate_unique_join_keys": 42,
+  "aggregate_value_and_source_hash_joins": "passed",
+  "paired_rows": 2,
+  "paired_values_equal_saved_source_intervals": true,
+  "generic_paired_bootstrap_repeated": false,
+  "new_uncertainty_computed": false,
+  "actual_report_sections": {
+    "generic_dev": 0,
+    "routing_dev": 2,
+    "heldout_selected": 2,
+    "english": 0
+  },
+  "national_heldout": {
+    "clips": 195,
+    "source_accounts": 18,
+    "policy": "predicted_route",
+    "selected_wer": 0.08463070668260508,
+    "generic_wer": 0.05420295589797217,
+    "paired": {
+      "a": 0.08463070668260508,
+      "a_minus_b": 0.030427750784632897,
+      "b": 0.05420295589797217,
+      "high": 0.06432301363646482,
+      "low": 0.004867390792982221,
+      "resamples": 1000,
+      "seed": 42,
+      "unit": "speaker"
+    },
+    "per_label_selected": {
+      "pt-BR": {
+        "speakers": 12,
+        "wer": 0.1287090679033331
+      },
+      "pt-PT": {
+        "speakers": 6,
+        "wer": 0.040552345461877054
+      }
+    },
+    "per_label_generic": {
+      "pt-BR": {
+        "speakers": 12,
+        "wer": 0.06785356633406729
+      },
+      "pt-PT": {
+        "speakers": 6,
+        "wer": 0.040552345461877054
+      }
+    },
+    "interpretation": "Negative held-out outcome retained; no reselection or causal attribution"
+  },
+  "fine_heldout": {
+    "clips": 98,
+    "source_accounts": 13,
+    "policy": "generic",
+    "wer": 0.11991445029780681,
+    "interpretation": "Selected/global identical reused output; zero difference is by construction"
+  },
+  "figures": [
+    {
+      "path": "results/asr-final/routing-6e01054e3cfe5a2d/routing-diagnostics.png",
+      "sha256": "0b595b57ab9102e5a314f069c54d92b079e16604d2e6d6e86ab3db6214790cf1",
+      "svg_path": "results/asr-final/routing-6e01054e3cfe5a2d/routing-diagnostics.svg",
+      "svg_sha256": "1e44c8886161b43a0acb08f303559996e160dc16f5d5717ac7bc788ed2a96a0f",
+      "pixel_dimensions": [
+        2059,
+        801
+      ],
+      "full_resolution_visual_review": "passed: labels/legends/axis signs/long labels and source-support captions legible"
+    },
+    {
+      "path": "results/asr-final/routing-969c3a9338ce23e8/routing-diagnostics.png",
+      "sha256": "71cf5f5a93d056422b9ac6a20f162e61ba47c33c2f5800211808c2a3784cc2ee",
+      "svg_path": "results/asr-final/routing-969c3a9338ce23e8/routing-diagnostics.svg",
+      "svg_sha256": "74af00828e4b21147d33992ac50eaaafe6b634c34fdfe927522a4d5d01c6d91b",
+      "pixel_dimensions": [
+        2059,
+        801
+      ],
+      "full_resolution_visual_review": "passed: labels/legends/axis signs/long labels and source-support captions legible"
+    },
+    {
+      "path": "results/asr-final/selected-asr-4cedfdfae90be8ad/selected-policy-asr.png",
+      "sha256": "4d643002d319238b7a2d81a5104007ff8d375db4ed5dffe0426c79126e4eff71",
+      "svg_path": "results/asr-final/selected-asr-4cedfdfae90be8ad/selected-policy-asr.svg",
+      "svg_sha256": "228feab2b5cd09a1b6b78b4827667a8e92323babc69a64b373b36c71b3bf1ba3",
+      "pixel_dimensions": [
+        2405,
+        801
+      ],
+      "full_resolution_visual_review": "passed: labels/legends/axis signs/long labels and source-support captions legible"
+    },
+    {
+      "path": "results/asr-final/selected-asr-a97a6f60166ba936/selected-policy-asr.png",
+      "sha256": "484842477c2da154d0a62dc178cd54966073e0ea71cfd4bc883bd19902f18047",
+      "svg_path": "results/asr-final/selected-asr-a97a6f60166ba936/selected-policy-asr.svg",
+      "svg_sha256": "82aacd012262c723bd6cfefc4745330ec47002778c7e5835b1c05cf21a079cbe",
+      "pixel_dimensions": [
+        2419,
+        801
+      ],
+      "full_resolution_visual_review": "passed: labels/legends/axis signs/long labels and source-support captions legible"
+    }
+  ],
+  "scope": {
+    "audio_read": false,
+    "private_predictions_read": false,
+    "models_or_gpu_jobs": false,
+    "source_edits": false,
+    "model_or_policy_selection_changed": false
+  },
+  "caption_clarification": "Saved paired1000-speaker denotes1000 source-account-cluster resamples; group counts18/13 are shown, not1000 distinct people.",
+  "aggregate_privacy_pattern_check": "passed: no raw clip/account identity/reference/hypothesis fields in public exports",
+  "render_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_files": [
+    {
+      "path": "results/asr-final/QA.md",
+      "sha256": "375e8dd7f8ecc6243550b2ff5dbb7574c844b92835c71ea85530ed0b59ea8c63"
+    },
+    {
+      "path": "results/asr-final/README.md",
+      "sha256": "caeaf06f52dcbd9b94c147745f8ce88b66d7b19718b6e8ff5a6e4e9ffd56c63d"
+    },
+    {
+      "path": "results/asr-final/paired-table.csv",
+      "sha256": "4be3a23428b97731dc4d6b7c7c0f99bd6da7cad33d15addcb44c3fbb39ea99c9"
+    },
+    {
+      "path": "results/asr-final/routing-6e01054e3cfe5a2d/routing-diagnostics.png",
+      "sha256": "0b595b57ab9102e5a314f069c54d92b079e16604d2e6d6e86ab3db6214790cf1"
+    },
+    {
+      "path": "results/asr-final/routing-6e01054e3cfe5a2d/routing-diagnostics.svg",
+      "sha256": "1e44c8886161b43a0acb08f303559996e160dc16f5d5717ac7bc788ed2a96a0f"
+    },
+    {
+      "path": "results/asr-final/routing-969c3a9338ce23e8/routing-diagnostics.png",
+      "sha256": "71cf5f5a93d056422b9ac6a20f162e61ba47c33c2f5800211808c2a3784cc2ee"
+    },
+    {
+      "path": "results/asr-final/routing-969c3a9338ce23e8/routing-diagnostics.svg",
+      "sha256": "74af00828e4b21147d33992ac50eaaafe6b634c34fdfe927522a4d5d01c6d91b"
+    },
+    {
+      "path": "results/asr-final/selected-asr-4cedfdfae90be8ad/selected-policy-asr.png",
+      "sha256": "4d643002d319238b7a2d81a5104007ff8d375db4ed5dffe0426c79126e4eff71"
+    },
+    {
+      "path": "results/asr-final/selected-asr-4cedfdfae90be8ad/selected-policy-asr.svg",
+      "sha256": "228feab2b5cd09a1b6b78b4827667a8e92323babc69a64b373b36c71b3bf1ba3"
+    },
+    {
+      "path": "results/asr-final/selected-asr-a97a6f60166ba936/selected-policy-asr.png",
+      "sha256": "484842477c2da154d0a62dc178cd54966073e0ea71cfd4bc883bd19902f18047"
+    },
+    {
+      "path": "results/asr-final/selected-asr-a97a6f60166ba936/selected-policy-asr.svg",
+      "sha256": "82aacd012262c723bd6cfefc4745330ec47002778c7e5835b1c05cf21a079cbe"
+    },
+    {
+      "path": "results/asr-final/source-table.csv",
+      "sha256": "94a77758ec10c844c27df105a9ecb31c0de855917eeb10457c0dca85726a084b"
+    },
+    {
+      "path": "results/asr-final/sources.json",
+      "sha256": "11d2eec87b676c5fca57da1d3a724e08babc6743b91d397f9cb393bbd86273a4"
+    }
+  ]
+}
