@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-01T23:20:15.823755+00:00",
-  "generator_commit": "56da5a35c030f8a927b124e6c2f1b683fc0c6bd0",
-  "generator_sha256": "8ec2d095c92b685b2232e94cca4353c1cca4eca75137d9b11d54811ca7e52522",
+  "created_at": "2026-12-02T00:48:41.625753+00:00",
+  "generator_commit": "a2eae292225acdb69f6a3b83003c867029d6c780",
+  "generator_sha256": "cf766ea21d66473bce4b8ab1a31f4b3a3be3af181bc1ddbdc6fb1f8b9f07f928",
   "included_final_outcomes": true,
   "inventory_asof_source_commit": "afb8aa72b4c1016b620ea24805dc5a13fed3efd6",
   "navigation": [
@@ -151,6 +151,16 @@
       "section": "Adaptation, domains and diagnostic failures"
     },
     {
+      "label": "Five actual generic ASR candidates on both DEV cohorts",
+      "path": "results/asr-development/README.md",
+      "section": "Transcription, dialect conditioning and English evaluation"
+    },
+    {
+      "label": "Small-account ASR outlier and source-reference audit",
+      "path": "results/data/regional-reference-audit/DIAGNOSIS.md",
+      "section": "Transcription, dialect conditioning and English evaluation"
+    },
+    {
       "label": "Downstream benchmark and conditions",
       "path": "docs/downstream/benchmark.md",
       "section": "Transcription, dialect conditioning and English evaluation"
@@ -204,12 +214,27 @@
       "label": "Assembler and outcome inclusion contract",
       "path": "docs/reporting/USER_REPORT.md",
       "section": "Reproduce, inspect and extend"
+    },
+    {
+      "label": "Retained infrastructure, data and publication audits",
+      "path": "docs/audits/README.md",
+      "section": "Reproduce, inspect and extend"
+    },
+    {
+      "label": "Exact completion units and copied-evidence treatment",
+      "path": "docs/reporting/COMPLETION_LEDGER.md",
+      "section": "Reproduce, inspect and extend"
     }
   ],
   "outcome_slots": {
     "asr": {
-      "status": "pending",
-      "summary": "Final aggregate evidence has not yet been included in this snapshot."
+      "evidence_json": "results/asr-final/sources.json",
+      "evidence_schema": "aggregate-downstream-report-v1",
+      "evidence_sha256": "11d2eec87b676c5fca57da1d3a724e08babc6743b91d397f9cb393bbd86273a4",
+      "markdown_path": "results/asr-final/README.md",
+      "markdown_sha256": "caeaf06f52dcbd9b94c147745f8ce88b66d7b19718b6e8ff5a6e4e9ffd56c63d",
+      "status": "completed",
+      "summary": "Five open-model ASR candidates were measured on both DEV cohorts, followed by actual dialect-prompt controls and frozen-policy held-out comparisons. National predicted routing worsened account/label-macro normalized WER to 0.08463 versus global Whisper large-v3 0.05420 on195 clips/18 accounts; paired difference +0.03043 (95% interval +0.00487 to +0.06432). The fine-region generic Parakeet policy scored0.11991 on98 clips/13 accounts. No test-driven policy switch was made."
     },
     "detector": {
       "evidence_json": "results/selected-detectors/summary.json",
@@ -230,18 +255,26 @@
     }
   },
   "output_markdown": "results/FINAL_REPORT.md",
-  "output_sha256": "066d30d121de602708e5a31802795adaf0803b394bd7361aa263521fb25edb0a",
+  "output_sha256": "5e77fcf60c9cbc7a167547a45efb1a320564764951a846be9c5294836306da54",
   "raw_experiment_or_audio_or_artifact_reads": false,
   "schema": "user-research-report-inventory-v1",
   "selection_or_quality_recomputation": false,
   "sources": {
     "configs/final-report-sections.json": {
       "schema": "approved-final-report-sections-v1",
-      "sha256": "dadd6ecc1c6023faee2b4b1e247b1800d8af548e7bebda1e03bba06833bfe086"
+      "sha256": "011b0fd24808e5a5cb572ff3d4741aa7c49c23fea99e694941586b59b4cdb222"
     },
     "configs/user-report.json": {
       "schema": "curated-user-report-navigation-v1",
-      "sha256": "ea9f1da2cd7cafd7856621b3cc9ce6af56e2e1051f65b0716335e07fa2b883b3"
+      "sha256": "7b1f97f2d8aea4148f832ac4453f0399bee8de43692f1f12b92d350691a36bb6"
+    },
+    "results/asr-final/README.md": {
+      "role": "coordinator-approved aggregate narrative",
+      "sha256": "caeaf06f52dcbd9b94c147745f8ce88b66d7b19718b6e8ff5a6e4e9ffd56c63d"
+    },
+    "results/asr-final/sources.json": {
+      "schema": "aggregate-downstream-report-v1",
+      "sha256": "11d2eec87b676c5fca57da1d3a724e08babc6743b91d397f9cb393bbd86273a4"
     },
     "results/checkpoints/research-evidence-inventory.json": {
       "schema": "committed-research-evidence-inventory-v1",

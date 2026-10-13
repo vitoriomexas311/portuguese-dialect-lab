@@ -12,14 +12,14 @@ Final results below come from committed aggregate evidence. A successful downloa
 |---|---|---|
 | Frozen detector tests | completed | [aggregate report](selected-detectors/README.md) |
 | Reserved VoxForge external challenge | pending | Not included |
-| Portuguese ASR and dialect conditioning | pending | Not included |
+| Portuguese ASR and dialect conditioning | completed | [aggregate report](asr-final/README.md) |
 | English translation with independent references | pending | Not included |
 
 **Frozen detector tests:** The development-selected country detector reaches account-balanced test macro-F1 0.898 (95% interval 0.781–0.978). Fine-region and broad-region closed-set F1 are 0.464 and 0.575; both fixed regional deployment policies abstain on every test clip. All 96 frozen test fits completed. These results do not establish recognition of all 30 Portuguese dialect targets or accuracy on 30 seconds of audio.
 
 **Reserved VoxForge external challenge:** Final aggregate evidence has not yet been included in this snapshot.
 
-**Portuguese ASR and dialect conditioning:** Final aggregate evidence has not yet been included in this snapshot.
+**Portuguese ASR and dialect conditioning:** Five open-model ASR candidates were measured on both DEV cohorts, followed by actual dialect-prompt controls and frozen-policy held-out comparisons. National predicted routing worsened account/label-macro normalized WER to 0.08463 versus global Whisper large-v3 0.05420 on195 clips/18 accounts; paired difference +0.03043 (95% interval +0.00487 to +0.06432). The fine-region generic Parakeet policy scored0.11991 on98 clips/13 accounts. No test-driven policy switch was made.
 
 **English translation with independent references:** Final aggregate evidence has not yet been included in this snapshot.
 
@@ -109,6 +109,8 @@ Source adaptation, hierarchical prediction and encoder tuning answer different q
 
 These are protocols and infrastructure links until their actual final quality reports are explicitly included above. A staged runtime is not a measured accuracy result.
 
+- [Five actual generic ASR candidates on both DEV cohorts](asr-development/README.md)
+- [Small-account ASR outlier and source-reference audit](data/regional-reference-audit/DIAGNOSIS.md)
 - [Downstream benchmark and conditions](../docs/downstream/benchmark.md)
 - [Native ASR quality campaign](../docs/downstream/native-quality-queue.md)
 - [Experimental selected ASR/MT runtime identities](../docs/downstream/selected-experimental-runtimes.md)
@@ -125,6 +127,8 @@ Reproduction retains exact data/checkpoint/source identities and failures. Imple
 - [Model-weight and dependency license audit](../docs/models/license-audit.md)
 - [Canonical detector report protocol](../docs/methods/final-detector-report-protocol.md)
 - [Assembler and outcome inclusion contract](../docs/reporting/USER_REPORT.md)
+- [Retained infrastructure, data and publication audits](../docs/audits/README.md)
+- [Exact completion units and copied-evidence treatment](../docs/reporting/COMPLETION_LEDGER.md)
 
 ## Reproducibility and report boundaries
 
@@ -132,10 +136,10 @@ Every scored experiment retains its source/configuration, data identity and stat
 
 This assembler reads only three whitelisted committed aggregate JSON inputs, its navigation config and optional explicitly approved aggregate outcome reports. It never scans raw experiment JSONs, opens audio/model artifacts, scores examples, refits/calibrates, reranks candidates or updates selection freezes. Local link validation checks tracked paths without loading linked research contents.
 
-Regenerate the pending skeleton:
+Regenerate this report from its committed inputs:
 
 ```sh
-PYTHONPATH=src .venv/bin/python -m ptdialect.user_report
+.venv/bin/python -m ptdialect.user_report --include-final-outcomes --outcomes configs/final-report-sections.json
 ```
 
 Final outcome inclusion requires a committed coordinator-curated section manifest plus `--include-final-outcomes --outcomes PATH`; see [assembler protocol](../docs/reporting/USER_REPORT.md). The opt-in is a workflow guard, not an assertion that a report is scientifically correct or that authorization exists independently of the coordinator.
