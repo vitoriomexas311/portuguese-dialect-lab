@@ -1,0 +1,60 @@
+{
+  "abstentions": 0,
+  "binding": {
+    "path": "results/asr-conditioning/national-detector.v2.json",
+    "sha256": "72b9307fa539def7dfcbadb6e7ce1077a396b0295e729535def9c786abdf91c1"
+  },
+  "calibration": {
+    "artifact_metadata": {
+      "T": 0.23332770813090387,
+      "claim": "empirical development fit; no out-of-sample calibration guarantee",
+      "clips": 114,
+      "fit_method": "bounded_scalar_log_temperature_speaker_weighted_nll",
+      "fit_success": true,
+      "log_T_bounds": [
+        -3.0,
+        3.0
+      ],
+      "nll_after": 0.07050478994751672,
+      "nll_before": 0.16951720496003128,
+      "nll_probability_floor": 1e-15,
+      "optimizer_message": "Solution found.",
+      "partition_requirement": "independent calibration-dev speakers; never test",
+      "regularization": 0.001,
+      "regularization_penalty": "regularization * log(T)^2",
+      "speakers": 18,
+      "used_optimized_temperature": true,
+      "weighting": "one divided by full calibration-partition clip count per speaker",
+      "zero_reference_probability_clips": 0
+    },
+    "claim": "empirical artifact calibration applied; no new-audio accuracy guarantee",
+    "status": "stored_temperature_applied",
+    "temperature": 0.23332770813090387
+  },
+  "clips": 78,
+  "code_commit": "aa90e40bcd0bcc7d7abf747fea5858e396b9c1c7",
+  "created_at": "2026-12-01T23:47:25.805841+00:00",
+  "detector_artifact_sha256": "0e786eb7d5dd8a28301798e0797a01e17b8e1317fd8f6debc5040aee8af69099",
+  "evaluation_digest": "5e84f46016c4b05a168fa054dd3537bc803b12a56b7c844c8e45f9f1ebcd7a7d",
+  "limitation": "Reuses calibration/model-selection DEV; accepted closed-set labels do not establish worldwide dialect coverage.",
+  "map_digest": "05ee0320248ba486634dc176f1a4080dd8225673e1c0fdd75a8b60e7d1219bc1",
+  "numerical_silence_clips": 0,
+  "output": ".artifacts/asr-conditioning/national-decisions.v2.json",
+  "output_sha256": "fc0636feb43e1a6a5ad9ab96969df59335922a57dd53696530890632de020cb0",
+  "schema": "audio-only-detector-map-v1",
+  "silence_rms_threshold": 1e-06,
+  "source_pins": {
+    "asr_conditioning_controller.py": "18544fd7f7e3f5ce5620d412b1729393d9e368776858a8875e3f2faddd865bac",
+    "asr_study.py": "5c22ccb1c45ed8439100885ebfebd7fd2955c476494d2ac296e8055c92fa859f",
+    "calibration.py": "2d7fc40e693f313c7150b81c3924e4d363cf48873caa48aa46150d4cdb7e1f15",
+    "downstream_comparison.py": "031ccdfc8eb9fa3262506831b05a088e234af49483a34447452f5c2d298871c0",
+    "extended_features.py": "d737ec2f6c8863464d39be436720a93517b47805d55321c8d5c6751e3c3df694",
+    "features.py": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+    "inference.py": "1b6216ea15ddee174b7b677432b2a1fa389d849139d9069e4e998511418736c6",
+    "model_variants.py": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+    "routing_study.py": "93162ee338a16d01f145791c3e18479bf5bdc67e69c3b7a207c960cbc7c6fef5",
+    "runner.py": "95d72f4f841bd60ac5d1b8f1ff661466c3ff5820bac94113a72b5e4e455625a8"
+  },
+  "threshold": 0.5750345298746693,
+  "threshold_status": "stored_empirical_threshold"
+}
