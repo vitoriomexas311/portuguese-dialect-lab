@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import shlex
 from pathlib import Path
 import subprocess
 
@@ -143,8 +144,9 @@ def generate(config='configs/user-report.json',output='results/FINAL_REPORT.md',
     lines += ['## Reproducibility and report boundaries','',
         'Every scored experiment retains its source/configuration, data identity and status. Models, source audio, restricted transcripts, reference translations and feature arrays stay outside Git. Source and weight rights are audited separately; research-restricted corpus permission does not become a permissive deployment license.','',
         'This assembler reads only three whitelisted committed aggregate JSON inputs, its navigation config and optional explicitly approved aggregate outcome reports. It never scans raw experiment JSONs, opens audio/model artifacts, scores examples, refits/calibrates, reranks candidates or updates selection freezes. Local link validation checks tracked paths without loading linked research contents.','',
-        'Regenerate the pending skeleton:','',
-        '```sh','PYTHONPATH=src .venv/bin/python -m ptdialect.user_report','```','',
+        'Regenerate this report from its committed inputs:','',
+        '```sh','.venv/bin/python -m ptdialect.user_report' +
+        (' --include-final-outcomes --outcomes '+shlex.quote(str(outcomes)) if outcomes else ''),'```','',
         'Final outcome inclusion requires a committed coordinator-curated section manifest plus `--include-final-outcomes --outcomes PATH`; see '+link('assembler protocol','docs/reporting/USER_REPORT.md')+'. The opt-in is a workflow guard, not an assertion that a report is scientifically correct or that authorization exists independently of the coordinator.','']
     output.write_text('\n'.join(lines))
     record={'schema':'user-research-report-inventory-v1','created_at':utcnow(),'generator_commit':revision(),'generator_sha256':sha(__file__),
