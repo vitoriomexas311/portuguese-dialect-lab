@@ -20,13 +20,13 @@ def main():
     plt.rcParams.update({'font.family':'DejaVu Sans','font.size':11,'svg.fonttype':'none'})
     fig,axes=plt.subplots(1,2,figsize=(12,5.9),gridspec_kw={'width_ratios':[.8,1.4]})
     axes[0].bar([0,1],[a['clips'] for a in accounts],color=['#B35806','#2166AC'])
-    axes[0].set(xticks=[0,1],xticklabels=['Anonymous account 1\n1 clip / 6 reference words','Anonymous account 2\n20 clips / 170 reference words'],ylabel='DEV clip count',ylim=(0,24),title='Unequal clips, equal account weight')
+    axes[0].set(xticks=[0,1],xticklabels=['Account 1\n1 clip\n6 reference words','Account 2\n20 clips\n170 reference words'],ylabel='DEV clip count',ylim=(0,24),title='Unequal clips, equal account weight')
     for i,a in enumerate(accounts):axes[0].text(i,a['clips']+.6,str(a['clips']),ha='center')
-    axes[0].text(.5,.94,'Each account =50% of Interior SP weight',ha='center',va='top',transform=axes[0].transAxes,fontsize=10)
+    axes[0].text(.5,.94,'Each account = 50% of Interior SP weight',ha='center',va='top',transform=axes[0].transAxes,fontsize=10)
     x=np.arange(len(models));width=.28
     for i,a in enumerate(accounts):axes[1].bar(x+(i-.5)*width,[a['models'][m]['wer'] for m in models],width=width,color=['#B35806','#2166AC'][i],label=f"Account {i+1}: {a['clips']} clip"+('s' if a['clips']>1 else ''))
     axes[1].scatter(x,[value['speaker_macro_WER'][m] for m in models],marker='D',color='black',s=28,label='Original two-account mean',zorder=4)
-    axes[1].set(xticks=x,xticklabels=names,ylabel='Original normalized WER (can exceed1)',ylim=(0,1.95),title='Original errors concentrated in one account')
+    axes[1].set(xticks=x,xticklabels=names,ylabel='Original normalized WER (can exceed 1)',ylim=(0,1.95),title='Original errors concentrated in one account')
     axes[1].tick_params(axis='x',rotation=20);axes[1].legend(frameon=False,fontsize=9,loc='upper right')
     for ax in axes:ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
     fig.suptitle('Interior SP DEV outlier: one six-word clip carries half the class weight',fontsize=14,weight='bold',y=.98)
@@ -42,7 +42,7 @@ def main():
         '| Existing model | One-clip account WER | Twenty-clip account WER | Original two-account mean |','|---|---:|---:|---:|']
     for m,name in zip(models,names):rows.append(f"| {name} | {accounts[0]['models'][m]['wer']:.4f} | {accounts[1]['models'][m]['wer']:.4f} | {value['speaker_macro_WER'][m]:.4f} |")
     rows+=['',
-        'All142 DEV audio hashes and headers passed; all142 matched source sentence text, sentence ID, contributor key, accent and variant exactly. No replacement-character, nonwhitespace-control, markup, line-break, digit or implausibly high-reference-rate flag occurred. The Interior SP source rows have2–4 upvotes and zero downvotes, which are volunteer votes rather than expert reference adjudication. These checks find no join/header/format error; they cannot establish that a recording faithfully says its supplied sentence.','',
+        'All142 DEV audio hashes and headers passed; all142 matched source sentence text, sentence ID, contributor key, accent and variant exactly. No replacement-character, nonwhitespace-control, markup, line-break, digit or declared reference-rate (>6 words/s) flag occurred. The Interior SP source rows have2–4 upvotes and zero downvotes, which are volunteer votes rather than expert reference adjudication. These checks find no join/header/format error; they cannot establish that a recording faithfully says its supplied sentence.','',
         f"The single-clip account has RMS {accounts[0]['mean_rms']:.3f}, versus mean {accounts[1]['mean_rms']:.3f} for the twenty-clip account; it is not a near-zero-volume case. Whole-class quiet/fullscale proxies and the other labels are retained in [source tables](source-tables.json). Higher amplitude is not proof of noise, clipping, multiple voices or an incorrect reference; no subjective listening/semantic adjudication was performed.",'',
         'The declared high-machine-agreement/reference-disagreement flag found zero Interior SP clips and two clips elsewhere (one Mineiro, one Carioca). Across the Interior SP class,14/21 clips have at least four exactly agreeing normalized hypotheses. Machine agreement can reflect shared errors, while model disagreement can reflect content, recording or vocabulary. Neither is ground truth. All possible examples remain private and unadjudicated; no source sentence or machine output is published.','',
         '**Disposition remains unchanged_full_benchmark.** No alternate score with the difficult clip removed is calculated. Every original model WER, selection, route, normalization and calibration remains untouched. A future Portuguese-proficient human audio/reference review would need a separately declared, versioned procedure; even a corrected future cohort would not retroactively improve these frozen results.','',

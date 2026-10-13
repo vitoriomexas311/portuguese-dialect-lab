@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import numpy as np
-from ptdialect.regional_reference_audit import dev_only,edit,agreement,dsp,source_join,validate_predictions,audit
+from ptdialect.regional_reference_audit import dev_only,edit,agreement,dsp,source_join,validate_predictions,audit,aggregate,MODELS
 
 class RegionalReferenceAuditControls(unittest.TestCase):
     def test_authorization_gate_precedes_private_plan_or_audio_access(self):
@@ -37,3 +37,16 @@ class RegionalReferenceAuditControls(unittest.TestCase):
         self.assertEqual(validate_predictions(rows,values),{'d':''})
         values[0]['reference_pt']='changed'
         with self.assertRaises(ValueError):validate_predictions(rows,values)
+
+    def test_account_macro_does_not_weight_twenty_clip_account_twenty_times(self):
+        rows=[]
+        for i in range(21):
+            error=1 if i==0 else 0
+            rows.append(dict(label='L',account='one' if i==0 else 'twenty',reference_words=1,duration=4,reference_words_per_second=.25,source=None,
+                format_flags=dict.fromkeys(['replacement_character','nonwhitespace_control','html_like_markup','line_break','has_digit','reference_rate_over_six_words_per_second'],False),
+                dsp=dict(rms=.1,peak=.2,near_fullscale_sample_fraction=0,near_zero_sample_fraction=0,quiet_20ms_frame_fraction=0,sample_rate=16000),
+                agreement=dict(mean_pairwise_word_discrepancy=0,maximum_exact_normalized_agreement=5,high_agreement_reference_disagreement=False),
+                models={m:dict(errors=error,words=1,wer=error) for m in MODELS}))
+        out=aggregate(rows)['L']
+        self.assertEqual(out['speaker_macro_WER']['medium'],.5)
+        self.assertNotAlmostEqual(out['speaker_macro_WER']['medium'],1/21)
