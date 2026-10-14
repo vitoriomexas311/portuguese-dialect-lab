@@ -13,15 +13,15 @@ Final results below come from committed aggregate evidence. A successful downloa
 | Frozen detector tests | completed | [aggregate report](selected-detectors/README.md) |
 | Reserved VoxForge external challenge | pending | Not included |
 | Portuguese ASR and dialect conditioning | completed | [aggregate report](asr-final/README.md) |
-| English translation with independent references | pending | Not included |
+| English translation with independent references | completed | [aggregate report](english-final/README.md) |
 
 **Frozen detector tests:** The development-selected country detector reaches account-balanced test macro-F1 0.898 (95% interval 0.781–0.978). Fine-region and broad-region closed-set F1 are 0.464 and 0.575; both fixed regional deployment policies abstain on every test clip. All 96 frozen test fits completed. These results do not establish recognition of all 30 Portuguese dialect targets or accuracy on 30 seconds of audio.
 
 **Reserved VoxForge external challenge:** Final aggregate evidence has not yet been included in this snapshot.
 
-**Portuguese ASR and dialect conditioning:** Five open-model ASR candidates were measured on both DEV cohorts, followed by actual dialect-prompt controls and frozen-policy held-out comparisons. National predicted routing worsened account/label-macro normalized WER to 0.08463 versus global Whisper large-v3 0.05420 on195 clips/18 accounts; paired difference +0.03043 (95% interval +0.00487 to +0.06432). The fine-region generic Parakeet policy scored0.11991 on98 clips/13 accounts. No test-driven policy switch was made.
+**Portuguese ASR and dialect conditioning:** Five open-model ASR candidates were measured on both DEV cohorts, followed by actual dialect-prompt controls and frozen-policy held-out comparisons. National predicted routing worsened account/label-macro normalized WER to 0.08463 versus global Whisper large-v3 0.05420 on 195 clips/18 accounts; paired difference +0.03043 (95% interval +0.00487 to +0.06432). The fine-region generic Parakeet policy scored 0.11991 on 98 clips/13 accounts. No test-driven policy switch was made.
 
-**English translation with independent references:** Final aggregate evidence has not yet been included in this snapshot.
+**English translation with independent references:** All three predeclared candidates completed the same 100-clip human-reference English test. DEV-selected OPUS scored chrF++ 69.43 (95% account-bootstrap interval 65.25–73.21) and BLEU 50.38. Direct Whisper scored 71.33/52.95; Qwen scored 67.85/44.51. Both primary chrF++ paired intervals against OPUS include zero; the secondary OPUS-versus-Qwen BLEU interval is positive. All 300 translations were retained with zero empty outputs. No test-based selection change was made.
 
 These statuses describe evidence included here, not live process state. No missing result is zero accuracy, and no final winner is selected from test results.
 
@@ -107,8 +107,12 @@ Source adaptation, hierarchical prediction and encoder tuning answer different q
 
 ### Transcription, dialect conditioning and English evaluation
 
-These are protocols and infrastructure links until their actual final quality reports are explicitly included above. A staged runtime is not a measured accuracy result.
+Read actual generic ASR, frozen-policy held-out results and the complete human-reference English comparison. Functional long-audio coverage is separate from reference-backed accuracy.
 
+- [Actual held-out Portuguese ASR and negative routing result](asr-final/README.md)
+- [Three actual English candidates on DEV50 and TEST100](english-final/README.md)
+- [Verified experimental end-to-end policy and commands](../docs/downstream/composite-pipeline.md)
+- [Actual continuous 65-second functional coverage](functional-pipeline/README.md)
 - [Five actual generic ASR candidates on both DEV cohorts](asr-development/README.md)
 - [Small-account ASR outlier and source-reference audit](data/regional-reference-audit/DIAGNOSIS.md)
 - [Downstream benchmark and conditions](../docs/downstream/benchmark.md)
