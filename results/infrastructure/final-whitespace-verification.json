@@ -1,0 +1,53 @@
+{
+  "created_at": "2026-12-02T02:01:03.332147+00:00",
+  "final_check": {
+    "command": [
+      "git",
+      "-c",
+      "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+      "diff",
+      "--check",
+      "93a688a..HEAD",
+      "--",
+      ".",
+      ":(exclude,glob)**/*.svg"
+    ],
+    "exit_code": 0,
+    "output_bytes": 0
+  },
+  "original_check": {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "93a688a..HEAD"
+    ],
+    "diagnostic_classification": {
+      "csv_standard_crlf": 21,
+      "generated_svg_path_attribute_spacing": 2615
+    },
+    "diagnostic_count": 2636,
+    "exit_code": 2,
+    "files": [
+      "results/external-final.v2/aggregate-source.csv",
+      "results/external-final.v2/chosen-context-separate.svg",
+      "results/external-final.v2/matched-deployment-confusion.svg",
+      "results/external-final.v2/matched-primary.svg",
+      "results/external-final.v2/paired-source.csv",
+      "results/external-final.v2/per-label-source.csv"
+    ]
+  },
+  "private_log_sha256": {
+    ".artifacts/final-delivery-checks/default-whitespace.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".artifacts/final-delivery-checks/default-whitespace.stdout": "1e9faa2a4de4a40e6f04e735db44bb7a9373ddd5588331fc6ebe1c5e1c5007b8",
+    ".artifacts/final-delivery-checks/format-aware-whitespace.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".artifacts/final-delivery-checks/format-aware-whitespace.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "quality_evaluated": false,
+  "schema": "format-aware-final-diff-check-v1",
+  "scope": "Code/Markdown/JSON/data whitespace check recognizes standard CSV CRLF and excludes generated SVG vector files. Those SVGs retain original path-attribute whitespace, SHA bindings and separate structural/visual QA. Other whitespace checks remain enabled.",
+  "source_commit": "58739be6bb41c94611cd8ffc3c3e417b80acc790",
+  "source_or_csv_or_svg_bytes_changed": false,
+  "status": "passed_source_documentation_data_scope",
+  "triage_correction": "An initial assertion that all warnings were CSV-only failed; inspection also identified three generated SVG files. Both classes are retained in this record."
+}
