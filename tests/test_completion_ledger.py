@@ -145,3 +145,27 @@ class CompletionLedgerControls(unittest.TestCase):
         item=row('results/pipelines/x/evidence/sources/preflight.json',dict(schema='offline-opus-cache-preflight-v1',status='passed'))
         self.assertEqual(item['record_role'],'metadata_copy');self.assertEqual(item['recognized_profile'],'offline-opus-cache-preflight-v1')
         self.assertFalse(item['scientific_execution_eligible'])
+
+    def test_actual_unlabeled_functional_execution_preserves_counts_without_quality(self):
+        item=row('results/functional-pipeline/fixture.json',dict(schema='functional-national-pipeline-verification-v1',
+                 status='verified_functional_only',seconds=65,actual_native_asr_calls=3,actual_native_metal_verified=True,
+                 empty_portuguese_chunks=0,empty_english_chunks=0,quality_evaluated=False,reference_accuracy_available=False,
+                 word_timestamps_validated=False,model_policy_reselected=False,bindings={'/private':'digest'},
+                 predictions=[{'portuguese':'PRIVATE_TEXT','english':'PRIVATE_TRANSLATION'}]))
+        self.assertEqual(item['category'],'functional_pipeline_verification')
+        self.assertEqual(item['record_role'],'functional_execution_verification')
+        self.assertEqual(item['status'],'verified_functional_only')
+        self.assertEqual(item['dimensions']['actual_native_asr_calls'],3);self.assertEqual(item['dimensions']['seconds'],65)
+        self.assertTrue(item['dimensions']['actual_native_metal_verified'])
+        self.assertFalse(item['dimensions']['reference_accuracy_available'])
+        self.assertEqual(item['quality_state'],'not_a_quality_measurement');self.assertFalse(item['scientific_execution_eligible'])
+        out=aggregate([item]);self.assertEqual(out['groups'][0]['record_count'],1);self.assertEqual(out['detector_configuration_statuses'],{})
+        for private in ('/private','PRIVATE_TEXT','PRIVATE_TRANSLATION'):self.assertNotIn(private,json.dumps(item))
+
+    def test_failed_functional_verification_does_not_become_completed_or_quality(self):
+        item=row('results/functional-pipeline/failed.json',dict(schema='functional-national-pipeline-verification-v1',
+                 status='failed_functional_verification',quality_evaluated=False,error='private runtime detail'))
+        self.assertEqual(item['status'],'failed_functional_verification')
+        self.assertEqual(item['quality_state'],'not_a_quality_measurement');self.assertFalse(item['scientific_execution_eligible'])
+        self.assertNotIn('actual_native_asr_calls',item['dimensions'])
+        self.assertNotIn('private runtime detail',json.dumps(item))
