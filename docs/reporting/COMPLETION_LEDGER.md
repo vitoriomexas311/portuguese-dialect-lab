@@ -12,6 +12,22 @@ Counts are grouped by **namespace+category+producer profile**, preserving exact 
 
 Measured-quality fields are **producer-reported claims**, not independently verified quality. Recognize actual scored fields/flags where each writer defines them, retain explicit unscored smoke/preparation and do not infer success from filenames. English TEST records report selected/comparator recipe count separately from the single cohort-evaluation record. A partial/failed record cannot claim completed recipe quality even if some nested results exist. Test suites and functional behavior are implementation evidence, not speech accuracy.
 
+### Offline/tokenizer repair evidence
+
+These exact additional schemas are explicitly registered, so actual interface diagnostics are not mistaken for English-quality studies or left with silently inferred semantics:
+
+| Producer schema | Category / role | Evidence unit |
+|---|---|---|
+| `current-core-verification-v1` | Core tests / implementation control | One producer verification record; reported test counts remain implementation evidence. |
+| `offline-opus-cache-preflight-v1` | Runtime preflight | Cache/tokenizer/identity check; no translation quality. |
+| `english-offline-loader-transition-v1` | Prospective runtime transition | Source/parity/provenance declaration; not another model execution. |
+| `mlx-mt-tokenizer-container-diagnosis-v1` | Runtime diagnostic | Interface diagnosis; `reproduced` is retained as the exact status. |
+| `mlx-mt-tokenizer-flat-list-preflight-v1` | Runtime preflight | Token/container compatibility check; not English quality. |
+| `mlx-mt-functional-generation-smoke-v1` | Synthetic functional smoke | One bounded execution record, not a corpus-reference evaluation. Two requested/completed synthetic strings are scalar workload counts, not two methods or quality runs. |
+| `english-mlx-tokenizer-transition-v1` | Prospective runtime transition | Exact recipe/parity/source transition; no new family or accuracy claim. |
+
+All seven profiles are ineligible for scientific execution counts and explicitly have nonquality semantics, even when their raw status says `completed` or `passed`. Original failure reports remain in their existing actual-English schema/status category; the later repair does not erase or convert them. A future unregistered version remains explicitly unclassified. The copy-precedence rule below also applies to these schemas. Only safe top-level synthetic workload/access flags are exported; nested generated strings, references and private paths remain excluded. This profile extension runs fixtures only and does not authorize the final actual census.
+
 ## Dependence and duplication
 
 Exported `results/**/evidence/sources/**` objects are **copied public metadata**, with precedence over the payload's execution schema. The ledger preserves their declared schema, recognized payload profile, status and code/source commit, while changing their category/role to `copied_public_metadata`/`metadata_copy`. They have no additional scored-recipe claim and are ineligible for scientific execution counts. An unknown copied schema remains explicitly unclassified at payload level; a copy location does not certify its scientific meaning. Exact byte-duplicate disclosure still links a copy to its original when both are committed. Similar-looking names outside the exact directory components do not trigger this rule.
