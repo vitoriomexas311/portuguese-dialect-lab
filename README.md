@@ -4,12 +4,13 @@ Research into **Portuguese dialect detection first**, Portuguese transcription s
 
 The worldwide inventory has 30 operational research targets. **It does not establish detection of all 30 dialects:** no exact regional inventory target currently meets the primary data gate. Four have exploratory data; 26 remain unsupported. The national pt-BR/pt-PT benchmark and broad regional categories are separate tasks. Audio is volunteered read speech, with corpus self-report labels and contributor accounts rather than independently adjudicated dialects and verified unique people.
 
-Start with the [research handoff and current report status](results/FINAL_REPORT.md). Frozen detector, Portuguese ASR and English results are available. Country routing worsened held-out account/label-macro normalized word error to 8.46%, versus 5.42% for global Whisper large-v3; the fine-region generic Parakeet policy scored 11.99%. The DEV-selected OPUS English cascade scored chrF++ 69.43 and BLEU 50.38 on 100 human-reference test clips; direct Whisper scored 71.33/52.95, with an inconclusive paired chrF++ difference. The reserved external-source dialect evaluation remains underway.
+Start with the [research handoff and results](results/FINAL_REPORT.md). Frozen detector, external-source, Portuguese ASR and English evaluations are complete. The chosen country detector scored test macro-F1 0.898 and external macro-F1 0.930; the external Portuguese side has only two accounts. Country routing worsened held-out account/label-macro normalized word error to 8.46%, versus 5.42% for global Whisper large-v3; the fine-region generic Parakeet policy scored 11.99%. The DEV-selected OPUS English cascade scored chrF++ 69.43 and BLEU 50.38 on 100 human-reference test clips; direct Whisper scored 71.33/52.95, with an inconclusive paired chrF++ difference.
 
 | Read next | What it answers |
 |---|---|
 | [Selected detector test results](results/selected-detectors/README.md) | How well do the fixed country and regional models generalize, and when do they abstain? |
 | [All frozen detector figures](results/final-detectors/INDEX.md) | Compare the fixed methods by task, audio cap and label budget. |
+| [Reserved external source test](results/external-final.v2/README.md) | Inspect whole-cohort transfer, all three matched-budget finalists and the two-account PT limitation. |
 | [Actual held-out ASR and routing](results/asr-final/README.md) | Did dialect prompting/routing improve transcription after development selection? |
 | [Five generic ASR candidates](results/asr-development/README.md) | Compare actual development transcription quality on both cohorts. |
 | [Actual English comparison](results/english-final/README.md) | Compare three fixed methods on 50 DEV and 100 human-reference test clips. |
@@ -26,7 +27,7 @@ Start with the [research handoff and current report status](results/FINAL_REPORT
 | [Overseas source audit](docs/data/OVERSEAS_COVERAGE.md) | What blocks African/Asian Portuguese benchmark acquisition? |
 | [Reproduction and environment](docs/REPRODUCE.md) | How are code, data, model identities, tests and failures reproduced? |
 
-The active campaign is on [`codex/research-001`](https://github.com/vitoriomexas311/portuguese-dialect-lab/tree/codex/research-001), under the [declared 12-hour protocol](docs/CAMPAIGN.md). Repeated seeds, training budgets, shared test data and 72 simulated acquisition runs do not become independent methods or new human annotations. All outcomes are retained; no worldwide optimum is claimed.
+The bounded campaign is on [`codex/research-001`](https://github.com/vitoriomexas311/portuguese-dialect-lab/tree/codex/research-001), under the [protocol allowing up to 12 hours](docs/CAMPAIGN.md). Repeated seeds, training budgets, shared test data and 72 simulated acquisition runs do not become independent methods or new human annotations. All outcomes are retained; no worldwide optimum is claimed.
 
 Upstream foundation-model pretraining membership is **unaudited**. Local
 speaker/session/hash isolation controls our own classifier/adaptation splits;

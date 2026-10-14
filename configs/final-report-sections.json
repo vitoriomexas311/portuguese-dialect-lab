@@ -1,5 +1,5 @@
 {
-  "approval_context": "Coordinator assembly within the authorized campaign after frozen detector, actual held-out Portuguese ASR and human-reference English evaluations. The external-source section awaits its completed evidence.",
+  "approval_context": "Coordinator assembly of completed scientific evaluations within the authorized bounded campaign: frozen detector grid, reserved source challenge, held-out Portuguese ASR and human-reference English. All choices remain DEV-frozen; no test or external reselection.",
   "schema": "approved-final-report-sections-v1",
   "sections": {
     "asr": {
@@ -28,6 +28,15 @@
       "markdown_sha256": "3cd22eddb8fb33426a247ad4eb80a6df18587f6b7cfccb7169127630c9f6b9d4",
       "status": "completed",
       "summary": "All three predeclared candidates completed the same 100-clip human-reference English test. DEV-selected OPUS scored chrF++ 69.43 (95% account-bootstrap interval 65.25–73.21) and BLEU 50.38. Direct Whisper scored 71.33/52.95; Qwen scored 67.85/44.51. Both primary chrF++ paired intervals against OPUS include zero; the secondary OPUS-versus-Qwen BLEU interval is positive. All 300 translations were retained with zero empty outputs. No test-based selection change was made."
+    },
+    "external": {
+      "evidence_json": "results/external-final.v2/report.json",
+      "evidence_schema": "external-national-comparison-report-v1",
+      "evidence_sha256": "ddc0263413773977476e47b42a41ffb633179aadf7d50a93a403b3c099db6e65",
+      "markdown_path": "results/external-final.v2/README.md",
+      "markdown_sha256": "e4a28f7da8af4d0ce172b9869b07396bdd32763f6196fb7df7a8aaaa6ff9de70",
+      "status": "completed",
+      "summary": "The chosen full-budget D38 detector completed all 830 reserved VoxForge clips/92 source accounts: closed macro-F1 0.92955 (95% account interval 0.85418–1.00000), deployed F1 0.94072, coverage 0.99783. Only two accounts are pt-PT. A separate strict cached comparison of all three original finalists at the same 0.8 budget scored D38 0.94225, D34 0.75912 and D11 0.83926; both predeclared D38 paired F1 intervals are positive on this cohort. No refit, recalibration or external model promotion occurred. The full-budget context is not pooled with the matched-budget contrast."
     }
   }
 }
