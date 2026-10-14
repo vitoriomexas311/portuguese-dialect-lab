@@ -1,0 +1,87 @@
+{
+  "schema": "english-final-render-attempt-v1",
+  "status": "failed_schema_before_output",
+  "attempt": 1,
+  "recorded_at": "2026-12-02T01:17:22.886266+00:00",
+  "code_commit": "851a4e0da0de339ac1be2ea30a8df2d7b52dbc1a",
+  "exit_code": 1,
+  "log_path": ".artifacts/reporting/english-final-render-attempt1.log",
+  "log_sha256": "eaa19145cb0d5e9c2407cb246527f1b145edc113b8e7b36fd9117d58710d1644",
+  "inputs": [
+    {
+      "path": "results/conditional-english/opus-dev.v3.json",
+      "sha256": "95483da72875bf9c5abc18b546c42153df3b1d7014db9c9fd99e91db0db6a5a6"
+    },
+    {
+      "path": "results/conditional-english/mlx-dev.v3.json",
+      "sha256": "273b9c1061493e2969cabcf378b0a7ce84d9d5695f491f0bfddf651368d3dc83"
+    },
+    {
+      "path": "results/conditional-english/direct-dev.v3.json",
+      "sha256": "58750bca233f69560db0e38b21d5644cf03829af25d1abd4c2e2bca96a7f8b44"
+    },
+    {
+      "path": "results/conditional-english/all100.v3.json",
+      "sha256": "c0ae145a09ff5e799efe91bcbb931576ea4d76e0d61d81acc636a34dee9616ab"
+    }
+  ],
+  "output_directory_created": false,
+  "source_edits": false,
+  "model_or_policy_changed": false,
+  "models_or_private_prediction_or_audio_reads": false,
+  "generic_bootstrap_repeated": false,
+  "error": "Observed conditional English test cohort differs",
+  "mismatch": {
+    "kind": "renderer_full_dictionary_equality_rejects_legitimate_frozen_lineage_keys",
+    "observed_descriptor_keys": [
+      "benchmark_identity",
+      "contributor_groups",
+      "duration_max_seconds",
+      "duration_min_seconds",
+      "english_provenance_complete",
+      "english_reference_complete",
+      "native_ordered_id_digest",
+      "pt_reference_complete",
+      "rows",
+      "sorted_id_digest",
+      "split_counts",
+      "study_identity"
+    ],
+    "frozen_descriptor_keys": [
+      "benchmark_identity",
+      "contributor_groups",
+      "duration_max_seconds",
+      "duration_min_seconds",
+      "english_provenance_complete",
+      "english_reference_complete",
+      "native_ordered_id_digest",
+      "ordered_id_digest",
+      "pt_reference_complete",
+      "rows",
+      "selection",
+      "sorted_id_digest",
+      "split_counts",
+      "study_identity"
+    ],
+    "frozen_only_keys": [
+      "ordered_id_digest",
+      "selection"
+    ],
+    "matching_shared_descriptor_fields": [
+      "benchmark_identity",
+      "contributor_groups",
+      "duration_max_seconds",
+      "duration_min_seconds",
+      "english_provenance_complete",
+      "english_reference_complete",
+      "native_ordered_id_digest",
+      "pt_reference_complete",
+      "rows",
+      "sorted_id_digest",
+      "split_counts",
+      "study_identity"
+    ],
+    "mismatching_shared_descriptor_fields": [],
+    "interpretation": "All12 real runtime descriptor fields match; frozen aggregate additionally records ordered_id_digest and selection lineage. No source cohort, score, runtime or policy mismatch found."
+  }
+}
