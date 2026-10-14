@@ -1,0 +1,244 @@
+{
+  "audio_or_model_artifacts_opened": false,
+  "code_commit": "6bf3e41d4b6025f39d7976b98c90c3988befdbcb",
+  "created_at": "2026-12-02T01:22:13.494078+00:00",
+  "english_sections": [
+    {
+      "asr_scope": "Actual conditional ASR policy; generic fallback allowed",
+      "candidates": [
+        {
+          "chrf_plus_plus": 73.69791637254835,
+          "intervals": {},
+          "name": "opusmt",
+          "private_prediction_bindings": {
+            "dev": {
+              "path": ".artifacts/conditional-english-dev/4140a0039f4648ecaf48a5c400957e9b/predictions.jsonl",
+              "sha256": "dfb8edcf7580bd1b73d7fadf5357ba757d8b2028f63cbb77a88a8b6a1cedb654"
+            }
+          },
+          "recipe_id": "20d706491d1346e2a5756c6d67d24ac6523a20b562212eac831a676d343c471b",
+          "runtime_snapshot_digest": "eefdd5cddce82b41fae67103caab0db9ce98a35f5e297205887c15e1573dd54f",
+          "sacrebleu": 56.35719487740975,
+          "source_report": {
+            "path": "results/conditional-english/opus-dev.v3.json",
+            "sha256": "95483da72875bf9c5abc18b546c42153df3b1d7014db9c9fd99e91db0db6a5a6"
+          }
+        },
+        {
+          "chrf_plus_plus": 67.12295076262086,
+          "intervals": {},
+          "name": "Qwen3 text MT",
+          "private_prediction_bindings": {
+            "dev": {
+              "path": ".artifacts/conditional-english-dev/3afeb8eff8c34aeaac01d1074c6417fb/predictions.jsonl",
+              "sha256": "36a2d2bf9cc69681e167e90949f205059e6d5cf9e813af423e158515ee18d9f0"
+            }
+          },
+          "recipe_id": "ea8103b1d41e1567d169264b5d47d015a618e5fb7084dd4664fed5a4676f02db",
+          "runtime_snapshot_digest": "9ec3d1384a94223232d0f48c502a2db55663a647cce6ee62f2e4c20f2a5c1ecf",
+          "sacrebleu": 44.617840900288925,
+          "source_report": {
+            "path": "results/conditional-english/mlx-dev.v3.json",
+            "sha256": "273b9c1061493e2969cabcf378b0a7ce84d9d5695f491f0bfddf651368d3dc83"
+          }
+        },
+        {
+          "chrf_plus_plus": 73.05757779890152,
+          "intervals": {},
+          "name": "Whisper large-v3 direct ST",
+          "private_prediction_bindings": {
+            "dev": {
+              "path": ".artifacts/conditional-english-dev/d78b95c20d514e66860b95021eac9f47/predictions.jsonl",
+              "sha256": "5326ae19d1e18f287a44767a4e948fb6bba6c6538ba5852c287b8fb92db0ff54"
+            }
+          },
+          "recipe_id": "9b9e69fb189929eccd97abd0795bb8366eed601b1bfef1d6c7d8b62573a78755",
+          "runtime_snapshot_digest": "80a418a79cc18133675bd906e82b16f73eb851408025313fa87b153e5acaffb9",
+          "sacrebleu": 55.714595474914326,
+          "source_report": {
+            "path": "results/conditional-english/direct-dev.v3.json",
+            "sha256": "58750bca233f69560db0e38b21d5644cf03829af25d1abd4c2e2bca96a7f8b44"
+          }
+        }
+      ],
+      "cohort": {
+        "benchmark_identity": "b18c26847d0141fdf4f6264c350552800fdbe112b8fdfb1c5e0d09d0c28b27a2",
+        "contributor_groups": 50,
+        "duration_max_seconds": 8.045625,
+        "duration_min_seconds": 3.389625,
+        "english_provenance_complete": 50,
+        "english_reference_complete": 50,
+        "native_ordered_id_digest": "a1930ba820b79e5ed32d26ce67c7e0af90b92d7c50b65e76e3ab935962736fa9",
+        "pt_reference_complete": 50,
+        "rows": 50,
+        "sorted_id_digest": "0745333d0b67597adf123eea56e541a6a5eb9a7fcf7433a98e6e5de4f754ee48",
+        "split_counts": {
+          "dev": 50
+        },
+        "study_identity": "973ad5120106cfee032ad25ad2159e2dad0cc64b03fbddeadfa7a3fe22735e16"
+      },
+      "group_id": "a60e2c8977608644",
+      "interpretation": "Actual same conditional ASR policy executes on all DEV50 speech before English, including generic fallback for abstained/unsupported decisions; this does not prove every utterance was prompted/rerouted. English scores reuse DEV selection data. No selection is performed here.",
+      "kind": "conditional_english_dev",
+      "paired": {},
+      "selected_recipe_id": null,
+      "split": "dev"
+    },
+    {
+      "asr_scope": "Actual conditional ASR policy; generic fallback allowed",
+      "candidates": [
+        {
+          "chrf_plus_plus": 69.4251254270916,
+          "intervals": {
+            "chrf_plus_plus": {
+              "high": 73.21231715285248,
+              "low": 65.24687301985747,
+              "resamples": 1000,
+              "seed": 42,
+              "unit": "speaker"
+            },
+            "sacrebleu": {
+              "high": 56.2729018001326,
+              "low": 44.62921724420321,
+              "resamples": 1000,
+              "seed": 42,
+              "unit": "speaker"
+            }
+          },
+          "is_frozen_selected": true,
+          "name": "opusmt",
+          "recipe_id": "20d706491d1346e2a5756c6d67d24ac6523a20b562212eac831a676d343c471b",
+          "runtime_snapshot_digest": "eefdd5cddce82b41fae67103caab0db9ce98a35f5e297205887c15e1573dd54f",
+          "sacrebleu": 50.38338940972982,
+          "source_report": {
+            "path": "results/conditional-english/all100.v3.json",
+            "sha256": "c0ae145a09ff5e799efe91bcbb931576ea4d76e0d61d81acc636a34dee9616ab"
+          }
+        },
+        {
+          "chrf_plus_plus": 67.85304366049199,
+          "intervals": {},
+          "is_frozen_selected": false,
+          "name": "Qwen3 text MT",
+          "recipe_id": "ea8103b1d41e1567d169264b5d47d015a618e5fb7084dd4664fed5a4676f02db",
+          "runtime_snapshot_digest": "9ec3d1384a94223232d0f48c502a2db55663a647cce6ee62f2e4c20f2a5c1ecf",
+          "sacrebleu": 44.5098098597947,
+          "source_report": {
+            "path": "results/conditional-english/all100.v3.json",
+            "sha256": "c0ae145a09ff5e799efe91bcbb931576ea4d76e0d61d81acc636a34dee9616ab"
+          }
+        },
+        {
+          "chrf_plus_plus": 71.3306708322001,
+          "intervals": {},
+          "is_frozen_selected": false,
+          "name": "Whisper large-v3 direct ST",
+          "recipe_id": "9b9e69fb189929eccd97abd0795bb8366eed601b1bfef1d6c7d8b62573a78755",
+          "runtime_snapshot_digest": "80a418a79cc18133675bd906e82b16f73eb851408025313fa87b153e5acaffb9",
+          "sacrebleu": 52.950085870045235,
+          "source_report": {
+            "path": "results/conditional-english/all100.v3.json",
+            "sha256": "c0ae145a09ff5e799efe91bcbb931576ea4d76e0d61d81acc636a34dee9616ab"
+          }
+        }
+      ],
+      "cohort": {
+        "benchmark_identity": "1b72e076c7ba1ff8aecc84396cda0e668e7741cb258fed859c4dfd3fe7988b84",
+        "contributor_groups": 100,
+        "duration_max_seconds": 9.269625,
+        "duration_min_seconds": 3.029625,
+        "english_provenance_complete": 100,
+        "english_reference_complete": 100,
+        "native_ordered_id_digest": "c1d3525e4c7d1e41d3d396c835c2c8a0fe4e38cf621197f153bb1526d8893ed3",
+        "pt_reference_complete": 100,
+        "rows": 100,
+        "sorted_id_digest": "cd9352452b66444e984202e5c29888c4ef4b4ec176ef2ae6257da3211734ea1f",
+        "split_counts": {
+          "test": 100
+        },
+        "study_identity": "4ceb4384800b3fb7a018dcf90527830629bc11142bdc7a0f24ac2bc6ca90d9c1"
+      },
+      "cohort_provenance": "Observed report exactly matches frozen custody",
+      "group_id": "e01be99ae711a8fb",
+      "interpretation": "Frozen conditional-ASR/English policy executes on all100 human-reference utterances with allowed generic fallback. The policy execution flag does not prove every utterance received a prompt/alternate route; generic-policy English evidence cannot substitute.",
+      "kind": "conditional_english_test",
+      "paired": {
+        "9b9e69fb189929eccd97abd0795bb8366eed601b1bfef1d6c7d8b62573a78755": {
+          "chrf_plus_plus": {
+            "a": 69.4251254270916,
+            "a_minus_b": -1.905545405108498,
+            "b": 71.3306708322001,
+            "high": 0.9234758572283356,
+            "low": -4.684682108062398,
+            "resamples": 1000,
+            "seed": 42,
+            "unit": "speaker"
+          },
+          "sacrebleu": {
+            "a": 50.38338940972982,
+            "a_minus_b": -2.5666964603154128,
+            "b": 52.950085870045235,
+            "high": 1.968657965677091,
+            "low": -7.102926809917487,
+            "resamples": 1000,
+            "seed": 42,
+            "unit": "speaker"
+          }
+        },
+        "ea8103b1d41e1567d169264b5d47d015a618e5fb7084dd4664fed5a4676f02db": {
+          "chrf_plus_plus": {
+            "a": 69.4251254270916,
+            "a_minus_b": 1.5720817665996094,
+            "b": 67.85304366049199,
+            "high": 4.301101778455682,
+            "low": -0.9004754604829294,
+            "resamples": 1000,
+            "seed": 42,
+            "unit": "speaker"
+          },
+          "sacrebleu": {
+            "a": 50.38338940972982,
+            "a_minus_b": 5.873579549935123,
+            "b": 44.5098098597947,
+            "high": 10.137650765538044,
+            "low": 1.8581616789007627,
+            "resamples": 1000,
+            "seed": 42,
+            "unit": "speaker"
+          }
+        }
+      },
+      "private_prediction_bindings": {
+        "20d706491d1346e2a5756c6d67d24ac6523a20b562212eac831a676d343c471b": {
+          "path": ".artifacts/conditional-english-test/e6078b4e85a34fe88bb539f91d15518a/20d706491d1346e2a5756c6d67d24ac6523a20b562212eac831a676d343c471b.jsonl",
+          "sha256": "b34077a43f56b9c476284b7c3dd1115c44d0aefd0356bd10e401c057b0d58b0c"
+        },
+        "9b9e69fb189929eccd97abd0795bb8366eed601b1bfef1d6c7d8b62573a78755": {
+          "path": ".artifacts/conditional-english-test/e6078b4e85a34fe88bb539f91d15518a/9b9e69fb189929eccd97abd0795bb8366eed601b1bfef1d6c7d8b62573a78755.jsonl",
+          "sha256": "75f83cec4ea2f4d94be08fbe72ca0e771ad358902097b2695bd4ffb0a55dcf06"
+        },
+        "ea8103b1d41e1567d169264b5d47d015a618e5fb7084dd4664fed5a4676f02db": {
+          "path": ".artifacts/conditional-english-test/e6078b4e85a34fe88bb539f91d15518a/ea8103b1d41e1567d169264b5d47d015a618e5fb7084dd4664fed5a4676f02db.jsonl",
+          "sha256": "e8a725cc5e2f8389c0a304cef2836da359c5879e7d2c4b44f780ba5948c7daa1"
+        }
+      },
+      "selected_recipe_id": "20d706491d1346e2a5756c6d67d24ac6523a20b562212eac831a676d343c471b",
+      "source_selection": {
+        "path": "results/conditional-english/selection.v3.json",
+        "sha256": "de433da5fec6d2bbdfc979cde6dcd78650a0c60b69227ce9dd95b2c82e5da76a"
+      },
+      "split": "test"
+    }
+  ],
+  "model_jobs_executed": false,
+  "new_model_selection": false,
+  "private_predictions_opened": false,
+  "renderer_source_sha256": "94b79eb3d65c5f01b8139223ed7bcd528f2de22c65850ff103cd8c6166263d8b",
+  "routing_sections": [],
+  "schema": "aggregate-downstream-report-v1",
+  "sections": [],
+  "selected_asr_sections": [],
+  "unprovided_sections": [
+    "Selected-policy held-out ASR not supplied; no pending quality numbers invented."
+  ]
+}
