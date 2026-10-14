@@ -15,7 +15,7 @@ class Tokenizer:
     def __init__(self): self.requests=[]
     def apply_chat_template(self, messages, **kwargs):
         self.requests.append((messages,kwargs))
-        return [1,2,3]
+        return [1,2,3] if kwargs.get('return_dict') is False else {'input_ids':[1,2,3]}
 
 
 class Backend:
@@ -58,7 +58,7 @@ class WorkerControls(unittest.TestCase):
             self.assertEqual([m['role'] for m in messages],['system','user'])
             self.assertEqual(messages[0]['content'],worker.SYSTEM_PROMPT)
             self.assertEqual(json.loads(messages[1]['content'].split('\n',1)[1]),source)
-            self.assertEqual(kwargs,dict(tokenize=True,add_generation_prompt=True))
+            self.assertEqual(kwargs,dict(tokenize=True,add_generation_prompt=True,return_dict=False))
         self.assertNotIn('reference',json.dumps(self.tokenizer.requests))
 
     def test_pin_failure_precedes_tokenizer_and_neural_load(self):

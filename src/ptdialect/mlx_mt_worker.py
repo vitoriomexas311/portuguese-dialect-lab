@@ -57,7 +57,7 @@ def prepare_prompts(items, tokenizer):
         if not text.strip():
             prepared.append(None)
             continue
-        tokens = tokenizer.apply_chat_template(messages(text), tokenize=True, add_generation_prompt=True)
+        tokens = tokenizer.apply_chat_template(messages(text), tokenize=True, add_generation_prompt=True, return_dict=False)
         if not isinstance(tokens, list) or any(not isinstance(t, int) for t in tokens):
             raise ValueError('Tokenizer must return one flat integer token list')
         if len(tokens) > MAX_INPUT_TOKENS:

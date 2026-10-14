@@ -67,7 +67,7 @@ class MLXTranslationAdapter:
 
     def __init__(self, *, model_evidence='results/infrastructure/qwen3-mt-staged.json',
                  environment_evidence='results/infrastructure/mlx-mt-environment.json',
-                 experiment='configs/qwen3-mt-experiment.v1.json',
+                 experiment='configs/qwen3-mt-experiment.v2.json',
                  evidence_root='.artifacts/mlx-mt', timeout_seconds=300):
         if isinstance(timeout_seconds, bool) or not isinstance(timeout_seconds, int) or not 1 <= timeout_seconds <= 3600:
             raise ValueError('Explicit batch wall budget must be an integer from 1 to 3600 seconds; probe default 300')
