@@ -1,0 +1,15 @@
+# Actual English render QA
+
+**Passed:** all three PNGs inspected at full resolution; all three SVGs parsed with valid view boxes; six aggregate CSV rows and four paired CSV rows exactly joined to the committed scientific reports. No source score, frozen recipe, cohort, runtime identity, selection or prediction file was changed.
+
+The [machine-readable receipt](../infrastructure/english-final-render-qa.json) contains source/output SHA256 values, image dimensions, row joins, runtime observations and execution scope. The installed ROOT `.venv` was used without `PYTHONPATH` or `PYTHONHOME`. No model jobs, audio/model artifacts, private prediction contents, generic ASR reruns or new bootstraps were needed.
+
+The actual inputs were the four committed `results/conditional-english/{opus-dev,mlx-dev,direct-dev,all100}.v3.json` reports. Their historical bound source/scorer/runtime identities remain valid; the reporter does not demand that historical producer sources equal today's checkout. Source tables distinguish DEV 50 / accounts 50 from TEST 100 / accounts 100, and every TEST candidate uses exactly the same cohort.
+
+Visual checks found readable titles, axes, candidate labels, selected-only marginal error bars and four correctly oriented paired intervals. Full images are 1885×784 pixels. The paired title's “1000-speaker” shorthand is clarified in the README: 1000 bootstrap resamples of 100 contributor-account groups. Saved paired intervals are reused without reading private inputs or recomputing quality. Two chrF++ intervals cross zero; the positive OPUS-minus-MLX BLEU interval is reported as metric-specific evidence, not universal superiority or a new selection rule.
+
+OPUS remains the committed DEV choice despite Direct ST's higher TEST point estimate. TEST 100 retains all three candidates' 100 outputs with zero empty translations. MLX's two fixed 50-string batches/two loads/zero observed cap hits and OPUS's unobservable cap stopping reason were checked against public runtime metadata. Conditional ASR allows generic fallback. Direct ST translates audio directly. The shared ASR WER belongs to this 100-clip cohort and is not directly compared with the 195-clip national ASR test.
+
+Attempt 1 is preserved at commit `ccb5841` and its separate receipt. Its schema failure preceded output creation: all 12 observed descriptor values matched custody, but custody additionally contained known lineage keys `ordered_id_digest` and `selection`. Renderer-only fix `a8771c2` (ROOT `6bf3e41`) accepts only those known extras and still rejects missing/mismatched required fields and unknown extras. ROOT's correct discovery invocation passed 19 downstream controls. Attempt 2 produced the complete validated output with an empty log; its original tool exit-code return was not retained across context compaction, so the receipt records that field as null rather than inventing it.
+
+Public exports contain aggregate metrics, cohort digests and path/SHA bindings, without raw text, audio or per-utterance/account identifiers. Privacy-key checks passed for source JSON and both CSVs. Upstream pretraining membership remains unaudited.
