@@ -101,10 +101,10 @@ Root's additive outer stage wrapper can supervise each allocated scientific comm
 The factory reads the actual NATIONAL generic plan and actual policy freeze. `specs` obtains typed MLX MT pins from **metadata-only** `MLXTranslationAdapter.identity`, closes it, uses the fixed OPUS revision, and takes direct-ST from the already chosen NATIONAL best Whisper. It never resolves English winners or loads neural weights. Commit specs and their preparation audit, then create and commit recipes:
 
 ```sh
-$PT_PY -m ptdialect.english_recipe_factory specs "$PT_NPLAN" configs/english-national-specs.v2
+$PT_PY -m ptdialect.english_recipe_factory specs "$PT_NPLAN" configs/english-national-specs.v3
 # Commit exactly this new directory before recipes.
 $PT_PY -m ptdialect.english_recipe_factory recipes "$PT_NPLAN" "$PT_POLICY" \
-  configs/english-national-specs.v2 configs/english-national-recipes.v2
+  configs/english-national-specs.v3 configs/english-national-recipes.v3
 ```
 
 `recipes/preparation.json` records whether to use the existing generic `sealed_english` controller or the separate conditional `policy_evaluation` controller. Both branches preserve the predeclared [NATIONAL three-mechanism protocol](../../configs/english-comparison-protocol.v1.json). Direct ST still requires the Portuguese transcript separately because this is a dual-output pipeline, not a direct-ST-only latency comparison.
@@ -114,9 +114,9 @@ $PT_PY -m ptdialect.english_recipe_factory recipes "$PT_NPLAN" "$PT_POLICY" \
 Use the unchanged generic bridge. Commit each actual DEV report. Freeze all three actual candidates with all three as explicit TEST comparators, then commit that selection before TEST:
 
 ```sh
-$PT_PY -m ptdialect.sealed_english dev configs/english-national-recipes.v2/opus.json results/english-dev/opus.v1.json
-$PT_PY -m ptdialect.sealed_english dev configs/english-national-recipes.v2/mlx.json results/english-dev/mlx.v1.json
-$PT_PY -m ptdialect.sealed_english dev configs/english-national-recipes.v2/direct.json results/english-dev/direct.v1.json
+$PT_PY -m ptdialect.sealed_english dev configs/english-national-recipes.v3/opus.json results/english-dev/opus.v1.json
+$PT_PY -m ptdialect.sealed_english dev configs/english-national-recipes.v3/mlx.json results/english-dev/mlx.v1.json
+$PT_PY -m ptdialect.sealed_english dev configs/english-national-recipes.v3/direct.json results/english-dev/direct.v1.json
 $PT_PY -m ptdialect.sealed_english freeze results/english-dev/opus.v1.json results/english-dev/mlx.v1.json \
   results/english-dev/direct.v1.json --output results/english-selection.v1.json \
   --baseline-reports results/english-dev/opus.v1.json results/english-dev/mlx.v1.json results/english-dev/direct.v1.json
@@ -128,26 +128,28 @@ $PT_PY -m ptdialect.sealed_english test results/english-selection.v1.json result
 Generic English scores cannot validate this branch. Prepare and commit the three-recipe conditional comparison; its printed/stored recipe IDs are hashes of each canonical English mechanism. Inspect `recipes` keys in the comparison JSON and substitute the three matching IDs below; these are identities, not scores.
 
 ```sh
-$PT_PY -m ptdialect.policy_evaluation prepare-english-plan configs/english-national-recipes.v2/opus.json \
-  configs/english-national-recipes.v2/mlx.json configs/english-national-recipes.v2/direct.json \
-  --output results/conditional-english/comparison.v2.json
+$PT_PY -m ptdialect.policy_evaluation prepare-english-plan configs/english-national-recipes.v3/opus.json \
+  configs/english-national-recipes.v3/mlx.json configs/english-national-recipes.v3/direct.json \
+  --output results/conditional-english/comparison.v3.json
 # Commit comparison. First decode actual conditional Portuguese once with OPUS.
-$PT_PY -m ptdialect.policy_evaluation english-dev results/conditional-english/comparison.v2.json OPUS_RECIPE_ID \
-  results/conditional-english/opus-dev.v2.json --allocated-model
+$PT_PY -m ptdialect.policy_evaluation english-dev results/conditional-english/comparison.v3.json OPUS_RECIPE_ID \
+  results/conditional-english/opus-dev.v3.json --allocated-model
 # Commit the actual OPUS DEV report before ASR reuse in the next two jobs.
-$PT_PY -m ptdialect.policy_evaluation english-dev results/conditional-english/comparison.v2.json MLX_RECIPE_ID \
-  results/conditional-english/mlx-dev.v2.json --allocated-model --reuse-asr-from results/conditional-english/opus-dev.v2.json
-$PT_PY -m ptdialect.policy_evaluation english-dev results/conditional-english/comparison.v2.json DIRECT_RECIPE_ID \
-  results/conditional-english/direct-dev.v2.json --allocated-model --reuse-asr-from results/conditional-english/opus-dev.v2.json
+$PT_PY -m ptdialect.policy_evaluation english-dev results/conditional-english/comparison.v3.json MLX_RECIPE_ID \
+  results/conditional-english/mlx-dev.v3.json --allocated-model --reuse-asr-from results/conditional-english/opus-dev.v3.json
+$PT_PY -m ptdialect.policy_evaluation english-dev results/conditional-english/comparison.v3.json DIRECT_RECIPE_ID \
+  results/conditional-english/direct-dev.v3.json --allocated-model --reuse-asr-from results/conditional-english/opus-dev.v3.json
 # Commit all three reports. All methods must finish; no subset freeze is allowed.
-$PT_PY -m ptdialect.policy_evaluation freeze-english results/conditional-english/comparison.v2.json \
-  results/conditional-english/opus-dev.v2.json results/conditional-english/mlx-dev.v2.json \
-  results/conditional-english/direct-dev.v2.json --output results/conditional-english/selection.v2.json
+$PT_PY -m ptdialect.policy_evaluation freeze-english results/conditional-english/comparison.v3.json \
+  results/conditional-english/opus-dev.v3.json results/conditional-english/mlx-dev.v3.json \
+  results/conditional-english/direct-dev.v3.json --output results/conditional-english/selection.v3.json
 # Commit selection before the100 reserved references may be opened.
-$PT_PY -m ptdialect.policy_evaluation english-test results/conditional-english/selection.v2.json \
-  results/conditional-english/all100.v2.json --allocated-model
+$PT_PY -m ptdialect.policy_evaluation english-test results/conditional-english/selection.v3.json \
+  results/conditional-english/all100.v3.json --allocated-model
 ```
 
 Machine-ASR reuse requires the exact committed same-policy/cohort/source execution and ordered machine-only text bytes; it does not use human strings. Conditional tie cost is `selection_wall_seconds`: the same actually observed Portuguese-ASR wall plus each actual English-stage wall. Invocation wall is reported separately, so a cache hit cannot win an exact metric tie. The full100 TEST branch runs the actual selected conditional policy once, then all three frozen English mechanisms serially. MLX MT preserves two fixed50-item batches. Empty/EOS-empty/capped hypotheses remain scored; structural or partial failure prevents any accepted whole-cohort quality. Public reports explicitly bind private output SHA, observed cohort/reference counts and actual source/runtime versions. The source/custody/actual-DEV gate runs before the full150 study file or any reserved reference is opened. No TEST score can reselect ASR, English, routes, prompts or calibration.
 
 The conditional English v1 OPUS attempt failed before quality scoring on an offline metadata lookup. The immutable-revision loader fix and unchanged v2 recipe/custody transition are recorded in [the prospective transition](../../results/conditional-english/offline-loader-transition.v2.json). Use fresh output versions for reproduction; existing evidence is immutable.
+
+The MLX v2 attempt failed before neural loading because the pinned tokenizer defaulted to a dictionary. The v3 comparison binds the explicit flat-list request, the same actual token IDs and a versioned MLX experiment. [Transition checks](../../results/conditional-english/tokenizer-container-transition.v3.json) and the [two-string functional generation record](../../results/infrastructure/mlx-mt-flat-token-generation-smoke.v2.json) preserve the distinction between runtime verification and benchmark quality.
