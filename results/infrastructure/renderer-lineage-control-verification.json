@@ -1,0 +1,42 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_downstream*.py",
+    "-q"
+  ],
+  "exit_code": 0,
+  "initial_invocation": {
+    "command": [
+      ".venv/bin/python",
+      "-m",
+      "unittest",
+      "tests.test_downstream_reporting",
+      "tests.test_downstream_policy_reporting",
+      "-q"
+    ],
+    "error_type": "ModuleNotFoundError",
+    "loader_errors": 1,
+    "reason": "Existing fixture imports test_downstream_reporting as a top-level module. Package-style invocation omits the test-discovery directory. Correct discovery resolves it without source/path/environment changes.",
+    "status": "failed_import_invocation",
+    "tests_reported_by_loader": 10
+  },
+  "private_log_sha256": "a29de81bfab370f383cee39de131ce40af16afbbf9518c40c218e80b1aed2ba0",
+  "quality_evaluated": false,
+  "recorded_at": "2026-12-02T01:22:18.940997+00:00",
+  "schema": "current-core-verification-v1",
+  "scope": "Targeted renderer and paired-comparison implementation controls; synthetic fixtures, not model quality.",
+  "source_commit_at_launch": "6bf3e41d4b6025f39d7976b98c90c3988befdbcb",
+  "source_files": {
+    "downstream_policy_reporting.py": "6954f68e1e80860f9e0d7872d5a004c8c56a3c398d27b245c52839945d508bd3",
+    "downstream_reporting.py": "94b79eb3d65c5f01b8139223ed7bcd528f2de22c65850ff103cd8c6166263d8b"
+  },
+  "status": "passed",
+  "suite_elapsed_seconds": 2.795,
+  "tests": 19
+}
