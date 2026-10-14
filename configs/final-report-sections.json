@@ -1,5 +1,5 @@
 {
-  "approval_context": "Coordinator assembly within the authorized campaign after the complete frozen detector grid and held-out Portuguese ASR comparisons. English and external final sections remain pending until actual aggregate evidence is complete.",
+  "approval_context": "Coordinator assembly within the authorized campaign after frozen detector, actual held-out Portuguese ASR and human-reference English evaluations. The external-source section awaits its completed evidence.",
   "schema": "approved-final-report-sections-v1",
   "sections": {
     "asr": {
@@ -9,7 +9,7 @@
       "markdown_path": "results/asr-final/README.md",
       "markdown_sha256": "caeaf06f52dcbd9b94c147745f8ce88b66d7b19718b6e8ff5a6e4e9ffd56c63d",
       "status": "completed",
-      "summary": "Five open-model ASR candidates were measured on both DEV cohorts, followed by actual dialect-prompt controls and frozen-policy held-out comparisons. National predicted routing worsened account/label-macro normalized WER to 0.08463 versus global Whisper large-v3 0.05420 on195 clips/18 accounts; paired difference +0.03043 (95% interval +0.00487 to +0.06432). The fine-region generic Parakeet policy scored0.11991 on98 clips/13 accounts. No test-driven policy switch was made."
+      "summary": "Five open-model ASR candidates were measured on both DEV cohorts, followed by actual dialect-prompt controls and frozen-policy held-out comparisons. National predicted routing worsened account/label-macro normalized WER to 0.08463 versus global Whisper large-v3 0.05420 on 195 clips/18 accounts; paired difference +0.03043 (95% interval +0.00487 to +0.06432). The fine-region generic Parakeet policy scored 0.11991 on 98 clips/13 accounts. No test-driven policy switch was made."
     },
     "detector": {
       "evidence_json": "results/selected-detectors/summary.json",
@@ -18,7 +18,16 @@
       "markdown_path": "results/selected-detectors/README.md",
       "markdown_sha256": "1d53ce6769e7e2aa68d4e5a26443af37619cfd1af3326d50c6c9d93a035c981e",
       "status": "completed",
-      "summary": "The development-selected country detector reaches account-balanced test macro-F1 0.898 (95% interval 0.781\u20130.978). Fine-region and broad-region closed-set F1 are 0.464 and 0.575; both fixed regional deployment policies abstain on every test clip. All 96 frozen test fits completed. These results do not establish recognition of all 30 Portuguese dialect targets or accuracy on 30 seconds of audio."
+      "summary": "The development-selected country detector reaches account-balanced test macro-F1 0.898 (95% interval 0.781–0.978). Fine-region and broad-region closed-set F1 are 0.464 and 0.575; both fixed regional deployment policies abstain on every test clip. All 96 frozen test fits completed. These results do not establish recognition of all 30 Portuguese dialect targets or accuracy on 30 seconds of audio."
+    },
+    "english": {
+      "evidence_json": "results/english-final/sources.json",
+      "evidence_schema": "aggregate-downstream-report-v1",
+      "evidence_sha256": "404f080e7345fd9141b6f57b432d0799718f476b228b895108378dab18eada71",
+      "markdown_path": "results/english-final/README.md",
+      "markdown_sha256": "3cd22eddb8fb33426a247ad4eb80a6df18587f6b7cfccb7169127630c9f6b9d4",
+      "status": "completed",
+      "summary": "All three predeclared candidates completed the same 100-clip human-reference English test. DEV-selected OPUS scored chrF++ 69.43 (95% account-bootstrap interval 65.25–73.21) and BLEU 50.38. Direct Whisper scored 71.33/52.95; Qwen scored 67.85/44.51. Both primary chrF++ paired intervals against OPUS include zero; the secondary OPUS-versus-Qwen BLEU interval is positive. All 300 translations were retained with zero empty outputs. No test-based selection change was made."
     }
   }
 }
