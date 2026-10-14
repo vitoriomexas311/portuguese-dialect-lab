@@ -4,6 +4,25 @@
 
 The export preserves the DEV-selected route and OPUS English mechanism. **The route worsened held-out Portuguese ASR** relative to global Whisper; see the [measured comparison](../../results/asr-final/README.md). The policy's `validated` conditioning flag denotes its actual DEV evidence and frozen behavior, not a demonstrated held-out improvement or production recommendation. No held-out result changes this export's selection.
 
+```mermaid
+flowchart TD
+    audio[Portuguese audio] --> prefix[First nonsilent window of at most 10 seconds]
+    prefix --> encoders[Frozen XLS-R, WavLM, Whisper-small and Qwen audio features]
+    encoders --> detector[D38 equal probability fusion and stored calibration]
+    detector --> decision[Closed-set BR/PT decision or abstention]
+    audio --> chunks[Consecutive audio chunks of at most 30 seconds]
+    decision --> route[One fixed ASR route for the full recording]
+    chunks --> route
+    route -->|Accepted BR| parakeet[Parakeet 0.6B v3]
+    route -->|Accepted PT or abstention| whisper[Whisper large-v3]
+    parakeet --> portuguese[Portuguese chunk transcripts]
+    whisper --> portuguese
+    portuguese --> opus[OPUS ROMANCE to English]
+    opus --> english[English chunk translations]
+```
+
+These are trained variety labels, not verified speaker nationality. Segment boundaries cover the recording; they do not provide word alignment. Model components execute serially and retain separate license terms.
+
 ## Required actual evidence
 
 Export takes the committed actual NATIONAL Portuguese-ASR DEV policy freeze and the committed actual English DEV selection. It accepts the existing generic sealed-English selection when the NATIONAL ASR winner is generic, or the separate conditional-English selection when the winner uses predicted prompting/routing. It runs the existing selection gates in metadata-only mode; it never calls their TEST readers or uses held-out scores to pick behavior.
