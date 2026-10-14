@@ -4,7 +4,7 @@ Research into **Portuguese dialect detection first**, Portuguese transcription s
 
 The worldwide inventory has 30 operational research targets. **It does not establish detection of all 30 dialects:** no exact regional inventory target currently meets the primary data gate. Four have exploratory data; 26 remain unsupported. The national pt-BR/pt-PT benchmark and broad regional categories are separate tasks. Audio is volunteered read speech, with corpus self-report labels and contributor accounts rather than independently adjudicated dialects and verified unique people.
 
-Start with the [research handoff and results](results/FINAL_REPORT.md). Frozen detector, external-source, Portuguese ASR and English evaluations are complete. The chosen country detector scored test macro-F1 0.898 and external macro-F1 0.930; the external Portuguese side has only two accounts. Country routing worsened held-out account/label-macro normalized word error to 8.46%, versus 5.42% for global Whisper large-v3; the fine-region generic Parakeet policy scored 11.99%. The DEV-selected OPUS English cascade scored chrF++ 69.43 and BLEU 50.38 on 100 human-reference test clips; direct Whisper scored 71.33/52.95, with an inconclusive paired chrF++ difference.
+Start with the [research handoff and results](results/FINAL_REPORT.md). Frozen detector, external-source, Portuguese ASR and English evaluations are complete. The chosen country detector scored test macro-F1 0.898 and external macro-F1 0.930; the external Portugal-labeled side has only two accounts. Country routing worsened held-out account/label-macro normalized word error to 8.46%, versus 5.42% for global Whisper large-v3; the fine-region generic Parakeet policy scored 11.99%. The DEV-selected OPUS English cascade scored chrF++ 69.43 and BLEU 50.38 on 100 human-reference test clips; direct Whisper scored 71.33/52.95, with an inconclusive paired chrF++ difference.
 
 | Read next | What it answers |
 |---|---|
@@ -33,5 +33,7 @@ Upstream foundation-model pretraining membership is **unaudited**. Local
 speaker/session/hash isolation controls our own classifier/adaptation splits;
 it does not prove benchmark speech was absent from pretrained encoders, ASR
 or translation models. See the [reproduction scope](docs/REPRODUCE.md#upstream-pretraining-membership).
+
+The campaign measured 30 primary and eight supplemental detector configurations, completed 72 simulated acquisition runs, and passed the same 427 implementation checks in both working and fresh offline environments. Read the [closeout](docs/CAMPAIGN_CLOSEOUT.md) and [separate completion/failure ledger](results/completion-ledger/README.md).
 
 Raw audio, models, features and restricted references stay outside Git. Data, model-weight, code and redistribution rights are tracked separately. No paid compute or production app services are part of this research.
