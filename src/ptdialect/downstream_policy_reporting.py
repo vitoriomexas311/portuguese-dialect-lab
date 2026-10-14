@@ -166,7 +166,13 @@ def conditional_english_sections(paths):
             if (report.get('source_sha256') != plan.get('source_sha256') or report.get('metric_versions') != plan.get('metric_versions')):
                 raise ValueError('Conditional test source/scorer metadata changed')
             expected_cohort = choice['custody']['aggregate']['test100_balanced_subset_limit10000_seed42']
-            if report.get('cohort') != expected_cohort:
+            observed_cohort = report.get('cohort')
+            descriptor_fields = set(ENGLISH_COHORT_FIELDS)
+            frozen_lineage_fields = {'ordered_id_digest', 'selection'}
+            if (not isinstance(observed_cohort, dict) or set(observed_cohort) != descriptor_fields or
+                    not descriptor_fields <= set(expected_cohort) or
+                    set(expected_cohort) - descriptor_fields - frozen_lineage_fields or
+                    any(observed_cohort[key] != expected_cohort[key] for key in descriptor_fields)):
                 raise ValueError('Observed conditional English test cohort differs')
             if (report.get('human_english_provenance_enabled') is not True or report.get('english_reference_rows') != 100 or
                     report.get('sealed_test_rows_accessed') != 100):

@@ -72,6 +72,9 @@ class PolicyReportControls(unittest.TestCase):
     def conditional_fixture(self):
         dev, _, _, _ = fixture_module.DownstreamReportControls.english_fixture('dev')
         test, _, _, _ = fixture_module.DownstreamReportControls.english_fixture('test')
+        #Real seal.descriptor emits only its12 standard fields. Custody may
+        #add the two known provenance-only lineage fields tested below.
+        dev.pop('unexpected_private_text');test.pop('unexpected_private_text')
         def scores(n,x):return dict(n=n,chrf_plus_plus=x,sacrebleu=x,bleu_signature='synthetic',chrf_signature='synthetic')
         plan=dict(schema='conditional-english-comparison-plan-v1',recipes={},baseline_recipe_ids=[],
                   custody=dict(aggregate=dict(dev50_view=dev,test100_balanced_subset_limit10000_seed42=test)),
@@ -139,6 +142,26 @@ class PolicyReportControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Observed'):policy.conditional_english_sections(['conditional-test.json'])
         value=original;value['private_prediction_files']={};write_json('conditional-test.json',value)
         with self.assertRaisesRegex(ValueError,'SHA'):policy.conditional_english_sections(['conditional-test.json'])
+
+    def test_real_custody_lineage_extras_preserve_exact_runtime_descriptor_checks(self):
+        _,value=self.conditional_fixture()
+        choice=json.loads(Path('conditional-selection.json').read_text())
+        comparison=json.loads(Path('comparison.json').read_text())
+        frozen=comparison['custody']['aggregate']['test100_balanced_subset_limit10000_seed42']
+        frozen.update(ordered_id_digest='a'*64,selection='balanced_subset(test3to10s,10000,seed42)')
+        def bind_updated():
+            write_json('comparison.json',comparison)
+            choice['comparison']['sha256']=output.sha('comparison.json');choice['custody']=comparison['custody']
+            write_json('conditional-selection.json',choice)
+            value['selection']['sha256']=output.sha('conditional-selection.json');write_json('conditional-test.json',value)
+        bind_updated()
+        sections=policy.conditional_english_sections(['conditional-test.json'])
+        self.assertEqual(sections[0]['cohort']['native_ordered_id_digest'],value['cohort']['native_ordered_id_digest'])
+        value['cohort']['native_ordered_id_digest']='different actual test order';write_json('conditional-test.json',value)
+        with self.assertRaisesRegex(ValueError,'Observed'):policy.conditional_english_sections(['conditional-test.json'])
+        value['cohort']['native_ordered_id_digest']=frozen['native_ordered_id_digest']
+        frozen['unknown_future_lineage']='must not be silently ignored';bind_updated()
+        with self.assertRaisesRegex(ValueError,'Observed'):policy.conditional_english_sections(['conditional-test.json'])
 
 
 if __name__=='__main__':unittest.main()
