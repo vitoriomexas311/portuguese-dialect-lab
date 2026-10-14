@@ -4,7 +4,7 @@ Research into **Portuguese dialect detection first**, Portuguese transcription s
 
 The worldwide inventory has 30 operational research targets. **It does not establish detection of all 30 dialects:** no exact regional inventory target currently meets the primary data gate. Four have exploratory data; 26 remain unsupported. The national pt-BR/pt-PT benchmark and broad regional categories are separate tasks. Audio is volunteered read speech, with corpus self-report labels and contributor accounts rather than independently adjudicated dialects and verified unique people.
 
-Start with the [research handoff and current report status](results/FINAL_REPORT.md). Frozen detector, Portuguese ASR and English results are available. Country routing worsened held-out account/label-macro normalized word error to 8.46%, versus 5.42% for global Whisper large-v3; the fine-region generic Parakeet policy scored 11.99%. The DEV-selected OPUS English cascade scored chrF++69.43/BLEU50.38 on100 human-reference test clips; direct Whisper scored71.33/52.95, with an inconclusive paired chrF++ difference. The reserved external-source dialect evaluation remains underway.
+Start with the [research handoff and current report status](results/FINAL_REPORT.md). Frozen detector, Portuguese ASR and English results are available. Country routing worsened held-out account/label-macro normalized word error to 8.46%, versus 5.42% for global Whisper large-v3; the fine-region generic Parakeet policy scored 11.99%. The DEV-selected OPUS English cascade scored chrF++ 69.43 and BLEU 50.38 on 100 human-reference test clips; direct Whisper scored 71.33/52.95, with an inconclusive paired chrF++ difference. The reserved external-source dialect evaluation remains underway.
 
 | Read next | What it answers |
 |---|---|
@@ -12,9 +12,9 @@ Start with the [research handoff and current report status](results/FINAL_REPORT
 | [All frozen detector figures](results/final-detectors/INDEX.md) | Compare the fixed methods by task, audio cap and label budget. |
 | [Actual held-out ASR and routing](results/asr-final/README.md) | Did dialect prompting/routing improve transcription after development selection? |
 | [Five generic ASR candidates](results/asr-development/README.md) | Compare actual development transcription quality on both cohorts. |
-| [Actual English comparison](results/english-final/README.md) | Compare three fixed methods on50 DEV and100 human-reference test clips. |
+| [Actual English comparison](results/english-final/README.md) | Compare three fixed methods on 50 DEV and 100 human-reference test clips. |
 | [Checked experimental pipeline](docs/downstream/composite-pipeline.md) | Run the exact chosen detector/ASR/English policy and inspect its limits. |
-| [Continuous65-second execution](results/functional-pipeline/README.md) | Verify complete chunk coverage and actual runtimes without claiming accuracy. |
+| [Continuous 65-second execution](results/functional-pipeline/README.md) | Verify complete chunk coverage and actual runtimes without claiming accuracy. |
 | [World coverage and source matrices](results/coverage/README.md) | Which communities have usable data, and which remain unknown or unacquired? |
 | [D01–D38 methods and primary literature](docs/methods/README.md) | What differs among 30 primary and 8 supplemental configurations? |
 | [Matched development cohorts](results/COHORTS.md) | Which scores can be compared on identical populations? |
