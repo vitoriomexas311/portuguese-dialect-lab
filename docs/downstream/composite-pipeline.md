@@ -1,6 +1,8 @@
 # Verified NATIONAL end-to-end policy
 
-`ptdialect.composite_pipeline` adds the final metadata adapter and checked entry point without changing frozen inference, pipeline-policy or model-backend source. Its source and fixtures are prepared; no actual composite was exported and no model or reserved reference was opened during implementation.
+`ptdialect.composite_pipeline` provides the metadata adapter and checked entry point. The actual [NATIONAL policy](../../results/pipelines/national.v1/policy.json) and its 34 copied/derived evidence files were exported in commit `8ee32ea`; strict verification succeeded. Export and verification loaded no neural model or reserved English references. Actual65-second functional inference is a separate allocated step.
+
+The export preserves the DEV-selected route and OPUS English mechanism. **The route worsened held-out Portuguese ASR** relative to global Whisper; see the [measured comparison](../../results/asr-final/README.md). The policy's `validated` conditioning flag denotes its actual DEV evidence and frozen behavior, not a demonstrated held-out improvement or production recommendation. No held-out result changes this export's selection.
 
 ## Required actual evidence
 
@@ -24,9 +26,9 @@ The Portuguese ASR freeze has no `status` field and cannot directly satisfy that
 
 Portable metadata paths let the existing loader read a relocated policy directory. Full strict verification still needs the original repository metadata, pinned sources/runtimes and privately retained local artifacts. This is evidence portability, not redistribution of private models/audio or a standalone executable package.
 
-## Future allocated commands
+## Reproduction commands
 
-Use the actual NATIONAL ASR freeze and the actual matching English DEV selection from the execution cookbook. All three source selections/recipes/reports must already be committed. Export does file/runtime metadata checks and starts no neural process:
+Use the actual NATIONAL ASR freeze and matching English DEV selection from the execution cookbook. All three source selections/recipes/reports must already be committed. Export does file/runtime metadata checks and starts no neural process. The example export already exists; reproduction must use a fresh output-directory version without overwriting evidence:
 
 ```sh
 # Use the main installed editable .venv; no PYTHONPATH/PYTHONHOME injection.
