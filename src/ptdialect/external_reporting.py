@@ -317,7 +317,7 @@ def render(value, output):
             deployed_ci_high=(row['deployed_interval'] or {}).get('high'),deployed_accuracy=deployed['accuracy'],
             coverage=deployed['coverage'],accepted_only_accuracy=deployed['accepted_only_accuracy'],threshold=row['threshold']))
         source[-1].update(accepted_accounts=deployed['accepted_speakers'],accepted_clips=deployed['accepted_clips'])
-    for axis in axes[:2]: axis.set(xticks=range(3), xticklabels=METHODS, ylim=(0,1.03)); axis.legend(fontsize=8)
+    for axis in axes[:2]: axis.set(xticks=range(3), xticklabels=METHODS, ylim=(0,1.03)); axis.legend(fontsize=8, loc='lower left')
     axes[0].set(ylabel='Account-weighted macro-F1', title='Original finalists, budget 0.8; saved marginal CIs')
     axes[1].set(ylabel='Account-weighted fraction', title='Fixed stored threshold; rejection counts wrong')
     if value['paired']:
