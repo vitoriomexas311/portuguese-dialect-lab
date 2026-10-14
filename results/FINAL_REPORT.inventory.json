@@ -1,13 +1,18 @@
 {
-  "created_at": "2026-12-02T01:28:26.838567+00:00",
-  "generator_commit": "b0ce966289a81e8fc370e6f00d390a487041acbc",
+  "created_at": "2026-12-02T01:58:47.983566+00:00",
+  "generator_commit": "62a4aa473b106e60060742918bde645d78a58b83",
   "generator_sha256": "cf766ea21d66473bce4b8ab1a31f4b3a3be3af181bc1ddbdc6fb1f8b9f07f928",
   "included_final_outcomes": true,
-  "inventory_asof_source_commit": "afb8aa72b4c1016b620ea24805dc5a13fed3efd6",
+  "inventory_asof_source_commit": "e5f7309a1211d0ef3cd6be6d8b37e650ee969619",
   "navigation": [
     {
       "label": "Twelve-hour preregistration and scientific gates",
       "path": "docs/CAMPAIGN.md",
+      "section": "Campaign and detector methods"
+    },
+    {
+      "label": "Campaign closeout, actual duration and remaining objective",
+      "path": "docs/CAMPAIGN_CLOSEOUT.md",
       "section": "Campaign and detector methods"
     },
     {
@@ -43,6 +48,11 @@
     {
       "label": "All frozen test figures by task and label budget",
       "path": "results/final-detectors/INDEX.md",
+      "section": "Campaign and detector methods"
+    },
+    {
+      "label": "Reserved external source transfer and all matched finalists",
+      "path": "results/external-final.v2/README.md",
       "section": "Campaign and detector methods"
     },
     {
@@ -244,6 +254,16 @@
       "label": "Exact completion units and copied-evidence treatment",
       "path": "docs/reporting/COMPLETION_LEDGER.md",
       "section": "Reproduce, inspect and extend"
+    },
+    {
+      "label": "Fresh offline installation and 427 implementation controls",
+      "path": "results/infrastructure/clean-core-reproduction-final.json",
+      "section": "Reproduce, inspect and extend"
+    },
+    {
+      "label": "Homogeneous completion/failure ledger and source records",
+      "path": "results/completion-ledger/README.md",
+      "section": "Reproduce, inspect and extend"
     }
   ],
   "outcome_slots": {
@@ -275,23 +295,28 @@
       "summary": "All three predeclared candidates completed the same 100-clip human-reference English test. DEV-selected OPUS scored chrF++ 69.43 (95% account-bootstrap interval 65.25\u201373.21) and BLEU 50.38. Direct Whisper scored 71.33/52.95; Qwen scored 67.85/44.51. Both primary chrF++ paired intervals against OPUS include zero; the secondary OPUS-versus-Qwen BLEU interval is positive. All 300 translations were retained with zero empty outputs. No test-based selection change was made."
     },
     "external": {
-      "status": "pending",
-      "summary": "Final aggregate evidence has not yet been included in this snapshot."
+      "evidence_json": "results/external-final.v2/report.json",
+      "evidence_schema": "external-national-comparison-report-v1",
+      "evidence_sha256": "ddc0263413773977476e47b42a41ffb633179aadf7d50a93a403b3c099db6e65",
+      "markdown_path": "results/external-final.v2/README.md",
+      "markdown_sha256": "e4a28f7da8af4d0ce172b9869b07396bdd32763f6196fb7df7a8aaaa6ff9de70",
+      "status": "completed",
+      "summary": "The chosen full-budget D38 detector completed all 830 reserved VoxForge clips/92 source accounts: closed macro-F1 0.92955 (95% account interval 0.85418\u20131.00000), deployed F1 0.94072, coverage 0.99783. Only two accounts are pt-PT. A separate strict cached comparison of all three original finalists at the same 0.8 budget scored D38 0.94225, D34 0.75912 and D11 0.83926; both predeclared D38 paired F1 intervals are positive on this cohort. No refit, recalibration or external model promotion occurred. The full-budget context is not pooled with the matched-budget contrast."
     }
   },
   "output_markdown": "results/FINAL_REPORT.md",
-  "output_sha256": "114af07fde6e6420daf0a3cd9dd3a4cff0bddc4aefdb7c459b2d5e7c9a5bae05",
+  "output_sha256": "3d34cd4dd991b4e86e28a7c461714f238a9f6eb9dc0a37f2fee79d85e5c80ba5",
   "raw_experiment_or_audio_or_artifact_reads": false,
   "schema": "user-research-report-inventory-v1",
   "selection_or_quality_recomputation": false,
   "sources": {
     "configs/final-report-sections.json": {
       "schema": "approved-final-report-sections-v1",
-      "sha256": "eeba222394cfa9ce78f94539342f073f3d1f0699ad897185682d3aa21222173e"
+      "sha256": "9e3f5e44b997ef720fe6a31d5fcf9e8a0136a7f23f99446ef446f14a9f6b96fa"
     },
     "configs/user-report.json": {
       "schema": "curated-user-report-navigation-v1",
-      "sha256": "2e24526cd9e19114678da25ade4ba54f27f7cbb6f8a13a8039dd0f98336fece3"
+      "sha256": "42a08d59bb54f2d65afd1d3282a055a253d17af950c42bcce65890808acc9eb7"
     },
     "results/asr-final/README.md": {
       "role": "coordinator-approved aggregate narrative",
@@ -303,7 +328,7 @@
     },
     "results/checkpoints/research-evidence-inventory.json": {
       "schema": "committed-research-evidence-inventory-v1",
-      "sha256": "d6305757036dc0f890c1d88eb9b60f8e52348c7bcf7af6f385b5413ceda0c6c5"
+      "sha256": "b821e385480e0ed8b9409f749d10b0f03cc26d425056ef5cd6bd653e2178d3da"
     },
     "results/coverage/coverage-source-table.json": {
       "schema": "aggregate-without-schema",
@@ -320,6 +345,14 @@
     "results/english-final/sources.json": {
       "schema": "aggregate-downstream-report-v1",
       "sha256": "404f080e7345fd9141b6f57b432d0799718f476b228b895108378dab18eada71"
+    },
+    "results/external-final.v2/README.md": {
+      "role": "coordinator-approved aggregate narrative",
+      "sha256": "e4a28f7da8af4d0ce172b9869b07396bdd32763f6196fb7df7a8aaaa6ff9de70"
+    },
+    "results/external-final.v2/report.json": {
+      "schema": "external-national-comparison-report-v1",
+      "sha256": "ddc0263413773977476e47b42a41ffb633179aadf7d50a93a403b3c099db6e65"
     },
     "results/selected-detectors/README.md": {
       "role": "coordinator-approved aggregate narrative",

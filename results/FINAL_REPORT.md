@@ -11,13 +11,13 @@ Final results below come from committed aggregate evidence. A successful downloa
 | Evaluation | Included status | Evidence |
 |---|---|---|
 | Frozen detector tests | completed | [aggregate report](selected-detectors/README.md) |
-| Reserved VoxForge external challenge | pending | Not included |
+| Reserved VoxForge external challenge | completed | [aggregate report](external-final.v2/README.md) |
 | Portuguese ASR and dialect conditioning | completed | [aggregate report](asr-final/README.md) |
 | English translation with independent references | completed | [aggregate report](english-final/README.md) |
 
 **Frozen detector tests:** The development-selected country detector reaches account-balanced test macro-F1 0.898 (95% interval 0.781–0.978). Fine-region and broad-region closed-set F1 are 0.464 and 0.575; both fixed regional deployment policies abstain on every test clip. All 96 frozen test fits completed. These results do not establish recognition of all 30 Portuguese dialect targets or accuracy on 30 seconds of audio.
 
-**Reserved VoxForge external challenge:** Final aggregate evidence has not yet been included in this snapshot.
+**Reserved VoxForge external challenge:** The chosen full-budget D38 detector completed all 830 reserved VoxForge clips/92 source accounts: closed macro-F1 0.92955 (95% account interval 0.85418–1.00000), deployed F1 0.94072, coverage 0.99783. Only two accounts are pt-PT. A separate strict cached comparison of all three original finalists at the same 0.8 budget scored D38 0.94225, D34 0.75912 and D11 0.83926; both predeclared D38 paired F1 intervals are positive on this cohort. No refit, recalibration or external model promotion occurred. The full-budget context is not pooled with the matched-budget contrast.
 
 **Portuguese ASR and dialect conditioning:** Five open-model ASR candidates were measured on both DEV cohorts, followed by actual dialect-prompt controls and frozen-policy held-out comparisons. National predicted routing worsened account/label-macro normalized WER to 0.08463 versus global Whisper large-v3 0.05420 on 195 clips/18 accounts; paired difference +0.03043 (95% interval +0.00487 to +0.06432). The fine-region generic Parakeet policy scored 0.11991 on 98 clips/13 accounts. No test-driven policy switch was made.
 
@@ -27,7 +27,7 @@ These statuses describe evidence included here, not live process state. No missi
 
 ## What actually completed: units and dated counts
 
-The committed [record inventory](checkpoints/research-evidence-inventory.json) was assembled from source commit `afb8aa72b4c1016b620ea24805dc5a13fed3efd6`. Its counts are a dated snapshot, not an automatic census of current or running jobs.
+The committed [record inventory](checkpoints/research-evidence-inventory.json) was assembled from source commit `e5f7309a1211d0ef3cd6be6d8b37e650ee969619`. Its counts are a dated snapshot, not an automatic census of current or running jobs.
 
 - **30 primary configurations D01–D30 and 8 supplemental configurations D31–D38** have completed evidence on their declared tasks. These are configurations across shared method families, not 38 independent foundation models or 38 complete thirty-dialect systems.
 - **72 active-learning records**, with statuses `{"completed": 72}`, represent four separate 18-run studies (two representations/detectors × two cohorts × six strategies × three seeds). They are simulated label reveals, not 72 new detector methods or live human annotation.
@@ -61,6 +61,7 @@ All eight African/Asian overseas targets remain unsupported by a qualifying acqu
 Start with the declared goal, then inspect each recipe and the primary literature. Completion spans distinct tasks and methodological families.
 
 - [Twelve-hour preregistration and scientific gates](../docs/CAMPAIGN.md)
+- [Campaign closeout, actual duration and remaining objective](../docs/CAMPAIGN_CLOSEOUT.md)
 - [Thirty primary configurations and eight adaptive additions](../docs/methods/README.md)
 - [All D01–D38 recipe pages](../docs/methods/registry/README.md)
 - [Method-to-literature map](../docs/methods/literature-map.md)
@@ -68,6 +69,7 @@ Start with the declared goal, then inspect each recipe and the primary literatur
 - [Adaptive schedule and implementation decisions](../docs/ADAPTATIONS.md)
 - [Selected canonical detector test results](selected-detectors/README.md)
 - [All frozen test figures by task and label budget](final-detectors/INDEX.md)
+- [Reserved external source transfer and all matched finalists](external-final.v2/README.md)
 
 ### Data, taxonomy and worldwide coverage
 
@@ -133,6 +135,8 @@ Reproduction retains exact data/checkpoint/source identities and failures. Imple
 - [Assembler and outcome inclusion contract](../docs/reporting/USER_REPORT.md)
 - [Retained infrastructure, data and publication audits](../docs/audits/README.md)
 - [Exact completion units and copied-evidence treatment](../docs/reporting/COMPLETION_LEDGER.md)
+- [Fresh offline installation and 427 implementation controls](infrastructure/clean-core-reproduction-final.json)
+- [Homogeneous completion/failure ledger and source records](completion-ledger/README.md)
 
 ## Reproducibility and report boundaries
 
