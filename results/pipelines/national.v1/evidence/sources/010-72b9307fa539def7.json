@@ -1,0 +1,87 @@
+{
+  "calibration_clips": 114,
+  "calibration_identity": {
+    "benchmark_identity": "ea2045fc66ba4107faaaff6a95a124950a110031d62fde17cc8b3bce37156f98",
+    "clips": 114,
+    "ordered_id_digest": "fedc5e3f70f213937b02ea6f70fc32036e0bc4980b31872e3a1a228fd6f66f8a",
+    "ordered_speaker_digest": "83958a4f2e1f9e09449a26d5675519db4b2b8c2b75443a13edfa8733d1b77601",
+    "scope": "All eligible development rows; no test labels fit calibration",
+    "speaker_set_digest": "d678ab089a84edf029a0d33421aeb1732b64683494d47a9d6ced9c626e1c28bc",
+    "speakers": 18,
+    "split": "dev"
+  },
+  "calibration_limit": "Reused DEV calibration/model-selection speakers imply optimistic diagnostics; no independent calibration claim.",
+  "calibration_ordered_ids_digest": "fedc5e3f70f213937b02ea6f70fc32036e0bc4980b31872e3a1a228fd6f66f8a",
+  "calibration_speakers": 18,
+  "canonical_manifest": ".artifacts/data/benchmark.jsonl",
+  "canonical_manifest_sha256": "84ad87366680233a0a6aae1f228171875013270aa88ee6411672a12d0cbf1200",
+  "code_commit": "0322aefbca981e452e52734afca17f05a438213d",
+  "conditioning_plan": {
+    "path": "results/asr-conditioning/national-plan.v2.json",
+    "sha256": "ae77de9ce3e0f3d34f6ce6a9323ada3184ed0ec2c52f844dd4750c2ea4269c6f"
+  },
+  "created_at": "2026-12-01T23:46:36.468032+00:00",
+  "detection_test_evidence": {
+    "path": "results/experiments/D38/D38-test-s42-20261201T223324288340+0000.json",
+    "sha256": "b762ffba9b222e38a00fd2c3c30e90a963f059320c8cddd439c4b29ac1de8701"
+  },
+  "detector_artifact": ".artifacts/models/D38-test-s42-20261201T223324288340+0000.joblib",
+  "detector_artifact_sha256": "0e786eb7d5dd8a28301798e0797a01e17b8e1317fd8f6debc5040aee8af69099",
+  "schema": "asr-detector-binding-v1",
+  "selection": {
+    "path": "results/full-label/d1ce61daf2303fc5/deployment-test-budget-1.0.json",
+    "sha256": "19c591102bc1169b73666e088f25743a6748962ed42bb0c699715bb2568b48e5"
+  },
+  "source_pins": {
+    "asr_conditioning_controller.py": "18544fd7f7e3f5ce5620d412b1729393d9e368776858a8875e3f2faddd865bac",
+    "asr_study.py": "5c22ccb1c45ed8439100885ebfebd7fd2955c476494d2ac296e8055c92fa859f",
+    "calibration.py": "2d7fc40e693f313c7150b81c3924e4d363cf48873caa48aa46150d4cdb7e1f15",
+    "downstream_comparison.py": "031ccdfc8eb9fa3262506831b05a088e234af49483a34447452f5c2d298871c0",
+    "extended_features.py": "d737ec2f6c8863464d39be436720a93517b47805d55321c8d5c6751e3c3df694",
+    "features.py": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+    "inference.py": "1b6216ea15ddee174b7b677432b2a1fa389d849139d9069e4e998511418736c6",
+    "model_variants.py": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+    "routing_study.py": "93162ee338a16d01f145791c3e18479bf5bdc67e69c3b7a207c960cbc7c6fef5",
+    "runner.py": "95d72f4f841bd60ac5d1b8f1ff661466c3ff5820bac94113a72b5e4e455625a8"
+  },
+  "temperature": {
+    "T": 0.23332770813090387,
+    "claim": "empirical development fit; no out-of-sample calibration guarantee",
+    "clips": 114,
+    "fit_method": "bounded_scalar_log_temperature_speaker_weighted_nll",
+    "fit_success": true,
+    "log_T_bounds": [
+      -3.0,
+      3.0
+    ],
+    "nll_after": 0.07050478994751672,
+    "nll_before": 0.16951720496003128,
+    "nll_probability_floor": 1e-15,
+    "optimizer_message": "Solution found.",
+    "partition_requirement": "independent calibration-dev speakers; never test",
+    "regularization": 0.001,
+    "regularization_penalty": "regularization * log(T)^2",
+    "speakers": 18,
+    "used_optimized_temperature": true,
+    "weighting": "one divided by full calibration-partition clip count per speaker",
+    "zero_reference_probability_clips": 0
+  },
+  "threshold": {
+    "accept_rule": "maximum calibrated class probability >= threshold",
+    "accepted_clips": 114,
+    "accepted_speakers": 18,
+    "accuracy_weighting": "original full-dev per-speaker clip weights restricted to accepted clips",
+    "claim": "empirical development accuracy only; target accuracy is not guaranteed on new speech",
+    "coverage": 1.0,
+    "empirical_accuracy": 0.9916666666666666,
+    "feasible": true,
+    "min_coverage": 0.0,
+    "min_speakers": 5,
+    "partition_requirement": "independent threshold-selection dev speakers; never test",
+    "selection_method": "maximum empirical speaker-weighted dev coverage satisfying constraints",
+    "target_accuracy": 0.9,
+    "threshold": 0.5750345298746693
+  },
+  "training_manifest": ".artifacts/data/benchmark.jsonl",
+  "training_manifest_sha256": "84ad87366680233a0a6aae1f228171875013270aa88ee6411672a12d0cbf1200"
+}

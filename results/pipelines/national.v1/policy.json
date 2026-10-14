@@ -1,0 +1,533 @@
+{
+  "code_commit": "bbfd15a70f5acac5a3446f99b97d05561587e69c",
+  "created_at": "2026-12-02T01:02:14.323843+00:00",
+  "detector_binding": {
+    "artifact_path": ".artifacts/models/D38-test-s42-20261201T223324288340+0000.joblib",
+    "artifact_sha256": "0e786eb7d5dd8a28301798e0797a01e17b8e1317fd8f6debc5040aee8af69099",
+    "calibration_identity": {
+      "benchmark_identity": "ea2045fc66ba4107faaaff6a95a124950a110031d62fde17cc8b3bce37156f98",
+      "clips": 114,
+      "ordered_id_digest": "fedc5e3f70f213937b02ea6f70fc32036e0bc4980b31872e3a1a228fd6f66f8a",
+      "ordered_speaker_digest": "83958a4f2e1f9e09449a26d5675519db4b2b8c2b75443a13edfa8733d1b77601",
+      "scope": "All eligible development rows; no test labels fit calibration",
+      "speaker_set_digest": "d678ab089a84edf029a0d33421aeb1732b64683494d47a9d6ced9c626e1c28bc",
+      "speakers": 18,
+      "split": "dev"
+    },
+    "duration_seconds": 10,
+    "labels": [
+      "pt-BR",
+      "pt-PT"
+    ],
+    "seed": 42
+  },
+  "dialect_conditioning": {
+    "prompts": {},
+    "routes": {
+      "pt-BR": {
+        "backend": "nemo",
+        "device": "metal",
+        "model": "parakeet",
+        "pins": {
+          "model_id": "nvidia/parakeet-tdt-0.6b-v3",
+          "revision": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b",
+          "sha256": "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e",
+          "source_revision": "e790e463b2913cff9f989a3df224c587f14b4c5c"
+        }
+      },
+      "pt-PT": {
+        "backend": "whisper.cpp",
+        "beam_size": 5,
+        "device": "metal",
+        "model": "large-v3",
+        "pins": {
+          "model_id": "ggerganov/whisper.cpp",
+          "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+          "sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+          "source_revision": "197887742188b0ca0368e350b6815e57a80e1375"
+        }
+      }
+    },
+    "unknown_fallback": "global generic ASR",
+    "validated": true,
+    "validation_evidence": [
+      "evidence/asr-dev.json"
+    ]
+  },
+  "english": {
+    "model_id": "Helsinki-NLP/opus-mt-ROMANCE-en",
+    "name": "opusmt",
+    "revision": "e9ca9975e3972afd80732f08ce01d3a1339f47f8",
+    "type": "text_mt"
+  },
+  "export_binding": {
+    "asr_policy": {
+      "path": "results/asr-conditioning/national-policy.v2.json",
+      "sha256": "ee60f0f7141a19e2d967e7b75de41d6fc8ae296aedd9ecd4a8727d5a4571f18a"
+    },
+    "derived_evidence": {
+      "evidence/asr-dev.json": "d5e7b15eb33c36322a92fb61566e5a4f64f0b2d92103bd1accd67a0d21ad0109",
+      "evidence/english-dev.json": "306a87f813ba08a142a0c7259e44fc3c9f0fe77833560d19d3aa90529ddca16b"
+    },
+    "detector_test_report_sha256": "b762ffba9b222e38a00fd2c3c30e90a963f059320c8cddd439c4b29ac1de8701",
+    "english_runtime_snapshot": {
+      "decode": {
+        "do_sample": false,
+        "max_new_tokens": 256,
+        "maximum_source_tokens": 512,
+        "num_beams": 4
+      },
+      "kind": "text_mt",
+      "packages": {
+        "numpy": "2.4.6",
+        "sentencepiece": "0.2.3",
+        "tokenizers": "0.22.2",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      },
+      "source_sha256": "0a003264bfee3903f0727711d96bb7a8ade7e7758f894c7f1f431c3710c4f596",
+      "spec": {
+        "model_id": "Helsinki-NLP/opus-mt-ROMANCE-en",
+        "name": "opusmt",
+        "revision": "e9ca9975e3972afd80732f08ce01d3a1339f47f8",
+        "type": "text_mt"
+      }
+    },
+    "english_selection": {
+      "path": "results/conditional-english/selection.v3.json",
+      "sha256": "de433da5fec6d2bbdfc979cde6dcd78650a0c60b69227ce9dd95b2c82e5da76a"
+    },
+    "public_metadata": [
+      {
+        "copy": "evidence/sources/000-aabe1b446289137f.json",
+        "original_path": "configs/asr-conditioning-protocol.v1.json",
+        "sha256": "aabe1b446289137fb916160937e49ecd505efb251898124db0f7bfc994bd1d75"
+      },
+      {
+        "copy": "evidence/sources/001-4916bd027857df94.json",
+        "original_path": "configs/english-comparison-protocol.v1.json",
+        "sha256": "4916bd027857df94cf41c282ff4eaa6fc59070c4b9e7bdf9a9978d2c992aded4"
+      },
+      {
+        "copy": "evidence/sources/002-740d863b22c32d5b.json",
+        "original_path": "configs/english-national-recipes.v3/direct.json",
+        "sha256": "740d863b22c32d5b14809e720a03fab96b32e4b2d4ffd1dfd0f7ad6bfcefb1a8"
+      },
+      {
+        "copy": "evidence/sources/003-2e5d1cc4242c2aa1.json",
+        "original_path": "configs/english-national-recipes.v3/mlx.json",
+        "sha256": "2e5d1cc4242c2aa19ae4d22dfff45591ba1f7c9b04a7548acfb2b99931e5bfea"
+      },
+      {
+        "copy": "evidence/sources/004-158315ed55cd9d90.json",
+        "original_path": "configs/english-national-recipes.v3/opus.json",
+        "sha256": "158315ed55cd9d90e1a92008edf7e2eb91f4b597d65be3cbd8b3531c8769a593"
+      },
+      {
+        "copy": "evidence/sources/005-7408cd9d6c0f72cc.json",
+        "original_path": "configs/english-national-specs.v3/direct.json",
+        "sha256": "7408cd9d6c0f72cc23a512c41cfe2e019c746a844085cb0b898aa2e27e24deb1"
+      },
+      {
+        "copy": "evidence/sources/006-1db1d43db4899445.json",
+        "original_path": "configs/english-national-specs.v3/mlx.json",
+        "sha256": "1db1d43db48994451acbf4f76e6ae628a0e19145d08c24a09354e6e5b8ffc257"
+      },
+      {
+        "copy": "evidence/sources/007-f4d2bc55d4583fce.json",
+        "original_path": "configs/english-national-specs.v3/opus.json",
+        "sha256": "f4d2bc55d4583fce149983bff0c7d98ed97ed4c175592b5a680df679df3bf246"
+      },
+      {
+        "copy": "evidence/sources/008-6b9bf84ccb5daa88.json",
+        "original_path": "configs/native-asr-dev.v2.json",
+        "sha256": "6b9bf84ccb5daa88f9db871f9c5c115a87e907b7c995c9b176197cc30b4f8524"
+      },
+      {
+        "copy": "evidence/sources/009-9ada045c25fc3c92.json",
+        "original_path": "configs/native-prompts-national.v1.json",
+        "sha256": "9ada045c25fc3c920efe51a7c62280e56b694f3b7fcc311b59b4bbc1ae9ff3f5"
+      },
+      {
+        "copy": "evidence/sources/010-72b9307fa539def7.json",
+        "original_path": "results/asr-conditioning/national-detector.v2.json",
+        "sha256": "72b9307fa539def7dfcbadb6e7ce1077a396b0295e729535def9c786abdf91c1"
+      },
+      {
+        "copy": "evidence/sources/011-88f8b45ba1fd7dc1.json",
+        "original_path": "results/asr-conditioning/national-map.v2.json",
+        "sha256": "88f8b45ba1fd7dc142dd121a6f0be83b48ff1de20623787c36c76560ccc4035f"
+      },
+      {
+        "copy": "evidence/sources/012-ae77de9ce3e0f3d3.json",
+        "original_path": "results/asr-conditioning/national-plan.v2.json",
+        "sha256": "ae77de9ce3e0f3d34f6ce6a9323ada3184ed0ec2c52f844dd4750c2ea4269c6f"
+      },
+      {
+        "copy": "evidence/sources/013-ee60f0f7141a19e2.json",
+        "original_path": "results/asr-conditioning/national-policy.v2.json",
+        "sha256": "ee60f0f7141a19e2d967e7b75de41d6fc8ae296aedd9ecd4a8727d5a4571f18a"
+      },
+      {
+        "copy": "evidence/sources/014-c44ca3f69081dccf.json",
+        "original_path": "results/asr-conditioning/national-predicted.v2.json",
+        "sha256": "c44ca3f69081dccf5a97c9baadbd31c69bac302777ebf45c0bf1b4f82cd1fca3"
+      },
+      {
+        "copy": "evidence/sources/015-473a8f5640330565.json",
+        "original_path": "results/asr-conditioning/national-routing.v2.json",
+        "sha256": "473a8f564033056550a85d4179bf9a37160fc62208741dfa5e6ff9883a101c1c"
+      },
+      {
+        "copy": "evidence/sources/016-a1f89923c5e18af7.json",
+        "original_path": "results/asr/mlx-qwen3-asr-0.6b-transcribe-none-generic-dev-20261201T233513421129+0000.json",
+        "sha256": "a1f89923c5e18af78e517da1bcd744d08725f0e8a51ca5529409a907c049405e"
+      },
+      {
+        "copy": "evidence/sources/017-2f0b1b872703559d.json",
+        "original_path": "results/asr/native-large-v3-transcribe-none-generic-dev-20261201T231312560944+0000.json",
+        "sha256": "2f0b1b872703559dde10819e9a4e4bd180101bf4129c8d2aaabc1b878c5e32df"
+      },
+      {
+        "copy": "evidence/sources/018-55cedb43c6a971de.json",
+        "original_path": "results/asr/native-large-v3-transcribe-none-predicted-dev-20261201T234906804666+0000.json",
+        "sha256": "55cedb43c6a971deada14c59f315f7ba5fe2d6ee7a7418311fdb70dee1e3d2c7"
+      },
+      {
+        "copy": "evidence/sources/019-4e4f0910bbc15867.json",
+        "original_path": "results/asr/native-medium-transcribe-none-generic-dev-20261201T230532862829+0000.json",
+        "sha256": "4e4f0910bbc158679d3e06b2c2ec1ed2fca80d4b6433cf0069f5c5219530c297"
+      },
+      {
+        "copy": "evidence/sources/020-bba425103b70b01f.json",
+        "original_path": "results/asr/native-parakeet-transcribe-none-generic-dev-20261201T232508283892+0000.json",
+        "sha256": "bba425103b70b01faf8d5283c9111bfa74536973a27de2e92a1e3e7e7efaf89c"
+      },
+      {
+        "copy": "evidence/sources/021-068221e1d0005c61.json",
+        "original_path": "results/asr/native-small-transcribe-none-generic-dev-20261201T230317749653+0000.json",
+        "sha256": "068221e1d0005c612fc9ad7468b5758e4856c2af0676ee797c9d47292d39f4c2"
+      },
+      {
+        "copy": "evidence/sources/022-4e252c2aa2439242.json",
+        "original_path": "results/conditional-english/comparison.v3.json",
+        "sha256": "4e252c2aa24392429dbacb12c6240f75eda77d2152a5a2c88a7df81d504e05a3"
+      },
+      {
+        "copy": "evidence/sources/023-58750bca233f6956.json",
+        "original_path": "results/conditional-english/direct-dev.v3.json",
+        "sha256": "58750bca233f69560db0e38b21d5644cf03829af25d1abd4c2e2bca96a7f8b44"
+      },
+      {
+        "copy": "evidence/sources/024-273b9c1061493e29.json",
+        "original_path": "results/conditional-english/mlx-dev.v3.json",
+        "sha256": "273b9c1061493e2969cabcf378b0a7ce84d9d5695f491f0bfddf651368d3dc83"
+      },
+      {
+        "copy": "evidence/sources/025-95483da72875bf9c.json",
+        "original_path": "results/conditional-english/opus-dev.v3.json",
+        "sha256": "95483da72875bf9c5abc18b546c42153df3b1d7014db9c9fd99e91db0db6a5a6"
+      },
+      {
+        "copy": "evidence/sources/026-de433da5fec6d2bb.json",
+        "original_path": "results/conditional-english/selection.v3.json",
+        "sha256": "de433da5fec6d2bbdfc979cde6dcd78650a0c60b69227ce9dd95b2c82e5da76a"
+      },
+      {
+        "copy": "evidence/sources/027-4a9d784de23d5b5f.json",
+        "original_path": "results/data/covost-dev-view.json",
+        "sha256": "4a9d784de23d5b5fcaa0b68774e352f7bfacdc0d899f3a92f1f2bc935e0e4066"
+      },
+      {
+        "copy": "evidence/sources/028-b2cc5ca6e85c3055.json",
+        "original_path": "results/data/covost-study-custodian.json",
+        "sha256": "b2cc5ca6e85c3055fcce5c2d6d9689b53a8bac7af3add6c9e57203c67d59d866"
+      },
+      {
+        "copy": "evidence/sources/029-1dd086d83a92a7e4.json",
+        "original_path": "results/data/covost-study-protocol.json",
+        "sha256": "1dd086d83a92a7e4df9f4f1052fc76adb53bfbf1db0ff31b712d04ffa20911f6"
+      },
+      {
+        "copy": "evidence/sources/030-b762ffba9b222e38.json",
+        "original_path": "results/experiments/D38/D38-test-s42-20261201T223324288340+0000.json",
+        "sha256": "b762ffba9b222e38a00fd2c3c30e90a963f059320c8cddd439c4b29ac1de8701"
+      },
+      {
+        "copy": "evidence/sources/031-19c591102bc1169b.json",
+        "original_path": "results/full-label/d1ce61daf2303fc5/deployment-test-budget-1.0.json",
+        "sha256": "19c591102bc1169b73666e088f25743a6748962ed42bb0c699715bb2568b48e5"
+      }
+    ],
+    "selected_runtime_snapshot": {
+      "calibration_identity": {
+        "benchmark_identity": "ea2045fc66ba4107faaaff6a95a124950a110031d62fde17cc8b3bce37156f98",
+        "clips": 114,
+        "ordered_id_digest": "fedc5e3f70f213937b02ea6f70fc32036e0bc4980b31872e3a1a228fd6f66f8a",
+        "ordered_speaker_digest": "83958a4f2e1f9e09449a26d5675519db4b2b8c2b75443a13edfa8733d1b77601",
+        "scope": "All eligible development rows; no test labels fit calibration",
+        "speaker_set_digest": "d678ab089a84edf029a0d33421aeb1732b64683494d47a9d6ced9c626e1c28bc",
+        "speakers": 18,
+        "split": "dev"
+      },
+      "detector_artifact_sha256": "0e786eb7d5dd8a28301798e0797a01e17b8e1317fd8f6debc5040aee8af69099",
+      "plan_sha256": "ae77de9ce3e0f3d34f6ce6a9323ada3184ed0ec2c52f844dd4750c2ea4269c6f",
+      "policy_file": "results/asr-conditioning/national-policy.v2.json",
+      "policy_sha256": "ee60f0f7141a19e2d967e7b75de41d6fc8ae296aedd9ecd4a8727d5a4571f18a",
+      "runtimes": {
+        "large-v3": {
+          "candidate": {
+            "backend": "whisper.cpp",
+            "beam_size": 5,
+            "device": "metal",
+            "model": "large-v3",
+            "pins": {
+              "model_id": "ggerganov/whisper.cpp",
+              "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+              "sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+              "source_revision": "197887742188b0ca0368e350b6815e57a80e1375"
+            }
+          },
+          "snapshot": {
+            "adapter_sources": {
+              "cpp_runtime.py": "fb0d25cfc5449531bf6c3889b9780c7fbf6a9a99c9137a251b2c53a8662db453",
+              "native_adapters.py": "3f19d6f83794f2185c12c5ccb224ef8a3becad4dfd2494822fe459849e1b78e0",
+              "nemo_runtime.py": "c942d2bc21340dbb9d470584fd684164a0662b41317578ee0c968e60787c3ae4",
+              "selected_runtime.py": "21d2a8ddd403c522adb1901101206dc1394d9e03919844fd96f19b869c56235b"
+            },
+            "candidate": {
+              "backend": "whisper.cpp",
+              "beam_size": 5,
+              "device": "metal",
+              "model": "large-v3",
+              "pins": {
+                "model_id": "ggerganov/whisper.cpp",
+                "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+                "sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+                "source_revision": "197887742188b0ca0368e350b6815e57a80e1375"
+              }
+            },
+            "kind": "native",
+            "model": {
+              "bytes": 3095033483,
+              "filename": "ggml-large-v3.bin",
+              "model_id": "ggerganov/whisper.cpp",
+              "name": "large-v3",
+              "quantization": "unquantized ggml conversion",
+              "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+              "sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+              "weight_license": "MIT (maintainer conversion repository)"
+            },
+            "runtime": {
+              "binary_sha256": "fcb0c361fcd0154d91d77112cbf20678dd22ce36c9ecebf3e04dd5f485f6ad5b",
+              "cmake_settings": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+                "CMAKE_OSX_DEPLOYMENT_TARGET": "14.0",
+                "GGML_BLAS": "ON",
+                "GGML_METAL": "ON",
+                "GGML_METAL_EMBED_LIBRARY": "ON",
+                "WHISPER_BUILD_SERVER": "OFF",
+                "WHISPER_BUILD_TESTS": "OFF",
+                "WHISPER_COREML": "OFF",
+                "WHISPER_CURL": "OFF"
+              },
+              "library_sha256": {
+                "libggml-base.1.1.0.dylib": "b0ff960ffcce4c4c76214da3df48e8482d1e9124a7c23b61da80cb4a50cd58b1",
+                "libggml-base.1.dylib": "b0ff960ffcce4c4c76214da3df48e8482d1e9124a7c23b61da80cb4a50cd58b1",
+                "libggml-base.dylib": "b0ff960ffcce4c4c76214da3df48e8482d1e9124a7c23b61da80cb4a50cd58b1",
+                "libggml-blas.1.1.0.dylib": "9f9c221e5a4d1c9dcf089e87ff0289f0f12ad6e9c8ba595cc2d63674705694b0",
+                "libggml-blas.1.dylib": "9f9c221e5a4d1c9dcf089e87ff0289f0f12ad6e9c8ba595cc2d63674705694b0",
+                "libggml-blas.dylib": "9f9c221e5a4d1c9dcf089e87ff0289f0f12ad6e9c8ba595cc2d63674705694b0",
+                "libggml-cpu.1.1.0.dylib": "8a36ffe7a4d78d89eb3a11391af33390ed7df9064fe91915828bd0d3dcd56f78",
+                "libggml-cpu.1.dylib": "8a36ffe7a4d78d89eb3a11391af33390ed7df9064fe91915828bd0d3dcd56f78",
+                "libggml-cpu.dylib": "8a36ffe7a4d78d89eb3a11391af33390ed7df9064fe91915828bd0d3dcd56f78",
+                "libggml-metal.1.1.0.dylib": "f49993a5b40db7f9831d4984f0a9f9f398ef8c56c6e8d599e8e69a75fa273535",
+                "libggml-metal.1.dylib": "f49993a5b40db7f9831d4984f0a9f9f398ef8c56c6e8d599e8e69a75fa273535",
+                "libggml-metal.dylib": "f49993a5b40db7f9831d4984f0a9f9f398ef8c56c6e8d599e8e69a75fa273535",
+                "libggml.1.1.0.dylib": "1e8eada9570b6bd8c8f017aea4f7dc75e2ca86f641af36111101ed831dff4f1c",
+                "libggml.1.dylib": "1e8eada9570b6bd8c8f017aea4f7dc75e2ca86f641af36111101ed831dff4f1c",
+                "libggml.dylib": "1e8eada9570b6bd8c8f017aea4f7dc75e2ca86f641af36111101ed831dff4f1c",
+                "libwhisper.1.9.6.dylib": "fc0c22631f72ce2f92c7960c49553651246da712fc7879e669b96c91b1a5df42",
+                "libwhisper.1.dylib": "fc0c22631f72ce2f92c7960c49553651246da712fc7879e669b96c91b1a5df42",
+                "libwhisper.dylib": "fc0c22631f72ce2f92c7960c49553651246da712fc7879e669b96c91b1a5df42"
+              },
+              "runtime_license": "MIT",
+              "source_repository": "https://github.com/ggml-org/whisper.cpp",
+              "source_revision": "197887742188b0ca0368e350b6815e57a80e1375",
+              "source_tracked_changes": ""
+            }
+          }
+        },
+        "parakeet": {
+          "candidate": {
+            "backend": "nemo",
+            "device": "metal",
+            "model": "parakeet",
+            "pins": {
+              "model_id": "nvidia/parakeet-tdt-0.6b-v3",
+              "revision": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b",
+              "sha256": "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e",
+              "source_revision": "e790e463b2913cff9f989a3df224c587f14b4c5c"
+            }
+          },
+          "snapshot": {
+            "adapter_sources": {
+              "cpp_runtime.py": "fb0d25cfc5449531bf6c3889b9780c7fbf6a9a99c9137a251b2c53a8662db453",
+              "native_adapters.py": "3f19d6f83794f2185c12c5ccb224ef8a3becad4dfd2494822fe459849e1b78e0",
+              "nemo_runtime.py": "c942d2bc21340dbb9d470584fd684164a0662b41317578ee0c968e60787c3ae4",
+              "selected_runtime.py": "21d2a8ddd403c522adb1901101206dc1394d9e03919844fd96f19b869c56235b"
+            },
+            "candidate": {
+              "backend": "nemo",
+              "device": "metal",
+              "model": "parakeet",
+              "pins": {
+                "model_id": "nvidia/parakeet-tdt-0.6b-v3",
+                "revision": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b",
+                "sha256": "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e",
+                "source_revision": "e790e463b2913cff9f989a3df224c587f14b4c5c"
+              }
+            },
+            "kind": "native",
+            "model": {
+              "architecture": "FastConformer-TDT",
+              "bytes": 713975456,
+              "filename": "parakeet-tdt-0.6b-v3.q8_0.gguf",
+              "language_note": "Portuguese supported; publisher notes European Portuguese training",
+              "model_id": "nvidia/parakeet-tdt-0.6b-v3",
+              "quantization": "Q8_0 official GGUF",
+              "revision": "541d1f99c6b0c3cd0b11a95167540bb8edefd82b",
+              "sha256": "e3880d0aaaaf2c308ea2c35016b2b895c423eb3fda924c1b463d1c19b7f4d32e",
+              "weight_license": "CC-BY-4.0"
+            },
+            "runtime": {
+              "binary_sha256": "ee382e9b57d943a759c5f28c8855969a16e92765f3fa3d5b886b29cc645fffe9",
+              "cmake_settings": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_OSX_DEPLOYMENT_TARGET": "14.0",
+                "GGML_BLAS": "ON",
+                "GGML_METAL": "ON",
+                "GGML_METAL_EMBED_LIBRARY": "ON",
+                "NEMO_SPEECH_BUILD_ASR": "ON",
+                "NEMO_SPEECH_BUILD_CLI": "ON",
+                "NEMO_SPEECH_BUILD_DIAR": "OFF",
+                "NEMO_SPEECH_BUILD_EXAMPLES": "OFF",
+                "NEMO_SPEECH_BUILD_GRPC": "OFF",
+                "NEMO_SPEECH_BUILD_HTTP": "OFF",
+                "NEMO_SPEECH_BUILD_MIC_CAPTURE": "OFF",
+                "NEMO_SPEECH_BUILD_NMT": "OFF",
+                "NEMO_SPEECH_BUILD_S2S": "OFF",
+                "NEMO_SPEECH_BUILD_SPEECHLM": "OFF",
+                "NEMO_SPEECH_BUILD_TESTS": "OFF",
+                "NEMO_SPEECH_BUILD_TOOLS": "OFF",
+                "NEMO_SPEECH_BUILD_TTS": "OFF",
+                "NEMO_SPEECH_GGML_PATCHED": "OFF"
+              },
+              "library_sha256": {
+                "libggml-base.0.25.1.dylib": "69594a83fe077c6a27258edf565aa21c2136a65cb3c97e253cf73d39bccad621",
+                "libggml-base.0.dylib": "69594a83fe077c6a27258edf565aa21c2136a65cb3c97e253cf73d39bccad621",
+                "libggml-base.dylib": "69594a83fe077c6a27258edf565aa21c2136a65cb3c97e253cf73d39bccad621",
+                "libggml-blas.0.25.1.dylib": "567799c643c4d42959ec7b71e1d2df5984a0e68c2fbc4ceff8d306101a3d72e7",
+                "libggml-blas.0.dylib": "567799c643c4d42959ec7b71e1d2df5984a0e68c2fbc4ceff8d306101a3d72e7",
+                "libggml-blas.dylib": "567799c643c4d42959ec7b71e1d2df5984a0e68c2fbc4ceff8d306101a3d72e7",
+                "libggml-cpu.0.25.1.dylib": "cb3a7bb1c640ee03fff78968a9b5f8d6145f207a0367dcafcbf4547f8e81b969",
+                "libggml-cpu.0.dylib": "cb3a7bb1c640ee03fff78968a9b5f8d6145f207a0367dcafcbf4547f8e81b969",
+                "libggml-cpu.dylib": "cb3a7bb1c640ee03fff78968a9b5f8d6145f207a0367dcafcbf4547f8e81b969",
+                "libggml-metal.0.25.1.dylib": "a72b13d31326ff46627236b66516844badc86c27e25f81f12ffcc5f2e3796ad2",
+                "libggml-metal.0.dylib": "a72b13d31326ff46627236b66516844badc86c27e25f81f12ffcc5f2e3796ad2",
+                "libggml-metal.dylib": "a72b13d31326ff46627236b66516844badc86c27e25f81f12ffcc5f2e3796ad2",
+                "libggml.0.25.1.dylib": "46c843387d7e6127c49884f1e1fb0fd69107e95251ffa8cc10160db8c35d6192",
+                "libggml.0.dylib": "46c843387d7e6127c49884f1e1fb0fd69107e95251ffa8cc10160db8c35d6192",
+                "libggml.dylib": "46c843387d7e6127c49884f1e1fb0fd69107e95251ffa8cc10160db8c35d6192",
+                "libnemo_speech_asr.dylib": "d633168f5e02cd40a28af5303a4355941af8fbe704f0b6227b11b07e8d6fb9f1"
+              },
+              "llama_revision": "bd4f514db14d87fded667787a7a963bfbaa98e89",
+              "repository": "https://github.com/NVIDIA/NeMo-Speech.cpp",
+              "revision": "e790e463b2913cff9f989a3df224c587f14b4c5c",
+              "runtime_license": "Apache-2.0 with separately retained third-party terms",
+              "sentencepiece_revision": "31646a467d2051eb904e0b45de3a73e91fe1c1e3",
+              "source_tracked_changes": ""
+            }
+          }
+        }
+      },
+      "selected_policy": "predicted_route",
+      "sources": {
+        "asr_conditioning_controller.py": "18544fd7f7e3f5ce5620d412b1729393d9e368776858a8875e3f2faddd865bac",
+        "calibration.py": "2d7fc40e693f313c7150b81c3924e4d363cf48873caa48aa46150d4cdb7e1f15",
+        "cpp_runtime.py": "fb0d25cfc5449531bf6c3889b9780c7fbf6a9a99c9137a251b2c53a8662db453",
+        "english_batch_runtime.py": "e4c752c5b602c3a39b9d676e0cde97a6f3bf17254156cbd80c0d7a5de7a99eca",
+        "extended_features.py": "d737ec2f6c8863464d39be436720a93517b47805d55321c8d5c6751e3c3df694",
+        "feature_dispatch.py": "d565d8f8e1c4a18de694d4371c6de7bf94dbc51f904411cbe3be7e216b0b4542",
+        "features.py": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+        "four_encoder.py": "9774684429261a954286ba322a8954609dc298df865f9cede8054d7fefe1f91a",
+        "inference.py": "1b6216ea15ddee174b7b677432b2a1fa389d849139d9069e4e998511418736c6",
+        "mlx_features.py": "35afa7fddc2f35ca26df25d524ad35d9971dd99d61b77141009984d8e481cac2",
+        "model_variants.py": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+        "native_adapters.py": "3f19d6f83794f2185c12c5ccb224ef8a3becad4dfd2494822fe459849e1b78e0",
+        "nemo_runtime.py": "c942d2bc21340dbb9d470584fd684164a0662b41317578ee0c968e60787c3ae4",
+        "qwen_asr.py": "90d71bde1baea776c14e396657f0bf76f379a396230c2f9eab586e9e933cd7c6",
+        "selected_asr_policy_runtime.py": "1ac6853faeec83a00f4ebe4925b4822c9d32187dfa38a3ce4fc50cb684f2792f",
+        "selected_runtime.py": "21d2a8ddd403c522adb1901101206dc1394d9e03919844fd96f19b869c56235b"
+      }
+    },
+    "source_sha256": {
+      "asr_conditioning_controller.py": "18544fd7f7e3f5ce5620d412b1729393d9e368776858a8875e3f2faddd865bac",
+      "benchmark.py": "3376f9cc2fa68f6ba58d66116133dd63cd37d7f9adef6fb2a97c446480583838",
+      "calibration.py": "2d7fc40e693f313c7150b81c3924e4d363cf48873caa48aa46150d4cdb7e1f15",
+      "composite_pipeline.py": "ea914e4f83d822b4b497bb7f91379cba2e442721b345943cc36eff1418bb2469",
+      "cpp_runtime.py": "fb0d25cfc5449531bf6c3889b9780c7fbf6a9a99c9137a251b2c53a8662db453",
+      "downstream.py": "0a003264bfee3903f0727711d96bb7a8ade7e7758f894c7f1f431c3710c4f596",
+      "downstream_comparison.py": "031ccdfc8eb9fa3262506831b05a088e234af49483a34447452f5c2d298871c0",
+      "english_batch_runtime.py": "e4c752c5b602c3a39b9d676e0cde97a6f3bf17254156cbd80c0d7a5de7a99eca",
+      "english_recipe_factory.py": "c43f13382c4a39cacfe99e1ae7ff9fd6414d1eee0882f7821e93c5d4636210d4",
+      "extended_features.py": "d737ec2f6c8863464d39be436720a93517b47805d55321c8d5c6751e3c3df694",
+      "feature_dispatch.py": "d565d8f8e1c4a18de694d4371c6de7bf94dbc51f904411cbe3be7e216b0b4542",
+      "features.py": "15b0d3e909af135d144960b0c6c468312785bd758d28846baae04fae2d1ec9ae",
+      "four_encoder.py": "9774684429261a954286ba322a8954609dc298df865f9cede8054d7fefe1f91a",
+      "inference.py": "1b6216ea15ddee174b7b677432b2a1fa389d849139d9069e4e998511418736c6",
+      "io.py": "76ad5b533c0987b928886f78b7dfe99bea8eb52eee38a919ee7cb7ae276ca5ef",
+      "mlx_features.py": "35afa7fddc2f35ca26df25d524ad35d9971dd99d61b77141009984d8e481cac2",
+      "model_variants.py": "373d46dc179a267686882626ab363c70af97f411fd47047f6f1533d7230c9770",
+      "native_adapters.py": "3f19d6f83794f2185c12c5ccb224ef8a3becad4dfd2494822fe459849e1b78e0",
+      "nemo_runtime.py": "c942d2bc21340dbb9d470584fd684164a0662b41317578ee0c968e60787c3ae4",
+      "pipeline_policy.py": "4d858fe5e641a34e52f65806be38d3c41df8a08fda6b91ea255ec1b34cd6f653",
+      "policy_evaluation.py": "3b17b2df1e20d632a41371d43b2332cfaecf11e3e7db76a8542638d63add9919",
+      "python_environment.py": "584cc6a52c4cb2b186238b7f8b9cb7f233024bfb8fd5f16c5aa02c8d66e201b9",
+      "qwen_asr.py": "90d71bde1baea776c14e396657f0bf76f379a396230c2f9eab586e9e933cd7c6",
+      "sealed_english.py": "f667d92843fef81faaf47f410cd6bdaca4fb1c8e07dd5c9865758ca4224f921d",
+      "selected_asr_policy_runtime.py": "1ac6853faeec83a00f4ebe4925b4822c9d32187dfa38a3ce4fc50cb684f2792f",
+      "selected_runtime.py": "21d2a8ddd403c522adb1901101206dc1394d9e03919844fd96f19b869c56235b"
+    },
+    "test_scores_used_for_selection": false
+  },
+  "frozen": true,
+  "global_asr": {
+    "backend": "whisper.cpp",
+    "beam_size": 5,
+    "device": "metal",
+    "model": "large-v3",
+    "pins": {
+      "model_id": "ggerganov/whisper.cpp",
+      "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "sha256": "64d182b440b98d5203c4f9bd541544d84c605196c4f7b845dfa11fb23594d1e2",
+      "source_revision": "197887742188b0ca0368e350b6815e57a80e1375"
+    }
+  },
+  "kind": "verified-national-composite-pipeline-v1",
+  "schema_version": 1,
+  "scope": {
+    "dialect_labels": [
+      "pt-BR",
+      "pt-PT"
+    ],
+    "long_audio_condition": "One initial detector window chooses the route for all consecutive <=30s audio chunks; mixed dialect files/word timestamps unvalidated.",
+    "open_set_guarantee": false,
+    "regional_english_validated": false
+  },
+  "validation_evidence": [
+    "evidence/asr-dev.json",
+    "evidence/english-dev.json"
+  ]
+}
