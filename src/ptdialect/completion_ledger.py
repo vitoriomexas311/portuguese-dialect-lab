@@ -39,12 +39,28 @@ def legacy_profile(path,value):
 def scalar(value):return value if value is None or isinstance(value,(str,int,float,bool)) else None
 
 
+def complete_cached_external_comparison(value):
+    recipes=value.get('methods')
+    guard=value.get('watchdog');cleanup=guard.get('cleanup') if isinstance(guard,dict) else None
+    return (value.get('status')=='completed' and value.get('quality_scored') is True and
+        value.get('mode')!='smoke' and value.get('stage') not in {'smoke','probe'} and value.get('quality_evaluated') is not False and
+        value.get('whole_cohort_clips')==830 and value.get('accounts')==92 and
+        isinstance(recipes,dict) and set(recipes)=={'D38','D34','D11'} and
+        all(isinstance(r,dict) and isinstance(r.get('closed_set_metrics'),dict) and bool(r['closed_set_metrics']) and
+            isinstance(r.get('deployed_metrics'),dict) and bool(r['deployed_metrics']) for r in recipes.values()) and
+        all(value.get(k) is False for k in ('policy_retrained','calibration_refitted','source_audio_opened','frontend_recomputed','selection_changed')) and
+        isinstance(guard,dict) and guard.get('status')=='completed' and
+        type(guard.get('process_exit_code')) is int and guard['process_exit_code']==0 and
+        isinstance(cleanup,dict) and cleanup.get('complete') is True and guard.get('surviving_owned_pids')==[])
+
+
 def quality_state(value,rule):
     status=value.get('status');mode=value.get('mode');stage=value.get('stage')
     if rule=='derivation':return 'derived_existing_evidence_not_a_new_quality_measurement'
     if rule in {'none','preparation','control','wrapper','freeze','policy'}:return 'not_a_quality_measurement'
     if status!='completed':return 'no_complete_quality_claim'
     if mode=='smoke' or stage in {'smoke','probe'} or value.get('quality_evaluated') is False:return 'unscored_or_explicitly_not_quality'
+    if rule=='cached_external':return 'measured_cached_comparison_claim' if complete_cached_external_comparison(value) else 'completed_without_verified_quality_fields'
     if rule=='simulation':return 'completed_retrospective_simulation'
     if rule=='detector':return 'measured_metric_claim' if isinstance(value.get('metrics'),dict) and 'speaker_balanced_macro_f1' in value['metrics'] else 'completed_without_verified_quality_fields'
     if rule=='asr':return 'measured_metric_claim' if value.get('asr_metrics',{}).get('status')=='measured' else 'completed_without_verified_quality_fields'
@@ -72,7 +88,8 @@ def metadata(path,raw,profiles):
     row=dict(path=str(path),sha256=checksum,namespace=ns,declared_schema=scalar(schema),recognized_profile=profile,
         category=category,record_role=role,status=status,code_commit=scalar(value.get('code_commit')),
         record_origin='copied_metadata' if copied else 'committed_source_record',
-        scientific_execution_eligible=role=='execution' and not copied,
+        scientific_execution_eligible=role in {'execution','cached_comparison_execution'} and not copied,
+        execution_mode=spec.get('execution_mode'),
         payload_schema_classification='recognized' if profile else 'unclassified',
         reported_source_commit=scalar(value.get('source_full_commit') or value.get('source_commit') or value.get('prepared_code_commit')),
         quality_state='copied_metadata_not_a_new_quality_measurement' if copied else quality_state(value,spec.get('quality','unknown')) if profile else 'unclassified',
@@ -83,6 +100,7 @@ def metadata(path,raw,profiles):
              'completed_strings','requested_strings','corpus_or_references_opened','audio_or_references_opened',
              'actual_native_asr_calls','seconds','actual_native_metal_verified','empty_portuguese_chunks','empty_english_chunks',
              'reference_accuracy_available','word_timestamps_validated','model_policy_reselected',
+             'quality_scored','whole_cohort_clips','accounts','pt_PT_accounts','source_audio_opened','frontend_recomputed','calibration_refitted','new_method_count',
              'policy_retrained','test_count','passed','failures','errors','exit_code','locked_distribution_matches','exact_distribution_matches')
     row['dimensions']={key:value[key] for key in allowed if key in value and scalar(value[key]) is not None}
     # Test counts in a fixed summary string are producer-reported, not guessed from a filename.
@@ -103,6 +121,10 @@ def metadata(path,raw,profiles):
             if status=='completed' and value.get('quality_evaluated') is True:
                 row['scored_recipe_count_claim']=sum(isinstance(v,dict) and isinstance(v.get('translation_metrics',{}).get('n'),int) and v['translation_metrics']['n']>0 for v in recipes.values())
     row['declared_test_recipe_count']=len(value['test_recipe_ids']) if isinstance(value.get('test_recipe_ids'),list) else len(value['test_recipes']) if isinstance(value.get('test_recipes'),dict) else None
+    if not copied and spec.get('quality')=='cached_external':
+        recipes=value.get('methods')
+        row['reported_result_recipe_count']=len(recipes) if isinstance(recipes,dict) else None
+        if complete_cached_external_comparison(value):row['scored_recipe_count_claim']=len(recipes)
     row['embedded_history_units']=[]
     if profile=='functional-staging-attempt-history-v1':
         row['embedded_history_units']=[dict(index=i+1,status=scalar(item.get('status')),code_commit=scalar(item.get('code_commit')),role='unscored_fixture_preparation') for i,item in enumerate(value.get('attempts',[])) if isinstance(item,dict)]
@@ -166,7 +188,7 @@ def generate(config='configs/completion-ledger-profiles.v1.json',output='results
         no_undifferentiated_grand_total=True,records=rows,**summary,
         interpretation='Record/status counts by homogeneous producer profile and namespace, not independent methods, datasets, runs or replications. Wrappers link underlying study records; plans/freezes/preparation/QA and smoke are not measured speech quality.')
     output=Path(output);output.mkdir(parents=True,exist_ok=True);(output/'source-tables.json').write_text(json.dumps(report,ensure_ascii=False,sort_keys=True,indent=2)+'\n')
-    fields=('path','sha256','namespace','declared_schema','recognized_profile','category','record_role','record_origin','scientific_execution_eligible','payload_schema_classification','status','code_commit','reported_source_commit','quality_state','reported_result_recipe_count','scored_recipe_count_claim','declared_test_recipe_count','dimensions_json','cohort_metadata_json')
+    fields=('path','sha256','namespace','declared_schema','recognized_profile','category','record_role','record_origin','scientific_execution_eligible','execution_mode','payload_schema_classification','status','code_commit','reported_source_commit','quality_state','reported_result_recipe_count','scored_recipe_count_claim','declared_test_recipe_count','dimensions_json','cohort_metadata_json')
     with (output/'records.csv').open('w',newline='') as stream:
         writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows({key:(json.dumps(r['dimensions'],sort_keys=True) if key=='dimensions_json' else json.dumps(r['cohort_metadata'],sort_keys=True) if key=='cohort_metadata_json' else r[key]) for key in fields} for r in rows)
     markdown(report,output);return report
@@ -183,6 +205,7 @@ def markdown(report,output):
         'The [record CSV](records.csv) gives every top-level record path, committed SHA, actual schema or explicit legacy signature, code/source commit, exact status and role. [Complete metadata tables](source-tables.json) preserve safe cohort/recipe descriptors and linked public reports; no linked file is followed. A producer-reported measured flag is a claim recorded from its pinned evidence, not independent validation of outputs or scientific correctness.','',
         'Repeated detector recipe signatures, byte-identical payloads and shared cohort descriptors are listed explicitly in JSON. Shared-cohort signatures require available comparable digest fields; absence is unknown, not evidence of independence. National/fine/broad tasks and label-budget/data-extension variants must not be pooled or added as new people. A repeated random seed or matched rerun does not add a detector configuration.','',
         'Exported evidence/sources paths are copied public metadata, regardless of a recognized execution schema inside their payload. Their exact statuses and payload classification remain visible, but they cannot add execution or scored-recipe claims. Unknown copied schemas remain explicitly unclassified at payload level. Verified derived DEV wrappers reproduce existing evidence; exported composite policies are freezes/configuration, not new model runs.','',
+        'The cached external-primary contrast is one separately classified cached-head comparison with three nested frozen recipes on the same 830-clip cohort with contributor grouping. It performs no new frontend, fit or calibration and adds no detector configuration or independent validation cohort. Its matched original .8 recipes and the main full-label deployment challenge have different training budgets and must not be pooled.','',
         'Campaign attempts and queue/prompt wrappers often link the same underlying ASR study. Count them as provenance/process attempts, never again as independent measured methods. English all100 records list the reported/scored recipe count separately: one selected pipeline plus comparators is still one frozen cohort evaluation. Record counts cannot establish completed intended stages missing from Git. An unrun claim is included only when the producer explicitly records it.','',
         'Functional continuous-audio fixtures and fixture QC are preparation: finite samples, 65 seconds and expected chunk boundaries do not mean inference happened. Staging syntax errors, size guards, decoder-warning staging and sequential staging remain embedded history units, separate from top-level records and speech quality. Real functional inference requires its own recognized source-bound aggregate; source success alone supplies no accuracy reference.','',
         'Core test/reproduction counts are implementation controls. Keep failed setup/import attempts separate from code-regression failures, and preserve earlier failed reproduction records even after later passing suites. The historical empty-environment import failure is a nested setup attempt; unstructured error counts in narrative strings are not invented as structured test failures.','',

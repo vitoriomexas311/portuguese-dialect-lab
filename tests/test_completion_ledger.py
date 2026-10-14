@@ -169,3 +169,48 @@ class CompletionLedgerControls(unittest.TestCase):
         self.assertEqual(item['quality_state'],'not_a_quality_measurement');self.assertFalse(item['scientific_execution_eligible'])
         self.assertNotIn('actual_native_asr_calls',item['dimensions'])
         self.assertNotIn('private runtime detail',json.dumps(item))
+
+    @staticmethod
+    def cached_contrast():
+        return dict(schema='external-primary-contrast-result-v1',status='completed',quality_scored=True,
+            whole_cohort_clips=830,accounts=92,pt_PT_accounts=2,
+            methods={m:{'closed_set_metrics':{'fixture':1},'deployed_metrics':{'fixture':1}} for m in ('D38','D34','D11')},
+            policy_retrained=False,calibration_refitted=False,source_audio_opened=False,frontend_recomputed=False,selection_changed=False,
+            watchdog={'status':'completed','process_exit_code':0,'cleanup':{'complete':True},'surviving_owned_pids':[]})
+
+    def test_cached_external_three_recipes_are_one_measured_comparison_not_new_methods(self):
+        item=row('results/external-primary-comparison/c/result.json',self.cached_contrast())
+        self.assertEqual(item['category'],'cached_external_comparison')
+        self.assertEqual(item['execution_mode'],'cached_frozen_heads_only')
+        self.assertEqual(item['record_role'],'cached_comparison_execution')
+        self.assertEqual(item['quality_state'],'measured_cached_comparison_claim')
+        self.assertEqual(item['reported_result_recipe_count'],3);self.assertEqual(item['scored_recipe_count_claim'],3)
+        out=aggregate([item]);self.assertEqual(out['groups'][0]['record_count'],1);self.assertEqual(out['detector_configuration_statuses'],{})
+        self.assertFalse(item['dimensions']['frontend_recomputed'])
+
+    def test_cached_external_plan_is_metadata_and_main_full_budget_remains_separate(self):
+        plan=row('results/external-primary-comparison/plan.json',dict(schema='external-primary-contrast-plan-v1',new_method_count=0))
+        main=row('results/external-voxforge/result.json',dict(schema='chosen-national-voxforge-result-v1',status='completed',
+            closed_set_metrics={'fixture':1},deployed_metrics={'fixture':1}))
+        contrast=row('results/external-primary-comparison/c/result.json',self.cached_contrast())
+        self.assertEqual(plan['record_role'],'plan');self.assertEqual(plan['status'],'not_reported')
+        self.assertEqual(plan['quality_state'],'not_a_quality_measurement')
+        self.assertEqual(len(aggregate([main,contrast])['groups']),2)
+        self.assertNotEqual(main['category'],contrast['category'])
+
+    def test_cached_external_partial_failed_or_changed_execution_never_claims_complete_quality(self):
+        for field,value in [('status','failed_guarded_attempt'),('quality_scored',False),('methods',{}),
+              ('source_audio_opened',True),('calibration_refitted',True),('whole_cohort_clips',829),
+              ('mode','smoke'),('quality_evaluated',False),
+              ('watchdog',{'status':'completed','process_exit_code':2,'cleanup':{'complete':True},'surviving_owned_pids':[]}),
+              ('watchdog',{'status':'completed','process_exit_code':0,'cleanup':None,'surviving_owned_pids':[]})]:
+            with self.subTest(field=field):
+                payload=self.cached_contrast();payload[field]=value
+                item=row('results/external-primary-comparison/c/result.json',payload)
+                self.assertNotEqual(item['quality_state'],'measured_cached_comparison_claim')
+                self.assertIsNone(item['scored_recipe_count_claim'])
+
+    def test_copied_cached_external_result_cannot_duplicate_scored_recipes(self):
+        item=row('results/pipelines/c/evidence/sources/contrast.json',self.cached_contrast())
+        self.assertEqual(item['record_role'],'metadata_copy');self.assertFalse(item['scientific_execution_eligible'])
+        self.assertIsNone(item['reported_result_recipe_count']);self.assertIsNone(item['scored_recipe_count_claim'])
