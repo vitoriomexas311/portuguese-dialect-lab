@@ -80,6 +80,7 @@ def metadata(path,raw,profiles):
     allowed=('run_id','method_id','feature','detector_method','pool_seconds','clips','evaluation_clips','training_clips','model','backend','task','condition','split','evaluation_split','seed','condition_seconds','labeled_fraction',
              'benchmark_identity','study_identity','evaluation_digest','training_digest','campaign_id','stage','attempt','mode',
              'quality_evaluated','quality_status','model_run','model_loaded','inference_run','actual_inference_chunks','frozen','selection_changed',
+             'completed_strings','requested_strings','corpus_or_references_opened','audio_or_references_opened',
              'policy_retrained','test_count','passed','failures','errors','exit_code','locked_distribution_matches','exact_distribution_matches')
     row['dimensions']={key:value[key] for key in allowed if key in value and scalar(value[key]) is not None}
     # Test counts in a fixed summary string are producer-reported, not guessed from a filename.

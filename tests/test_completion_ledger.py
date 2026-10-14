@@ -100,3 +100,48 @@ class CompletionLedgerControls(unittest.TestCase):
         item=row('results/pipelines/q/evidence/sources/derived.json',dict(schema='verified-derived-asr-dev-evidence-v1',status='completed'))
         self.assertEqual(item['record_role'],'metadata_copy');self.assertEqual(item['payload_schema_classification'],'recognized')
         self.assertEqual(item['recognized_profile'],'verified-derived-asr-dev-evidence-v1')
+
+    def test_actual_repair_schema_profiles_preserve_nonquality_roles_and_statuses(self):
+        expected={
+            'current-core-verification-v1':('core_tests_and_reproduction','implementation_control','passed'),
+            'offline-opus-cache-preflight-v1':('runtime_preflights','preflight','passed'),
+            'english-offline-loader-transition-v1':('prospective_runtime_transitions','prospective_transition','passed'),
+            'mlx-mt-tokenizer-container-diagnosis-v1':('runtime_diagnostics','diagnostic','reproduced'),
+            'mlx-mt-tokenizer-flat-list-preflight-v1':('runtime_preflights','preflight','passed'),
+            'mlx-mt-functional-generation-smoke-v1':('synthetic_functional_smokes','functional_smoke','completed'),
+            'english-mlx-tokenizer-transition-v1':('prospective_runtime_transitions','prospective_transition','passed')}
+        for schema,(category,role,status) in expected.items():
+            with self.subTest(schema=schema):
+                item=row('results/infrastructure/fixture.json',dict(schema=schema,status=status))
+                self.assertEqual(item['recognized_profile'],schema);self.assertEqual(item['category'],category)
+                self.assertEqual(item['record_role'],role);self.assertEqual(item['status'],status)
+                self.assertEqual(item['quality_state'],'not_a_quality_measurement')
+                self.assertFalse(item['scientific_execution_eligible'])
+
+    def test_synthetic_generation_two_strings_is_one_unscored_smoke_not_two_methods(self):
+        item=row('results/infrastructure/smoke.json',dict(schema='mlx-mt-functional-generation-smoke-v1',status='completed',
+                 requested_strings=2,completed_strings=2,quality_evaluated=False,corpus_or_references_opened=False,
+                 private_output='/private',runtime={'worker':{'outputs':['private synthetic output']}}))
+        self.assertEqual(item['dimensions']['completed_strings'],2)
+        self.assertEqual(item['dimensions']['requested_strings'],2)
+        self.assertFalse(item['dimensions']['quality_evaluated'])
+        out=aggregate([item]);self.assertEqual(out['groups'][0]['record_count'],1)
+        self.assertEqual(out['detector_configuration_statuses'],{})
+        self.assertNotIn('/private',json.dumps(item));self.assertNotIn('private synthetic output',json.dumps(item))
+
+    def test_prospective_transition_cannot_promote_embedded_metric_flags_to_quality(self):
+        item=row('results/conditional-english/transition.json',dict(schema='english-mlx-tokenizer-transition-v1',status='completed',
+                 quality_evaluated=True,split='test',results={'x':{'translation_metrics':{'n':100}}}))
+        self.assertEqual(item['quality_state'],'not_a_quality_measurement')
+        self.assertFalse(item['scientific_execution_eligible']);self.assertIsNone(item['scored_recipe_count_claim'])
+
+    def test_future_diagnostic_schema_stays_unclassified_even_with_familiar_fields(self):
+        item=row('results/infrastructure/preflight.json',dict(schema='mlx-mt-tokenizer-flat-list-preflight-v99',status='passed',
+                 model_loaded=False,quality_evaluated=False))
+        self.assertEqual(item['category'],'unclassified');self.assertIsNone(item['recognized_profile'])
+        self.assertEqual(item['status'],'passed');self.assertFalse(item['scientific_execution_eligible'])
+
+    def test_copy_precedence_also_applies_to_new_actual_preflight_schemas(self):
+        item=row('results/pipelines/x/evidence/sources/preflight.json',dict(schema='offline-opus-cache-preflight-v1',status='passed'))
+        self.assertEqual(item['record_role'],'metadata_copy');self.assertEqual(item['recognized_profile'],'offline-opus-cache-preflight-v1')
+        self.assertFalse(item['scientific_execution_eligible'])
