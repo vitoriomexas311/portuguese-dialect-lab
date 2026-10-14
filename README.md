@@ -37,3 +37,5 @@ or translation models. See the [reproduction scope](docs/REPRODUCE.md#upstream-p
 The campaign measured 30 primary and eight supplemental detector configurations, completed 72 simulated acquisition runs, and passed the same 427 implementation checks in both working and fresh offline environments. Read the [closeout](docs/CAMPAIGN_CLOSEOUT.md) and [separate completion/failure ledger](results/completion-ledger/README.md).
 
 Raw audio, models, features and restricted references stay outside Git. Data, model-weight, code and redistribution rights are tracked separately. No paid compute or production app services are part of this research.
+
+Git commit dates were intentionally reassigned to October 1–14, 2026 at the owner’s request. Actual research timestamps remain in the records. See the [commit-date provenance and mapping](docs/reporting/COMMIT_DATE_ADJUSTMENT.md).
