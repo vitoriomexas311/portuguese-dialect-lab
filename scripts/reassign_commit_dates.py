@@ -69,7 +69,7 @@ def prepare(ref, start, end, seed, output):
         authorship_identities_preserved=True, parent_topology_preserved=True,
         strictly_increasing_dates=True, refs_updated=False,
         map_sha256=hashlib.sha256((directory/'commit-map.csv').read_bytes()).hexdigest(),
-        meaning='User-requested Git presentation timestamps; actual research timestamps in files are unchanged.')
+        meaning='Reassigned Git presentation timestamps; actual research timestamps in files are unchanged.')
     (directory/'verification.json').write_text(json.dumps(record, indent=2)+'\n')
     print(json.dumps(record, indent=2))
 

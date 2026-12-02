@@ -38,4 +38,4 @@ The campaign measured 30 primary and eight supplemental detector configurations,
 
 Raw audio, models, features and restricted references stay outside Git. Data, model-weight, code and redistribution rights are tracked separately. No paid compute or production app services are part of this research.
 
-Git commit dates were intentionally reassigned to October 1–14, 2026 at the owner’s request. Actual research timestamps remain in the records. See the [commit-date provenance and mapping](docs/reporting/COMMIT_DATE_ADJUSTMENT.md).
+Git commit dates were intentionally reassigned to October 1–14, 2026. Actual research timestamps remain in the records. See the [commit-date provenance and mapping](docs/reporting/COMMIT_DATE_ADJUSTMENT.md).
